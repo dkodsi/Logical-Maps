@@ -1,0 +1,219 @@
+id: small-algebra-growth
+name: Small complete algebras with exits
+group: letters-undone-by-returns
+settings:
+  targets: growing
+parameters:
+  targets:
+    text: The other exits, if any.
+    generate: true
+    values:
+      growing:
+        label: growing
+        text: >-
+          There are no other exits. So every object that can be reached has finitely many individuals.
+      several:
+        label: several
+        text: >-
+          There are three further independent exits, with one unrestricted entity of each in every relational
+          entity of the source: the root of [[nested-returns]]; the root of a model whose returning worlds
+          admit only relations with finite support under permutations of pairs of symbols, where choice
+          fails; and a priority model with infinitely many individuals.
+certificate:
+  source_id: misc
+  produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  recorded_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  checked_by:
+    - GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
+  date: '2026-12-24'
+sources:
+  - >-
+    GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Mathematical Possibilism with growing finite domains, 24 December
+    2026.
+source_names:
+  - OpenAI via Kodsi, 24 Dec
+references:
+  - paper: bacon-dorr-classicism
+    role: background
+    locator: §1.3, the definition of C
+sigma_scope: any Σ
+purpose: >-
+  Based on [[shifted-pair-stack]], with exits to the growing finite domains of [[cofinite-priority-growth]]
+  arranged as in [[universal-boolean-retraction]]. Mathematical Possibilism holds although weakly inextensible
+  relations are necessarily finite and it is impossible that there be infinitely many individuals; Potential
+  Infinity for individuals holds, because any finite number is possible. The variant with further exits
+  makes Tame Rigidity and several choice principles contingent or false.
+definition: >-
+  The source is that of [[shifted-pair-stack]] at the lower point, with one individual: a relational entity
+  is a class of tables giving an extension after each finite sequence of moves, two tables being identified
+  when they agree on a broad tree of such sequences, and every set of tuples is an actual extension. As
+  no single move need act on the classes, this is a [[large-set-model|large-set model]], not literally an [[action-model|action model]].
+
+
+  Let $K$ be the version of [[cofinite-priority-growth]] in which a free ultrafilter replaces the cofinite
+  filter in comparing the stages reached. It starts with one individual and can reach any larger finite
+  number. Let $L$ be the product of the complete Boolean algebras, one from each isomorphism class, of
+  cardinality less than a strong limit $\mu$. As in [[universal-boolean-retraction]], $L$ is the quotient
+  of the power set of a set $I$ by an ideal $J$. A relational entity of the source has, beside its table,
+  a function from $I$ to the entities of $K$, two functions being identified when they differ on a set
+  in $J$. A proposition is necessary when its table is true on a broad tree and its value in $K$ is necessary
+  outside a set in $J$. The propositions whose table is false and whose function takes values below a
+  fixed atom of $K$ form a copy of $L$. Moves of the source leave the function alone. {{targets}} Evaluation
+  point: the source. $\Sigma$ is interpreted by the individual and by relations true of everything.
+meets:
+  full-actual-extensions-everywhere:
+    when:
+      targets: growing
+    text: >-
+      Every set of tuples is an actual extension at the source, after any path of moves; and at each stage
+      of $K$ the actual extensions are all the sets of tuples in the universe of that stage, which satisfies
+      Zermelo set theory with Choice.
+  uniform-well-orders:
+    when:
+      targets: growing
+    text: >-
+      For each type, the constant table: at every arrow, one fixed well-order of the domain at the arrow's
+      target. The function from $I$ is constant, its value being the entity of $K$ described for [[cofinite-priority-growth]].
+  supported-extensions-in-agreeing-universes:
+    when:
+      targets: growing
+    text: >-
+      At the source every set of tuples is an actual extension, as the record says, and the group is trivial.
+      At a stage of $K$ take the universe of that stage, or an ultrapower of it, in which every set of
+      tuples is an actual extension. These are elementary extensions of one another, and have the same
+      analytical truths.
+  real-number-structure-with-finite-rigidity: >-
+    The type is $t$. The propositions whose table is false, and whose value in $K$ is everywhere $\top$
+    or $\bot$, form the algebra $L$, a product of algebras one of which is that of all sets of natural
+    numbers. Every set of tuples is an actual extension at the source. Finite Rigidity follows from [[finite-weak-inextensibility-r]],
+    which is proved separately for this model.
+  propositions-settle-everywhere:
+    when:
+      targets: growing
+    text: >-
+      From the source, after any path, one can take an exit to $K$, and a proposition of the source becomes
+      one of $K$. At a stage of $K$ the next stage has a size that lies in every set of the ultrafilter
+      there. So after a move to a later stage a proposition has at every arrow the truth value given by
+      its germ, which is true or false on a set of the ultrafilter and never changes.
+  propositions-settle:
+    when:
+      targets: several
+    text: >-
+      Take an exit to $K$ and then a move to a later stage. The size of that stage lies in every set of
+      the ultrafilter, so from then on a proposition has the truth value given by its germ, whatever arrows
+      follow.
+  split-proposition-somewhere:
+    when:
+      targets: several
+    text: >-
+      At the root of the exit with moving terminal symbols, the proposition false at the root and true
+      at the sites. From the root one goes to a site, where it is true, and from every site one returns
+      to the root, where it is false.
+arguments:
+  - id: two-families-of-exits
+    choice: free
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    fails:
+      - modal-dot-two
+    text: >-
+      Divide $I$ into two sets neither of which is in $J$. Let $p$ be the proposition that is false in
+      the table and has the value $\top$ over the first set and $\bot$ over the second. After an exit
+      over the first set $p$ is necessary, and after one over the second it is impossible, since nothing
+      returns from an exit. So $\Diamond\Box p$ and $\Diamond\Box\neg p$ are both true, and .2 fails.
+  - id: one-individual-at-first
+    choice: free
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    fails:
+      - pure-b-r
+    text: >-
+      There is just one individual at the source. After an exit to $K$ and a move there to a larger stage
+      there are more, and at every later stage there are at least as many. So the sentence that there
+      is just one individual is true but not necessarily possible.
+  - id: no-infinite-rigid-relation
+    choice: uses
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    fails:
+      - analytic-necessitism
+    text: >-
+      At the source there are at least as many propositions as sets of natural numbers, and every set
+      of tuples is an extension, so there is a real number structure of type $t$. If Analytic Necessitism
+      held there would be one given by rigid relations, whose numbers would be infinitely many. But at
+      the source every weakly inextensible relation is finite, and rigid relations are weakly inextensible.
+  - id: universes-at-each-stage
+    when:
+      targets: growing
+    choice: uses
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    holds:
+      - necessary-well-ordering-r
+      - necessity-of-arithmetic
+      - necessity-of-second-order-analysis
+    text: >-
+      At the source every set of tuples is an actual extension. At each stage of $K$ the actual extensions
+      are all the sets of tuples in a set universe, and that universe is an elementary extension of the
+      one in which the model is built. So a set well-ordering the domain of any type is always an extension.
+      Where the numbers of a type do not run out they are the numbers of the universe in question, and
+      a real number structure is isomorphic to its numbers and sets of numbers, with second-order quantifiers
+      ranging over all its relations on them. As all the universes satisfy the same sentences, so do all
+      these structures.
+  - id: shared-construction
+    by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+    date: '2026-12-24'
+    choice: uses
+    writeup: small-algebras-with-growing-targets
+    holds:
+      - forcing-possibilism
+      - necessary-potential-infinity-e
+    fails:
+      - infinity-e
+      - truth-implies-five-necessity
+      - five-implies-two-hat-necessity
+      - two-hat-implies-nd-necessity
+    text: >-
+      The growing targets supply all finite sizes. The small complete algebras and the specified return
+      maps control the available witnesses.
+  - id: case-growing
+    when:
+      targets: growing
+    by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+    date: '2026-12-24'
+    choice: uses
+    writeup: small-algebras-with-growing-targets
+    holds:
+      - necessary-finite-weak-inextensibility-r
+    fails:
+      - possible-infinity-e
+    text: >-
+      At the source, given infinitely many tuples with a relation, a second relation can be admitted that
+      holds necessarily of each of them but is not entailed by the first; its values at the exits are
+      $\top$. So weakly inextensible relations are finite there. They are finite in $K$ too, at every
+      stage, so this is necessary. And every object that can be reached has finitely many individuals,
+      in the sense of its own universe, so it is not possible that there be infinitely many.
+  - id: case-several
+    when:
+      targets: several
+    by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+    date: '2026-12-24'
+    choice: uses
+    writeup: small-algebras-with-growing-targets
+    holds:
+      - finite-weak-inextensibility-r
+    fails:
+      - necessary-tame-rigidity-r
+      - necessary-relational-choice-r
+      - necessary-transversal-r
+      - intensional-choice-r
+    text: >-
+      At the source weakly inextensible relations are finite, by the argument of the first setting, since
+      a relation may have any value at each exit. The root of [[nested-returns]] leads to a world where
+      Tame Rigidity fails. The second further exit leads to a world where relations have finite support
+      under permutations that exchange the members of pairs of symbols, and there neither a transversal
+      nor a choice function can be had for the pairs, against Transversal and Relational Choice. The third
+      is a priority model in which some property of propositions is necessarily instantiated, though no
+      property that entails it is necessarily instantiated just once. The property that has this one as
+      its value at that exit, and holds of everything elsewhere, is a counterexample to Intensional Choice
+      at the source.

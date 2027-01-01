@@ -1,0 +1,483 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Recurrent arithmetic with opposite continua</title><link rel="icon" type="image/png" href="../favicon.png">
+<style>/* Fixed forest palette, adapted from the supplied style example.
+   Semantic and source hues retain their meaning in both modes. */
+:root {
+  --bg: #f3f1e8;
+  --panel: #f8f7f0;
+  --panel-2: #e9ecdf;
+  --line: #d4d9c9;
+  --line-strong: #a2ae97;
+  --ink: #283c28;
+  --ink-2: #4f604b;
+  --ink-3: #5f6d58;
+  --accent: #356044;
+  --link-hover: #914b30;
+  --human: #3e7052;
+  --assisted: #746044;
+  --ai: #a35b36;
+  --derived: #7b8271;
+  --indep: #a0483a;
+  --open: #e2e5d9;
+  --open-ink: #65705f;
+  --conj: #896b27;
+  --star-new: #b07a12;
+  --star-lit: #3b67a0;
+  --node-fill: #f8f7f0;
+  --node-stroke: #98a68b;
+  --junction: #52634b;
+  --hl: #e0e7cd;
+  --focus: #914b30;
+  --badge-ink: #ffffff;
+  --warning-bg: #f4e6dc;
+  --source-forest: #3e7052;
+  --source-rust: #a25336;
+  --source-ochre: #896b27;
+  --source-slate: #4c7279;
+  --source-berry: #80556d;
+  --source-olive: #69753c;
+  --source-misc: #696d61;
+  --shadow: 0 4px 24px rgb(40 60 40 / 12%);
+  --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  --serif: var(--sans);
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --bg: #0e1912;
+  --panel: #142018;
+  --panel-2: #1d2b20;
+  --line: #304332;
+  --line-strong: #596e51;
+  --ink: #d7dfca;
+  --ink-2: #b3c1a7;
+  --ink-3: #96aa8d;
+  --accent: #a6c699;
+  --link-hover: #dfab89;
+  --human: #94bc95;
+  --assisted: #c1ad8d;
+  --ai: #dca17b;
+  --derived: #83937c;
+  --indep: #e09b86;
+  --open: #243327;
+  --open-ink: #a2b398;
+  --conj: #d0b36b;
+  --star-new: #e0b24e;
+  --star-lit: #93b6e2;
+  --node-fill: #19261c;
+  --node-stroke: #627957;
+  --junction: #b3c1a7;
+  --hl: #30422a;
+  --focus: #dfab89;
+  --badge-ink: #0e1912;
+  --warning-bg: #32251f;
+  --source-forest: #94bc95;
+  --source-rust: #dca17b;
+  --source-ochre: #d0b36b;
+  --source-slate: #95bcc1;
+  --source-berry: #c5a0b7;
+  --source-olive: #b6c383;
+  --source-misc: #a9b09c;
+  --shadow: 0 4px 24px rgb(0 0 0 / 25%);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); scrollbar-color: var(--line-strong) var(--bg); }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.6 var(--sans); }
+button, input, select { font: inherit; color: inherit; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { color: var(--link-hover); text-decoration: underline; text-underline-offset: 3px; }
+input[type="checkbox"] { accent-color: var(--accent); }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+::selection { background: var(--hl); color: var(--ink); }
+.theme-toggle { border: 0; padding: 6px 0; background: transparent; color: var(--ink-2); cursor: pointer; font: 13px var(--sans); white-space: nowrap; }
+.theme-toggle:hover { color: var(--link-hover); }
+.display-toggles { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 16px; }
+.theme-toggle[aria-pressed="true"] { color: var(--accent); }
+
+/* A prismatic name: one rainbow wheel around a point in the word, spinning;
+   --prism-x and --prism-y move that point off the middle.
+   Pure spectral stops, turned by a registered angle rather than a hue
+   filter, which would muddy them. */
+@property --prism { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+.prismatic { font-weight: 600; color: transparent; background: conic-gradient(from var(--prism) at var(--prism-x, 50%) var(--prism-y, 50%), #ff1a1a, #ff8a00, #ffd000, #22c33a, #00a8f0, #3d4bff, #b026ff, #ff1a1a); -webkit-background-clip: text; background-clip: text; animation: prism-spin 6s linear infinite; }
+/* As a link it keeps the gradient on hover, under an accent underline. */
+a.prismatic, a.prismatic:hover { color: transparent; }
+a.prismatic:hover { text-decoration-color: var(--accent); }
+@keyframes prism-spin { to { --prism: 360deg; } }
+@media (prefers-reduced-motion: reduce) { .prismatic { animation: none; } }
+
+/* Standalone write-ups use the same quiet, ruled typography as the map. */
+html:has(body.writeup-page) { background: var(--bg); }
+body.writeup-page { max-width: 82ch; margin: 3em auto; padding: 0 1.5em 3em; font: 16px/1.7 var(--sans); overflow-wrap: anywhere; }
+.writeup-nav { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 16px; border-bottom: 1px solid var(--line); padding-bottom: 12px; margin-bottom: 24px; font-size: 13px; }
+.writeup-page h1 { font-size: 1.4em; line-height: 1.4; margin: 0 0 20px; color: var(--ink); }
+.writeup-page h2 { font-size: 1.15em; line-height: 1.4; margin: 1.8em 0 .5em; padding-top: 14px; border-top: 1px solid var(--line); }
+.writeup-page h3 { font-size: 1em; }
+.writeup-page p { margin: 0 0 12px; }
+.writeup-page .cert { color: var(--ink-2); font-size: .85em; }
+.writeup-page code, .writeup-page pre { font: .85em/1.6 var(--mono); color: var(--ink); }
+.writeup-page pre { padding: 14px; background: var(--panel-2); overflow-x: auto; }
+.writeup-page blockquote { color: var(--ink-2); border-left: 2px solid var(--line-strong); margin-left: 0; padding-left: 20px; }
+.writeup-page math[display="block"] { display: block; overflow-x: auto; padding: 8px 0; }
+.writeup-page table { display: block; overflow-x: auto; border-collapse: collapse; }
+.writeup-page th, .writeup-page td { border-bottom: 1px solid var(--line); padding: 8px 12px; }
+@media (max-width: 600px) {
+  body.writeup-page { margin: 1.5em auto; padding: 0 1em 2em; }
+}
+@media print {
+  :root, :root[data-theme="dark"] { --bg: white; --ink: #283c28; --ink-2: #4f604b; --accent: #356044; --line: #d4d9c9; color-scheme: light; }
+  .writeup-nav { display: none; }
+  body.writeup-page { max-width: none; margin: 0; padding: 0; }
+}
+
+/* Teal-grey, muted rust, deep teal and warm stone. Screen-only overrides
+   preserve print styling. */
+@media screen {
+  :root {
+    --bg: #ebf1f1;
+    --panel: #e1eae9;
+    --panel-2: #d0dfde;
+    --line: #c0cecd;
+    --line-strong: #849997;
+    --ink: #303b3a;
+    --ink-2: #4a5a59;
+    --ink-3: #526160;
+    --accent: #884932;
+    --link-hover: #6f3827;
+    --derived: #6f8180;
+    --open: #d6e2e1;
+    --open-ink: #526160;
+    --node-fill: #f1f6f6;
+    --node-stroke: #7f9391;
+    --junction: #596b6a;
+    --human: #2f6b66;
+    --source-forest: #2f6b66;
+    --hl: #e6ddd0;
+    --focus: #884932;
+    --shadow: 0 4px 24px rgb(48 59 58 / 10%);
+  }
+
+  :root[data-theme="dark"] {
+    --bg: #171e1d;
+    --panel: #202a29;
+    --panel-2: #2b3736;
+    --line: #3d4b4a;
+    --line-strong: #6b817f;
+    --ink: #dbe8e7;
+    --ink-2: #b9cbca;
+    --ink-3: #a6bdbb;
+    --accent: #e2ad92;
+    --link-hover: #f0c3aa;
+    --derived: #87a09e;
+    --open: #303d3c;
+    --open-ink: #aec6c4;
+    --node-fill: #263130;
+    --node-stroke: #738d8b;
+    --junction: #b3cbc9;
+    --human: #86c0b6;
+    --source-forest: #86c0b6;
+    --hl: #463f37;
+    --focus: #e2ad92;
+    --badge-ink: #171e1a;
+    --shadow: 0 4px 24px rgb(0 0 0 / 24%);
+  }
+}
+
+/* Shared Okabe–Ito palette: https://jfly.uni-koeln.de/color/#pallet
+   Loaded after topic themes. Sky blue and orange distinguish positive and
+   negative relations; darker inks keep small labels readable in light mode.
+   Neutral surfaces are identical across maps. Print uses the shared theme. */
+@media screen {
+  :root[data-palette="colourblind"] {
+    --bg: #f4f5f6;
+    --panel: #ffffff;
+    --panel-2: #e9edf0;
+    --line: #d0d6da;
+    --line-strong: #87949d;
+    --ink: #202930;
+    --ink-2: #45535d;
+    --ink-3: #586670;
+    --accent: #0072b2;
+    --link-hover: #925f00;
+    --human: #0072b2;
+    --assisted: #80506a;
+    --ai: #a44500;
+    --derived: #687780;
+    --indep: #925f00;
+    --open: #e9edf0;
+    --open-ink: #586670;
+    --conj: #80506a;
+    --node-fill: #ffffff;
+    --node-stroke: #7a8b96;
+    --junction: #45535d;
+    --hl: #dce4ea;
+    --focus: #0072b2;
+    --badge-ink: #ffffff;
+    --warning-bg: #fff0ce;
+    --source-forest: #56b4e9;
+    --source-rust: #e69f00;
+    --source-ochre: #d55e00;
+    --source-slate: #0072b2;
+    --source-berry: #cc79a7;
+    --source-olive: #009e73;
+    --source-misc: #687780;
+    --rel-positive: #56b4e9;
+    --rel-negative: #e69f00;
+    --shadow: 0 4px 24px rgb(32 41 48 / 12%);
+  }
+  :root[data-palette="colourblind"][data-theme="dark"] {
+    --bg: #111820;
+    --panel: #18222b;
+    --panel-2: #23303b;
+    --line: #354550;
+    --line-strong: #718492;
+    --ink: #edf2f5;
+    --ink-2: #c1ced7;
+    --ink-3: #a5b5c1;
+    --accent: #56b4e9;
+    --link-hover: #e69f00;
+    --human: #56b4e9;
+    --assisted: #cc79a7;
+    --ai: #e69f00;
+    --derived: #91a1ad;
+    --indep: #e69f00;
+    --open: #23303b;
+    --open-ink: #a5b5c1;
+    --conj: #cc79a7;
+    --node-fill: #1c2933;
+    --node-stroke: #8094a3;
+    --junction: #c1ced7;
+    --hl: #354654;
+    --focus: #56b4e9;
+    --badge-ink: #111820;
+    --warning-bg: #352b18;
+    --source-misc: #91a1ad;
+    --shadow: 0 4px 24px rgb(0 0 0 / 25%);
+  }
+  /* Source swatches use the unmodified palette; outlined badges allow their
+     text to keep the normal contrast on both light and dark surfaces. */
+  :root[data-palette="colourblind"] .badge.source {
+    background: var(--panel);
+    color: var(--ink);
+    border: 1px solid var(--source-color);
+    border-left-width: 4px;
+  }
+}
+</style>
+<script>/* Apply before paint; share the preference between every map and write-up. */
+(() => {
+  const key = 'pmap-theme';
+  const paletteKey = 'pmap-palette';
+  const system = window.matchMedia?.('(prefers-color-scheme: dark)');
+  let preference;
+  let palette;
+  try { preference = localStorage.getItem(key); } catch (_) {}
+  try { palette = localStorage.getItem(paletteKey); } catch (_) {}
+  if (!['light', 'dark'].includes(preference)) preference = null;
+  if (palette !== 'colourblind') palette = 'default';
+  function apply(theme) {
+    document.documentElement.dataset.theme = theme;
+    document.querySelectorAll('[data-theme-toggle]').forEach(button => {
+      button.textContent = theme === 'dark' ? '[Light mode]' : '[Dark mode]';
+      button.setAttribute('aria-label', `Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`);
+    });
+  }
+  function applyPalette() {
+    document.documentElement.dataset.palette = palette;
+    document.querySelectorAll('[data-colourblind-toggle]').forEach(button => {
+      button.setAttribute('aria-pressed', String(palette === 'colourblind'));
+      button.textContent = `[Colourblind mode: ${palette === 'colourblind' ? 'on' : 'off'}]`;
+    });
+  }
+  const initial = () => preference || (system?.matches ? 'dark' : 'light');
+  apply(initial());
+  applyPalette();
+  document.addEventListener('DOMContentLoaded', () => {
+    apply(initial());
+    applyPalette();
+    document.querySelectorAll('[data-theme-toggle]').forEach(button => {
+      button.addEventListener('click', () => {
+        preference = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+        apply(preference);
+        try { localStorage.setItem(key, preference); } catch (_) {}
+      });
+    });
+    document.querySelectorAll('[data-colourblind-toggle]').forEach(button => {
+      button.addEventListener('click', () => {
+        palette = palette === 'colourblind' ? 'default' : 'colourblind';
+        applyPalette();
+        try { localStorage.setItem(paletteKey, palette); } catch (_) {}
+      });
+    });
+  });
+  system?.addEventListener('change', () => { if (!preference) apply(initial()); });
+  window.addEventListener('storage', event => {
+    if (event.key === key || event.key === null) {
+      preference = ['light', 'dark'].includes(event.newValue) ? event.newValue : null;
+      apply(initial());
+    }
+    if (event.key === paletteKey || event.key === null) {
+      palette = event.newValue === 'colourblind' ? 'colourblind' : 'default';
+      applyPalette();
+    }
+  });
+})();
+</script>
+<link rel="stylesheet" href="../math/katex.min.css">
+<script defer src="../math/katex.min.js"></script>
+<script defer src="../math/contrib/auto-render.min.js"></script>
+<script defer src="../math/math.js"></script></head><body class="writeup-page"><nav class="writeup-nav" aria-label="Write-up navigation"><a href="../index.html">← Back to map</a><div class="display-toggles"><button type="button" class="theme-toggle" data-theme-toggle>[Dark mode]</button><button type="button" class="theme-toggle" data-colourblind-toggle aria-label="Colourblind mode" aria-pressed="false">[Colourblind mode: off]</button></div></nav><header id="title-block-header"><h1>Recurrent arithmetic with opposite continua</h1></header><p>The excursion needs only a consistent recursive strengthening of the
+negative theory together with true universal arithmetic. In particular
+its recurrence, local choices and modal conclusions are independent of
+how the negative theory treats the continuum. The earlier version uses
+the unstrengthened theory. Here we explain the extra consistency check
+for the version with opposite continua.</p>
+<p>The <a
+href="recurrent-worlds-with-disagreeing-arithmetic.html#the-arithmetic-excursion">arithmetic
+excursion</a> admits two implementations. The program method is useful
+when restricting the tests available locally. For the opposite-continua
+settings in the map we use <a
+href="homogeneous-arithmetic-returns.html">homogeneous returns</a>,
+which allow all local extensions and give necessary Well-Ordering. Both
+use the same change to the negative theory.</p>
+<h2 id="choosing-the-two-signs">Choosing the two signs</h2>
+<p>Keep the positive H with its actual arithmetic and CH verdict,
+writing χ for the opposite structural CH verdict. Here CH is the set
+assertion about the full powerset of the naturals, in the same coding as
+the map’s CH assertion. Write S for the recursive theory in the source
+and replace the consistency sentence by</p>
+<p><span class="math display">
+\theta=\operatorname{Con}(S+\chi+\text{all true universal arithmetic
+sentences with recursive tests}).
+</span></p>
+<p>The theory in parentheses is consistent. For example the usual
+forcing of the prescribed CH verdict preserves the naturals and their
+arithmetic truths, and a sufficiently large regular H in that extension
+satisfies S, χ and those arithmetic sentences. This uses the same
+opposite-CH possibility as <a
+href="priority-profiles-disagreeing-mathematics.html">priority profiles
+with disagreeing mathematics</a>. Equivalently apply the forcing
+argument to a hypothetical finite proof of contradiction.</p>
+<p>The same finite-premise incompleteness argument applies to the
+recursive base S + χ. It gives a negative universe satisfying S + χ, all
+the true universal arithmetic sentences and ¬θ. The positive H still
+satisfies θ. Crucially the negative universe needs only the consistency
+of each finite fragment of the theory of H to build a saturated model of
+that fragment. These assertions are still among the true universal
+arithmetic sentences, even for fragments containing ¬χ. In the program
+implementation the elementary enlargement, fold and mixed-language
+elimination therefore apply unchanged. Alternatively, take the
+homogeneous return for these same finite fragments with the extra rank
+axioms. Both implementations keep the original positive CH sign and
+θ.</p>
+<h2 id="current-real-structures">Current real structures</h2>
+<p>The <a
+href="recurrent-worlds-with-disagreeing-arithmetic.html#comparing-the-peano-presentation-with-frege-arithmetic">local
+Frege comparison</a> at counting type <span class="math inline">e</span>
+gives the two guarded answers to θ, both reachable from either site. The
+Axiom of Infinity at e holds at both points. The current individuals
+support an injective nonsurjective successor, which contradicts internal
+finiteness by the finite pigeonhole lemma.</p>
+<p>At each site present all reals at sort et by actual subsets of the
+local individual numbers with empty future part. Use singletons as
+number labels. At positive the empty future part here means an empty
+immediate negative row, with the positive extension repeated by the
+elementary return. At negative take an empty positive tail. These are
+private representations at the respective sites, with no demand of
+agreement between the two sites.</p>
+<p>With full local extensions, all sets of tuples of these codes are
+immediate. This also works on the negative stack by using empty rows
+away from the current coordinate. All admitted predicates restrict to
+internal sets there, so the induced structures have precisely the
+intended relations.</p>
+<p>For comparison, here is the argument with programs. At positive all
+the indicated sets, the field of codes and all relations on finite
+products of it are available by the quotient and unrestricted X argument
+of the source. At negative a unary predicate of individuals can be
+prescribed any local set of numbers as its extension, with a constant
+test table and empty positive tail. Its current extension and empty-tail
+condition are mixed-language tests. More explicitly, on a variable
+representative (Y,V,z) one tests membership of b by feeding Y the real
+read from V on the transported numerical argument j(b), and the
+emptiness of z is a test in the second language. In the first language
+one can quantify over a real r and require it to give exactly these
+membership answers for all b. Any fixed local set of tuples of such
+reals can therefore be used as a parameter in the first language to
+define the corresponding relation on these codes. The mixed-language
+elimination and negative abstraction construction in the source give
+admissible profiles, with a freely chosen empty tail. The tests respect
+whole equality. Conversely, any admitted relation on these codes gives a
+set in the local universe by Separation on their canonical
+representatives. At negative the second presentation, trace tables and
+tests are sets in the negative universe. This verifies exactly the
+intended range of quantification over sets of numbers and over sets of
+reals, including the binary relations needed for CH. It also verifies
+induction on the numbered labels.</p>
+<p>The two local real structures disagree on θ already as a first-order
+analytical sentence, and on CH. They are reachable from either
+evaluation point. Hence Necessity of Analysis, Necessity of Second-Order
+Analysis and Non-contingency of CH all fail.</p>
+<h2 id="the-propositional-calculation">The propositional
+calculation</h2>
+<p>For the remainder use a <strong>single</strong> local reading at
+negative. The calculation is independent of the continuum verdict and
+works with either implementation. For the homogeneous return the box
+equations give, in the notation below, <span class="math display">
+\Box(a,b)=(a\land b,a\land b),\qquad
+\Box(d,a,b)=(d\land a\land b,a\land b,a\land b).
+</span> The two tag coordinates here are the transferred positive bits.
+Their action is fixed by elementarity even without an isomorphism
+folding the return onto the origin.</p>
+<p>Propositions at positive are precisely pairs (a,b) of bits, positive
+then negative. At negative they are triples (d,a,b) with the extra
+current bit d. All choices of these bits are available by constant tests
+on the empty argument tuple. The quotient identifications of the source
+are exactly coordinate equality. A positive step to negative takes (a,b)
+to (b,a,b). A negative step to positive discards d. Thus the finite
+Boolean orders are full coordinate orders, giving necessary Atomicity
+and Boolean Completeness at t. Each future is a point of the alternating
+sequence including the starting point. Any two selected times are
+comparable, yielding necessary .3.</p>
+<p>At positive the true atom P=(1,0) transports to (0,1,0) and then
+repeats. It is strong. At negative the true atom D=(1,0,0) vanishes on
+departure and is strong. There are no other possible self-atoms except
+(0,1,0) at negative. Indeed a positive self-atom with b=1 would have at
+its negative occupancy both first and third bits set, and a negative
+self-atom with d=0 can only have a positive tail that is itself a
+self-atom. Hence necessarily self-atoms at t are strong. The existence
+of true atoms also gives weakly inextensible comprehension everywhere by
+taking a predicate equal to the old extension masked by the true atom. A
+qualifying test holds currently of all members, so the atom entails that
+universal assertion.</p>
+<p>Every positive truth is two-hat necessary with P as guard. At any
+negative visit P has image (0,1,0), which is not ND-possible since D is
+true there and is impossible wherever the image holds. At positive
+visits the proposed truth holds. However P is not ND-necessary, because
+at the negative visit P fails while every original truth is recoverable.
+At negative every truth is ND-necessary using D. This proves necessary
+Truths are 5-necessary by the comparison of the operators, and refutes
+the necessary two-hat-to-ND implication from either point.
+Irrecoverability fails at negative. For (1,0,1) every occurrence is
+negative, and after the next positive site it is regained with D no
+longer possible. At each occurrence the same fresh D witnesses the
+failure. Thus necessary Irrecoverability fails also at positive.</p>
+<h2 id="evaluation-points">Evaluation points</h2>
+<p>Take fixed relational symbols top and individual symbols zero as in
+the source. B holds for closed signature sentences at either site by
+recurrence. The positive computation also gives local modal 5, since any
+possible positive proposition recurs indefinitely. For the program
+implementation the positive <a
+href="recurrent-worlds-with-disagreeing-arithmetic.html#local-choice-at-the-positive-world">local
+choice and diagonal arguments</a> and Gallin Extensional Comprehension
+apply unchanged. They use the full positive quotient and the programs
+available at negative, independently of χ. With full local extensions
+use <a href="homogeneous-arithmetic-returns.html#plenitude">the
+countable tag argument</a> for Plenitude and test Gallin extensions on
+projections. At negative any current extension has an inextensible
+spelling by retaining its current reading and replacing its positive
+tail by bottom. Only the first row is occupied, so T proves the local
+test, and all proper successors have empty extensions. This gives
+Inextensible Comprehension there.</p>
+<p>GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 and 26 December
+2026.</p>
+</body></html>

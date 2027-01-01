@@ -77,11 +77,10 @@ meets:
     text: >-
       Any non-injective map of $\mathbb N$, say the constant map with value $0$, is an arrow out of
       $W_0$.
-  codomain-intensions:
-    when: {individuals: own}
-    text: The model is ideally full at both objects, and an intension whose value at an arrow
-      depends only on the arrow's codomain is pinned down by $\emptyset$ (Appendix D, the remark after Definition
-      D.3).
+  codomain-intensions: >-
+    An intension whose value at an arrow depends only on the arrow's codomain is pinned down by
+    the empty set, so it belongs to the domain at each object; and the domains are subject to no
+    symmetry condition. This is so whether or not the points are the individuals.
   extensionally-full:
     when: {individuals: own}
     text: The model is ideally full, hence extensionally full at every object (Appendix D,
@@ -95,6 +94,22 @@ meets:
   individuals-settled-for-analysis: >-
     (a): the model is ideally full and holds every intension depending only on the codomain, so it is
     extensionally full at every object, and the individuals at each object are countable (one, in the variant with one individual).
+  isomorphism-changes-a-truth: >-
+    Some permutation of $\mathbb N$ moves $0$; it is an invertible arrow from $W_0$ to itself.
+    The proposition true at the arrows to $W_0$ that fix $0$ is pinned by $0$, and is false
+    there. No symmetry is required. The operator has the same extension at every arrow to a
+    given object, so it is admitted.
+  some-truth-lost-within-every-truth: >-
+    Domains are finitely pinned. For any finite set $N$ of points some arrow agrees with the
+    identity on $N$ and merges two numbers outside $N$. That these were sent to different points
+    is a truth with a finite pin, impossible afterwards.
+  arrows-back-fixing-names:
+    when: {sigma: top}
+    text: >-
+      All functions between the two objects are arrows, so some arrow leads back from each;
+      every constant is relational and denotes top, and top is carried to top by every arrow.
+  pure-truths-recur: >-
+    There are functions from $W_1$ to $W_0$.
 arguments:
 - when: {individuals: own}
   holds:
@@ -435,3 +450,17 @@ lean:
     # integration round 3 (12 December 2026)
     finitely-pinned-domains: Classicism.Meta.Intensional.Premodel.ideal_finitelyPinnedDomains _ _ _ _
     finitely-many-individuals-somewhere: Classicism.Meta.Intensional.IntegrationR3.contingentBarcan_finitelyManyIndividualsSomewhere
+sees:
+- model: finite-support-two-object-all-maps-at-singleton
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  text: >-
+    The two records evaluate the same model at different objects, and there are arrows from this
+    one to the other.
+- model: finite-support-two-object-all-maps-at-singleton-individuals-singleton
+  when: {individuals: singleton}
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  text: >-
+    The two records evaluate the same model at different objects, and there are arrows from this
+    one to the other.

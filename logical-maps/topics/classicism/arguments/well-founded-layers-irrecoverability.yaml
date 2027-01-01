@@ -1,0 +1,17 @@
+id: well-founded-layers-irrecoverability
+requires:
+- well-founded-layers
+choice: free
+holds:
+- necessary-irrecoverability
+by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+date: '2026-12-26'
+text: >-
+  Let $p$ be true at a world $u$ that can be reached. Among the ranks of $u$ and of the worlds
+  seen from it at which $p$ is true there is a least one, $r$; let $w$ be such a world of rank
+  $r$. Let $q$ be any proposition true at $w$. If from $w$ one sees a world at which $p$ is false,
+  and from there a world $x$ at which $p$ is true, then $x$ has at most the rank of $w$, and at
+  least the rank $r$; so it has the same rank as $w$, and $q$ is possible at $x$. Thus every truth
+  $q$ at $w$ is such that $\Box(\neg p\to\Box(p\to\Diamond q))$. So Irrecoverability holds for $p$
+  at $u$. As $u$ was arbitrary, it is necessary. In an ultraproduct, each factor satisfies this
+  sentence, and so the ultraproduct does.

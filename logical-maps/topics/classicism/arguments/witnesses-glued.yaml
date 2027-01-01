@@ -1,0 +1,20 @@
+id: witnesses-glued
+requires:
+- witnesses-glued
+choice: free
+holds:
+- witnessed-possibility-r
+by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+date: '2026-12-26'
+text: >-
+  Suppose $\exists\bar x\, .\,P$ is true at the evaluation point, with $P$ pure, and let $\bar c$
+  be distinct matching constants. Take $f$ and the entities $\bar a$ as in the condition. A
+  formula is true of entities at $f$ just when it is true of their transports at the identity of
+  the target of $f$; so $P[\bar c/\bar x]$ is true at $f$, and $\Diamond P[\bar c/\bar x]$ is
+  true. An interpretation of the relational constants that meets the condition can be found, given
+  a choice of witnesses, whenever a different arrow $f$ can be chosen for each case so that these
+  arrows have no continuation in common and each is right-cancellable, $j\circ f=j'\circ f'$
+  holding only when $f=f'$ and $j=j'$: a relational constant's transports along them may then be
+  prescribed one by one, and it remains only to see that the resulting entity is in the domain.
+  Individual constants are another matter: $f$ must itself carry the individuals they denote to
+  the prescribed ones, as it does trivially when each object has one individual.

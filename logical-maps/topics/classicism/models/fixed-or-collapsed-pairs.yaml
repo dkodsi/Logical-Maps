@@ -24,6 +24,7 @@ references:
 # paired-integer-stages and integer-stages-with-new-markers; its settings were renamed to the new parameters.
 group: integer-stages
 settings:
+  point: stage-zero
   coordinates: doublets-and-singletons
   individuals: points
   arrows: fix-or-collapse
@@ -43,6 +44,14 @@ meets:
     Recorded as fixed-or-collapsed-pairs-top by OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi, 26 November 2026.
   integer-stages-with-countably-pinned-pair-profiles: >-
     Each ordinary pair is fixed pointwise or collapsed, and all profiles with a countable pin are admitted.
+  later-witnesses-glued:
+    when: {sigma: glued-name}
+    text: >-
+      Translations of the stages give all of them the same pure theory, so what is true of
+      some entities at a reachable stage is true of some at the evaluation stage. Each case
+      has a last letter of its own, and the glued extensions still have a countable pin. For
+      this one tuple of witnesses is chosen for each formula and used for every list of
+      constants, there being only countably many formulas.
 arguments:
 # Kept on 2 December 2026 (Claude Opus 5.5, prompted by Cian Dorr) from the pure-reduct argument of
 # fixed-or-collapsed-pairs-top, now this member's variant at `sigma: top`, restricted to the verdicts the variant would

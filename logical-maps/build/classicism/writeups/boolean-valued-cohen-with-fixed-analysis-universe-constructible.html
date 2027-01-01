@@ -353,21 +353,24 @@ class="math inline">\sigma</span> as in Countable Boolean Completeness;
 one instance for each <span class="math inline">\sigma</span>.</li>
 <li><strong>Boolean Completeness.</strong> Every property of entities of
 a relational type has a greatest lower bound in that type.</li>
-<li><strong>Functional Choice.</strong> Every serial binary relation
-admits a selecting operation. Its output type is relational, as required
-by the type system.</li>
 <li><strong>Rigid Comprehension.</strong> Every relation, including a
 proposition, is coextensive with a rigid one.</li>
-<li><strong>□Intensional Choice.</strong> Necessarily, if a property is
-necessarily instantiated, then some property entailing it is necessarily
-uniquely instantiated.</li>
-<li><strong>Modal Well-Ordering.</strong> Every type, including e, has a
-relation that is necessarily a well-order of it.</li>
 <li><strong>□ND.</strong> Necessarily, distinct things of any type are
 necessarily distinct.</li>
 <li><strong>□BF.</strong> Necessarily, the Barcan Formula holds at every
 type. The predicate formulation closes the formula schema using lambda
 abstraction.</li>
+<li><strong>Functional Choice.</strong> Every serial binary relation
+admits a selecting operation. Its output type is relational, as required
+by the type system.</li>
+<li><strong>□Intensional Choice.</strong> Necessarily, if a property is
+necessarily instantiated, then some property entailing it is necessarily
+uniquely instantiated.</li>
+<li><strong>Modal Well-Ordering.</strong> Every type, including e, has a
+relation that is necessarily a well-order of it.</li>
+<li><strong>□Transversal Choice.</strong> Necessarily, every equivalence
+relation, at any type including e, has a transversal, that is, a
+property with exactly one instance in each of its cells.</li>
 <li><strong>Strong Actuality.</strong> There is a true strong atom: a
 true proposition that necessarily entails every proposition or its
 negation.</li>
@@ -389,6 +392,9 @@ class="math inline">\sigma</span> and each second-order analytical
 sentence.</li>
 <li><strong>¬ □Boolean Completeness (type t).</strong> Necessarily,
 every property of propositions has a greatest lower bound.</li>
+<li><strong>¬ Infinity Schema (type e).</strong> There are arbitrarily
+many pairwise distinct entities of this fixed type; one sentence for
+each positive integer n.</li>
 <li><strong>¬ Atomicity (type t).</strong> Every non-bottom proposition
 has an atom below it.</li>
 <li><strong>¬ Mathematical Possibilism.</strong> At each admitted
@@ -396,9 +402,6 @@ carrier type, every complete Boolean algebra whose carrier contains no
 power-closed subcollection strictly larger than the inexact ordinal
 benchmark over individuals is relationally order-isomorphic to the
 propositions entailing some proposition.</li>
-<li><strong>¬ Infinity Schema (type e).</strong> There are arbitrarily
-many pairwise distinct entities of this fixed type; one sentence for
-each positive integer n.</li>
 <li><strong>¬ Axiom of Infinity (type e).</strong> There are not
 finitely many individuals. No finite cardinality holds of the universal
 property, so the domain of the type cannot be exhausted by finitely many
@@ -426,17 +429,24 @@ for the fixed nonlogical signature Σ: every closed identity of its
 language not provable in C(Σ) is false.</li>
 </ul>
 <h2 id="definition">Definition</h2>
-<p>The construction of
-<a class="xref" data-xref="boolean-valued-collapse-without-new-reals" data-default="1" href="boolean-valued-collapse-without-new-reals.html">Full
-Boolean-valued model: one atom and the countably closed collapse of the
-continuum</a>, with the algebra adding a Cohen subset of <span
-class="math inline">\omega_1</span>: use the full Boolean-valued model
-on the product <span class="math inline">B</span> of the two-element
-algebra and the regular-open algebra <span class="math inline">A</span>
-of the countable partial binary functions on <span
-class="math inline">\omega_1</span>. The individual carrier is a
-singleton. Evaluate at the two-element coordinate and interpret
-relational names by top.</p>
+<p>Work in the indicated universe. Take <span
+class="math inline">A</span> to be the regular-open algebra of countable
+partial binary functions on <span class="math inline">\omega_1</span>,
+adding a Cohen subset of <span class="math inline">\omega_1</span>. Take
+<span class="math inline">D_e=\{*\}</span>. Set <span
+class="math inline">B=\mathbf 2\times A</span>, and evaluate at the atom
+<span class="math inline">a=(1,0_A)</span>, so truth means that the
+first coordinate is <span class="math inline">1</span>. Set <span
+class="math inline">D_t=B</span> and <span
+class="math inline">D_{\sigma\tau}=D_\tau^{D_\sigma}</span> for each
+admitted type <span class="math inline">\sigma\tau</span> with <span
+class="math inline">\tau\ne e</span>. Use ordinary application and
+abstraction, Boolean connectives, meets and joins for the quantifiers,
+and crisp identity at every type. Thus <span class="math inline">\Box
+p</span> has value <span class="math inline">\top</span> if <span
+class="math inline">p=\top</span> and <span
+class="math inline">\bot</span> otherwise. Every constant of Σ is
+relational and denotes the top element of its type.</p>
 <p>Universe, fixed for this record: the construction is carried out
 inside Gödel’s constructible universe <span
 class="math inline">L</span>, which ZFC proves to be a model of ZFC +
@@ -506,23 +516,149 @@ Address:
 <code>boolean-valued-cohen-with-fixed-analysis-universe-constructible#countable-bounds</code>.
 By OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi, 27 November
 2026.</em></p>
-<h3
-id="holds-functional-choice-rigid-comprehension-intensional-choice-modal-well-ordering-nd-bf-strong-actuality.-fails-atomicity-type-t-mathematical-possibilism-infinity-schema-type-e.">Holds
-Functional Choice, Rigid Comprehension, □Intensional Choice, Modal
-Well-Ordering, □ND, □BF, Strong Actuality. Fails Atomicity (type t),
-Mathematical Possibilism, Infinity Schema (type e).</h3>
-<p>Crisp ground predicates rigidify actual extensions, and full ground
-functions admit choice at the designated atom. Disjoint refinement gives
-modal singleton choices and ground well-orders persist. Ground identity
-and constant domains give boxed ND and Barcan. There is one atom and an
-atomless factor, giving no interval representing the four-element
-algebra.</p>
+<h3 id="holds-rigid-comprehension.-fails-infinity-schema-type-e.">Holds
+Rigid Comprehension. Fails Infinity Schema (type e).</h3>
+<p>Every designated extension has its crisp ground characteristic
+function in the full domain. This is a rigid coextension, since both
+truth values are fixed by necessity and distinct arguments remain
+distinct. The singleton domain lacks even two distinct individuals.</p>
 <p><em>Write-up: <a
 href="countably-closed-cohen-forcing-and-analysis.html">countably-closed-cohen-forcing-and-analysis</a>.
 Address:
 <code>boolean-valued-cohen-with-fixed-analysis-universe-constructible#designated-atom</code>.
 By OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi, 27 November
 2026.</em></p>
+<h3 id="holds-nd-bf.">Holds □ND, □BF.</h3>
+<p>At any type <span class="math inline">\sigma</span>, the value of
+<span class="math inline">x\ne y</span> is <span
+class="math inline">\bot</span> or <span class="math inline">\top</span>
+and is therefore fixed by <span class="math inline">\Box</span>. For a
+predicate <span class="math inline">X</span> on <span
+class="math inline">D_\sigma</span>, both <span
+class="math inline">\bigwedge_x\Box X(x)</span> and <span
+class="math inline">\Box\bigwedge_x X(x)</span> are <span
+class="math inline">\top</span> if all the <span
+class="math inline">X(x)</span> are <span
+class="math inline">\top</span>, and <span
+class="math inline">\bot</span> otherwise. So each universally closed
+instance of ND and BF has value <span class="math inline">\top</span>,
+as does its box.</p>
+<p><em>From the group </em>Full Boolean-valued models<em>, shared
+argument <code>full-boolean-valued#crisp-identity-and-barcan</code>. By
+GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, combining the Boolean
+calculations in the members, 2026-12-25.</em></p>
+<h3 id="holds-functional-choice.">Holds Functional Choice.</h3>
+<p>Projection <span class="math inline">\pi</span> onto the first
+coordinate preserves arbitrary meets and joins. If <span
+class="math inline">\forall x^\sigma\,.\,\exists y^\tau\,.\,Uxy</span>
+is true there, each <span class="math inline">x</span> has a <span
+class="math inline">y</span> with <span
+class="math inline">\pi(Uxy)=1</span>. Choose such a <span
+class="math inline">y=f(x)</span> simultaneously in the universe of
+construction. For <span class="math inline">\tau\ne e</span>, fullness
+puts <span class="math inline">f</span> in <span
+class="math inline">D_{\sigma\tau}</span>, so it selects actual values
+of the required type and <span class="math inline">\pi(\bigwedge_x
+U(x,f(x)))=1</span>. This proves Functional Choice at the designated
+atom alone.</p>
+<p><em>From the group </em>Full Boolean-valued models<em>, shared
+argument <code>full-boolean-valued#functional-choice-at-the-atom</code>.
+By GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, after the
+specializations by GPT-6 for Zachary Goodsell and GPT-6 Astra for Daniel
+Kodsi, 2026-12-25.</em></p>
+<h3 id="holds-intensional-choice.">Holds □Intensional Choice.</h3>
+<p>Here <span class="math inline">\Box p</span> is <span
+class="math inline">p=\top</span>, so <span
+class="math inline">\Box\exists x\, .\,Fx</span> says <span
+class="math inline">\bigvee_{x\in D_\sigma}F(x)=1_B</span>. Well-order
+<span class="math inline">D_\sigma</span> and put <span
+class="math inline">G(x):=F(x)\land\neg\bigvee_{y&lt;x}F(y)</span>. Then
+<span class="math inline">G\le F</span> pointwise, the <span
+class="math inline">G(x)</span> are pairwise disjoint, and <span
+class="math inline">\bigvee_xG(x)=\bigvee_xF(x)=1_B</span>. With crisp
+equality <span class="math inline">\exists x\, .\,(Gx\land\forall y\,
+.\,(Gy\to y=x))</span> has value <span
+class="math inline">\bigvee_x(G(x)\land\bigwedge_{y\ne x}\neg
+G(y))=\bigvee_xG(x)=1_B</span>, and so does its box. The function
+domains are full, so <span class="math inline">G</span> is in the
+domain. Every closed instance has value <span
+class="math inline">1_B</span>, so Intensional Choice holds
+necessarily.</p>
+<p><em>From the group </em>Full Boolean-valued models<em>, shared
+argument <code>full-boolean-valued#disjoint-refinement</code>. By Claude
+Fable 5.1 (Anthropic), prompted by Cian Dorr, at Cian Dorr’s suggestion,
+2026-10-03.</em></p>
+<p><em>Revised 2026-12-25 by GPT-6.3 Astra (OpenAI), prompted by Daniel
+Kodsi:</em> Transferred from full-boolean-valued-atom-and-atomless. The
+argument uses only complete Boolean values, full domains, crisp equality
+and a ground well-order.</p>
+<h3 id="holds-modal-well-ordering-transversal-choice.">Holds Modal
+Well-Ordering, □Transversal Choice.</h3>
+<p>Give <span class="math inline">D_\sigma</span> a ground well-order,
+interpreted by its crisp characteristic function (reflexive for the
+order, strict for <span class="math inline">&lt;</span>). For any
+predicate <span class="math inline">P</span>, the values <span
+class="math inline">P(y)\land\neg\bigvee_{z&lt;y}P(z)</span> are
+disjoint with join <span class="math inline">\bigvee_y P(y)</span>, by
+induction on the initial segments of the order. These are exactly the
+values of being the least instance of <span
+class="math inline">P</span>. Hence the order is necessarily a
+well-order.</p>
+<p>For a binary relation <span class="math inline">R</span> let <span
+class="math inline">b</span> be the Boolean value of its being an
+equivalence relation. Fullness supplies the single predicate <span
+class="math inline">F(y)=\neg\bigvee_{z&lt;y}R(z,y)</span>. On <span
+class="math inline">b\land R(x,y)</span> we have <span
+class="math inline">R(z,y)\leftrightarrow R(x,z)</span> for every <span
+class="math inline">z</span>, by symmetry and transitivity. Thus <span
+class="math inline">b\land R(x,y)\land F(y)</span> is the preceding
+disjoint refinement for <span class="math inline">P(y)=b\land
+R(x,y)</span>. Its join over <span class="math inline">y</span> is <span
+class="math inline">b</span> by reflexivity. With crisp identity this
+gives exactly one selected member in each class throughout <span
+class="math inline">b</span>. The closed implication therefore has value
+<span class="math inline">\top</span>, as does its box.</p>
+<p><em>From the group </em>Full Boolean-valued models<em>, shared
+argument <code>full-boolean-valued#first-in-each-class</code>. By Claude
+Fable 5.1 (Anthropic), at Cian Dorr’s request, 2026-10-03.</em></p>
+<p><em>Revised 2026-12-25 by GPT-6.3 Astra (OpenAI), prompted by Daniel
+Kodsi:</em> Transferred the least-member argument from
+full-boolean-valued-atom-and-atomless and included the well-order
+calculation used by the two countably closed members. The calculation
+works directly below the equivalence value, avoiding any transfer claim
+for arbitrary box-free formulas with identity between relations.</p>
+<h3
+id="holds-strong-actuality.-fails-atomicity-type-t-mathematical-possibilism.">Holds
+Strong Actuality. Fails Atomicity (type t), Mathematical
+Possibilism.</h3>
+<p>Each forcing in the family has two incompatible refinements below
+every condition, obtained by deciding a fresh coordinate in different
+ways. Hence <span class="math inline">A</span> is atomless. The true
+atom <span class="math inline">(1,0_A)</span> decides every proposition
+in the crisp Boolean order, giving Strong Actuality, whereas <span
+class="math inline">(0,1_A)</span> is nonzero with no atom below it. The
+interval below <span class="math inline">(i,a)</span> has one or two
+elements if <span class="math inline">a=0_A</span> and infinitely many
+otherwise.</p>
+<p>At the designated atom, full relations on any four propositions
+present the four-element complete Boolean algebra. It meets the
+smallness test for Mathematical Possibilism. Indeed, a nonempty
+subcollection of size <span class="math inline">m</span> cannot be
+power-closed, since the subsets of <span class="math inline">m-1</span>
+of its elements require <span class="math inline">2^{m-1}\ge m</span>
+codes, too many for a strictly smaller subcollection. The empty
+subcollection cannot exceed the ordinal benchmark. An isomorphism would
+therefore require a four-element interval, which the calculation
+excludes.</p>
+<p><em>From the group </em>Full Boolean-valued models<em>, shared
+argument <code>full-boolean-valued#intervals-under-propositions</code>.
+By Claude Fable 5.1 (Anthropic), prompted by Zachary Goodsell,
+2026-10-23.</em></p>
+<p><em>Revised 2026-12-25 by GPT-6.3 Astra (OpenAI), prompted by Daniel
+Kodsi:</em> Transferred from full-boolean-valued-atom-and-atomless,
+including its atomicity calculation by OpenAI Codex (GPT-6), prompted by
+Zachary Goodsell. The argument allows the representing proposition to be
+top and makes finite smallness explicit.</p>
 <h3 id="holds-axiom-of-infinity-type-t.">Holds □Axiom of Infinity (type
 t).</h3>
 <p>As <span class="math inline">\Box p</span> is <span
@@ -625,9 +761,9 @@ class="math inline">\operatorname{Suc}_e\mathbf{0}_e</span> holds of the
 universal property at type <span class="math inline">e</span> at every
 world.</p>
 <p><em>General argument <code>arguments/one-individual</code>. It
-requires that There is exactly one individual, at every world. Here: The
-individual carrier is a singleton. By Claude Opus 5.5 (Anthropic), at
-Cian Dorr’s direction, 2026-10-02.</em></p>
+requires that There is exactly one individual, at every world. Here:
+There is one individual. By Claude Opus 5.5 (Anthropic), at Cian Dorr’s
+direction, 2026-10-02.</em></p>
 <p><em>Revised 2026-10-02 by Claude Opus 5.5 (Anthropic), at Cian Dorr’s
 direction:</em> Moved from the group finite-support-one-object to the
 topic.</p>
@@ -644,9 +780,9 @@ class="math inline">e</span> in such a model, the Axiom of Infinity and
 Possible Infinity each implying Potential Infinity.</p>
 <p><em>General argument
 <code>arguments/potential-infinity-one-individual</code>. It requires
-that There is exactly one individual, at every world. Here: The
-individual carrier is a singleton. By Claude Fable 5.2 (Anthropic),
-prompted by Zachary Goodsell, 2026-11-24.</em></p>
+that There is exactly one individual, at every world. Here: There is one
+individual. By Claude Fable 5.2 (Anthropic), prompted by Zachary
+Goodsell, 2026-11-24.</em></p>
 <h3
 id="fails-witnessed-possibility-separated-structure-independence-signature-σ-maximalism-signature-σ.">Fails
 Witnessed Possibility, Separated Structure, Independence (signature Σ),
@@ -668,8 +804,9 @@ class="math inline">c=\top_\tau</span> is a true identity that C(Σ) does
 not prove.</p>
 <p><em>General argument <code>arguments/sigma-top</code>. It requires
 that Every constant of Σ is relational, and each denotes the top element
-of its type. Here: Relational names are interpreted by top. By Claude
-Fable 5.1 (Anthropic), at Cian Dorr’s request, 2026-09-22.</em></p>
+of its type. Here: This is the interpretation the definition fixes. By
+Claude Fable 5.1 (Anthropic), at Cian Dorr’s request,
+2026-09-22.</em></p>
 <p><em>Revised 2026-10-02 by Claude Opus 5.5 (Anthropic), at Cian Dorr’s
 direction:</em> Moved from the group finite-support-one-object to the
 topic; it uses nothing about the model.</p>

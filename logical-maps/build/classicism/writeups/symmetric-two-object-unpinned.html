@@ -375,6 +375,10 @@ necessarily possible.</li>
 <li><strong>Truths are ND-necessary.</strong> Every truth is
 ND-necessary, that is, necessary under the distinctness-preserving
 modality.</li>
+<li><strong>Vanishing Actuality.</strong> There is an actual-world
+proposition that is, necessarily, impossible if false: a true
+proposition that entails every true proposition and that is true at
+every world from which it is possible.</li>
 <li><strong>□Axiom of Infinity (type e).</strong> Necessarily, there are
 not finitely many individuals.</li>
 <li><strong>□Axiom of Infinity (type t).</strong> Necessarily, there are
@@ -1403,17 +1407,104 @@ class="math inline">h</span>. The last step used this, but the condition
 did not state it (found by the Lean agent L6, 12 December 2026). Every
 model meeting the condition already chose a witness with that
 property.</p>
-<h3 id="holds-truths-are-nd-necessary.">Holds Truths are
-ND-necessary.</h3>
-<p>For a true <span class="math inline">p</span>, <span
-class="math inline">a\le p</span>, since <span
-class="math inline">a</span> entails every truth. Take <span
-class="math inline">q:=a</span> in the definition of <span
-class="math inline">\Box_{\ne}p</span>: at a world in <span
-class="math inline">a</span>, <span class="math inline">p</span> holds;
-at a world outside <span class="math inline">a</span>, <span
-class="math inline">\Diamond a</span> fails. So every truth is <span
-class="math inline">\Box_{\ne}</span>-necessary.</p>
+<h3 id="fails-intensional-choice.-1">Fails Intensional Choice.</h3>
+<p>At the type of the condition’s <span class="math inline">F</span>.
+Suppose <span class="math inline">G</span> entails <span
+class="math inline">F</span> and is necessarily uniquely instantiated.
+Let <span class="math inline">h</span> be the world that the condition
+gives for <span class="math inline">G</span>, and let <span
+class="math inline">\{y\}</span> be the extension of <span
+class="math inline">G</span> at <span class="math inline">h</span>. Then
+<span class="math inline">y</span> is in the extension of <span
+class="math inline">F</span> at <span class="math inline">h</span>,
+since <span class="math inline">G</span> entails <span
+class="math inline">F</span>. By the condition a permutation moves <span
+class="math inline">y</span> and preserves the extension of <span
+class="math inline">G</span> at <span class="math inline">h</span>; so
+that extension also contains something other than <span
+class="math inline">y</span>, a contradiction. <span
+class="math inline">F</span> is necessarily instantiated, so Intensional
+Choice fails for it. In the usual case let the set <span
+class="math inline">N</span> pin <span class="math inline">G</span> down
+and take <span class="math inline">h</span> and <span
+class="math inline">g</span> as described there. Since <span
+class="math inline">g\circ h</span> agrees with <span
+class="math inline">h</span> on <span class="math inline">N</span>, the
+extension of <span class="math inline">G</span> at <span
+class="math inline">g\circ h</span> is the same as at <span
+class="math inline">h</span>; by symmetry it is also the image of that
+extension under <span class="math inline">g</span>. So <span
+class="math inline">g</span> preserves the extension of <span
+class="math inline">G</span> at <span class="math inline">h</span>. The
+condition collapse-onto-point describes the case in which <span
+class="math inline">h(N)</span> is a single point outside the extension
+of <span class="math inline">F</span> at <span
+class="math inline">h</span>.</p>
+<p><em>General argument
+<code>arguments/intensional-choice-moved-instances</code>. It requires
+that There is a necessarily instantiated entity <span
+class="math inline">F</span> of some type <span
+class="math inline">\sigma t</span> at the evaluation object such that,
+for every entity <span class="math inline">G</span> of that type there,
+some world <span class="math inline">h</span> that counts for necessity
+there has every member of <span class="math inline">F</span>’s extension
+at <span class="math inline">h</span> sent to something else by a
+permutation of the domain that preserves <span
+class="math inline">G</span>’s extension at <span
+class="math inline">h</span>. (The usual case: entities are
+<a class="xref" data-xref="symmetry-constraint" href="../index.html#background/models/symmetry-constraint">symmetric</a>
+and
+<a class="xref" data-xref="pinning" href="../index.html#background/models/pinning">pinned
+down</a> by small sets of points, and for every pinning set <span
+class="math inline">N</span> there is an arrow <span
+class="math inline">h</span> (where tables are compared by a filter, one
+in every large set of the arrows compared) such that each member of
+<span class="math inline">F</span>’s extension at <span
+class="math inline">h</span> is moved by a symmetry <span
+class="math inline">g</span> of <span class="math inline">h</span>’s
+target that fixes <span class="math inline">h(N)</span> pointwise, with
+<span class="math inline">g\circ h</span> again an arrow. If the model
+is obtained by compactness from models with the same true pure
+sentences, this is required of those.) The worlds that </em>count for
+necessity* at an object are such that a proposition is necessary there
+if and only if it is true at all of them; in an action model they are
+the arrows out of the object. Where tables are compared by a filter or
+on broad trees, no single arrow counts, and “some world that counts” may
+be read as some arrow in each large set. In a Boolean-valued model the
+worlds include all choices of the generic filter that reads the values.
+Here: Fix a point <span class="math inline">a</span>. At an arrow <span
+class="math inline">h</span> let <span class="math inline">F</span> hold
+of the propositions that <span class="math inline">h(a)</span> and <span
+class="math inline">y</span> have the same image, for <span
+class="math inline">y\ne h(a)</span>. Given <span
+class="math inline">N</span>, let <span class="math inline">h</span> be
+an entrance to the second object that sends all of <span
+class="math inline">N</span> and <span class="math inline">a</span> to
+one point <span class="math inline">p</span>. Every <span
+class="math inline">y\ne p</span> is moved by a permutation that fixes
+<span class="math inline">p</span>, and the propositions for different
+<span class="math inline">y</span> differ, since every function with
+finite image is a loop there. By Claude Opus 5.5 (Anthropic), prompted
+by Cian Dorr, in a trawl for cheaply settled verdicts; checked by Claude
+Opus 5.5 (Anthropic), prompted by Cian Dorr; this formulation, Claude
+Opus 5.6 (Anthropic), prompted by Cian Dorr, 2026-10-29.*</p>
+<p><em>Revised 2026-12-26 by Claude Opus 5.6 (Anthropic), prompted by
+Cian Dorr:</em> Stated for permutations that preserve the extension of
+<span class="math inline">G</span>, with symmetry and pinning as the
+usual case, so that it no longer requires symmetric-domains and covers
+infinite pinning sets, sinks and symmetries that are not arrows.</p>
+<h3 id="holds-truths-are-nd-necessary-vanishing-actuality.">Holds Truths
+are ND-necessary, Vanishing Actuality.</h3>
+<p>Let <span class="math inline">a</span> be the proposition of the
+condition. It is true and entails every truth. No world outside <span
+class="math inline">a</span> sees a world in <span
+class="math inline">a</span>, so <span class="math inline">\Box(\Diamond
+a\to a)</span>. That is Vanishing Actuality. If <span
+class="math inline">p</span> is true, <span class="math inline">a</span>
+entails <span class="math inline">p</span>, so <span
+class="math inline">\Box(\Diamond a\to p)</span>, and <span
+class="math inline">a</span> witnesses that <span
+class="math inline">p</span> is ND-necessary.</p>
 <p><em>General argument
 <code>arguments/nd-necessity-isolated-actual-world</code>. It requires
 that The actual-world proposition <span class="math inline">a</span> is
@@ -1423,12 +1514,17 @@ class="math inline">a</span>. Here: The actual-world proposition is the
 set of arrows from the first object to itself, all permutations, in the
 domain by the source argument for Actuality; no arrow from the second
 object returns to the first. By Claude Fable 5.1 (Anthropic), prompted
-by Cian Dorr, 2026-09-23.</em></p>
+by Cian Dorr; clause for Vanishing Actuality, Claude Opus 5.6
+(Anthropic), prompted by Cian Dorr, 2026-09-23.</em></p>
 <p><em>Revised 2026-10-02 by Claude Opus 5.5 (Anthropic), at Cian Dorr’s
 direction:</em> The finite-support, symmetric and full action models’
 copies (eight records) stated once for the topic; what varied, why no
 world outside the actual world sees back into it, is each record’s
 reason for meeting actual-world-isolated.</p>
+<p><em>Revised 2026-12-26 by Claude Opus 5.6 (Anthropic), prompted by
+Cian Dorr:</em> Clause for Vanishing Actuality added, and the proof
+stated so as to give both. The Lean proof covers only the first
+clause.</p>
 <h3 id="holds-axiom-of-infinity-type-e.-1">Holds □Axiom of Infinity
 (type e).</h3>
 <p>In an action model a closed sentence holds at an arrow out of the
@@ -1556,6 +1652,75 @@ one for each <span class="math inline">n\ge1</span>, are closed under
 post-composition with permutations, so symmetric and in the domain, and
 pairwise distinct. By Claude Opus 5.5 (Anthropic), prompted by Cian
 Dorr, 2026-10-31.</em></p>
+<h3 id="fails-relational-choice.-1">Fails Relational Choice.</h3>
+<p>Suppose <span class="math inline">S</span> is a functional
+subrelation of <span class="math inline">U</span> at the evaluation
+object. Take the <span class="math inline">x</span> that the condition
+gives for <span class="math inline">S</span>. Since <span
+class="math inline">S</span> is functional, it relates <span
+class="math inline">x</span> to exactly one <span
+class="math inline">y</span>, and <span class="math inline">U</span>
+relates <span class="math inline">x</span> to <span
+class="math inline">y</span>, as <span class="math inline">S</span> is a
+subrelation of <span class="math inline">U</span>. Let <span
+class="math inline">\pi</span> be the permutation given for this <span
+class="math inline">y</span>. It preserves the extension of <span
+class="math inline">S</span> and fixes <span
+class="math inline">x</span>, so <span class="math inline">S</span> also
+relates <span class="math inline">x</span> to <span
+class="math inline">\pi y</span>, and <span class="math inline">\pi y\ne
+y</span>. So <span class="math inline">S</span> is not functional. But
+<span class="math inline">U</span> is serial, so Relational Choice fails
+at the evaluation object for <span class="math inline">U</span>. In the
+first usual case, <span class="math inline">U</span> is <span
+class="math inline">\lambda Xy\, .\,Xy\lor\neg\exists z\, .\,Xz</span>,
+a closed term, and <span class="math inline">x</span> is defined from
+<span class="math inline">a</span> and <span
+class="math inline">b</span>, so both are in the domains of any model;
+<span class="math inline">\pi</span> comes from a symmetry of the model
+and exchanges <span class="math inline">a</span> and <span
+class="math inline">b</span>, and so fixes <span
+class="math inline">x</span>.</p>
+<p><em>General argument
+<code>arguments/relational-choice-movable-outputs</code>. It requires
+that There is an entity <span class="math inline">U</span> of some type
+<span class="math inline">\sigma\tau t</span> at the evaluation object
+that relates everything there to something, such that for every entity
+<span class="math inline">S</span> of that type some <span
+class="math inline">x</span> of type <span
+class="math inline">\sigma</span> has the following property: each <span
+class="math inline">y</span> to which <span class="math inline">U</span>
+relates <span class="math inline">x</span> is sent to something else by
+some permutation <span class="math inline">\pi</span> of the domains
+that fixes <span class="math inline">x</span> and preserves the
+extension of <span class="math inline">S</span> there. (Two usual cases.
+If two distinct entities <span class="math inline">a</span> and <span
+class="math inline">b</span> of one type are exchanged by a symmetry of
+the model (an arrow, or a member of an external group) that preserves
+the extension of <span class="math inline">S</span>, let <span
+class="math inline">U</span> relate a property <span
+class="math inline">X</span> to its instances, or to everything if it
+has none, and let <span class="math inline">x</span> be <span
+class="math inline">\lambda z(z=a\lor z=b)</span>, which such a symmetry
+fixes because it is defined from <span class="math inline">a</span> and
+<span class="math inline">b</span> symmetrically. And if <span
+class="math inline">S</span> is always fixed by the symmetries that fix
+some small set, it is enough that some <span
+class="math inline">\pi</span> among these fixes <span
+class="math inline">x</span> and moves <span
+class="math inline">y</span>.) Here: Let the finite set <span
+class="math inline">N</span> pin <span class="math inline">S</span>
+down, take points <span class="math inline">a,b,c</span> outside it, and
+exchange <span class="math inline">a</span> and <span
+class="math inline">b</span>. This moves the proposition that <span
+class="math inline">c</span> and <span class="math inline">a</span> have
+the same image to the one that <span class="math inline">c</span> and
+<span class="math inline">b</span> have. The two differ, since every
+function is an arrow to the second object. By Claude Fable 5.1
+(Anthropic), prompted by Cian Dorr, after Cian Dorr’s observation that a
+choice over the individuals cannot be finitely pinned down; this
+formulation, Claude Opus 5.6 (Anthropic), prompted by Cian Dorr,
+2026-12-26.</em></p>
 <h3 id="holds-necessity-of-second-order-analysis.">Holds Necessity of
 Second-Order Analysis.</h3>
 <p>Let <span class="math inline">v</span> be reachable from the
@@ -1781,6 +1946,63 @@ propositions are symmetric and some arrow out of it is a dead end up to
 symmetry, as in symmetric-dead-end. Here: At both objects, a constant
 map into the second object. By Claude Opus 5.5 (Anthropic), prompted by
 Cian Dorr, 2026-12-09.</em></p>
+<h3 id="fails-analytic-necessitism.-1">Fails Analytic Necessitism.</h3>
+<p>The instance of Analytic Necessitism at type <span
+class="math inline">t</span> fails wherever McKinsey holds. Its
+antecedent is true by the condition. Suppose its consequent were true.
+Then there are propositions <span
+class="math inline">p_1,p_2,p_3</span>, for instance three of the
+numbers of the structure, that are necessarily pairwise distinct. Call a
+proposition <em>settled</em> when it is necessary or its negation is.
+Two of three settled propositions are both necessary or both impossible,
+and so identical by Intensionality; hence, necessarily, at least one of
+<span class="math inline">p_1,p_2,p_3</span> is not settled. Let <span
+class="math inline">r</span> be the proposition that the first of them
+that is not settled is true, that is, the disjunction of: <span
+class="math inline">p_1</span> is not settled and is true; <span
+class="math inline">p_1</span> is settled, and <span
+class="math inline">p_2</span> is not settled and is true; <span
+class="math inline">p_1</span> and <span class="math inline">p_2</span>
+are settled, and <span class="math inline">p_3</span> is not settled and
+is true. By the S4 principle what is settled is necessarily settled, so
+the position of the first unsettled one never goes down along the
+accessibility relation; it is at most <span
+class="math inline">3</span>, so from every possibility a further one is
+possible after which it can no longer change. There let <span
+class="math inline">p_i</span> be the first unsettled one. Then <span
+class="math inline">p_i</span> and <span class="math inline">\neg
+p_i</span> are both possible, and in either case <span
+class="math inline">p_i</span> is still the first, so that <span
+class="math inline">r</span> is true in the one case and false in the
+other. So <span class="math inline">\Box\Diamond r</span> and <span
+class="math inline">\Box\Diamond\neg r</span>. By McKinsey the first
+gives <span class="math inline">\Diamond\Box r</span>, which contradicts
+the second. This is reasoning in C, from the unnecessitated principle,
+and holds in every model of C.</p>
+<p><em>General argument
+<code>arguments/analytic-necessitism-mckinsey</code>. It requires that
+At some object reachable from the evaluation point there is a real
+number structure at type <span class="math inline">t</span> (Background,
+Analysis): as when the model is extensionally full there and the sets of
+natural numbers inject into the propositions at that object. Here: At
+the second object, where every symmetric intension is in the domain. For
+a set <span class="math inline">A</span> of positive integers let <span
+class="math inline">q_A</span> be the proposition that the arrow, a
+function from the second object to itself, has a finite range whose size
+is in <span class="math inline">A</span>: symmetric, fixed by transport
+along every permutation, and different for different <span
+class="math inline">A</span>. A set of tuples of such propositions
+tagged at the identity generates, under the symmetries, a symmetric
+intension with just those tuples as its extension at the identity (it
+adds the same tuples tagged at the permutations). So the relations
+copying the numbers and their sets onto the <span
+class="math inline">q_{\{n\}}</span> and the <span
+class="math inline">q_A</span> are in the domain, and they form a real
+number structure of propositions there: leastness holds by induction in
+the metatheory and fullness because every set of its numbers is the set
+of members of one of its reals. By OpenAI Codex (GPT-6.2 Astra),
+prompted by Daniel Kodsi; this formulation, Claude Opus 5.6 (Anthropic),
+prompted by Cian Dorr, 2026-12-26.</em></p>
 <h2 id="notes">Notes</h2>
 <p>The point of the model is that boxed Boolean Completeness and boxed
 Actuality, and so Weak Rigid Comprehension, do not yield Rigid

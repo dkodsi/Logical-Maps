@@ -1,0 +1,123 @@
+id: disagreeing-atomic-stacks
+name: Atomic stacks over disagreeing universes
+group: reduced-power-stacks
+settings: {}
+certificate:
+  source_id: misc
+  produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  recorded_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  checked_by:
+    - GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
+  date: '2026-12-24'
+sources:
+  - >-
+    GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Arithmetic and continua on stacks with actual worlds, 24 December
+    2026.
+source_names:
+  - OpenAI via Kodsi, 24 Dec
+references:
+  - paper: bacon-dorr-classicism
+    role: background
+    locator: §1.3, the definition of C
+purpose: >-
+  Varies [[priority-profiles-disagreeing-mathematics]], replacing the priority tables by the tables of
+  [[linear-atomic-stack]] at the root and in each component. The contingency of arithmetic and of CH is
+  kept, and now relations are necessarily atomic and there is necessarily a strongest truth, which the
+  priority tables exclude.
+sigma_scope: any Σ
+definition: >-
+  The basic construction, carried out in a set universe, has the natural numbers as individuals, letters
+  $H_n$ and $R$, and the words on them, reduced by cancelling each $H_nR$. A relational entity is a class
+  of tables assigning an extension, any set of tuples in the universe, to each reduced word. Two tables
+  are identified when they agree on a tree containing the empty word and, with each word, its continuation
+  by $R$ and by $H_n$ for $U$-almost every $n$, where $U$ is a fixed free ultrafilter. The entry at the
+  empty word is the actual extension. A proposition is necessary when it is true on such a tree. A single
+  $H_n$ does not act on the classes, so this is a [[large-set-model|large-set model]], not literally an [[action-model|action model]].
+
+
+  Three *components* are given by this construction inside countable models of Zermelo set theory with
+  Choice: one denying the consistency of that theory, one satisfying CH, and one satisfying $\neg$CH.
+  The root uses the construction in the actual universe, except that a relational entity has also one
+  entity of each component, chosen independently and unchanged by the letters. So the root sees each component,
+  and nothing returns. Individuals of the root are all sent to zero. Evaluation point: the root. $\Sigma$
+  is interpreted by zero and relations true of everything.
+meets:
+  disjoint-persistent-propositions: >-
+    The proposition that is $\top$ in the first component and false everywhere else, and the like for
+    the second. Nothing returns from a component.
+  actual-world-regained-at-a-loss-everywhere: >-
+    At any object let $a$ be the class of the table true at the empty word alone, with empty components
+    at the root. It entails every truth. At a word at which $a$ is false let $v$ be the like proposition
+    there. If a word $k$ made $a$ true again it would undo the word $h$ that led there, so $h$ is a word
+    in the $H_n$ and $k$ a word in $R$. After such a $k$ the proposition $v$ is impossible, since nothing
+    undoes $R$. After an arrow from the root to a component $a$ is false for good. The components are
+    given by the same construction in other universes.
+  full-actual-extensions-everywhere: >-
+    The entries of a table are arbitrary sets of tuples in the universe; in each component they are arbitrary
+    sets of tuples in a model of Zermelo set theory with Choice.
+  uniform-well-orders: >-
+    For each type, the constant table: at every arrow, one fixed well-order of the domain at the arrow's
+    target. In each component the well-order is chosen inside that component's universe.
+  omission-with-returns: >-
+    The entrances are the $H_n$, compared modulo $U$, and $R$ is the return. $X$ omits $b_n$ just after
+    $H_n$ and $T$ omits $x$ just after $R$; both are top in the components. A component is the same construction
+    inside a model of set theory, and the argument is repeated there.
+  ultrafilter-forecasts: >-
+    $R$ is tested individually and the $H_n$ through $U$. The further components are entities of the same
+    construction inside models of set theory.
+  countable-family-without-join: >-
+    Let $p_k$ be true exactly after $k+2$ successive entrances. Let $z$ be entailed by every $p_k$. For
+    each $n$ let $k(n)$ be the greatest $k\le n$ such that, beyond the entrance numbered $n$, $z$ is true
+    wherever $p_0,\dots,p_k$ are, as the model compares tables (if there is none, let $r$ be false there);
+    $k(n)$ exceeds any given number for almost all $n$. Let $r$ be true, beyond the entrance numbered
+    $n$, exactly where $p_{k(n)}$ is. Then $r$ is compatible with $z$, being true after almost every entrance
+    only where $z$ is, and incompatible with each $p_k$, since $k(n)\ne k$ for almost all $n$. The entries
+    in the three components are false. Any set of tuples may be the actual extension of an admitted entity
+    here, so the property and the pairing with numerals are in the domain.
+  isolated-incomparable-arrows: >-
+    Take the arrows leading to two of the components, each before any further letter. Entities of the
+    components are chosen independently, so propositions true only at the empty word of one component,
+    or of either, are admitted; within a component nothing leads back to the empty word except what cancels,
+    and there the proposition true at the empty word alone is an atom.
+  split-proposition: >-
+    The proposition, at the root and in each component, that the reduced word has even length. Every world
+    sees its continuation by $R$ and those by almost all $H_n$, and these change the length by 1.
+  truth-regained-after-losses: >-
+    Take $p$ to be true where the reduced word has even length, in the root and in the components. After
+    $R$ the truth that no move had been made since is lost for good, as no later letter cancels this $R$;
+    then $p$ is false, and one more $R$ makes it true again.
+arguments:
+  - id: construction
+    choice: uses
+    holds:
+      - necessary-finite-weak-rigidity-r
+      - necessary-axiom-of-infinity-e
+      - necessary-axiom-of-infinity-t
+      - necessary-atomicity-r
+      - necessary-strong-actuality
+    fails:
+      - necessity-of-arithmetic
+      - non-contingency-of-ch
+    writeup: disagreeing-atomic-stacks
+    text: >-
+      Read the different mathematical sentences in the corresponding universes. Each occupied layer has
+      a singleton in a current powerset coordinate.
+  - id: universes-at-each-object
+    choice: uses
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    holds:
+      - modal-well-ordering-r
+      - necessary-well-ordering-r
+    fails:
+      - pure-b-r
+    text: >-
+      At the root every set of tuples is an actual extension, and in a component every set of tuples in
+      its set universe. Choose a well-ordering of the domain of a type at the root, and one in each component,
+      belonging to its universe. The relation whose table is constantly the first, and whose values in
+      the components are those with the other three as constant tables, is unchanged by every letter,
+      so it is a well-ordering at every object that can be reached. As all sets of tuples in the universe
+      are extensions throughout, the domains are well-ordered necessarily, too. The consistency of Zermelo
+      set theory with Choice, stated as a pure sentence about the numbers at the type of individuals,
+      is true at the root, where the numbers are standard, and false throughout the first component, from
+      which nothing returns. So it is true but not necessarily possible.

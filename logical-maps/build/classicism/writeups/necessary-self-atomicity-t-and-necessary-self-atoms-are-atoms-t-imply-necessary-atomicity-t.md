@@ -13,11 +13,7 @@
 
 ## Proof
 
-Necessitate the recorded [[self-atomicity-t-and-self-atoms-are-atoms-t-imply-atomicity-t]], a theorem of C between closed instances of its principles, and distribute by K.
-
-## Notes
-
-The boxed form of [[self-atomicity-t-and-self-atoms-are-atoms-t-imply-atomicity-t]].
+The necessitated version of [[self-atomicity-t-and-self-atoms-are-atoms-t-imply-atomicity-t]].
 
 ## Sources
 

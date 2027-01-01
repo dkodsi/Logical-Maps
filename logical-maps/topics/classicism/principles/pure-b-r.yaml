@@ -25,4 +25,26 @@ variants:
   equivalence: Pure sentences (resp. sentences of $\mathcal L(\Sigma)$) are closed under negation, so
     the instance of either form at $\neg P$ is, after contraposition and $\Diamond=\neg\Box\neg$, the
     instance of the other at $P$.
+- id: five
+  name: 5 form
+  statement: Each closed pure sentence that is possible is necessarily possible.
+  formal: $\Diamond P\to\Box\Diamond P\quad(P\text{ a closed pure sentence})$
+  equivalence: >-
+    If $P$ is a closed pure sentence, so is $\Diamond P$, and the official form at $\Diamond P$ is
+    $\Diamond P\to\Box\Diamond\Diamond P$, which gives $\Diamond P\to\Box\Diamond P$ by 4. Conversely,
+    $P\to\Diamond P$ by T.
+- id: necessitated
+  name: Necessitated form
+  statement: The necessitation of the B instance for every closed pure sentence.
+  formal: $\Box(P\to\Box\Diamond P)\quad(P\text{ a closed pure sentence})$
+  equivalence: >-
+    From the necessitated form to the official one by T. Conversely, use the 5 form: if $\Diamond P$, then
+    $\Box\Diamond P$, so $\Box\Box\Diamond P$ by 4, and hence $\Box(P\to\Box\Diamond P)$; if not, then
+    $\Box\neg P$, and again $\Box(P\to\Box\Diamond P)$.
+changes:
+- date: '2026-12-25'
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  summary: >-
+    Added the 5 form and the necessitated form, which is why the map has no separate boxed version of this
+    principle; the statement is unchanged.
 lean_def: (Classicism.Meta.AxiomSet.pureVersion Classicism.Meta.AxiomSet.signatureB)

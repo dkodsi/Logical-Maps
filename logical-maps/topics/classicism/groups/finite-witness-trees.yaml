@@ -1,0 +1,41 @@
+id: finite-witness-trees
+name: Finite witness trees
+about: >-
+  The objects form a finite tree, or are attached to the vertices of one, and nothing that happens on
+  one branch affects another. So each constant of Σ can meet many demands at once: the witnesses demanded are
+  copied onto disjoint subtrees, and on each a constant behaves as its own witness there requires
+  ([[gluing]]). Any finite list of instances of Witnessed Possibility, or of Possibly Witnessed
+  Possibility, then holds in a tall enough tree. A [[ultraproducts-and-hyperfinite-models|Henkin
+  ultraproduct]] of the trees, or compactness, gives one model in which all the instances hold. The
+  trees are [[action-model|action models]]; so is an ultraproduct of them. These models show what
+  Witnessed Possibility is compatible with, in particular Finitude, which holds in several of them.
+
+
+  [[ultraproduct-finite-binary-trees]] is the basic member: binary trees with one individual and
+  every relation admitted. In two further versions the leaves have exits to cyclic groups.
+  [[involutions-throughout-binary-trees]] gives each vertex a loop that is its own inverse. In [[ordinary-prefix-resets]] one can return from any object
+  to any other, but the path taken in the tree before the first return is remembered, and paths take the
+  place of branches.
+  [[split-map-trees]] replaces each vertex by the maps between a two-element and a three-element
+  set. [[folded-parallel-terminal-trees]] and [[witness-tree-with-collapsed-periodic-leaves]] put
+  further objects below each leaf, and [[increasing-stage-witness-trees]] puts there infinite chains of
+  stages of growing size. In [[coalesced-trees-over-a-countably-closed-collapse]] the
+  leaves are two universes that have the same real numbers and disagree about the Continuum
+  Hypothesis.
+
+
+  One version of [[witness-tree-with-collapsed-periodic-leaves]] has an infinite chain in place of
+  the trees, and is an action model. In [[independent-diagonal-witness-root]] the tree is infinite,
+  and one model meets all the demands without compactness, at the price of a restriction on the
+  relational entities.
+parameters: {}
+order:
+  - ultraproduct-finite-binary-trees
+  - involutions-throughout-binary-trees
+  - ordinary-prefix-resets
+  - split-map-trees
+  - folded-parallel-terminal-trees
+  - witness-tree-with-collapsed-periodic-leaves
+  - increasing-stage-witness-trees
+  - coalesced-trees-over-a-countably-closed-collapse
+arguments: []

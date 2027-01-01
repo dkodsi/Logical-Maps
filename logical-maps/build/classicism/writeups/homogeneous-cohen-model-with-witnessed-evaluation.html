@@ -1,0 +1,565 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Homogeneous and mixed Boolean models for analytic necessitism and the continuum hypothesis</title><link rel="icon" type="image/png" href="../favicon.png">
+<style>/* Fixed forest palette, adapted from the supplied style example.
+   Semantic and source hues retain their meaning in both modes. */
+:root {
+  --bg: #f3f1e8;
+  --panel: #f8f7f0;
+  --panel-2: #e9ecdf;
+  --line: #d4d9c9;
+  --line-strong: #a2ae97;
+  --ink: #283c28;
+  --ink-2: #4f604b;
+  --ink-3: #5f6d58;
+  --accent: #356044;
+  --link-hover: #914b30;
+  --human: #3e7052;
+  --assisted: #746044;
+  --ai: #a35b36;
+  --derived: #7b8271;
+  --indep: #a0483a;
+  --open: #e2e5d9;
+  --open-ink: #65705f;
+  --conj: #896b27;
+  --star-new: #b07a12;
+  --star-lit: #3b67a0;
+  --node-fill: #f8f7f0;
+  --node-stroke: #98a68b;
+  --junction: #52634b;
+  --hl: #e0e7cd;
+  --focus: #914b30;
+  --badge-ink: #ffffff;
+  --warning-bg: #f4e6dc;
+  --source-forest: #3e7052;
+  --source-rust: #a25336;
+  --source-ochre: #896b27;
+  --source-slate: #4c7279;
+  --source-berry: #80556d;
+  --source-olive: #69753c;
+  --source-misc: #696d61;
+  --shadow: 0 4px 24px rgb(40 60 40 / 12%);
+  --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  --serif: var(--sans);
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --bg: #0e1912;
+  --panel: #142018;
+  --panel-2: #1d2b20;
+  --line: #304332;
+  --line-strong: #596e51;
+  --ink: #d7dfca;
+  --ink-2: #b3c1a7;
+  --ink-3: #96aa8d;
+  --accent: #a6c699;
+  --link-hover: #dfab89;
+  --human: #94bc95;
+  --assisted: #c1ad8d;
+  --ai: #dca17b;
+  --derived: #83937c;
+  --indep: #e09b86;
+  --open: #243327;
+  --open-ink: #a2b398;
+  --conj: #d0b36b;
+  --star-new: #e0b24e;
+  --star-lit: #93b6e2;
+  --node-fill: #19261c;
+  --node-stroke: #627957;
+  --junction: #b3c1a7;
+  --hl: #30422a;
+  --focus: #dfab89;
+  --badge-ink: #0e1912;
+  --warning-bg: #32251f;
+  --source-forest: #94bc95;
+  --source-rust: #dca17b;
+  --source-ochre: #d0b36b;
+  --source-slate: #95bcc1;
+  --source-berry: #c5a0b7;
+  --source-olive: #b6c383;
+  --source-misc: #a9b09c;
+  --shadow: 0 4px 24px rgb(0 0 0 / 25%);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); scrollbar-color: var(--line-strong) var(--bg); }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.6 var(--sans); }
+button, input, select { font: inherit; color: inherit; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { color: var(--link-hover); text-decoration: underline; text-underline-offset: 3px; }
+input[type="checkbox"] { accent-color: var(--accent); }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+::selection { background: var(--hl); color: var(--ink); }
+.theme-toggle { border: 0; padding: 6px 0; background: transparent; color: var(--ink-2); cursor: pointer; font: 13px var(--sans); white-space: nowrap; }
+.theme-toggle:hover { color: var(--link-hover); }
+.display-toggles { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 16px; }
+.theme-toggle[aria-pressed="true"] { color: var(--accent); }
+
+/* A prismatic name: one rainbow wheel around a point in the word, spinning;
+   --prism-x and --prism-y move that point off the middle.
+   Pure spectral stops, turned by a registered angle rather than a hue
+   filter, which would muddy them. */
+@property --prism { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+.prismatic { font-weight: 600; color: transparent; background: conic-gradient(from var(--prism) at var(--prism-x, 50%) var(--prism-y, 50%), #ff1a1a, #ff8a00, #ffd000, #22c33a, #00a8f0, #3d4bff, #b026ff, #ff1a1a); -webkit-background-clip: text; background-clip: text; animation: prism-spin 6s linear infinite; }
+/* As a link it keeps the gradient on hover, under an accent underline. */
+a.prismatic, a.prismatic:hover { color: transparent; }
+a.prismatic:hover { text-decoration-color: var(--accent); }
+@keyframes prism-spin { to { --prism: 360deg; } }
+@media (prefers-reduced-motion: reduce) { .prismatic { animation: none; } }
+
+/* Standalone write-ups use the same quiet, ruled typography as the map. */
+html:has(body.writeup-page) { background: var(--bg); }
+body.writeup-page { max-width: 82ch; margin: 3em auto; padding: 0 1.5em 3em; font: 16px/1.7 var(--sans); overflow-wrap: anywhere; }
+.writeup-nav { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 16px; border-bottom: 1px solid var(--line); padding-bottom: 12px; margin-bottom: 24px; font-size: 13px; }
+.writeup-page h1 { font-size: 1.4em; line-height: 1.4; margin: 0 0 20px; color: var(--ink); }
+.writeup-page h2 { font-size: 1.15em; line-height: 1.4; margin: 1.8em 0 .5em; padding-top: 14px; border-top: 1px solid var(--line); }
+.writeup-page h3 { font-size: 1em; }
+.writeup-page p { margin: 0 0 12px; }
+.writeup-page .cert { color: var(--ink-2); font-size: .85em; }
+.writeup-page code, .writeup-page pre { font: .85em/1.6 var(--mono); color: var(--ink); }
+.writeup-page pre { padding: 14px; background: var(--panel-2); overflow-x: auto; }
+.writeup-page blockquote { color: var(--ink-2); border-left: 2px solid var(--line-strong); margin-left: 0; padding-left: 20px; }
+.writeup-page math[display="block"] { display: block; overflow-x: auto; padding: 8px 0; }
+.writeup-page table { display: block; overflow-x: auto; border-collapse: collapse; }
+.writeup-page th, .writeup-page td { border-bottom: 1px solid var(--line); padding: 8px 12px; }
+@media (max-width: 600px) {
+  body.writeup-page { margin: 1.5em auto; padding: 0 1em 2em; }
+}
+@media print {
+  :root, :root[data-theme="dark"] { --bg: white; --ink: #283c28; --ink-2: #4f604b; --accent: #356044; --line: #d4d9c9; color-scheme: light; }
+  .writeup-nav { display: none; }
+  body.writeup-page { max-width: none; margin: 0; padding: 0; }
+}
+
+/* Teal-grey, muted rust, deep teal and warm stone. Screen-only overrides
+   preserve print styling. */
+@media screen {
+  :root {
+    --bg: #ebf1f1;
+    --panel: #e1eae9;
+    --panel-2: #d0dfde;
+    --line: #c0cecd;
+    --line-strong: #849997;
+    --ink: #303b3a;
+    --ink-2: #4a5a59;
+    --ink-3: #526160;
+    --accent: #884932;
+    --link-hover: #6f3827;
+    --derived: #6f8180;
+    --open: #d6e2e1;
+    --open-ink: #526160;
+    --node-fill: #f1f6f6;
+    --node-stroke: #7f9391;
+    --junction: #596b6a;
+    --human: #2f6b66;
+    --source-forest: #2f6b66;
+    --hl: #e6ddd0;
+    --focus: #884932;
+    --shadow: 0 4px 24px rgb(48 59 58 / 10%);
+  }
+
+  :root[data-theme="dark"] {
+    --bg: #171e1d;
+    --panel: #202a29;
+    --panel-2: #2b3736;
+    --line: #3d4b4a;
+    --line-strong: #6b817f;
+    --ink: #dbe8e7;
+    --ink-2: #b9cbca;
+    --ink-3: #a6bdbb;
+    --accent: #e2ad92;
+    --link-hover: #f0c3aa;
+    --derived: #87a09e;
+    --open: #303d3c;
+    --open-ink: #aec6c4;
+    --node-fill: #263130;
+    --node-stroke: #738d8b;
+    --junction: #b3cbc9;
+    --human: #86c0b6;
+    --source-forest: #86c0b6;
+    --hl: #463f37;
+    --focus: #e2ad92;
+    --badge-ink: #171e1a;
+    --shadow: 0 4px 24px rgb(0 0 0 / 24%);
+  }
+}
+
+/* Shared Okabe–Ito palette: https://jfly.uni-koeln.de/color/#pallet
+   Loaded after topic themes. Sky blue and orange distinguish positive and
+   negative relations; darker inks keep small labels readable in light mode.
+   Neutral surfaces are identical across maps. Print uses the shared theme. */
+@media screen {
+  :root[data-palette="colourblind"] {
+    --bg: #f4f5f6;
+    --panel: #ffffff;
+    --panel-2: #e9edf0;
+    --line: #d0d6da;
+    --line-strong: #87949d;
+    --ink: #202930;
+    --ink-2: #45535d;
+    --ink-3: #586670;
+    --accent: #0072b2;
+    --link-hover: #925f00;
+    --human: #0072b2;
+    --assisted: #80506a;
+    --ai: #a44500;
+    --derived: #687780;
+    --indep: #925f00;
+    --open: #e9edf0;
+    --open-ink: #586670;
+    --conj: #80506a;
+    --node-fill: #ffffff;
+    --node-stroke: #7a8b96;
+    --junction: #45535d;
+    --hl: #dce4ea;
+    --focus: #0072b2;
+    --badge-ink: #ffffff;
+    --warning-bg: #fff0ce;
+    --source-forest: #56b4e9;
+    --source-rust: #e69f00;
+    --source-ochre: #d55e00;
+    --source-slate: #0072b2;
+    --source-berry: #cc79a7;
+    --source-olive: #009e73;
+    --source-misc: #687780;
+    --rel-positive: #56b4e9;
+    --rel-negative: #e69f00;
+    --shadow: 0 4px 24px rgb(32 41 48 / 12%);
+  }
+  :root[data-palette="colourblind"][data-theme="dark"] {
+    --bg: #111820;
+    --panel: #18222b;
+    --panel-2: #23303b;
+    --line: #354550;
+    --line-strong: #718492;
+    --ink: #edf2f5;
+    --ink-2: #c1ced7;
+    --ink-3: #a5b5c1;
+    --accent: #56b4e9;
+    --link-hover: #e69f00;
+    --human: #56b4e9;
+    --assisted: #cc79a7;
+    --ai: #e69f00;
+    --derived: #91a1ad;
+    --indep: #e69f00;
+    --open: #23303b;
+    --open-ink: #a5b5c1;
+    --conj: #cc79a7;
+    --node-fill: #1c2933;
+    --node-stroke: #8094a3;
+    --junction: #c1ced7;
+    --hl: #354654;
+    --focus: #56b4e9;
+    --badge-ink: #111820;
+    --warning-bg: #352b18;
+    --source-misc: #91a1ad;
+    --shadow: 0 4px 24px rgb(0 0 0 / 25%);
+  }
+  /* Source swatches use the unmodified palette; outlined badges allow their
+     text to keep the normal contrast on both light and dark surfaces. */
+  :root[data-palette="colourblind"] .badge.source {
+    background: var(--panel);
+    color: var(--ink);
+    border: 1px solid var(--source-color);
+    border-left-width: 4px;
+  }
+}
+</style>
+<script>/* Apply before paint; share the preference between every map and write-up. */
+(() => {
+  const key = 'pmap-theme';
+  const paletteKey = 'pmap-palette';
+  const system = window.matchMedia?.('(prefers-color-scheme: dark)');
+  let preference;
+  let palette;
+  try { preference = localStorage.getItem(key); } catch (_) {}
+  try { palette = localStorage.getItem(paletteKey); } catch (_) {}
+  if (!['light', 'dark'].includes(preference)) preference = null;
+  if (palette !== 'colourblind') palette = 'default';
+  function apply(theme) {
+    document.documentElement.dataset.theme = theme;
+    document.querySelectorAll('[data-theme-toggle]').forEach(button => {
+      button.textContent = theme === 'dark' ? '[Light mode]' : '[Dark mode]';
+      button.setAttribute('aria-label', `Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`);
+    });
+  }
+  function applyPalette() {
+    document.documentElement.dataset.palette = palette;
+    document.querySelectorAll('[data-colourblind-toggle]').forEach(button => {
+      button.setAttribute('aria-pressed', String(palette === 'colourblind'));
+      button.textContent = `[Colourblind mode: ${palette === 'colourblind' ? 'on' : 'off'}]`;
+    });
+  }
+  const initial = () => preference || (system?.matches ? 'dark' : 'light');
+  apply(initial());
+  applyPalette();
+  document.addEventListener('DOMContentLoaded', () => {
+    apply(initial());
+    applyPalette();
+    document.querySelectorAll('[data-theme-toggle]').forEach(button => {
+      button.addEventListener('click', () => {
+        preference = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+        apply(preference);
+        try { localStorage.setItem(key, preference); } catch (_) {}
+      });
+    });
+    document.querySelectorAll('[data-colourblind-toggle]').forEach(button => {
+      button.addEventListener('click', () => {
+        palette = palette === 'colourblind' ? 'default' : 'colourblind';
+        applyPalette();
+        try { localStorage.setItem(paletteKey, palette); } catch (_) {}
+      });
+    });
+  });
+  system?.addEventListener('change', () => { if (!preference) apply(initial()); });
+  window.addEventListener('storage', event => {
+    if (event.key === key || event.key === null) {
+      preference = ['light', 'dark'].includes(event.newValue) ? event.newValue : null;
+      apply(initial());
+    }
+    if (event.key === paletteKey || event.key === null) {
+      palette = event.newValue === 'colourblind' ? 'colourblind' : 'default';
+      applyPalette();
+    }
+  });
+})();
+</script>
+<link rel="stylesheet" href="../math/katex.min.css">
+<script defer src="../math/katex.min.js"></script>
+<script defer src="../math/contrib/auto-render.min.js"></script>
+<script defer src="../math/math.js"></script></head><body class="writeup-page"><nav class="writeup-nav" aria-label="Write-up navigation"><a href="../index.html">← Back to map</a><div class="display-toggles"><button type="button" class="theme-toggle" data-theme-toggle>[Dark mode]</button><button type="button" class="theme-toggle" data-colourblind-toggle aria-label="Colourblind mode" aria-pressed="false">[Colourblind mode: off]</button></div></nav><header id="title-block-header"><h1>Homogeneous and mixed Boolean models for analytic necessitism and the continuum hypothesis</h1></header><h2
+id="boolean-valued-interpretations-with-and-without-a-designated-atom">Boolean-valued
+interpretations with and without a designated atom</h2>
+<p>Two modifications of the full Boolean-valued construction give the
+separations. The first removes the atom and uses homogeneity to settle
+the entire closed signature. The second retains the atom but changes the
+individual domain. The construction with an atom and the forcing
+calculation for CH are based on <strong>public
+full-boolean-valued-atom-and-atomless</strong>.</p>
+<h3 id="the-common-interpretation">1. The common interpretation</h3>
+<p>For a nontrivial complete Boolean algebra <span
+class="math inline">B</span>, put</p>
+<p><span class="math display">D_e=\omega,\qquad D_t=B,\qquad
+D_{\sigma\to\tau}=D_\tau^{D_\sigma}\quad(\tau\ne e).</span></p>
+<p>Interpret every individual constant by zero and every relational
+constant by the constantly top object of its type, including <span
+class="math inline">1_B</span> at type <span
+class="math inline">t</span>. Interpret application by evaluation,
+abstraction by function formation, propositional operations by the
+Boolean operations, and quantifiers by meets and joins over the
+indicated domains. At every type identity has value <span
+class="math inline">1_B</span> for identical domain elements and <span
+class="math inline">0_B</span> otherwise.</p>
+<p>These are full function spaces at every admitted arrow, including
+arrows with higher-order arguments. In particular, every abstract, with
+arbitrary parameters, denotes an admitted function. Beta and eta are
+literal identities. Distinct functions are distinguished by an argument,
+recursively down to their output types. Identity is not equality of
+extensions at a designated evaluation.</p>
+<p>The Boolean interpretation validates H: the quantifier rules follow
+from the order properties of meets and joins, and crisp identity
+validates substitution. An H-provable equivalence gives equality of
+Boolean values under every assignment, hence equality of the
+corresponding abstracts. This validates Logical Equivalence and thus C.
+In particular,</p>
+<p><span class="math display">\llbracket\Box
+P\rrbracket=1_B\quad\Longleftrightarrow\quad\llbracket
+P\rrbracket=1_B,</span></p>
+<p>with value <span class="math inline">0_B</span> otherwise. Both
+distinctness schemas hold with value one at every type. The Barcan
+calculation is</p>
+<p><span class="math display">\bigwedge_d\Box u_d=\Box\bigwedge_d
+u_d,</span></p>
+<p>since both sides are top exactly when every <span
+class="math inline">u_d</span> is top, and bottom otherwise.</p>
+<p>Potential Infinity at <span class="math inline">e</span> also has
+value one. For each ordinary <span
+class="math inline">k&lt;\omega</span> let <span
+class="math inline">h_k</span> be the function on individual properties
+giving the Boolean value of having exactly <span
+class="math inline">k</span> instances. Zero is <span
+class="math inline">h_0</span>, and the deletion definition of successor
+sends <span class="math inline">h_k</span> to <span
+class="math inline">h_{k+1}</span>: deleting one selected instance
+leaves exactly <span class="math inline">k</span> precisely in the case
+of exactly <span class="math inline">k+1</span> instances. These finite
+counting identities hold in the Boolean interpretation by the ordinary
+finite quantifier arguments. The crisp characteristic property of <span
+class="math inline">\{h_k:k&lt;\omega\}</span> is admitted and
+inductive, so the ancestral definition of the numerical predicate
+includes no other objects. Conversely ordinary induction gives each
+<span class="math inline">h_k</span> numerical status with value one.
+The crisp property of the first <span class="math inline">k</span>
+individuals witnesses <span class="math inline">h_k</span> with value
+one. This proves even the corresponding realization assertion without
+the diamond.</p>
+<h3 id="full-analysis-and-the-obstruction-to-rigidity">2. Full analysis
+and the obstruction to rigidity</h3>
+<p>We use the following two facts about the interpretation. First, in
+the Boolean-valued universe for <span class="math inline">B</span>,
+relations on fixed ground domains range extensionally over all subsets
+of the corresponding products of ground sets. Indeed, a name for such a
+subset gives the ground function assigning to each tuple its Boolean
+membership value. Conversely every such function gives a name. The same
+argument applies to relations used as injections, bijections and
+induction tests. Consequently the ordinary full second-order
+characterization of the natural numbers and the representation of all
+their subsets in a real number structure are available in the forcing
+interpretation. This assertion concerns extensions, not intensional
+identities between arbitrary relations.</p>
+<p>In particular, if forcing makes <span class="math inline">|\check
+D_t|</span> at least the continuum, the existential assertion of a real
+number structure at <span class="math inline">t</span> has value one. A
+copy of the requisite structure can be put on the available ground
+carrier in the extension, with its predicates and relations represented
+by the membership-value functions just described. The same reasoning
+works separately on the components of a Boolean product.</p>
+<p>Second, suppose that a nonzero Boolean component adds a real and that
+a ground tuple of structure parameters has nonzero value for</p>
+<p><span class="math display">\operatorname{RigidStr}(\mathfrak
+R)\land\Box\operatorname{Real}_t(\mathfrak R).</span></p>
+<p>For each of its four rigid relations, the leading box on persistence
+entails that each ground tuple’s membership value <span
+class="math inline">u</span> satisfies <span
+class="math inline">u\le\Box u</span>. Thus <span
+class="math inline">u</span> is either bottom or top. This uses only the
+persistence part of rigidity. All four extensions are therefore fixed
+ground sets, and the boxed real-structure assertion requires them to
+form a full real number structure with Boolean value one.</p>
+<p>Their natural number part is already a standard copy of <span
+class="math inline">\omega</span> in the ground universe. Indeed the
+elementary Peano conditions hold there, and every ground subset is among
+the induction tests. Equivalently the ground orbit of zero under
+successor is itself an available induction test. Fix its ground
+enumeration. The subsets coded by the ground real objects via the fixed
+membership relation are then all ground subsets of <span
+class="math inline">\omega</span>. A new real in the indicated component
+provides an available subset of the number part not coded by any of
+them, contradicting fullness. This argument is unaffected by any extra
+necessary-distinctness requirements on the structure.</p>
+<p>It follows that every candidate tuple contributes zero to the
+existential rigid-structure assertion. Whenever the possible-existence
+antecedent holds, Analytic Necessitism fails, and so does each
+strengthening by represented powers, independently of the arity
+bound.</p>
+<h3 id="homogeneity-and-a-witnessed-point">3. Homogeneity and a
+witnessed point</h3>
+<p>Take <span
+class="math inline">B=\operatorname{RO}(\operatorname{Add}(\omega,1))</span>.
+Its cardinality in the ground universe is the continuum: the countable
+forcing gives the upper bound, and the complete algebra contains all
+joins from a countably infinite antichain. The forcing preserves
+cardinals and leaves the cardinality of the continuum unchanged, by the
+countable-name bound. Thus the preceding existence calculation applies,
+while the generic real supplies the obstruction to rigidity.</p>
+<p>Every automorphism <span class="math inline">g</span> of <span
+class="math inline">B</span> acts on the entire hierarchy. It acts
+trivially on individuals, by <span class="math inline">g</span> on
+propositions, and at an arrow by</p>
+<p><span class="math display">f\longmapsto g_\tau\circ f\circ
+g_\sigma^{-1}.</span></p>
+<p>These are bijections, preserving application and transporting
+abstractions. They preserve the identity interpretation and commute with
+quantifiers by reindexing and preservation of arbitrary meets and joins.
+All the chosen signature constants are fixed. Induction on expressions
+therefore shows that the value of every closed signature sentence is
+invariant under every such automorphism.</p>
+<p>The Cohen algebra is weakly homogeneous: given two nonzero elements,
+choose finite conditions below them and flip finitely many coordinates
+to make the first condition compatible with the second. Consequently an
+invariant element cannot have both itself and its complement nonzero.
+Every closed signature sentence has value zero or one, proving all the
+required No Contingency instances with value one.</p>
+<p>There is a point requiring care: an arbitrary ultrafilter on this
+atomless algebra need not supply existential witnesses. We now specify
+the actual designated interpretation.</p>
+<p>Take a sufficiently large regular <span
+class="math inline">\theta</span> and a countable elementary
+substructure <span class="math inline">M\prec H_\theta</span> containing
+the algebra, the hierarchy and the interpretation data. Use <span
+class="math inline">D_\sigma\cap M</span> at each type, restricting
+functions to the restricted argument domains. Equivalently retain their
+ground codes with evaluation on these domains. Distinct codes in <span
+class="math inline">M</span> remain distinguishable, since a
+distinguishing argument exists in <span class="math inline">M</span> by
+elementarity. Evaluation and the formation of every abstract with
+parameters in <span class="math inline">M</span> are closed in <span
+class="math inline">M</span> by the same argument. For arbitrary
+signature size it suffices in this construction to use one interpreted
+constant per type: replacing every constant by its type’s chosen
+constant preserves denotations exactly.</p>
+<p>Compute quantified values by the original quantifier operations on
+the codes in <span class="math inline">M</span>. These are indeed meets
+and joins in <span class="math inline">B\cap M</span> of the restricted
+instance values: any purported better bound in <span
+class="math inline">M</span> would, by elementarity, have a
+counterinstance in <span class="math inline">M</span>. The operations
+consequently give the same Boolean values as before for all formulas
+with parameters in <span class="math inline">M</span>, by induction,
+including formulas with higher quantifiers and nested abstracts.</p>
+<p>For every existential instance with such parameters and value <span
+class="math inline">v</span>, impose the following dense requirement on
+nonzero conditions in <span class="math inline">B\cap M</span>: refine
+below <span class="math inline">\neg v</span> or below an instance value
+for some witness in the restricted domain. Density follows by
+distributivity over the original join, followed by elementarity to
+obtain a witness and nonzero refinement in <span
+class="math inline">M</span>. Also impose the requirements deciding
+every element of <span class="math inline">B\cap M</span>. There are
+only countably many requirements. A descending sequence meeting them
+generates an ultrafilter <span class="math inline">U</span> satisfying
+them all. Designate precisely the values belonging to <span
+class="math inline">U</span>.</p>
+<p>Existential truth now has a witness, and universal truth is
+equivalent to truth at every restricted argument, by duality. The
+quantified inference rules are truth-preserving at this point. This is a
+witnessed interpretation of C, not an assumption of a complete
+ultrafilter on the original Cohen algebra. All the closed values
+calculated above survive the restriction, including the zero values of
+the two necessitism assertions. Homogeneity was used before restriction;
+no invariance of <span class="math inline">U</span> is needed.</p>
+<h3 id="a-designated-atom-and-opposite-continuum-hypotheses">4. A
+designated atom and opposite continuum hypotheses</h3>
+<p>For the second interpretation let <span
+class="math inline">B=\mathbf2\times A</span>, where</p>
+<p><span
+class="math display">A=\begin{cases}\operatorname{RO}(\operatorname{Add}(\omega,\omega_2))&amp;\text{if
+CH
+holds},\\\operatorname{RO}(\operatorname{Col}(\omega_1,2^{\aleph_0})\times\operatorname{Add}(\omega,1))&amp;\text{otherwise}.\end{cases}</span></p>
+<p>Use the unrestricted hierarchy of Section 1 and designate
+first-coordinate truth. This projection preserves all meets and joins,
+so witnesses and the quantified rules are immediate. Changing the
+individual domain to <span class="math inline">\omega</span> does not
+restrict any relation domain or alter the forcing algebra.</p>
+<p>At the first coordinate the real structures have ordinary full ground
+extensions. At the second they have the full forcing extensions
+described in Section 2. In the CH case the ccc forcing adds <span
+class="math inline">\aleph_2</span> reals and the countable-name bound
+gives continuum <span class="math inline">\aleph_2</span>, since under
+CH <span class="math inline">(\aleph_2)^{\aleph_0}=\aleph_2</span>. The
+algebra has at least that many elements. In the other case the countably
+closed collapse adds no reals and makes the old continuum <span
+class="math inline">\aleph_1</span>; adding one Cohen real then
+preserves CH. Again the ground carrier <span
+class="math inline">D_t=B</span> is large enough for a real structure in
+both components. Both choices of <span class="math inline">A</span> add
+a real, so Section 2 also gives the two analytic failures here.</p>
+<p>Finally full real structures are isomorphic in each component, and
+the injections and bijections in the CH assertion have the full
+relational ranges there. The universal real-structure CH assertion and
+its universal negative therefore have respective values <span
+class="math inline">(1,0_A)</span> and <span
+class="math inline">(0,1_A)</span> in one order or the other. Neither is
+top. Both boxes are bottom, refuting Non-contingency of CH at <span
+class="math inline">t</span>. The crisp identity and infinite-individual
+calculations of Section 1 hold simultaneously with this failure.</p>
+<h2 id="paper-references">Paper references</h2>
+<ul>
+<li><strong>Background: Classicism.</strong> Bacon, Andrew, and Cian
+Dorr (2024). Classicism. In Peter Fritz and Nicholas K. Jones (eds),
+Higher-Order Metaphysics, Oxford University Press, pp. 109–190. The map
+was built from the draft dated 16 May 2023, 87 pages, which does not
+differ materially from the published version; all page, proposition and
+footnote locators in this map refer to that draft’s numbering. — §1.3,
+the definition of C</li>
+</ul>
+</body></html>

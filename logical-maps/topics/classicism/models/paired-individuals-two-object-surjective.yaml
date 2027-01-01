@@ -115,6 +115,42 @@ meets:
   individuals-settled-for-analysis: >-
     (a): the model is ideally full and holds every intension depending only on the codomain, so it is
     extensionally full at every object, and the individuals at each object are countable (one, in the variant with one individual).
+  isomorphism-changes-a-truth: >-
+    The map that exchanges the two members of one pair and fixes all else is an arrow from $W_0$
+    to itself that is its own inverse. The proposition true at the arrows to $W_0$ that fix one
+    of the two is pinned by it, and is false there. No symmetry is required. The operator has
+    the same extension at every arrow to a given object, so it is admitted.
+  some-truth-lost-within-every-truth: >-
+    Domains are finitely pinned. For any finite set $N$ of points some arrow agrees with the
+    identity on $N$ and merges the two members of a pair outside $N$ while mapping the other
+    points outside $N$ onto all the points outside $N$. That these were sent to different points
+    is a truth with a finite pin, impossible afterwards.
+  new-kind-of-point: >-
+    Let $Y$ hold, at an arrow to $W_0$, of every proposition, and at an arrow to $V$, of those
+    with a finite pin that does not contain $\star$; it depends only on the target. (a) Let $z$
+    have a finite pin $N$, taken to consist of whole pairs, and let $q$ be the truth that some
+    later arrow leads back to $W_0$ and restores every member of $N$. Whatever is ND-possible is
+    possible, so let $q$ be possible at $k$, an arrow to $V$. Then $k$ is injective on each pair
+    in $N$. A pair is sent into a block, and $\star$ is a block by itself, so $k$ sends no
+    member of $N$ to $\star$. So $k[N]$, which pins $z$ at $k$, does not contain $\star$, and
+    $Yz$ is true at $k$. (b) Let $q$ be true at $W_0$ with a finite pin $N$ of whole pairs. Let
+    $h:W_0\to V$ be the identity on $N$, collapse one other pair to $\star$ and take the
+    remaining pairs one-to-one onto the pairs outside $N$. The proposition true at the arrows to
+    $V$ that fix $\star$ has no finite pin without $\star$, so $Y$ fails of it. Let $v$ be true
+    at $V$ with a finite pin $M\supseteq N\cup\{\star\}$, otherwise of whole pairs. Let $k:V\to
+    W_0$ be the identity on $M\cap\mathbb N$, send $\star$ to a point $c$ outside $M$, and take
+    the pairs outside $M$ one-to-one onto the pairs outside $M$, the pair of $c$ included. Then
+    $q$ is true at $k\circ h$. Some arrow from $W_0$ to $V$ is the identity on $M\cap\mathbb N$,
+    collapses the pair of $c$ to $\star$ and takes the remaining pairs onto the pairs outside
+    $M$; after $k$ it restores every member of $M$. So $v$ is possible at $k$, and $q$ is
+    ND-possible at $h$.
+  arrows-back-fixing-names:
+    when: {sigma: top}
+    text: >-
+      There are arrows both ways between the two objects; every constant is relational and
+      denotes top, and top is carried to top by every arrow.
+  pure-truths-recur: >-
+    There are surjective block-respecting maps from $V$ to $W_0$.
 arguments:
 - when: {individuals: own}
   id: necessary-barcan
@@ -278,3 +314,17 @@ notes: 'The surjective variant of the paired-individuals model: necessary BF hol
   and D22 of The Bounds of Possibility $\hat{\hat\Box}\ne\Box_{\ne}$. These verdicts, with the failure
   of Actuality and of ND at type $e$ (the block of $0$ collapses onto $\star$), are derived by the engine
   from the recorded ones.'
+sees:
+- model: paired-individuals-two-object-surjective-at-v
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  text: >-
+    The two records evaluate the same model at different objects, and there are arrows from this
+    one to the other.
+- model: paired-individuals-two-object-surjective-at-v-individuals-singleton
+  when: {individuals: singleton}
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  text: >-
+    The two records evaluate the same model at different objects, and there are arrows from this
+    one to the other.

@@ -335,6 +335,18 @@ current set has a weakly rigid coextension. At the cutoff itself a rigid
 bound fails Rigid Power. Changing <span
 class="math inline">\lambda</span> separates three levels of rigidity
 for arithmetic, analysis and second-order analysis.</p>
+<p>A fifth setting splits every possible proposition at every stage by a
+Cantor rotation. The same cardinal bound applies to fields of
+individuals, so necessary Atomlessness coexists with both power
+failures.</p>
+<p>A <a href="countable-exceptions-on-return.html">finite-mixture
+return</a> gives necessary propositional completeness together with
+Functional Choice. The same test at the countable cutoff still refutes
+Rigid Power. In that setting take <span
+class="math inline">K=\omega_1</span>, one entrance and individuals
+<span class="math inline">\omega</span>. The next two sections describe
+the generic returns. Both interpretations use the common argument
+below.</p>
 <h2 id="the-stages-and-the-cardinal-bound">The stages and the cardinal
 bound</h2>
 <p>Use the <a
@@ -380,98 +392,172 @@ generic through each positive condition. These apply to <span
 class="math inline">\mathcal I</span> at every stage. All cardinality
 assertions below are internal to the set model at the indicated
 stage.</p>
-<p>For each <span class="math inline">|E|\le\lambda</span>, one has
-<span class="math inline">jE=j[E]</span>. Indeed, a function from <span
+<h2 id="cantor-rotations">Cantor rotations</h2>
+<p>Take <span class="math inline">\lambda=\aleph_0</span>, <span
+class="math inline">K=\omega_1</span>, one principal entrance and no
+forcing entrance. Use <span class="math inline">K</span> for the
+individuals at both stages. Interpret individual constants by zero and
+relational constants by top. For the Cantor group <span
+class="math inline">G=2^\omega</span> with addition modulo two, write
+<span class="math inline">C(A)</span> for functions from <span
+class="math inline">G</span> into <span class="math inline">\mathcal
+P(A)</span> depending on finitely many bits. Replace the two domains
+above by <span class="math display">
+R=C(A_R)\times C(A_S),\qquad
+S=C(A_S)\times\{[v]:v:K\to R,\ \text{one finite set of bits supports
+both tables of every }v_\xi\}.
+</span> The same ideal identifies sequences agreeing off a countable
+set. Read the first table at zero. Any current extension is available by
+repeating it. A rotation translates both root tables, or at a site the
+first table and both tables of every entry of the return sequence. It
+fixes individuals. The entrance <span
+class="math inline">h(P,Q)=(Q,[\operatorname{const}(P,Q)])</span>
+commutes with rotations and acts identically on individuals. Return as
+before by all generic ultrapowers of the ground structure at that stage.
+A rotation by <span class="math inline">g</span> before a return becomes
+rotation by <span class="math inline">j(g)</span> afterwards.</p>
+<p>To check the term clauses, at the root form the rows of an abstract
+at <span class="math inline">g</span> by evaluating the body on the
+rotated parameters and on their entrance images respectively, over
+<strong>all</strong> current arguments at each stage. At a site use the
+same rule for the first table. For the tag use the sequence of root
+abstracts on the returning parameters, represented by sequences,
+constant for individuals. As in the original construction, the root rule
+uses only proper subterms, so it is already available for the tag
+calculation. Shifts agreeing on the union of the parameter bit sets give
+identical assignments, even for evaluations with quantifiers. This one
+finite union works for every entry of the tag. Changing representatives
+affects at most a finite union of countable sets.</p>
+<p>Translation commutes with these clauses by addition in <span
+class="math inline">G</span>, the entrance by the constant tag, and each
+return by Łoś’s theorem for the internal first-order evaluation of the
+fixed term. Application takes the corresponding sections. This gives
+substitution and conversion as for the ordinary entrances. A table
+difference is observed by a rotation and, if needed, the entrance. A tag
+difference is observed by a generic through the positive set of
+differing entries and then a root observation. Together with full
+current singleton tests this gives intensional extensionality.</p>
+<p>A nonempty scalar table splits on a fresh bit. If only a site tag is
+nonzero, split both tables of every return entry on <strong>one</strong>
+bit outside the uniform finite set. Each nonzero entry still has both
+pieces nonzero and the new bit set is still finite. This proves
+necessary Atomlessness.</p>
+<h2 id="common-arguments">Common arguments</h2>
+<p>In the generic interpretation every path from a root acts on old
+objects by elementary images and any rotations, with at most a final
+entrance. Entrances are injective by the constant or ground tag. This
+gives necessary distinctness of currently distinct objects. For Modal
+Well-Ordering choose independent well-orders at the root and the sites,
+constant over rotations, with a name for a well-order of the full
+forcing domain if applicable. The prescriptions persist by elementarity.
+For Barcan at <span class="math inline">t</span>, use a root tester
+accepting everything except at one ordinary entrance, where it omits a
+scalar with nonconstant return germ. For example, take a sequence of top
+and bottom on two pieces each of size <span
+class="math inline">K</span>. Use constant tables over rotations for the
+tester. The germ of each transported root scalar there is constant, a
+fact preserved after completed excursions. Thus every original scalar
+necessarily passes, although at the entrance one scalar fails.</p>
+<p>For finite mixtures, the two independent rows already suffice to give
+a necessary well-order and necessary distinctness of distinct root
+objects. The same missing scalar refutes Barcan. In both interpretations
+without rotations or a forcing entrance, independent rows give all root
+joins. For Functional Choice choose whole outputs for the inputs at the
+root. Write each output’s current row at its input and its site row at
+the entered input, separately at each entrance. Injectivity makes this
+consistent, and one can leave the remaining sections empty. The <a
+href="principal-entrances-with-generic-returns.html">forcing
+calculation</a> handles the additional coordinate when present.</p>
+<p>The following argument applies at every tuple type without rotations.
+With rotations use only fields of individuals, taking the displayed
+extensions constant over rotations. Write <span
+class="math inline">h_i</span> for an ordinary entrance, possibly the
+only one.</p>
+<p><strong>The direct image.</strong> Let <span
+class="math inline">K_E</span> be the root predicate with current
+extension <span class="math inline">E</span> and entrance extensions
+<span class="math inline">h_i[E]</span>, using the name for the direct
+image of the checked ground set at a forcing entrance. Every current
+member persists and every tester necessarily accepting each member
+contains all these extensions. This proves weak rigidity at the
+root.</p>
+<p>For <span class="math inline">|E|\le\lambda</span>, <span
+class="math inline">K_E</span> is rigid. In the generic case <span
+class="math inline">jE=j[E]</span>. A function from <span
 class="math inline">K</span> into <span class="math inline">E</span>
 partitions each positive condition into at most <span
-class="math inline">\lambda</span> fibers. They cannot all be of size at
-most <span class="math inline">\lambda</span>, so the conditions
-deciding a fiber are dense. Apply this at every return. Write <span
-class="math inline">K_E</span> for the root predicate with actual
-extension <span class="math inline">E</span> and extensions at the
-entrances <span class="math inline">h_i[E]</span>, including the name
-for the direct image of the checked ground set at a forcing entrance.
-For every <span class="math inline">E</span>, its members persist and
-every tester necessarily accepting each member contains these prescribed
-extensions at every coordinate. Thus <span
-class="math inline">K_E</span> is weakly rigid. For <span
-class="math inline">|E|\le\lambda</span>, its actual extension at every
-continuation is exactly the direct image of <span
-class="math inline">E</span>, by the partition argument on each
-completed ordinary excursion and the literal tag on forcing returns.
-This makes <span class="math inline">K_E</span> rigid everywhere in the
-cone.</p>
-<p>Conversely, every inextensible root predicate <span
-class="math inline">P</span> with extension <span
-class="math inline">E</span> lies below <span
-class="math inline">K_E</span> by weak inextensibility. If <span
-class="math inline">|E|&gt;\lambda</span>, choose an internal sequence
-of distinct <span class="math inline">a_\xi\in E</span> for <span
-class="math inline">\xi\in K</span>. At an ordinary site after <span
-class="math inline">h_i</span>, take the tester with full actual
-extension and low germ <span class="math inline">\xi\mapsto(\lambda
-z.\,z\ne a_\xi)</span>. All current members of <span
-class="math inline">h_iP</span> are in <span
-class="math inline">h_i[E]</span>. Each goes on return to the elementary
-image of a fixed tuple, which differs from <span
-class="math inline">[a_\xi]</span> because each individual fiber is
-null. The inequality persists at every further step out of this new
-root, since ordinary and forcing entrances are injective on root
-parameters and completed excursions preserve their distinctions. Yet the
-returned <span class="math inline">jP</span> contains <span
-class="math inline">[a_\xi]\in jE</span> there. This violates weak
-inextensibility of <span class="math inline">h_iP</span>. Hence <span
-class="math inline">P</span> could not be inextensible. There are sets
-of size greater than any of the three cutoffs at a fixed finite type.
-The root scalar sort has at least continuum many distinct entrance
-profiles, and taking powersets of actual extensions at higher types
-exceeds the power of the continuum. This proves the asserted
-characterization and refutes Tame Rigidity and Inextensible
-Comprehension.</p>
+class="math inline">\lambda</span> fibres. They cannot all have size at
+most <span class="math inline">\lambda</span>, so conditions deciding a
+fibre are dense. This argument on each completed ordinary excursion, and
+the literal tag on forcing returns, give exactly the direct image at
+every continuation. For finite mixtures use the <a
+href="countable-exceptions-on-return.html#the-countable-cutoff">countable
+meet on each cell</a> to show weak inextensibility at the site.</p>
+<p><strong>One exclusion test.</strong> Suppose a root predicate <span
+class="math inline">P</span> has distinct members <span
+class="math inline">a_\xi</span> for <span class="math inline">\xi\in
+K</span>, and every current member at the entrance is an entered tuple.
+Use a tester with full site row and return sequence <span
+class="math inline">\xi\mapsto(\lambda z.\,z\ne a_\xi)</span>. For
+mixtures use the single cell one. Each entered tuple has a constant
+return and disagrees with <span class="math inline">a_\xi</span> except
+at most once. Distinct root tuples are necessarily distinct, so each of
+these site members necessarily passes the test. Yet the constant return
+of <span class="math inline">P</span> fails inclusion in the tester. At
+<strong>each</strong> index <span class="math inline">\xi</span> the
+first root row already fails at <span class="math inline">a_\xi</span>.
+This comparison survives both passage to a generic ultrapower and
+comparison in the completed quotient. Thus <span
+class="math inline">h_iP</span> is not weakly inextensible. With
+rotations we use only <span class="math inline">a_\xi</span> fixed by
+all rotations, so the test needs no bits.</p>
+<p>For an inextensible root predicate with extension <span
+class="math inline">E</span>, weak inextensibility gives <span
+class="math inline">P\le K_E</span>. In particular all site members are
+entered tuples. If <span class="math inline">|E|&gt;\lambda</span>, the
+test above gives a contradiction. For rotations take <span
+class="math inline">E=K</span>. For mixtures one can take the whole
+field of predicates on the natural numbers. For the other settings the
+root propositions already encode sets of entrance addresses and iterated
+powers of their current extensions exceed the largest cutoff. Thus
+Inextensible Comprehension fails, and <span
+class="math inline">K_E</span> itself refutes Tame Rigidity.</p>
 <h2 id="failure-of-both-powers-at-the-cutoff">Failure of both powers at
 the cutoff</h2>
-<p>Choose a current set <span class="math inline">E</span> of exactly
-<span class="math inline">\lambda</span> tuples in a sufficiently large
-type and an injection <span class="math inline">D:K\to\mathcal
-P(E)</span>. The bound <span class="math inline">K_E</span> is rigid. At
-a fixed ordinary entrance, every current weakly rigid subrelation <span
-class="math inline">Z</span> of <span class="math inline">h_i K_E</span>
-has an extension of the form <span class="math inline">h_i[B]</span>
-with <span class="math inline">B\subseteq E</span> in the same set
-model. It equals <span class="math inline">h_i K_B</span>: the latter is
-rigid and coextensive there. Two coextensive weakly rigid relations
-entail each other, since each necessarily accepts every current member
-of the other.</p>
-<p>At this site take the tester with full actual extension and the germ
-of <span class="math inline">\xi\mapsto(\lambda z.\,z\ne
-K_{D(\xi)})</span>. The return of <span class="math inline">h_i
-K_B</span> is <span class="math inline">jK_B</span>. It passes the test
-at every return, since <span class="math inline">D(\xi)=B</span> at most
-once. The distinction persists through the cone from the returned root.
-At a return generic, <span
-class="math inline">B&#39;=(jD)([\mathrm{id}])</span> is a subset of
-<span class="math inline">jE</span> with <span
-class="math inline">|B&#39;|\le j\lambda</span>. Its canonical property
-<span class="math inline">K_{B&#39;}</span> is a rigid subrelation of
-the returned <span class="math inline">K_E</span> and fails the test
-there. Thus even at the ordinary site, the predicates for rigid and for
-weakly rigid subrelations of the bound fail weak inextensibility. In
-particular the power of rigid subrelations at the original root is not
-rigid. This refutes Rigid Power. Weakly Rigid Power also fails, since it
-entails Tame Rigidity, already refuted at this root.</p>
+<p>Take <span class="math inline">|E|=\lambda</span> and fix an
+injection <span class="math inline">D:K\to\mathcal P(E)</span>. For
+rotations and for mixtures take <span
+class="math inline">E=\omega</span>. The bound <span
+class="math inline">K_E</span> is rigid. Every weakly rigid subrelation
+of <span class="math inline">h_iK_E</span> at the site has extension
+<span class="math inline">h_i[B]</span> for some <span
+class="math inline">B\subseteq E</span> in the same set model. It must
+equal <span class="math inline">h_iK_B</span>, since this is rigid and
+<a class="xref" data-xref="coextensive-weakly-rigid-identical" href="../index.html#background/rigidity/coextensive-weakly-rigid-identical">coextensive
+weakly rigid relations are identical</a>.</p>
+<p>Apply the exclusion test to the property of being a rigid subrelation
+of <span class="math inline">K_E</span>, with <span
+class="math inline">a_\xi=K_{D(\xi)}</span>. These predicates are
+distinct root members and, in the rotation setting, fixed by all
+rotations. Every site member is an entered predicate by the preceding
+paragraph. Hence the power fails weak inextensibility at the site,
+refuting Rigid Power at the root. The same site test works for weakly
+rigid subrelations. For failure of <strong>Weakly Rigid Power at the
+root</strong>, use its
+<a class="xref" data-xref="weakly-rigid-power-implies-tame-rigidity" href="../index.html#result/weakly-rigid-power-implies-tame-rigidity">implication
+to Tame Rigidity</a>.</p>
 <h2 id="local-algebras-countable-joins-and-the-signature">Local
 algebras, countable joins and the signature</h2>
-<p>The proof for principal entrances gives all-type Boolean
-Completeness, Functional Choice and a necessary well-order chosen at the
-root. At a site an actual extension with bottom return is inextensible.
-Together with the root representatives <span
-class="math inline">K_E</span> this proves necessary Weakly Inextensible
-Comprehension. The one propositional name denotes an ordinary entrance
-address, moved by a permutation of the addresses but always nonbottom.
-This yields Independence and failure of Possibly Witnessed Possibility.
-With singleton individuals, the finite ordinal benchmark and arbitrarily
-many principal address atoms give revised Mathematical Possibilism by
-the finite-algebra argument for <a
+<p>The remaining calculations concern the four <strong>unrotated
+generic</strong> settings. At a site an actual extension with bottom
+return is weakly inextensible. Together with the root representatives
+<span class="math inline">K_E</span> this proves necessary Weakly
+Inextensible Comprehension. The one propositional name denotes an
+ordinary entrance address, moved by a permutation of the addresses but
+always nonbottom. This yields Independence and failure of Possibly
+Witnessed Possibility. With singleton individuals, the finite ordinal
+benchmark and arbitrarily many principal address atoms give revised
+Mathematical Possibilism by the finite-algebra argument for <a
 href="principal-entrances-with-generic-returns.html">principal
 entrances</a>.</p>
 <p>At ordinary sites, countably many germ coordinates have a join taken
@@ -494,13 +580,12 @@ just one ordinary address splits where instantiated. These arguments
 give respectively failure of Strong Actuality, failure of the scalar
 self-atom strength bridge and failure of local Self-Atomicity. As in the
 principal-entrance proof, any root self-atom must have empty extensions
-at the entrances and a singleton actual extension. Local scalar Barcan
-fails by the tester omitting an ordinary-site scalar with a nonconstant
-low return. The current root bit guards two-hat necessity of every
-truth, while it is itself a truth failing ND-necessity. At an ordinary
-or forcing site a current-only true bit guards ND-necessity there.
-Without forcing the root has all-type Atomicity. With forcing the name
-coordinate has an atomless scalar interval.</p>
+at the entrances and a singleton actual extension. The current root bit
+guards two-hat necessity of every truth, while it is itself a truth
+failing ND-necessity. At an ordinary or forcing site a current-only true
+bit guards ND-necessity there. Without forcing the root has all-type
+Atomicity. With forcing the name coordinate has an atomless scalar
+interval.</p>
 <h2 id="arithmetic-and-higher-analysis">Arithmetic and higher
 analysis</h2>
 <p>All ordinary ultrapower maps are onto the target naturals by the
@@ -563,9 +648,12 @@ changes from false to true. This gives failure of Non-contingency of
 CH.</p>
 <p>OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi, 27 November
 2026. Two independent GPT-6 researchers checked the low generic, the
-inextensibility cutoff and the power tester. The argument uses the <a
+inextensibility cutoff and the power tester in the original settings.
+The argument uses the <a
 href="countable-ideal-retraction.html">larger-ideal analysis
 construction</a> on the return side of an ordinary entrance.</p>
+<p>Cantor rotations on both sides of a return by GPT-6.3 Astra (OpenAI)
+in New R-to-T, prompted by Daniel Kodsi, 25 December 2026.</p>
 <h2 id="paper-references">Paper references</h2>
 <ul>
 <li><strong>Background: Classicism.</strong> Bacon, Andrew, and Cian

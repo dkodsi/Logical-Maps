@@ -1,8 +1,9 @@
 // NODE_PATH=/path/to/node_modules node scripts/check_papers_ui.cjs
 const fs = require('node:fs'), path = require('node:path'), assert = require('node:assert/strict');
 const {JSDOM, VirtualConsole} = require('jsdom');
+const siteData = require('./site_data.cjs');
 const root = path.resolve(__dirname, '..');
-const data = JSON.parse(fs.readFileSync(path.join(root, 'build/unbounded-utility/data.json')));
+const data = siteData('unbounded-utility');
 // A paper with a copy in sources/ is linked to it; the name has a space and parentheses to test encoding.
 data.papers.find(p => p.id === 'bartha-2016').file = 'sources/Bartha (2016).pdf';
 const template = fs.readFileSync(path.join(root, 'viewer/template.html'), 'utf8');
@@ -14,6 +15,8 @@ const dom = new JSDOM(template.replace('/*__PMAP_DATA__*/null', ()=>JSON.stringi
 const w = dom.window, d = w.document;
 try {
   assert.equal(d.querySelector('[data-tab="papers"]'), null);
+  assert.equal(d.querySelector('#background #paper-catalogue'), null, 'The hidden catalogue waits for its first visit');
+  d.querySelector('[data-tab="background"]').click();
   assert.ok(d.querySelector('#background #paper-catalogue'));
   assert.ok(d.querySelector('#source-literature #paper-wilkinson-2025'));
   assert.ok(d.querySelector('#other-literature #paper-bartha-2016'));

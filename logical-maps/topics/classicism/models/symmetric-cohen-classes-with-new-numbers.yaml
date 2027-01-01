@@ -24,7 +24,7 @@ purpose: >-
   Arithmetic Necessitism failing: no world has a real number structure at any type, the Frege numbers
   at the source are standard, and the ultrapower successor has a new one.
 group: generic-labelled-classes
-settings: {entrances: ultrapower, individuals: singleton, sigma: bottom}
+settings: {source: permutations, entrances: ultrapower, individuals: singleton, sigma: bottom}
 arguments:
 - id: no-real-structures
   holds: [second-order-analytic-necessitism]
@@ -214,3 +214,15 @@ arguments:
     source, at each of its loops and at every point of the sink: $F$ is rigid and not finite. The
     individuals play no part, so this holds in both variants. The same $F$ refutes Finite Weak
     Rigidity (derived). Contrast argument sink-finite-rigidity, which left the source open.
+meets:
+  moved-instances: >-
+    Let $p_a$ be the proposition whose Boolean value at the source is that the first bit of the
+    class of $a$ is one, and let $F$ hold of $p_a$ with that same value, and at every entrance
+    of everything. Let a finite set $K$ of labels support $G$, and let $h$ be a finite
+    permutation that carries $K$ into classes whose first bit is zero in the generic partition.
+    If $F$ holds of $p_a$ at $h$, then $a$ is in another class. Exchanging $a$ with a further
+    member $a'$ of its class outside $h(K)$ fixes the generic filter and $h(K)$, so it preserves
+    the extension of $G$ at $h$; and it sends $p_a$ to $p_{a'}$, a different proposition.
+  pure-named-constant: >-
+    Every relational constant denotes the bottom element of its type, true of nothing at any
+    world.

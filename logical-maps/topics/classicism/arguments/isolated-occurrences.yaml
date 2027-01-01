@@ -1,0 +1,16 @@
+id: isolated-occurrences
+requires:
+- isolated-occurrences
+choice: free
+holds:
+- strong-atomicity-r
+by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi; this formulation, Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+date: '2026-12-25'
+writeup: trace-cover
+text: >-
+  Let $Y$ be a relation other than $\bot$, take $\bar a$ and $w$ as in the condition, and let $X$ hold of
+  $\bar a$ at $w$ and of nothing else anywhere. Then $X$ entails $Y$. After an arrow $h$, the transport of $X$
+  holds of something only at arrows $k$ with $k\circ h=w$. There is at most one of these, and there it holds of
+  $\bar a$ alone. So any relation at the target of $h$ either holds of $\bar a$ at that arrow, and is entailed by the
+  transport of $X$, or does not, and then its negation is entailed. So $X$, which is not $\bot$, is a
+  [[strong-atoms|strong atom]].

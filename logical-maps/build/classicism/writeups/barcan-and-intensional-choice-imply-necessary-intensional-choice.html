@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>BF ∧ Intensional Choice ⇒ □Intensional Choice</title><link rel="icon" type="image/png" href="../favicon.png">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>BF (relational types) ∧ Intensional Choice ⇒ □Intensional Choice</title><link rel="icon" type="image/png" href="../favicon.png">
 <style>/* Fixed forest palette, adapted from the supplied style example.
    Semantic and source hues retain their meaning in both modes. */
 :root {
@@ -326,7 +326,7 @@ body.writeup-page { max-width: 82ch; margin: 3em auto; padding: 0 1.5em 3em; fon
 <link rel="stylesheet" href="../math/katex.min.css">
 <script defer src="../math/katex.min.js"></script>
 <script defer src="../math/contrib/auto-render.min.js"></script>
-<script defer src="../math/math.js"></script></head><body class="writeup-page"><nav class="writeup-nav" aria-label="Write-up navigation"><a href="../index.html">← Back to map</a><div class="display-toggles"><button type="button" class="theme-toggle" data-theme-toggle>[Dark mode]</button><button type="button" class="theme-toggle" data-colourblind-toggle aria-label="Colourblind mode" aria-pressed="false">[Colourblind mode: off]</button></div></nav><header id="title-block-header"><h1>BF ∧ Intensional Choice ⇒ □Intensional Choice</h1></header><p class="cert">
+<script defer src="../math/math.js"></script></head><body class="writeup-page"><nav class="writeup-nav" aria-label="Write-up navigation"><a href="../index.html">← Back to map</a><div class="display-toggles"><button type="button" class="theme-toggle" data-theme-toggle>[Dark mode]</button><button type="button" class="theme-toggle" data-colourblind-toggle aria-label="Colourblind mode" aria-pressed="false">[Colourblind mode: off]</button></div></nav><header id="title-block-header"><h1>BF (relational types) ∧ Intensional Choice ⇒ □Intensional Choice</h1></header><p class="cert">
 Result — Source: Misc., Lean
 <code>Classicism.Map.barcan_and_intensional_choice_imply_necessary_intensional_choice</code>;
 produced by GPT-6 Astra (OpenAI), prompted by Daniel Kodsi, 26 October
@@ -335,8 +335,8 @@ October 2026.
 </p>
 <h2 id="premises">Premises</h2>
 <ul>
-<li><strong>BF.</strong> The Barcan Formula at every type. The predicate
-formulation closes the formula schema using lambda abstraction.</li>
+<li><strong>BF (relational types).</strong> The Barcan Formula at every
+relational type, that is, at every type other than e.</li>
 <li><strong>Intensional Choice.</strong> If a property is necessarily
 instantiated, then some property entailing it is necessarily uniquely
 instantiated.</li>
@@ -386,11 +386,18 @@ which is the necessitation of the entailing form, hence □Intensional
 Choice at <span class="math inline">\sigma</span>.</p>
 <h2 id="notes">Notes</h2>
 <p>Only BF at type <span class="math inline">\sigma t</span> is used for
-the instance at <span class="math inline">\sigma</span>. The argument
-does not show that failures of Intensional Choice are necessary. Astra’s
-note also derives □Intensional Choice from Intensional Choice with ND
-(type <span class="math inline">t</span>) and BF, which this
-subsumes.</p>
+the instance at <span class="math inline">\sigma</span>, so BF at
+relational types is enough even for Intensional Choice at <span
+class="math inline">e</span>. The argument does not show that failures
+of Intensional Choice are necessary. Astra’s note also derives
+□Intensional Choice from Intensional Choice with ND (type <span
+class="math inline">t</span>) and BF, which this subsumes.</p>
+<h2 id="revisions">Revisions</h2>
+<ul>
+<li><strong>2026-12-27</strong> (Claude Opus 5.6 (Anthropic), prompted
+by Cian Dorr) — Weakened the first premise from BF to BF (relational
+types), which is all the proof ever used; the proof is unchanged.</li>
+</ul>
 <h2 id="sources">Sources</h2>
 <ul>
 <li><strong>Astra via Kodsi 26 Oct</strong> — GPT-6 Astra (OpenAI),
@@ -398,6 +405,9 @@ prompted by Daniel Kodsi, Barcan persistence of modal choice, research
 note of 26 October 2026, §§1–3 (unpaginated), in Daniel Kodsi’s pull
 request #18 of 26 October 2026 (branch classicism-integration-2026-10-26
 of github.com/dkodsi/Logical-Maps).</li>
+<li><strong>Astra via Kodsi, 24 Dec</strong> — GPT-6.3 Astra (OpenAI),
+prompted by Daniel Kodsi, Relational Barcan suffices for the persistence
+of Intensional Choice, 24 December 2026.</li>
 </ul>
 <p class="cert">
 Record:

@@ -1,0 +1,363 @@
+# A single fixed entrance to the bicyclic monoid
+
+<p class='cert'>Model — Source: Misc.; produced by GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi; recorded by GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi; checked by GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 25 December 2026.</p>
+
+## Package
+
+- **Everything Entails Its ND-Necessity.** Every proposition entails that it is ND-necessary.
+- **□Rigid Comprehension.** Necessarily, every relation, including a proposition, is coextensive with a rigid one.
+- **Grz.** The Grzegorczyk axiom: every truth could be true and necessarily impossible if false.
+- **□Strong Actuality.** Necessarily, there is a true strong atom: a true proposition that necessarily entails every proposition or its negation.
+- **Arithmetic Necessitism.** Given that necessarily zero is not a successor and successor is injective on numbers, the numbers at $\sigma$ form a rigid property. One sentence for each type $\sigma$.
+- **Transversal Choice.** Every equivalence relation, at any type including e, has a transversal, that is, a property with exactly one instance in each of its cells.
+- **Relational Choice.** Every serial binary relation has a functional subrelation.
+- **Well-Ordering.** Every type, including e, is well-ordered by some relation.
+- **□.3.** Necessarily, of any two propositions, necessarily the first is false unless settled true, or necessarily the second is.
+- **McKinsey.** The McKinsey axiom: whatever is necessarily possible is possibly necessary.
+- **□Truths are 5-necessary.** Necessarily, every truth is 5-necessary: necessary under every S5 operator. In C this is the identity $\Box_5=\lambda p\, .\,p$.
+- **□Atomicity.** Necessarily, every non-bottom entity of each relational type has an atom below it.
+- **Self-atoms are atoms.** At each relational type, every self-atom is an atom.
+- **Self-atoms are strong atoms.** At each relational type, every self-atom is a strong atom: it necessarily entails every entity of the type or its negation.
+- **Rigid Comprehension.** Every relation, including a proposition, is coextensive with a rigid one.
+- **Tame Rigidity.** Every weakly rigid relation, including a proposition, is rigid.
+- **Weakly Rigid Power.** If a relation is weakly rigid, so is the property of being a weakly rigid relation that entails it.
+- **□Actuality.** Necessarily, there is a true proposition that entails every true proposition.
+- **□Intensional Choice.** Necessarily, if a property is necessarily instantiated, then some property entailing it is necessarily uniquely instantiated.
+- **Strong Actuality.** There is a true strong atom: a true proposition that necessarily entails every proposition or its negation.
+- **Vanishing Actuality.** There is an actual-world proposition that is, necessarily, impossible if false: a true proposition that entails every true proposition and that is true at every world from which it is possible.
+- **Truths are ND-necessary.** Every truth is ND-necessary, that is, necessary under the distinctness-preserving modality.
+- **Inextensible Comprehension.** Every relation, including a proposition, is coextensive with a inextensible one.
+- **Persistent Comprehension.** Every relation, including a proposition, is coextensive with a persistent one.
+- **Transversal.** There is a property of properties that picks out exactly one property from each coextension class, that is, exactly one property coextensive with any given property.
+- **□Potential Infinity (type t).** Necessarily, for every natural number there could be at least that many propositions.
+- **□Relational Choice.** Necessarily, every serial binary relation has a functional subrelation.
+- **□Transversal Choice.** Necessarily, every equivalence relation, at any type including e, has a transversal, that is, a property with exactly one instance in each of its cells.
+- **Necessity of Arithmetic.** Every arithmetical sentence is either necessarily true or necessarily false, given that possibly zero is not a successor and successor is injective on numbers, where the numbers are the finite cardinalities of properties of a type $\sigma$. One sentence for each type $\sigma$ and each arithmetical sentence at $\sigma$.
+- **Rigid Power.** If a relation is rigid, so is the property of being a rigid relation that entails it.
+- **□Rigid Power.** Necessarily, if a relation is rigid, so is the property of being a rigid relation that entails it.
+- **Necessity of Second-Order Analysis.** Every second-order analytical sentence is either true in every real number structure in every possible world or false in every real number structure in every possible world. One sentence for each type $\sigma$ and each second-order analytical sentence.
+- **□Truths are two-hat necessary.** Necessarily, every truth is two-hat necessary. In C this is the identity $\hat{\hat\Box}=\lambda p\, .\,p$.
+- **Boolean Completeness.** Every property of entities of a relational type has a greatest lower bound in that type.
+- **Atomicity.** Every non-bottom entity of each relational type has an atom below it.
+- **¬ □5-necessities are ND-necessary.** Necessarily, whatever is 5-necessary is ND-necessary. In C this is the identity $\Box_5=\Box_{\ne}$.
+- **¬ Analytic Necessitism.** If there could be a real number structure, there is a rigid one that is necessarily a real number structure: rigid numbers and reals, necessarily distinct, with rigid successor and membership. One sentence for each type $\sigma$.
+- **¬ Potential Infinity (type e).** For every natural number, there could be at least that many individuals: each number counted at type $e$ possibly holds of some property of individuals.
+- **¬ Infinity Schema (type t).** There are arbitrarily many pairwise distinct entities of this fixed type; one sentence for each positive integer n.
+- **¬ Axiom of Infinity (type t).** There are not finitely many propositions. No finite cardinality holds of the universal property, so the domain of the type cannot be exhausted by finitely many steps from the empty property.
+- **¬ Self-Atomicity (type t).** Every possible proposition is entailed by a self-atom: a possible proposition that necessarily, if true, is an atom, that is, one that entails that it is the actual world.
+- **¬ Atoms are self-atoms (type t).** Every atom is a self-atom: necessarily, if it is true, it is an atom.
+- **¬ ND (type t).** Distinct propositions are necessarily distinct.
+- **¬ Plenitude.** Every total single-valued binary relation is represented by an operation. Its output type is relational, as required by the type system.
+- **¬ Fregean Axiom.** Materially equivalent propositions are identical.
+- **¬ Axiom of Infinity (type e).** There are not finitely many individuals. No finite cardinality holds of the universal property, so the domain of the type cannot be exhausted by finitely many steps from the empty property.
+- **¬ Infinity Schema (type e).** There are arbitrarily many pairwise distinct entities of this fixed type; one sentence for each positive integer n.
+- **¬ Possible Infinity (type e).** Possibly there are not finitely many individuals: the Axiom of Infinity at this type, under a diamond.
+- **¬ Independence (signature Σ).** No constant of Sigma is a pure operation applied to other constants: for a closed pure term A and distinct constants c, d_1,…,d_n with n ≥ 0, c differs from A applied to the d’s. With n = 0, no constant denotes a pure entity.
+- **¬ Witnessed Possibility.** For pure-formulas P with free variables among a finite tuple x, and distinct matching nonlogical constants c, a witness to P entails that P at those constants is possible.
+- **¬ Separated Structure.** For each typed nonlogical constant c and closed same-typed terms F,G not containing c, equality after application to c implies equality of F and G.
+- **¬ Maximalism (signature Σ).** The Maximalism schema for the fixed nonlogical signature Σ: every closed identity of its language not provable in C(Σ) is false.
+- **¬ □McKinsey.** Necessarily, whatever is necessarily possible is possibly necessary.
+
+## Definition
+
+There are two objects, a root $R$ and a target $B$, with no arrows from $B$ to $R$. The loops at $B$ form the bicyclic monoid, generated by $a$ and $b$ with $b\circ a=1$. The only loop at $R$ is the identity, and there is just one entrance $R\to B$, left unchanged by every loop at $B$. Evaluate at $R$. The model is the full [[action-model|action model]] on this category: every intension of every relational type is present at every object.
+
+Individuals, fixed for this record: there is a single individual at every object, and every arrow sends it to the single individual at its target.
+
+Every relational constant denotes the top element of its type, and every individual constant the one individual.
+
+Metatheory, fixed for this record: the axiom of choice is used freely, as in ordinary mathematics in ZFC, or in Lean's classical type theory for the verdicts certified there.
+
+*A member of the group Full action models, which supplies this definition with the record's settings, and the arguments marked as shared.*
+
+## Arguments
+
+### Holds Everything Entails Its ND-Necessity, □Rigid Comprehension. Fails □5-necessities are ND-necessary.
+
+Every initial proposition becomes constant at the second object, although its local propositional domain contains a witness to the modal separation.
+
+*Write-up: [bicyclic-stages-with-branching-entrances](bicyclic-stages-with-branching-entrances.html). Address: `a-single-fixed-entrance-to-the-bicyclic-monoid#construction`. By GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 2026-12-25.*
+
+### Holds Grz, □Strong Actuality.
+
+Section 1 uses the same full profiles, with $a,b$ renamed $b,c$. Its tests are pure, so changing the relational names from bottom to top preserves the conclusions. Every initial truth is either permanent or lost forever at the unique entrance. At the target, the identity singleton transports to the set of left inverses, always empty or a singleton.
+
+*Write-up: [an-absorbing-entrance-to-the-bicyclic-monoid](an-absorbing-entrance-to-the-bicyclic-monoid.html). Address: `a-single-fixed-entrance-to-the-bicyclic-monoid#absorbing-entrance`. By GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 2026-12-25.*
+
+### Fails Analytic Necessitism.
+
+The instance at type $t$ fails. Its antecedent holds by the first condition. Its consequent gives a structure that is necessarily, and so actually, a real number structure at type $t$, and by the second condition there is none at the evaluation object. The failure is informative where the propositions at the evaluation object are infinitely many: what is missing is a successor relation among them in the domain. No choice is used.
+
+*Write-up: [analytic-necessitism-instance-by-instance](analytic-necessitism-instance-by-instance.html). General argument `arguments/analytic-necessitism-no-real-number-structure-of-propositions`. It requires that At some object reachable from the evaluation point there is a real number structure at type $t$ (Background, Analysis): as when the model is extensionally full there and the sets of natural numbers inject into the propositions at that object. Here: At $B$, where everything is admitted and there are infinitely many loops. It requires that There is no real number structure at type $t$ at the evaluation object: as when it has finitely many propositions, or when its entities are symmetric and finitely pinned and only finitely many propositions are fixed by the symmetries fixing any given finite set of points pointwise (write-up analytic-necessitism-instance-by-instance, Lemma 6). Here: There are four propositions at $R$. By Claude Fable 5.2 (Anthropic), prompted by Cian Dorr, 2026-12-12.*
+
+### Holds Arithmetic Necessitism.
+
+The numbers at a type $\sigma$ are the instances of $\mathbb N_\sigma$, the least property containing $\mathbf 0_\sigma$ and closed under $\operatorname{Suc}_\sigma$ (Background); the numerals $\mathbf 0_\sigma$, $\operatorname{Suc}_\sigma\mathbf 0_\sigma,\ldots$ are closed terms, so each denotes at every object, and transport along an arrow carries its denotation at the source to its denotation at the target. At any object $v$ reachable from the evaluation point, extensional fullness gives a property whose extension at $v$ is exactly the numerals there; it contains $\mathbf 0_\sigma$ and is closed under successor, so the numbers at $v$ are exactly the numerals, every numeral being an instance of every inductive property. Persistence of $\mathbb N_\sigma$ and, given $\Box I^*_\sigma$, the necessary distinctness of the numbers are theorems of C (the proof of necessary-rigid-comprehension-implies-arithmetic-necessitism). Inextensibility, $\Box\forall X\,.\,(\forall n\,.\,\mathbb N_\sigma n\to\Box Xn)\to\mathbb N_\sigma\le X$: at a reachable $v$ and for an arrow $j$ from $v$ to $u$, the numbers at $u$ are the numerals there, which are the transports along $j$ of the numbers at $v$, so any $X$ that necessarily holds of the numbers at $v$ holds at $u$ of the numbers there. So $\mathbb N_\sigma$ is rigid, and Arithmetic Necessitism holds at every type. No choice is used.
+
+*General argument `arguments/arithmetic-necessitism-extensionally-full`. It requires that The model is an action model, its domains perhaps restricted, that is extensionally full at every object: every set of tuples from the domains at an object is the extension, at the identity arrow, of an element of the domain of the matching relational type there. (A model whose tables are compared only up to a filter is not an action model: what is necessary need not hold at any one arrow, and the arguments that use this condition can fail.) Here: A full model contains every intension, so in particular one with any given extension at the identity. By Claude Fable 5.1 (Anthropic), prompted by Zachary Goodsell, 2026-10-23.*
+
+### Fails Potential Infinity (type e).
+
+Let $n$ bound the number of individuals at the objects reachable from the evaluation point (in a Kripke-style model, at the worlds the evaluation point sees). The numeral $\operatorname{Suc}^{n+1}_e\mathbf 0_e$ is a closed term, and it denotes a finite cardinality, zero and the successor of a finite cardinality being finite cardinalities in C. At the identity arrow of a reachable object it holds of no property: a property it holds of has $n+1$ instances any two of which are distinct, hence literally distinct, identity being reflexive, and there are at most $n$ individuals there. A closed sentence holds at an arrow out of the evaluation object exactly when it holds at the identity arrow of the arrow's target, so at no world does that numeral hold of a property. So Potential Infinity (type $e$) fails, at that number. No choice is used.
+
+*General argument `arguments/boundedly-many-individuals`. It requires that There is a natural number $n$ such that every object reachable from the evaluation point has at most $n$ individuals. Here: One individual at each object, so the bound is 1. By Claude Fable 5.2 (Anthropic), prompted by Zachary Goodsell, 2026-11-24.*
+
+### Holds Transversal Choice, Relational Choice, Well-Ordering.
+
+Let $M$ be the universe of the condition; it satisfies Choice, and the domains at the evaluation object are sets in it. Transversal Choice: the extension of an equivalence relation on a type is a set in $M$, so $M$ has a set with exactly one member in each class. That set is the extension of some property, and this property is a transversal. Relational Choice: the extension of a serial relation is a set in $M$ in which every input has an output, so $M$ has a subset of it that is a function defined on every input, and this is the extension of some relation. Well-Ordering: $M$ has a well-order of the domain of the type, and this is the extension of some relation $R$; the extension of any property is a set in $M$, so it has an $R$-least member if it is not empty. None of the three principles contains a modal operator, so extensions at the evaluation object are all that matters. The identity in the definition of a functional relation is genuine identity there: singletons are extensions, so distinct entities at the evaluation object differ in some property. In a Boolean-valued universe these are theorems of set theory about the sets of that universe, so they have value one. In an ultraproduct the principles hold because they hold in each factor.
+
+*General argument `arguments/choice-full-actual-extensions`. It requires that At the evaluation object every set of tuples from the domains there is the extension of some entity there. More generally, the sets may be taken in a universe $M$ that satisfies Zermelo set theory with Choice (the universe of sets, a set model of the theory, or a forcing extension read through names or Boolean values): the domains are then sets of $M$, and the extensions of the relational entities are exactly the sets of tuples in $M$. If the model is an ultraproduct or is obtained by compactness, this is required of each factor. (Unlike extensionally-full, the model need not be an action model.) Here: Every assignment of extensions is admitted. By Claude Opus 5.6 (Anthropic), prompted by Cian Dorr, 2026-12-26.*
+
+### Holds □.3.
+
+The argument comparable-dot-three at the identity of every reachable object gives .3 there, so .3 is necessary.
+
+*General argument `arguments/comparable-necessary-dot-three`. It requires that At every object reachable from the evaluation point, any two arrows out of it are comparable, one a left multiple of the other. Here: At $R$ there are two arrows, the identity and the entrance. At $B$, since $b^i\circ a^i=1$, if $j\le l$ then $a^kb^l=(a^kb^{l-j}b^i)\circ(a^ib^j)$. By Claude Opus 5.5 (Anthropic), prompted by Cian Dorr, 2026-12-11.*
+
+### Holds McKinsey.
+
+At a dead end $h$ the only world seen is $h$ itself, so for every proposition $p$ at the evaluation object, $\Box p$ holds at $h$ if $p$ does and $\Box\neg p$ if not. So $\Diamond(\Box p\lor\Box\neg p)$ holds at the evaluation point for every $p$: the settled form of McKinsey. No fullness is needed.
+
+*General argument `arguments/dead-end-mckinsey`. It requires that Some arrow $h$ out of the evaluation object is a dead end, a world that sees only itself: $m\circ h=h$ for every arrow $m$ out of its target. Here: The entrance is left unchanged by every loop at $B$. By Claude Opus 5.5 (Anthropic), prompted by Cian Dorr, 2026-12-09.*
+
+### Fails Infinity Schema (type t), Axiom of Infinity (type t).
+
+The propositions at the evaluation world are finitely many, and every intension of a full model is present, so the numerals are the finite cardinalities and one of them holds of the universal property of propositions: the Axiom of Infinity at type t fails, as does an instance of the schema.
+
+*General argument `arguments/finitely-many-propositions`. It requires that The model is full: at each object, the domain of each relational type contains every intension of that type. Here: Every intension of every relational type is present at every object (Classicism, §3.5, p. 59). It requires that There are finitely many propositions at the evaluation world. Here: There are two arrows out of $R$, so there are four propositions. By Claude Fable 5.1 (Anthropic), at Cian Dorr's direction, 2026-09-20.*
+
+*Revised 2026-10-02 by Claude Opus 5.5 (Anthropic), at Cian Dorr's direction:* The copies in three full action models (each with four propositions) stated once for the topic; each record's count is its reason for meeting finitely-many-propositions.
+
+*Revised 2026-10-06 by Claude Opus 5.5 (Anthropic), at Cian Dorr's direction:* The Axiom of Infinity's failure, which the text states, recorded as a verdict of its own, so that it is certified without the result that the Axiom implies the schema.
+
+### Holds □Truths are 5-necessary.
+
+In a full action model the actual-world proposition $\{1\}$ is in the domain at every object. Taking it as the witness, $\Box_{\ne}p$ holds at an identity iff $p$ contains every arrow out of that object with a retraction (these are the arrows at which $\Diamond\{1\}$ holds), and $\hat{\hat\Box}p$ iff $p$ contains every invertible arrow out of it (an arrow lies in $\hat\Diamond\{1\}$ iff some retraction of it has a retraction, i.e. iff it is invertible). Full models satisfy necessary Actuality, so $\Box_5=\hat{\hat\Box}$ by Proposition D21 of The Bounds of Possibility. With only identities invertible, $\Box_5$ is the identity operator at every reachable object, so every truth is 5-necessary everywhere.
+
+*General argument `arguments/five-necessity-trivial-isomorphisms`. It requires that The model is full: at each object, the domain of each relational type contains every intension of that type. Here: Every intension of every relational type is present at every object (Classicism, §3.5, p. 59). It requires that Out of every object reachable from the evaluation point, the identity is the only invertible arrow. Here: The entrance has no inverse, and the only invertible element of the bicyclic monoid is $1$. By Claude Fable 5.1 (Anthropic), at Cian Dorr's direction, 2026-10-14.*
+
+### Holds □Atomicity.
+
+Entailment is inclusion of intensions. Below a relation $Y\ne\bot_\tau$ lies the relation whose intension is the singleton of one of $Y$'s tuples, which is in the domain since the model is full, and is an atom: its only proper part is $\bot_\tau$. Every object being full, the same holds at every arrow, so Atomicity is necessary. The source notes that full models are atomic (p. 61); stated once for the topic, in place of the full models' own arguments.
+
+*Source: Classicism, p. 61. General argument `arguments/full-atomicity`. It requires that The model is a full action model: an action model (Classicism, Appendix D) that is full at every object. Here: An action model, full at every object (Classicism, §3.5, p. 59; Appendix D). By Claude Opus 5.5 (Anthropic), at Cian Dorr's direction, 2026-10-06.*
+
+### Holds Self-atoms are atoms.
+
+Let $I$ be a self-atom of a relational type at the evaluation object. For $\langle k,\bar a\rangle\in I$, the transport of $I$ along $k$ is $\{\langle m,\bar b\rangle : \langle m\circ k,\bar b\rangle\in I\}$, an atom containing $\langle1,\bar a\rangle$, hence the singleton of it: so $k$ is fixed only by the identity, $I$ has no other pair at $k$, and no pair of $I$ sits at a proper left multiple of $k$. If $I$ had pairs at two arrows $k\ne k^{\prime}$, both fixed only by identities, comparability would make one a proper left multiple of the other. So $I$ is a singleton, an atom.
+
+*General argument `arguments/full-comparable-free-arrows-self-atoms`. It requires that The model is full: at each object, the domain of each relational type contains every intension of that type. Here: Every intension of every relational type is present at every object (Classicism, §3.5, p. 59). It requires that Any two arrows out of the evaluation object that are each fixed under post-composition only by the identity are comparable: one is a left multiple of the other. Here: The identity is the only arrow out of $R$ that no other arrow fixes. By Claude Fable 5.1 (Anthropic), prompted by Cian Dorr, 25 October 2026.*
+
+### Fails Self-Atomicity (type t), Atoms are self-atoms (type t).
+
+Let $m\ne1$ fix $k$: $m\circ k=k$. The singleton $\{k\}$, in the domain since the model is full, is an atom. Its transport along $k$ is $\{x : x\circ k=k\}$, which contains $1$ and $m$, and the proposition $\{1\}$ at $k$’s target, in the domain there, separates them; so $\{k\}$ is true at $k$ without being an atom there, and it is not a self-atom. As $\{k\}$ is the only possible proposition below itself, Self-Atomicity (type t) fails too.
+
+*General argument `arguments/full-fixed-arrow-no-self-atom`. It requires that The model is full: at each object, the domain of each relational type contains every intension of that type. Here: Every intension of every relational type is present at every object (Classicism, §3.5, p. 59). It requires that Some arrow $k$ out of the evaluation object is fixed by a non-identity arrow: $m\circ k=k$ with $m\ne1$. Here: The entrance is left unchanged by every loop at $B$. By Claude Fable 5.1 (Anthropic), prompted by Cian Dorr, 25 October 2026.*
+
+### Holds □Rigid Comprehension.
+
+Given $X$ of type $\tau$ at an object $W$, let $Y$ be the relation whose extension at an arrow $i$ out of $W$ is $X$'s extension at $W$ transported along $i$, which is in the domain since the model is full. It is coextensive with $X$. It is persistent, since its extension at $i\circ j$ is its extension at $i$ transported along $j$. And it is inextensible: if $\Box X'$ holds at $i$ of everything $Y$ holds of there, then at $i\circ j$ everything $Y$ holds of is the transport along $j$ of something $Y$ holds of at $i$, of which $X'$ then holds. Every object being full, the same holds at every arrow, so Rigid Comprehension is necessary. The source notes that full models satisfy it (p. 61); stated once for the topic, in place of the full models' own arguments.
+
+*Source: Classicism, p. 61. General argument `arguments/full-rigid-comprehension`. It requires that The model is a full action model: an action model (Classicism, Appendix D) that is full at every object. Here: An action model, full at every object (Classicism, §3.5, p. 59; Appendix D). By Claude Opus 5.5 (Anthropic), at Cian Dorr's direction, 2026-10-06.*
+
+### Holds Self-atoms are strong atoms.
+
+By full-comparable-free-arrows-self-atoms a self-atom at the evaluation object is a singleton $\{\langle k,\bar a\rangle\}$ with $k$ fixed only by the identity. Its transport along any arrow $h$ out of the evaluation object is $\{\langle m,\bar a\rangle : m\circ h=k\}$, which has at most one pair since $k$ factors through $h$ in at most one way; a set of at most one pair lies below every entity at $h$’s target or its negation. So the self-atom is a strong atom.
+
+*General argument `arguments/full-uniquely-factored-self-atoms-strong`. It requires that The model is full: at each object, the domain of each relational type contains every intension of that type. Here: Every intension of every relational type is present at every object (Classicism, §3.5, p. 59). It requires that Any two arrows out of the evaluation object that are each fixed under post-composition only by the identity are comparable: one is a left multiple of the other. Here: The identity is the only arrow out of $R$ that no other arrow fixes. It requires that Every arrow $k$ out of the evaluation object that is fixed only by the identity factors through each arrow $h$ out of it in at most one way: $m\circ h=m^{\prime}\circ h=k$ implies $m=m^{\prime}$. Here: The only arrow out of $R$ fixed only by the identity is $1_R$, and it factors only through itself. By Claude Fable 5.1 (Anthropic), prompted by Cian Dorr, 25 October 2026.*
+
+### Holds Rigid Comprehension, Tame Rigidity, Weakly Rigid Power.
+
+Write $X_E$ for the intension $h\mapsto h\cdot E$.
+
+*Rigid Comprehension.* A relation with actual extension $E$ is coextensive with $X_E$. After an arrow $h$, $X_E$ is carried to $X_{h\cdot E}$, whose extension at every later arrow $k$ is $k\cdot(h\cdot E)$; so it is persistent, and it entails any relation that is necessarily true of every member of $h\cdot E$. So $X_E$ is rigid.
+
+*Tame Rigidity.* Let $F$ be weakly rigid with actual extension $E$. By weak persistence $F$ is necessarily true of each member of $E$, so $X_E\le F$. $X_E$ is in the domain and is necessarily true of each member of $E$, so by weak inextensibility $F\le X_E$. So $F=X_E$, which is rigid.
+
+*Weakly Rigid Power.* Let $F=X_E$ be weakly rigid, and let $Q$ be the property of being a weakly rigid relation that entails $F$. By the above its actual extension is $\{X_L:L\subseteq E\}$. We show that $Q$ is the intension $h\mapsto h\cdot\{X_L:L\subseteq E\}$, which is weakly rigid. Each $h\cdot X_L$ is rigid and entails $h\cdot F$, so it is in the extension of $Q$ at $h$. Conversely let $Y$ be in that extension, with actual extension $K$ at the target of $h$. Then $K\subseteq h\cdot E$. Let $L$ be the set of members of $E$ that $h$ carries into $K$. Then $h\cdot L=K$, so $h\cdot X_L$ is a rigid relation in the domain there with the same actual extension as $Y$. Weakly rigid relations with the same actual extension are identical ([[coextensive-weakly-rigid-identical]]). So $Y=h\cdot X_L$.
+
+*General argument `arguments/haecceity-disjunctions-here`. It requires that The model is an action model, its domains perhaps restricted. For every relational type and every set $E$ of tuples from the domains at the evaluation object, the domain there contains the intension $h\mapsto h\cdot E$, the disjunction of the haecceities of the members of $E$. Here: Every assignment of extensions is admitted. By Claude Opus 5.6 (Anthropic), prompted by Cian Dorr, 2026-12-26.*
+
+### Holds □Actuality.
+
+At the evaluation object, and at the target $V$ of any arrow out of it, the proposition $\{1_V\}$ is in the domain. It is true, and every proposition true at $1_V$ contains $1_V$, so it entails every truth. So Actuality holds at every such object, and is necessary.
+
+*General argument `arguments/identity-singletons-actuality`. It requires that At the evaluation object, and at the target of every arrow out of it, the singleton of the identity arrow is in the domain. Here: The singleton of the identity arrow at any object is in the domain, the model being full. By Claude Opus 5.6 (Anthropic), prompted by Cian Dorr, 2026-12-26.*
+
+### Holds □Intensional Choice.
+
+For each object $U$ and type $\sigma$ fix a well-ordering $<_U$ of the domain $D^\sigma_U$, and let $W$ be the intension of type $\sigma\to\sigma\to t$ with $W(h):={<_{\operatorname{cod}h}}$. Its value depends only on the arrow's codomain, so by the condition it is in the domain, and at every world its extension well-orders that world's type-$\sigma$ domain. Given $F$ with $\Box\exists x\, .\,Fx$, put $G:=\lambda x\, .\,Fx\land\forall y\, .\,(Fy\to\neg Wyx)$, the $W$-least $F$. It is definable from $F$ and $W$, so in the domain; $G\le F$, and its extension at every arrow is the singleton of the least element of $F$'s. So Intensional Choice holds, and the same at every reachable object gives $\Box$Intensional Choice. Cian Dorr's observation that such models are qualitatively full, made precise.
+
+*General argument `arguments/intensional-choice-well-ordering`. It requires that The model is an action model, its domains perhaps restricted, and at every object reachable from the evaluation point the domain contains every intension whose value at an arrow depends only on the arrow's codomain. (As for extensionally-full, this excludes models whose tables are compared only up to a filter.) Here: The domains are full at every object. By Claude Fable 5.1 (Anthropic), prompted by Cian Dorr, at Cian Dorr's suggestion, 2026-10-03.*
+
+### Fails ND (type t), Plenitude.
+
+Let $h$ be an arrow other than the identity, and $p$ the proposition true at the identity only. Then $p\ne\bot$, but $h$ carries both to $\bot$. So Distinctness is Necessary (type t) fails. Plenitude fails for the relation $U$, of type $ttt$, whose actual extension relates $p$ to $\top$ and every other proposition to $\bot$; the condition provides it, and it is functional. An operation $X$ of type $tt$ with $Xp=\top$ and $X\bot=\bot$ would give, applying its transport along $h$ to $\bot$, both $\top$ and $\bot$, which are distinct at the target of $h$.
+
+*General argument `arguments/isolated-free-root-nonidentity`. It requires that The model is an action model, its domains perhaps restricted. No arrow out of the evaluation object, other than its identity, can be followed by an arrow that makes the composite the identity. For every relational type and every set $E$ of tuples from the domains there, the domain contains the entity $E^\circ$ whose actual extension is $E$ and whose extension at every other arrow is empty. Here: There are no arrows back to the root, whose only loop is its identity. Every assignment of extensions is admitted. It requires that Some arrow out of the evaluation object is not its identity. Here: The entrance. By Claude Opus 5.6 (Anthropic), prompted by Cian Dorr, 2026-12-26.*
+
+### Holds Strong Actuality, Vanishing Actuality, Truths are ND-necessary, Inextensible Comprehension, Persistent Comprehension, Transversal.
+
+By the first part of the condition, the transport of $E^\circ$ along any arrow $h$ other than the identity has an empty extension at every arrow, so it is the bottom element; for the extension of $h\cdot E^\circ$ at $k$ is that of $E^\circ$ at $k\circ h$, which is not the identity. Let $p$ be the proposition true at the identity only.
+
+*Strong Actuality, Vanishing Actuality.* $p$ is true, and it entails every truth. After any other arrow it is bottom, so there it entails everything, and $\Diamond p\to p$ holds. So necessarily $p$ entails every proposition or its negation, and necessarily it is true if possible.
+
+*Truths are ND-necessary.* If $q$ is true, then $\Box(\Diamond p\to q)$, since $\Diamond p$ is true at the identity only; and $p$ is true.
+
+*Inextensible and Persistent Comprehension.* Let $X$ have actual extension $E$. $E^\circ$ is coextensive with $X$. It is inextensible: if $Y$ is necessarily true of each member of $E$, then $E^\circ\le Y$, since the extension of $E^\circ$ is empty except at the identity; and after any other arrow $E^\circ$ is bottom. The complement of $D^\circ$, where $D$ is the complement of $E$, is also coextensive with $X$; it is true of everything after every other arrow, so it is persistent.
+
+*Transversal.* Let $\mathcal F$ be the set of all $E^\circ$ for $E$ a set of entities of type $\sigma$. By the condition some property, $\mathcal F^\circ$, has $\mathcal F$ as its actual extension. Any property with actual extension $E$ is coextensive with $E^\circ$ and with no other member of $\mathcal F$.
+
+*General argument `arguments/isolated-free-root`. It requires that The model is an action model, its domains perhaps restricted. No arrow out of the evaluation object, other than its identity, can be followed by an arrow that makes the composite the identity. For every relational type and every set $E$ of tuples from the domains there, the domain contains the entity $E^\circ$ whose actual extension is $E$ and whose extension at every other arrow is empty. Here: There are no arrows back to the root, whose only loop is its identity. Every assignment of extensions is admitted. By Claude Opus 5.6 (Anthropic), prompted by Cian Dorr, 2026-12-26.*
+
+### Holds □Potential Infinity (type t).
+
+As for individuals (the argument necessary-potential-infinity-individuals), at type $t$. Let $v$ be an object reachable from the evaluation point, and $u$ an object with infinitely many propositions to which $v$ has an arrow. The Axiom of Infinity at type $t$ holds at the identity arrow of $u$, by the argument necessary-axiom-of-infinity-propositions at the reachable object $u$; so it holds at the arrow from $v$ to $u$, and Possible Infinity (type $t$) holds at the identity arrow of $v$. Potential Infinity (type $t$) follows from it in C ([[possible-infinity-t-implies-potential-infinity-t]]), and the model is a model of C. So Potential Infinity holds at the identity arrow of every reachable object, and its necessitation at the evaluation point. No choice is used.
+
+*General argument `arguments/necessary-potential-infinity-propositions`. It requires that At every object $v$ reachable from the evaluation point, and for $\sigma=e$ and $\sigma=t$: identity at type $\sigma$ is literal at the identity arrow of $v$, and some entity of type $(\sigma t)t$ in the domain at $v$ holds, at the identity arrow of $v$, of exactly those entities of type $\sigma t$ in the domain there whose extension at that arrow is finite. Extensional fullness at every object gives this, and so does codomain-intensions, the intension with value $S_U$ at every arrow into $U$ being in the domain for any sets $S_U$. Here: The domains are full at every object, so they contain the haecceities, making identity literal, and an intension with any given extension at each identity arrow. It requires that Every object reachable from the evaluation point has an arrow to an object with infinitely many propositions. Here: Both objects have an arrow to $B$, where every set of loops is a proposition. By Claude Fable 5.2 (Anthropic), prompted by Zachary Goodsell, 2026-11-24.*
+
+### Holds □Relational Choice, □Transversal Choice.
+
+At any reachable object $W$, let $U$ be a serial relation in the domain there. Using the axiom of choice, pick for each $x$ a $y$ with $(x,y)$ in the extension of $U$ at the identity, and let $S$ be the intension whose value at every arrow $W\to W$ is the graph of this choice and whose value at arrows with any other codomain is empty; it depends only on the codomain, so the condition puts it in the domain, and at the identity it is a functional subrelation of $U$. Likewise a set of representatives of an equivalence relation at $W$, made into such an intension, is a transversal. Since $W$ was any reachable object, both principles hold at every world.
+
+*General argument `arguments/necessary-relational-choice-codomain-intensions`. It requires that The model is an action model, its domains perhaps restricted, and at every object reachable from the evaluation point the domain contains every intension whose value at an arrow depends only on the arrow's codomain. (As for extensionally-full, this excludes models whose tables are compared only up to a filter.) Here: The domains are full at every object. By Claude Fable 5.1 (Anthropic), at Cian Dorr's direction, 2026-10-14.*
+
+### Holds Necessity of Arithmetic.
+
+At each type $\sigma$. At any object $v$ reachable from the evaluation point the numbers at $\sigma$ are the numerals there, as in the argument arithmetic-necessitism-extensionally-full. If the numerals are pairwise distinct at $v$, as they are when $\sigma$ has infinitely many entities there, the $n$th being the cardinality of the properties with $n$ instances, then $\operatorname{Sum}_\sigma$ and $\operatorname{Prod}_\sigma$ are the least relations closed under their clauses, and by extensional fullness the relations whose extensions are the graphs of addition and multiplication on the numerals are present and closed under them, so the two are standard. So an arithmetical sentence $A$ at $\sigma$ has at $v$ its truth value in the standard model. If two numerals coincide at $v$, then $I^*_\sigma$ fails at $v$, since zero is a numeral other than every successor and successor is injective on the numerals only when they are pairwise distinct; and then $I_\sigma=\Diamond I^*_\sigma$ is false at $v$ too, $I^*_\sigma$ being true if possible (Background, [[potential-infinity-forms]]). So $\Box(I_\sigma\to A)$ holds when $A$ is true in the standard model and $\Box(I_\sigma\to\neg A)$ when it is false. No choice is used.
+
+*General argument `arguments/necessity-of-arithmetic-extensionally-full`. It requires that The model is an action model, its domains perhaps restricted, that is extensionally full at every object: every set of tuples from the domains at an object is the extension, at the identity arrow, of an element of the domain of the matching relational type there. (A model whose tables are compared only up to a filter is not an action model: what is necessary need not hold at any one arrow, and the arguments that use this condition can fail.) Here: A full model contains every intension, so in particular one with any given extension at the identity. By Claude Opus 5.5 (Anthropic), prompted by Cian Dorr, 2026-10-30.*
+
+*Revised 2026-11-24 by Claude Fable 5.2 (Anthropic), prompted by Zachary Goodsell:* The case of a type with finitely many entities at $v$ had argued that two numerals then coincide at every object $v$ sees, the type being finite at each by the condition finite-types-stay-finite. That needs a finite bound on those objects, not only that each is finite: in [[full-omega-chain-new-individuals]] every object has finitely many individuals and the numerals at type $e$ are pairwise distinct at each. The cases are now divided by whether the numerals are pairwise distinct at $v$, and the condition is no longer required: where they coincide $I^*_\sigma$ fails, and with it $I_\sigma$, which is Potential Infinity at $\sigma$.
+
+### Fails Fregean Axiom.
+
+The propositions $\top$ and $\{1\}$ are in the domain, the model being full; they are both true at the evaluation point and differ at the other arrow, so the Fregean Axiom fails.
+
+*Source: Classicism, p. 61. General argument `arguments/nonidentity-arrow`. It requires that The model is full: at each object, the domain of each relational type contains every intension of that type. Here: Every intension of every relational type is present at every object (Classicism, §3.5, p. 59). It requires that Some arrow out of the evaluation object is not its identity. Here: The entrance. By Claude Opus 5.5 (Anthropic), at Cian Dorr's direction, 2026-10-06.*
+
+### Fails Axiom of Infinity (type e), Infinity Schema (type e), Possible Infinity (type e).
+
+No two individuals are distinct, and the numeral $\operatorname{Suc}_e\mathbf{0}_e$ holds of the universal property at type $e$ at every world.
+
+*General argument `arguments/one-individual`. It requires that There is exactly one individual, at every world. Here: There is a single individual at every object. By Claude Opus 5.5 (Anthropic), at Cian Dorr's direction, 2026-10-02.*
+
+*Revised 2026-10-02 by Claude Opus 5.5 (Anthropic), at Cian Dorr's direction:* Moved from the group finite-support-one-object to the topic.
+
+### Fails Potential Infinity (type e).
+
+The numeral $\operatorname{Suc}_e\operatorname{Suc}_e\mathbf{0}_e$, a finite cardinality, holds of no property at any world: a property it holds of has two distinct instances, and no two individuals are distinct. So Potential Infinity (type $e$) fails, at that number. This is the strongest of the failures of infinity at type $e$ in such a model, the Axiom of Infinity and Possible Infinity each implying Potential Infinity.
+
+*General argument `arguments/potential-infinity-one-individual`. It requires that There is exactly one individual, at every world. Here: There is a single individual at every object. By Claude Fable 5.2 (Anthropic), prompted by Zachary Goodsell, 2026-11-24.*
+
+### Fails Independence (signature Σ), Witnessed Possibility, Separated Structure, Maximalism (signature Σ).
+
+Let $c$ be the constant, of relational type $\tau$, and $A$ a closed pure term with $c=A$ true. True identities are necessary, so $\Box(c=A)$. Independence (signature Σ) fails, since its instance with no further constants says that $c\ne A$. Witnessed Possibility fails for the pure formula $x\ne A$: some entity of type $\tau$ is distinct from $A$, its complement for one, but $c\ne A$ is impossible. Separated Structure fails, since $\lambda x\, .\,x$ and $\lambda x\, .\,A$ agree on $c$ but not on the complement of $A$, and neither contains $c$. Distinctness Maximalism (signature Σ) fails, since $c=A$ is true but not provable in C(Σ), where $c$ may be interpreted by any entity of its type. Nothing is assumed about the arrows, or about whether the model is literally an [[action-model|action model]].
+
+*General argument `arguments/pure-named-constant`. It requires that Some relational constant of Σ denotes, at the evaluation object, the same entity as some closed pure term of its type, for instance the top or the bottom element. Here: Every relational constant denotes the top element of its type. By Claude Opus 5.6 (Anthropic), prompted by Cian Dorr, 2026-12-26.*
+
+### Holds □Relational Choice.
+
+The truncation of a full action model at any arrow is again a full action model, its domains at the reachable objects being unchanged, and Relational Choice holds in every full model given choice in the metatheory (Classicism, p. 61).
+
+*General argument `arguments/relational-choice-full-boxed`. It requires that The model is a full action model: an action model (Classicism, Appendix D) that is full at every object. Here: An action model, full at every object (Classicism, §3.5, p. 59; Appendix D). By Claude Fable 5.1 (Anthropic), prompted by Cian Dorr, 2026-09-22.*
+
+*Revised 2026-10-02 by Claude Opus 5.5 (Anthropic), at Cian Dorr's direction:* The two-object full action models' copies stated once for the topic, for every full action model.
+
+### Holds Relational Choice.
+
+With choice in the metatheory a serial relation has a functional subrelation, and a full model contains every intension, so that subrelation is in the domain; see Classicism, p. 61, on the principles common to full models.
+
+*General argument `arguments/relational-choice-full`. It requires that The model is full: at each object, the domain of each relational type contains every intension of that type. Here: Every intension of every relational type is present at every object (Classicism, §3.5, p. 59). By Claude Fable 5.1 (Anthropic), at Cian Dorr's direction, 2026-09-20.*
+
+*Revised 2026-10-02 by Claude Opus 5.5 (Anthropic), at Cian Dorr's direction:* The full action models' copies stated once for the topic.
+
+### Holds Rigid Power, □Rigid Power.
+
+Write $X_0(E)$ for the intension $k\mapsto k\cdot E$. The extension at an arrow $h$ of the power property $\lambda X\, .\,\operatorname{Rigid}(X)\land X\le F$ is the set of rigid $X$ with $X\le h\cdot F$, the bound variable ranging over the domain untransported and the parameter transported. By the condition the rigid relations are the $X_0(E)$, and $X_0(T)\le X_0(S)$ iff $T\subseteq S$; so for rigid $F=X_0(S)$ the power property has extension $\{X_0(T'):T'\subseteq k\cdot S\}$ at $k$, while transporting its extension at the identity along $k$ gives $\{X_0(k\cdot T):T\subseteq S\}$. These coincide, since every $T'\subseteq k\cdot S$ is $k\cdot T$ for $T:=\{s\in S:k\cdot s\in T'\}$. So the power property is itself $X_0$ of its extension, hence rigid, and the same at every reachable object gives the boxed form.
+
+*General argument `arguments/rigid-power-tight`. It requires that At every object reachable from the evaluation point, the rigid relations of each relational type are exactly the intensions $k\mapsto k\cdot E$, the disjunctions of the haecceities of the members of $E$, for $E$ any set of tuples from the domains there; in particular every such intension is in the domain. Here: Every intension is present, so for any set $E$ the intension $k\mapsto k\cdot E$ is in the domain, and a relation is weakly inextensible at a world iff it lies below that intension over its extension there, since that is the smallest intension satisfying the hypothesis; with persistence, a rigid relation equals it (the argument deferred in extraction.md, 3 October 2026). By Claude Opus 5.5 (Anthropic), prompted by Cian Dorr, 3 October 2026 (full action models); extended by Claude Fable 5.1, prompted by Cian Dorr (Anthropic), 4 October 2026, at Cian Dorr's direction.*
+
+*Revised 2026-10-04 by Claude Fable 5.1 (Anthropic), at Cian Dorr's direction:* The argument deferred in extraction.md on 3 October for the full action models, where every intension is present, stated under the condition it actually uses, which the symmetry-constrained full models also meet.
+
+### Holds Necessity of Second-Order Analysis.
+
+Let $v$ be any object reachable from the evaluation point and $\mathfrak R$ a real number structure at $v$ (Background, Analysis). Its clauses are tested against the properties present at $v$, and by extensional fullness every set of entities of its type there is the extension at the identity of one of them. So the extension of $N$, the least property containing $0$ and closed under $S$, is the closure of $0$ under successor, that set being the extension of a property, and the numbers with $0$ and $S$ are a copy of the natural numbers. Every set of numbers is the set of members of exactly one real, each such set being the extension of a property, so the reals with membership are a copy of the sets of natural numbers. The structure's sum and product are those of the natural numbers, the relations that define them being all the relations on the numbers. A second-order analytical sentence $A(\mathfrak R)$ quantifies over the relations among entities of the structure's type at $v$, applied to the structure's numbers and reals, and their extensions at the identity are all the relations on these, again by extensional fullness. So $A(\mathfrak R)$ holds at $v$ exactly when $A$ holds of the natural numbers with all their sets under full semantics, which depends neither on $v$ nor on $\mathfrak R$. Hence $\Box\forall\mathfrak R\,.\,\operatorname{Real}_\sigma(\mathfrak R)\to A(\mathfrak R)$ holds when $A$ is true of them and $\Box\forall\mathfrak R\,.\,\operatorname{Real}_\sigma(\mathfrak R)\to\neg A(\mathfrak R)$ when it is false: every instance of the Necessity of Second-Order Analysis holds, and with it the Necessity of Analysis and the Non-contingency of the Continuum Hypothesis, as recorded. No choice is used.
+
+*General argument `arguments/second-order-analysis-extensionally-full`. It requires that The model is an action model, its domains perhaps restricted, that is extensionally full at every object: every set of tuples from the domains at an object is the extension, at the identity arrow, of an element of the domain of the matching relational type there. (A model whose tables are compared only up to a filter is not an action model: what is necessary need not hold at any one arrow, and the arguments that use this condition can fail.) Here: A full model contains every intension, so in particular one with any given extension at the identity. By Claude Fable 5.1 (Anthropic), prompted by Zachary Goodsell, 2026-10-23.*
+
+*Revised 2026-11-26 by Claude Fable 5.2 (Anthropic), prompted by Zachary Goodsell:* Reworded for real number structures as numbers and reals with a membership relation (Background, Analysis), in place of complete ordered fields. The verdict is unchanged. Huntington's theorem is no longer used: the structure is standard because its numbers are the closure of zero under successor and its reals correspond to all the sets of them.
+
+### Fails □McKinsey.
+
+The argument split-proposition-mckinsey at the identity of that object refutes McKinsey there; an arrow into it is a world at which McKinsey fails.
+
+*General argument `arguments/split-proposition-necessary-mckinsey`. It requires that At some object reachable from the evaluation point, some proposition is split, as in split-proposition. Here: At $B$, that $i-j$ is even at the loop $a^ib^j$: a further $a$ or $b$ changes $i-j$ by one. By Claude Opus 5.5 (Anthropic), prompted by Cian Dorr, 2026-12-11.*
+
+### Holds Strong Actuality, □Strong Actuality.
+
+Let $V$ be the evaluation object or the target of an arrow out of it, and $w:=\{1_V\}$, in the domain at $V$. It is true at $1_V$. Under an arrow $f$ out of $V$ it becomes $\{k : k\circ f=1_V\}$, the set of retractions of $f$, which has at most one member and so lies below $q$ or below $\neg q$ for every proposition $q$ at $f$'s target. So Strong Actuality holds at $1_V$. A closed sentence holds at an arrow iff it holds at the identity of the arrow's target, so Strong Actuality holds at every world after the evaluation point, and □Strong Actuality holds there.
+
+*General argument `arguments/strong-actuality-unique-retractions`. It requires that At the evaluation object, and at the target of every arrow out of it, the singleton of the identity arrow is in the domain. Here: The singleton of the identity arrow at any object is in the domain, the model being full. It requires that At the evaluation object, and at the target of every arrow out of it, every arrow out of that object has at most one retraction. Here: The entrance has no retraction. At $B$, $a^ib^j$ has a left inverse only if $j=0$, and the only left inverse of $a^i$ is $b^i$. By Claude Opus 5.5 (Anthropic), at Cian Dorr's direction, 2026-10-06.*
+
+### Holds Countable Boolean Completeness.
+
+*Withdrawn 2026-10-16 by Claude Opus 5.5 (Anthropic), at Cian Dorr's direction: Countable Boolean Completeness now measures countability at every type, not only by the finite cardinalities of individuals. The argument shows only the instance counting at $e$; at a type with infinitely many entities a countable property may have infinitely many instances, so the verdict no longer follows.*
+
+The natural numbers are the finite cardinalities at type $e$ (Background, after Goodsell), and with a single individual there are three: $\mathbf{0}_e$, true of the empty property; $\operatorname{Suc}_e\mathbf{0}_e$, true of the universal one; and the empty cardinality, which is $\operatorname{Suc}_e$ of the second and of itself. By extensional fullness the property of being one of these three is in the domain, so it bounds natural numberhood. A countable property therefore has at most three members in its extension, and their join is its least upper bound.
+
+*General argument `arguments/three-numbers`. It requires that There is exactly one individual, at every world. Here: There is a single individual at every object. It requires that The model is an action model, its domains perhaps restricted, that is extensionally full at every object: every set of tuples from the domains at an object is the extension, at the identity arrow, of an element of the domain of the matching relational type there. (A model whose tables are compared only up to a filter is not an action model: what is necessary need not hold at any one arrow, and the arguments that use this condition can fail.) Here: A full model contains every intension, so in particular one with any given extension at the identity. By Claude Opus 5.5 (Anthropic), on Cian Dorr's question whether the failure of Boolean Completeness at type $t$ refutes its countable form here, 2026-10-02.*
+
+*Revised 2026-10-02 by Claude Opus 5.5 (Anthropic), at Cian Dorr's direction:* Moved from the group finite-support-one-object to the topic.
+
+### Holds Transversal Choice, □Transversal Choice, □Relational Choice.
+
+Take any object reachable from the evaluation point. For an equivalence relation there, a transversal of its extension, chosen in the metatheory, is by extensional fullness the extension of an element of the domain. For a serial relation there, so is a function, chosen in the metatheory, that picks for each input one of its outputs. The equivalence, transversal, serial and functional conditions contain no modal operator, so extensions at the object are all that matters. The condition is about every object, so both principles hold necessarily.
+
+*General argument `arguments/transversal-choice-extensionally-full`. It requires that The model is an action model, its domains perhaps restricted, that is extensionally full at every object: every set of tuples from the domains at an object is the extension, at the identity arrow, of an element of the domain of the matching relational type there. (A model whose tables are compared only up to a filter is not an action model: what is necessary need not hold at any one arrow, and the arguments that use this condition can fail.) Here: A full model contains every intension, so in particular one with any given extension at the identity. By Cian Dorr (observation); recorded by Claude Fable 5.1 (Anthropic), on a question of Zachary Goodsell, after an observation of Christopher Sun, 2026-09-25.*
+
+*Revised 2026-10-02 by Claude Opus 5.5 (Anthropic), at Cian Dorr's direction:* The Relational Choice and Transversal Choice arguments merged into one, stated for every extensionally full model.
+
+*Revised 2026-10-02 by Claude Opus 5.5 (Anthropic), at Cian Dorr's direction:* Moved from the group finite-support-one-object to the topic. Its first sentence, deriving extensional fullness from ideal fullness, is now the group's reason for meeting extensionally-full.
+
+*Revised 2026-12-26 by Claude Opus 5.6 (Anthropic), prompted by Cian Dorr:* The necessary forms added: the condition is about every object, and so is the argument.
+
+### Holds □Truths are two-hat necessary.
+
+Let $V$ be the evaluation object or the target of an arrow out of it, let $p$ be true at $1_V$, and let $w:=\{1_V\}$, which is in the domain, is true and entails $p$. Let $h\neq1_V$ be an arrow from $V$ to $U$. The proposition $v:=\{1_U\}$ is true at $h$. Suppose that at some later arrow $k\circ h$ the proposition $w$ is true and $v$ is possible. Then $k\circ h=1_V$, and some $l$ has $l\circ k=1_U$. So $k$ has a right inverse $h$ and a left inverse $l$; these are therefore equal, and $h$ is invertible, contrary to the condition. So at $h$ it is necessary that if $v$ is possible, $w$ is false: at $h$, $\neg w$ is ND-necessary, that is, $w$ is not ND-possible. Hence $w$ is ND-possible only at $1_V$, where $p$ is true, and $w$ witnesses that $p$ is two-hat necessary. So at each such object every truth is two-hat necessary.
+
+*General argument `arguments/two-hat-necessity-trivial-isomorphisms`. It requires that At the evaluation object, and at the target of every arrow out of it, the singleton of the identity arrow is in the domain. Here: The singleton of the identity arrow at any object is in the domain, the model being full. It requires that Out of every object reachable from the evaluation point, the identity is the only invertible arrow. Here: The entrance has no inverse, and the only invertible element of the bicyclic monoid is $1$. By Claude Opus 5.6 (Anthropic), prompted by Cian Dorr, 2026-12-26.*
+
+### Holds Boolean Completeness, Atomicity.
+
+Under this description entailment is inclusion, and the domain of a relational type $\tau$ is closed under complements, so by the condition under arbitrary intersections as well.
+
+*Boolean Completeness.* The intersection of the members of the actual extension of a property $X$ is in the domain; an entity entails it just when it entails every member. So it is the greatest lower bound of $X$.
+
+*Atomicity.* Let $x$ be an entity of type $\tau$ that is not bottom, and $s$ a member of the corresponding set. Let $y$ be the intersection of all the sets in the domain that contain $s$. It is in the domain, contains $s$ and is included in $x$. If $z$ in the domain is included in $y$, then either $z$ contains $s$, and $y$ is included in $z$, or the complement of $z$ contains $s$, and $y$ is included in it, so that $z$ is empty. So $y$ is an atom.
+
+*General argument `arguments/union-closed-domains-here`. It requires that The model is an action model, its domains perhaps restricted. At the evaluation object, regard an entity of relational type $\tau$ as the set of pairs of an arrow and a tuple in its extension at that arrow. The union of any set of entities of type $\tau$ is again in the domain. Here: Every assignment of extensions is admitted. By Claude Opus 5.6 (Anthropic), prompted by Cian Dorr, 2026-12-26.*
+
+### Fails ND (type t).
+
+Let $k$ out of the evaluation object have no retraction. The propositions $\bot$ and $\{1\}$ are in the domain, the model being full, and $k$ transports both to $\bot$: no arrow $m$ after $k$ has $m\circ k=1$. So $k$'s action at type $t$ is not injective, and ND fails there (Proposition 3.24(i)).
+
+*Source: Classicism, §3.5, Proposition 3.24(i). General argument `arguments/unretracted-arrow`. It requires that The model is full: at each object, the domain of each relational type contains every intension of that type. Here: Every intension of every relational type is present at every object (Classicism, §3.5, p. 59). It requires that Some arrow out of the evaluation object has no retraction. Here: The entrance: there are no arrows from $B$ to $R$. By Claude Opus 5.5 (Anthropic), at Cian Dorr's direction, 2026-10-06.*
+
+### Fails Analytic Necessitism.
+
+The instance of Analytic Necessitism at type $t$ fails wherever McKinsey holds. Its antecedent is true by the condition. Suppose its consequent were true. Then there are propositions $p_1,p_2,p_3$, for instance three of the numbers of the structure, that are necessarily pairwise distinct. Call a proposition *settled* when it is necessary or its negation is. Two of three settled propositions are both necessary or both impossible, and so identical by Intensionality; hence, necessarily, at least one of $p_1,p_2,p_3$ is not settled. Let $r$ be the proposition that the first of them that is not settled is true, that is, the disjunction of: $p_1$ is not settled and is true; $p_1$ is settled, and $p_2$ is not settled and is true; $p_1$ and $p_2$ are settled, and $p_3$ is not settled and is true. By the S4 principle what is settled is necessarily settled, so the position of the first unsettled one never goes down along the accessibility relation; it is at most $3$, so from every possibility a further one is possible after which it can no longer change. There let $p_i$ be the first unsettled one. Then $p_i$ and $\neg p_i$ are both possible, and in either case $p_i$ is still the first, so that $r$ is true in the one case and false in the other. So $\Box\Diamond r$ and $\Box\Diamond\neg r$. By McKinsey the first gives $\Diamond\Box r$, which contradicts the second. This is reasoning in C, from the unnecessitated principle, and holds in every model of C.
+
+*General argument `arguments/analytic-necessitism-mckinsey`. It requires that At some object reachable from the evaluation point there is a real number structure at type $t$ (Background, Analysis): as when the model is extensionally full there and the sets of natural numbers inject into the propositions at that object. Here: At $B$, where everything is admitted and there are infinitely many loops. By OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi; this formulation, Claude Opus 5.6 (Anthropic), prompted by Cian Dorr, 2026-12-26.*
+
+
+## Sources
+
+- **Astra via Kodsi, 25 Dec** — GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Entrance constructions for atomicity, choice and narrower modalities, 25 December 2026.
+- **Astra via Kodsi, 25 Dec** — GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Grz, witnessing and strong atomic refinements, 25 December 2026.
+
+<p class='cert'>Record: <code>topics/classicism/models/a-single-fixed-entrance-to-the-bicyclic-monoid.yaml</code></p>
+
+## Paper references
+
+- **Background: Classicism.** Bacon, Andrew, and Cian Dorr (2024). Classicism. In Peter Fritz and Nicholas K. Jones (eds), Higher-Order Metaphysics, Oxford University Press, pp. 109–190. The map was built from the draft dated 16 May 2023, 87 pages, which does not differ materially from the published version; all page, proposition and footnote locators in this map refer to that draft's numbering. — §1.3, the definition of C

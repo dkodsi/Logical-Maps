@@ -1,0 +1,17 @@
+id: infinity-fails-with-finitely-many-actual-individuals
+requires:
+- finitely-many-actual-individuals
+choice: free
+fails:
+- infinity-e
+- axiom-of-infinity-e
+by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+date: '2026-12-26'
+text: >-
+  Let there be $n$ individuals at the evaluation object. The instance of the Infinity schema at
+  type $e$ that asks for $n+1$ individuals, any two of them distinct, is false there: an
+  individual is identical to itself, so individuals that are distinct in the sense of the object
+  language are different members of the domain. The Axiom of Infinity at type $e$ implies every
+  instance of the schema in C ([[axiom-of-infinity-e-implies-infinity-e]]), so it is false too.
+  Nothing is assumed about the relational domains or about later objects, where there may be
+  infinitely many individuals.

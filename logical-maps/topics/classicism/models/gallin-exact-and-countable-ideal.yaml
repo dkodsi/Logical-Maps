@@ -1,0 +1,93 @@
+id: gallin-exact-and-countable-ideal
+name: Retraction over the countable ideal, with numbered entrances
+certificate:
+  source_id: misc
+  produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  recorded_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  checked_by: []
+  date: '2026-12-26'
+sources:
+- GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Exact rows over the countable ideal, 26 December 2026.
+source_names:
+- Astra via Kodsi, 26 Dec
+references:
+- paper: bacon-dorr-classicism
+  role: background
+  locator: §1.3, the definition of C
+group: reduced-power-retractions
+settings:
+  ground: elementary
+  stages: two
+  coordinates: sets
+  bound: countable
+  loops: none
+  entrances: generic
+  return: deterministic
+  excursion:
+    text: >-
+      Each root also has a numbered entrance for each natural number, which leads to a site over the same ground
+      and can be undone by the return. So a root entity of relational type has a third coordinate, a sequence of
+      sets of tuples of site arguments, one for each number, which must be constant from some number on. Two of
+      these sequences are never identified: the $n$th entrance gives a root entity the $n$th
+      set as its actual extension.
+  terminals: none
+  individuals:
+    text: There is a single individual at every stage.
+  names:
+    text: Individual names denote the individual and relational names top.
+purpose: >-
+  Shows that Mathematical Possibilism and Gallin's comprehension principle can hold while Plenitude and Rigid Power fail. It
+  is [[countable-ideal-retraction]] with one individual and with the numbered entrances added.
+sigma_scope: any Σ
+meets:
+  one-individual: There is a single individual at every stage.
+  pure-names: Every relational constant denotes the top element of its type, and there is one individual.
+  pure-named-constant: Every relational constant denotes the top element of its type.
+  full-actual-extensions-everywhere: >-
+    At a root and at a site every set of tuples that belongs to the ground, or at a later stage to its
+    generic ultrapower, is an actual extension.
+  uniform-well-orders: >-
+    Choose in the ground a well-order of the root domain and one of the site domain, and give a relation the
+    one at the root and the other after every entrance, numbered or generic. The sequence for the numbered entrances is
+    constant, so the relation is admitted, and it returns to itself.
+  supported-extensions-in-agreeing-universes: >-
+    Take the ground at the first stages and its generic ultrapowers later on; the group is trivial. An
+    ultrapower satisfies the same sentences as the ground.
+  infinitely-many-propositions-everywhere: >-
+    The propositions true just after the $n$th numbered entrance from a root, for each $n$; at a site,
+    the propositions that return to these.
+  finite-extension-properties-everywhere: >-
+    Every set of tuples in the universe concerned is an actual extension, and a generic ultrapower by the
+    countable sets keeps the natural numbers standard, so what is finite in it is finite.
+  actual-world-regained-at-a-loss-everywhere: >-
+    At a root let $a$ be true there and false after every entrance. After an entrance the proposition true
+    there, with $\bot$ as its return coordinate, is impossible once the return has made $a$ true again. At a site
+    the proposition true there with $\bot$ as its return coordinate is false for good once it is false.
+  nested-futures-everywhere: >-
+    A proposition of a root that is necessary at some world seen from there becomes necessary at the next root, so it was
+    the top element already. A proposition of a site that is necessary at some later world returns
+    to the top element, so it is true at every later world.
+arguments:
+- id: exact-images
+  holds: [forcing-possibilism, gallin-extensional-comprehension-r]
+  fails: [plenitude-r]
+  writeup: gallin-exact-and-countable-ideal
+  choice: uses
+  text: >-
+    *Gallin's comprehension principle*: a relation that holds at each site of the tuples that return to
+    members of a given set $E$ is admitted, since the same set of site tuples is used at every numbered
+    entrance. *Mathematical Possibilism*: with one individual every small complete Boolean algebra is finite; one with $d$ atoms is
+    represented by the propositions false except just after the first $d$ numbered entrances. *Plenitude* fails:
+    let $x_n$ be the property of propositions that holds of $p_n$ alone at the root and of nothing elsewhere,
+    where $p_n$ is the proposition true just after the $n$th numbered entrance. An operation taking each $x_n$ to $p_n$ would have from some number
+    on the same extension after every numbered entrance; but there all the $x_n$ have become the same
+    except in what they return to, and $p_n$ is true after the $n$th entrance and false after the next.
+- id: new-subsets
+  fails: [rigid-power-r]
+  writeup: gallin-exact-and-countable-ideal
+  choice: uses
+  text: >-
+    The $x_n$ and each subset of them have rigid properties with those members, since a generic ultrapower by the countable sets adds
+    no member to a countable set. At a generic entrance some subset of the $x_n$ differs from every subset in the ground.
+    Let a test omit just the rigid property of this subset, after such an entrance, and hold of
+    everything otherwise. Every rigid subrelation at the root necessarily passes it; one that is new at the entrance does not.

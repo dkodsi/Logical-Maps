@@ -19,6 +19,12 @@ about: >-
   Σ. The basic construction, a root that sees only the Stone terminals of one complete
   atomless algebra, is [[stone-terminal-root]]: its propositions form $\mathbf 2\times A$, as in Bacon's
   [[full-boolean-valued|full Boolean-valued models]], though it has fewer entities of higher type.
+
+
+  Two members have no old components and infinitely many individuals.
+  [[supported-infinite-stone-terminals]] keeps the algebra and the symmetries of
+  [[supported-stone-pairs]]. In [[permutation-loops-with-stone-exits]] the loops are permutations of a
+  large set, and entities are symmetric and pinned down by small sets of its members.
 definition: >-
   Add a [[roots-and-entrances|root]] in front of the old components and of a [[terminals|Stone
   catalogue]]: for each ultrafilter of a Boolean algebra, usually a product of complete Boolean algebras,
@@ -62,6 +68,7 @@ order:
 - stone-terminal-permutation
 - stone-terminals-with-correlated-haecceities
 - supported-stone-pairs
+- supported-infinite-stone-terminals
 - stone-terminals-standard-arithmetic
 - stone-words-standard-arithmetic
 - stone-terminals-disagreeing-arithmetic
@@ -75,6 +82,7 @@ order:
 - stone-terminal-cantor-paired
 - stone-terminal-cantor-finite-rigid-support
 - stone-terminal-cantor-permutation
+- permutation-loops-with-stone-exits
 - cantor-copies-of-a-signature-root
 parameters:
   catalogue:
@@ -98,6 +106,14 @@ parameters:
           old model and its successors, each entered by the identity on individuals; the locally constant
           section then consists of whole old entities.
         brief: Cantor space, indexing copies of an old model instead of terminals.
+      supported:
+        text: >-
+          The algebra is $L$, the finitely supported product of all small presentations of the Boolean algebras
+          that are complete for supported families; the Stone space is the external one. The symmetries are the
+          independent exchanges of pairs described below. For each finite set $F$ of pairs, all presentations
+          symmetric under the exchanges that leave $F$ alone are used, with a copy for each element of
+          $(C_2)^F$, as in the write-up of [[supported-stone-pairs]].
+        brief: The factors symmetric under independent exchanges of pairs, a finite set of pairs apart.
   terminals:
     text: What each terminal carries, and how root individuals reach it.
     values:
@@ -170,6 +186,14 @@ parameters:
         The loops form the product of countably many two-element groups. The entire table of extensions at the root for any
         one relation depends on a finite prefix of the loop. Every entrance absorbs the loops, which act
         trivially on the root individuals; the root's designated symmetry group is trivial.
+      pair-swaps:
+        text: >-
+          Only the identity loop is present. The individuals of the root include infinitely many pairs, and the
+          group of all exchanges of the members of these pairs, independently of one another, acts on the root
+          individuals, on the algebra $L$ and on any old component. A root relation's actual extension may be
+          any that has finite [[external-support|support]]: it is unchanged by every exchange that leaves
+          certain finitely many pairs alone.
+        brief: Identity only; actual extensions are supported by finitely many pairs.
       words:
         text: >-
           The loops are the words of the free monoid on at least as many letters as there are syntactic
@@ -242,6 +266,18 @@ arguments:
     Rigid-family limits preserve constancy across the homogeneous terminals. The admitted
     ordinal closure test bounds the root inexact ordinals before the terminal space is chosen.
     Every revised-small algebra then has size below μ and occurs as its own principal interval.
+- id: supported-algebra-intervals
+  when: {catalogue: supported, loops: pair-swaps}
+  holds: [forcing-possibilism]
+  by: OpenAI GPT-6.2 Astra, prompted by Daniel Kodsi
+  date: '2026-11-27'
+  choice: uses
+  writeup: supported-stone-pairs
+  text: >-
+    Inexact ordinal entities are fixed pointwise by the swaps and satisfy the constant-terminal
+    ordinal bound. An external carrier at or above the strong limit of uncountable cofinality
+    has a power-closed subcollection of that size fixed pointwise by one finite pin. Each
+    remaining small internal Boolean algebra has its stabilizer-equivariant principal factor in $L$.
 - id: current-graphs
   when: {catalogue: [representatives, bounded], terminals: singleton}
   holds: [well-ordering-r]
@@ -531,3 +567,16 @@ arguments:
     Each root has full actual extensions, so its real structures also have the
     ambient CH sign. An isolated terminal's new nonstandard Frege number can
     be omitted alone by the tester from the mixed case.
+- id: loop-test-for-nd
+  when: {loops: involution, components: paired, terminals: singleton, catalogue: representatives}
+  by: OpenAI API researchers, prompted by Daniel Kodsi
+  date: '2026-12-24'
+  choice: free
+  holds: [two-hat-implies-nd-necessity]
+  text: >-
+    Suppose $q$ is true and witnesses two-hat necessity of $p$. At either root loop
+    $\Diamond_{\ne}q$ holds. Indeed, for every locally true $r$ the inverse loop restores $q$
+    while keeping $r$ possible, by invertibility. So $p$ holds at both loops. Take $d$ true just
+    at the identity loop, with bottom old components and constantly bottom terminal section. This
+    is admitted and $\Diamond d$ holds just at the two loops, since every entrance kills $d$.
+    Thus $d$ witnesses $\Box_{\ne}p$.

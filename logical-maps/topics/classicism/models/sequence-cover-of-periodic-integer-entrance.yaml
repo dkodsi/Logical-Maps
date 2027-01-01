@@ -18,6 +18,7 @@ references:
   locator: Appendix D, intensional action models.
 group: sequence-covers
 settings:
+  individuals: sequences
   base: >-
     The old model is [[periodic-integer-entrance]], with $u$ its first object, entered by a free
     entrance, and one target, its terminal, with $k$ the old entrance. The designated individual
@@ -60,3 +61,31 @@ arguments:
     individual carrier. Full actual extensions make Cantor regular open sets a
     small complete Boolean algebra, while every nontrivial scalar interval
     contains an atom.
+meets:
+  actual-world-isolated: >-
+    At $r$ take the proposition with actual extension true, with empty entity along $a$ and with
+    empty entities along all the $b_n$. The actual extension is arbitrary, and nothing leads
+    back to $r$.
+  pure-named-constant: >-
+    Every relational constant denotes the top element of its type.
+  supported-extensions-in-agreeing-universes: >-
+    A root relation has an arbitrary actual extension, and the group there is trivial. The old
+    model is [[periodic-integer-entrance]]. At $r$ the group is that of the integers, that is,
+    of the loops there, which translate actual extensions, with the subgroups $k\mathbb Z$ for
+    $k\ge1$: every relation at $r$ is fixed by the members of one of these, and any set of
+    tuples so fixed is the actual extension of a relation whose extensions along the arrows to
+    $s$ are empty. At $s$ every set of tuples is an actual extension and the group is trivial.
+    Take the universe itself at each object.
+  finite-extension-properties-at-evaluation: >-
+    Every set of tuples is an actual extension at the evaluation object, and identity is literal
+    there.
+  infinitely-many-propositions: >-
+    A proposition at the root may be true, with all its continuations, at any finite number of
+    the entrances $b_n$, and false at the rest.
+sees:
+- model: periodic-integer-entrance
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  text: >-
+    The entrance $a$ leads to $u$, the evaluation point of [[periodic-integer-entrance]], whose
+    arrows and domains are unchanged.

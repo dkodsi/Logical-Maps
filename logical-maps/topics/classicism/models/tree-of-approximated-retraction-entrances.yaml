@@ -1,0 +1,126 @@
+id: tree-of-approximated-retraction-entrances
+name: Tree of approximated retraction entrances
+group: forks-and-split-returns
+settings: {}
+certificate:
+  source_id: misc
+  produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  recorded_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  checked_by:
+    - >-
+      GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 25 December 2026
+  date: '2026-12-25'
+sources:
+  - >-
+    GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Two finite-observation countermodels for necessary
+    inextensible comprehension, 25 December 2026.
+source_names:
+  - Astra via Kodsi, 25 Dec
+references:
+  - paper: bacon-dorr-classicism
+    role: background
+    locator: §1.3, the definition of C
+purpose: >-
+  Puts copies of a two-object model like [[finite-support-sections-and-projection]] beside the nodes of
+  a tree. Self-Atomicity (type t), Vanishing Actuality, Second-Order Analytic Necessitism and Witnessed
+  Possibility hold at the root, while □Inextensible Comprehension fails.
+sigma_scope: >-
+  Any countable signature of relational names, including the single-propositional-name signature.
+definition: >-
+  Let $C$ be a set of the size of the continuum. A *cone* has two objects. The individuals at $r$ are
+  the members of $C$ and the natural numbers; those at $s$ are the members of $C$ and the pairs $(m,c)$
+  with $m\in\mathbb N$, $c\in C$. For each sequence $a$ of members of $C$ there is an arrow $i_a:r\to
+  s$ sending $m$ to $(m,a(m))$, and there is one arrow $j:s\to r$ sending $(m,c)$ to $m$; all arrows fix
+  $C$, and $j\circ i_a=1_r$. An intension at $r$ is admitted when its extension at $i_a$ depends on only
+  finitely many terms of $a$; actual extensions, and those at $s$, are unrestricted. Now take the finite
+  sequences of natural numbers, with an arrow from each to every sequence extending it, and attach to
+  each such node $v$ its own cone, with an arrow $b_v:v\to r_v$ and arrows $d_{v,a,n}:v\to s_v$ ($n\in\mathbb
+  N$) such that $j\circ d_{v,a,n}=b_v$. The nodes have the individuals of $r$. An intension at a node
+  is admitted when its transport along each $b_v$ is admitted and, for each $v$ and $a$, its transports
+  along $d_{v,a,n}$ and along $i_a\circ b_v$ are equal for all but finitely many $n$. Evaluation is at
+  the empty sequence. The constants of Σ are [[gluing|glued]]: a separate node next to the root realizes
+  each pattern of constants that is to be possible.
+meets:
+  codomain-intensions: >-
+    The conditions compare the extensions of an intension only at arrows with the same target: at the
+    $i_a$, and at the $d_{v,a,n}$ and $i_a\circ b_v$ and what follows them. An intension whose extension
+    at an arrow depends only on the arrow's target satisfies them.
+  finite-extension-properties-everywhere: >-
+    The conditions compare the extensions of an intension only at arrows with the same target: at the
+    $i_a$, and at the $d_{v,a,n}$ and $i_a\circ b_v$ and what follows them. An intension whose extension
+    at an arrow depends only on the arrow's target satisfies them.
+  extensionally-full: The conditions do not concern the extension at an identity.
+  identity-singletons: >-
+    The conditions do not concern the extension at an identity, and the proposition true at the identity
+    alone has empty extensions at the other arrows.
+  nonidentity-arrow: The arrow from the empty sequence to any other node.
+  infinitely-many-individuals: The members of $C$ are individuals at every object.
+  infinitely-many-individuals-everywhere: The members of $C$ are individuals at every object.
+  infinitely-many-propositions: >-
+    At a node, for each later node the proposition true at just the arrow to it. At $r_v$, for each $c\in
+    C$ the proposition true at the $i_a$ such that $c$ is the first term of $a$, which depends on one
+    term of $a$; at $s_v$ the same with $i_a\circ j$ for $i_a$.
+  infinitely-many-propositions-everywhere: >-
+    At a node, for each later node the proposition true at just the arrow to it. At $r_v$, for each $c\in
+    C$ the proposition true at the $i_a$ such that $c$ is the first term of $a$, which depends on one
+    term of $a$; at $s_v$ the same with $i_a\circ j$ for $i_a$.
+  unique-retractions-everywhere: >-
+    No arrow leads back to a node. $i_a$ is undone only by $j$, the only arrow from $s_v$ to $r_v$; and
+    $j$ and $i_a\circ j$ have no left inverse.
+  actual-world-isolated: >-
+    The proposition true at the identity of the empty sequence alone is admitted, and no arrow leads back
+    to that node.
+  disjoint-persistent-propositions: >-
+    At the empty sequence, for two nodes neither of which extends the other, the arrows into the first
+    node, the nodes that extend it and their cones, and the same for the second. They are admitted, being
+    true throughout any one cone or nowhere in it.
+  disjoint-persistent-propositions-somewhere: >-
+    At the empty sequence, for two nodes neither of which extends the other, the arrows into the first
+    node, the nodes that extend it and their cones, and the same for the second. They are admitted, being
+    true throughout any one cone or nowhere in it.
+  crossing-persistent-propositions: >-
+    At the empty sequence, for two nodes neither of which extends the other, the arrows into the first
+    node, the nodes that extend it and their cones, and the same for the second. They are admitted, being
+    true throughout any one cone or nowhere in it.
+  crossing-persistent-propositions-somewhere: >-
+    At the empty sequence, for two nodes neither of which extends the other, the arrows into the first
+    node, the nodes that extend it and their cones, and the same for the second. They are admitted, being
+    true throughout any one cone or nowhere in it.
+  recurrent-proposition: >-
+    True at the arrows into nodes and those into the objects $r_v$: from a node go to its $r_v$; and from
+    $r_v$ go to $s_v$ and back.
+  split-proposition: >-
+    At the empty sequence, true at the arrows into the objects $r_v$: every object leads to some $r_v$
+    and to $s_v$.
+  split-proposition-somewhere: >-
+    At the empty sequence, true at the arrows into the objects $r_v$: every object leads to some $r_v$
+    and to $s_v$.
+  recurrent-arrow-colouring: >-
+    Choose a function from $C$ onto the natural numbers. Give $i_a\circ b_v$ and $d_{v,a,n}$ (with any
+    arrows of the tree before them) the value of this function at the first term of $a$ as their colour,
+    and every other arrow the colour $0$. Every arrow can be followed by one that gives some $b_v$, and
+    then by an $i_a$ of any colour. The entities carried by the colouring are admitted: their extensions
+    and transports at $i_a\circ b_v$ depend only on the first term of $a$, and are the same at $d_{v,a,n}$
+    as at $i_a\circ b_v$.
+  individuals-settled-for-analysis: >-
+    Case (b): the sets of natural numbers inject into $C$, whose members are individuals at every object,
+    fixed by every arrow; and the relations required are admitted, since their extension at an arrow depends
+    only on the arrow's target.
+  trivial-isomorphisms-everywhere: >-
+    Nothing leads from a cone back to a node, or from a node to an earlier one; and $j\circ i_a=1_r$,
+    but $i_a\circ j\neq1_s$.
+arguments:
+  - id: construction
+    choice: uses
+    holds:
+      - second-order-analytic-necessitism
+      - vanishing-actuality
+      - self-atomicity-t
+      - witnessed-possibility-r
+    fails:
+      - necessary-inextensible-comprehension-r
+    writeup: tree-of-approximated-retraction-entrances
+    text: >-
+      Independent subtrees realize witnessed possibilities, isolated observations supply self-atoms and
+      vanishing actuality, and uniformly transported continuum-sized families give represented powers,
+      while a retraction point lacks inextensible comprehension.

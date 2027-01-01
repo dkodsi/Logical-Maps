@@ -28,7 +28,7 @@ purpose: >-
 group: symmetric-ideally-full
 settings:
   frame: finite-pins
-  construction: >-
+  category: >-
     W has countably many two-element blocks; V adds one singleton. Between either pair of
     objects the arrows are all block-respecting functions. A relational entity is a finitely
     source-pinned tuple-extension profile equivariant under the target group of all block
@@ -59,7 +59,29 @@ meets:
     $\tau\cdot q=q$ and $\tau\cdot p\ne p$. $\sigma,\tau$ are block-respecting, so arrows, and
     either pattern is block-respecting (one block collapsed onto a point of the image block of the
     other).
+  movable-outputs: >-
+    Let the finite set $N$ pin $S$ down, let $\{a,a'\}$ be a block disjoint from it and $c$ a
+    point outside both, and exchange $a$ and $a'$. This moves the proposition that $c$ and $a$
+    have the same image to the one that $c$ and $a'$ have; block-respecting functions separate
+    the two.
+  moved-instances: >-
+    Fix a point $a$. At an arrow $h$ let $F$ hold of the propositions that $h(a)$ and $y$ have
+    the same image, for $y$ outside the block of $h(a)$. Given $N$, let $h$ send all of $N$ and
+    $a$ to one point $p$ of $W$. Every $y$ outside the block of $p$ is moved by a permutation of
+    the other blocks, and the propositions for different $y$ differ.
 arguments:
+- id: complete-paired-site
+  when: {individuals: base, sigma: top, frame: finite-pins}
+  by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  date: '2026-12-25'
+  choice: uses
+  holds: [necessary-boolean-completeness-r, necessary-inextensible-comprehension-r]
+  fails: [five-implies-nd-necessity]
+  writeup: complete-symmetric-paired-sites
+  text: >-
+    Use the paired site without the extra boundary in §§4–6. Moving a finite pin off
+    another pin gives least upper bounds and inextensible representatives at both
+    sites. At W, ending at W is 5-necessary and fails ND-necessity.
 - id: all-truths-five
   holds: [necessary-truth-implies-five-necessity]
   choice: free
@@ -95,3 +117,17 @@ lean:
     split-by-a-point: Classicism.Meta.Intensional.R5Paired.splitByAPoint_W
     # integration round 3 (12 December 2026)
     independent-pair: Classicism.Meta.Intensional.IntegrationR3.pairedW_independentPair
+sees:
+- model: symmetric-paired-sites-at-v
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  text: >-
+    The two records evaluate the same model at different objects, and there are arrows from this
+    one to the other.
+- model: symmetric-paired-sites-at-v-individuals-singleton
+  when: {individuals: singleton}
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  text: >-
+    The two records evaluate the same model at different objects, and there are arrows from this
+    one to the other.

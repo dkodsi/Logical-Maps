@@ -335,6 +335,40 @@ subbound obstruction and Dedekind-finite Boolean algebra..
 </p>
 <h2 id="package">Package</h2>
 <ul>
+<li><strong>Functional Choice.</strong> Every serial binary relation
+admits a selecting operation. Its output type is relational, as required
+by the type system.</li>
+<li><strong>Well-Ordering.</strong> Every type, including e, is
+well-ordered by some relation.</li>
+<li><strong>Boolean Completeness.</strong> Every property of entities of
+a relational type has a greatest lower bound in that type.</li>
+<li><strong>Atomicity.</strong> Every non-bottom entity of each
+relational type has an atom below it.</li>
+<li><strong>5.</strong> Every possible proposition is necessarily
+possible.</li>
+<li><strong>Weak Rigid Comprehension.</strong> Every relation, including
+a proposition, is coextensive with a weakly rigid one, that is, with one
+that is weakly persistent and weakly inextensible.</li>
+<li><strong>Gallin Extensional Comprehension.</strong> Every relation is
+coextensive with one that is persistent and has a persistent pointwise
+negation. This is the source’s comparison with Gallin’s different
+rigidity convention.</li>
+<li><strong>Rigid Comprehension.</strong> Every relation, including a
+proposition, is coextensive with a rigid one.</li>
+<li><strong>Tame Rigidity.</strong> Every weakly rigid relation,
+including a proposition, is rigid.</li>
+<li><strong>Rigid Power.</strong> If a relation is rigid, so is the
+property of being a rigid relation that entails it.</li>
+<li><strong>Weakly Rigid Power.</strong> If a relation is weakly rigid,
+so is the property of being a weakly rigid relation that entails
+it.</li>
+<li><strong>ND.</strong> Distinct things of any type are necessarily
+distinct.</li>
+<li><strong>Actuality.</strong> There is a true proposition that entails
+every true proposition.</li>
+<li><strong>Transversal.</strong> There is a property of properties that
+picks out exactly one property from each coextension class, that is,
+exactly one property coextensive with any given property.</li>
 <li><strong>□Atomicity.</strong> Necessarily, every non-bottom entity of
 each relational type has an atom below it.</li>
 <li><strong>Second-Order Analytic Necessitism.</strong> If there could
@@ -354,32 +388,21 @@ not finitely many propositions.</li>
 <li><strong>□Self-atoms are strong atoms.</strong> Necessarily, at each
 relational type, every self-atom is a strong atom: it necessarily
 entails every entity of the type or its negation.</li>
-<li><strong>Functional Choice.</strong> Every serial binary relation
-admits a selecting operation. Its output type is relational, as required
-by the type system.</li>
 <li><strong>Mathematical Possibilism.</strong> At each admitted carrier
 type, every complete Boolean algebra whose carrier contains no
 power-closed subcollection strictly larger than the inexact ordinal
 benchmark over individuals is relationally order-isomorphic to the
 propositions entailing some proposition.</li>
-<li><strong>Boolean Completeness.</strong> Every property of entities of
-a relational type has a greatest lower bound in that type.</li>
-<li><strong>Well-Ordering.</strong> Every type, including e, is
-well-ordered by some relation.</li>
-<li><strong>Rigid Comprehension.</strong> Every relation, including a
-proposition, is coextensive with a rigid one.</li>
-<li><strong>Tame Rigidity.</strong> Every weakly rigid relation,
-including a proposition, is rigid.</li>
-<li><strong>Rigid Power.</strong> If a relation is rigid, so is the
-property of being a rigid relation that entails it.</li>
-<li><strong>Weakly Rigid Power.</strong> If a relation is weakly rigid,
-so is the property of being a weakly rigid relation that entails
-it.</li>
 <li><strong>Strong Actuality.</strong> There is a true strong atom: a
 true proposition that necessarily entails every proposition or its
 negation.</li>
 <li><strong>Truths are two-hat necessary.</strong> Every truth is
 two-hat necessary.</li>
+<li><strong>□.2.</strong> Necessarily, whatever is possibly necessary is
+necessarily possible.</li>
+<li><strong>¬ Truths are ND-necessary.</strong> Every truth is
+ND-necessary, that is, necessary under the distinctness-preserving
+modality.</li>
 <li><strong>¬ □Boolean Completeness (type t).</strong> Necessarily,
 every property of propositions has a greatest lower bound.</li>
 <li><strong>¬ □Countable Boolean Completeness.</strong> Necessarily,
@@ -396,22 +419,36 @@ equivalence relation, at any type including e, has a transversal, that
 is, a property with exactly one instance in each of its cells.</li>
 <li><strong>¬ □Relational Choice.</strong> Necessarily, every serial
 binary relation has a functional subrelation.</li>
+<li><strong>¬ □Actuality.</strong> Necessarily, there is a true
+proposition that entails every true proposition.</li>
+<li><strong>¬ Atoms are self-atoms (type t).</strong> Every atom is a
+self-atom: necessarily, if it is true, it is an atom.</li>
 <li><strong>¬ □Rigid Power.</strong> Necessarily, if a relation is
 rigid, so is the property of being a rigid relation that entails
 it.</li>
 <li><strong>¬ □Weakly Rigid Power.</strong> Necessarily, if a relation
 is weakly rigid, so is the property of being a weakly rigid relation
 that entails it.</li>
-<li><strong>¬ □Actuality.</strong> Necessarily, there is a true
-proposition that entails every true proposition.</li>
-<li><strong>¬ Atoms are self-atoms (type t).</strong> Every atom is a
-self-atom: necessarily, if it is true, it is an atom.</li>
-<li><strong>¬ Truths are ND-necessary.</strong> Every truth is
-ND-necessary, that is, necessary under the distinctness-preserving
-modality.</li>
 <li><strong>¬ □Truths are two-hat necessary.</strong> Necessarily, every
 truth is two-hat necessary. In C this is the identity <span
 class="math inline">\hat{\hat\Box}=\lambda p\, .\,p</span>.</li>
+<li><strong>¬ □Truths are 5-necessary.</strong> Necessarily, every truth
+is 5-necessary: necessary under every S5 operator. In C this is the
+identity <span class="math inline">\Box_5=\lambda p\, .\,p</span>.</li>
+<li><strong>¬ Independence (signature Σ).</strong> No constant of Sigma
+is a pure operation applied to other constants: for a closed pure term A
+and distinct constants c, d_1,…,d_n with n ≥ 0, c differs from A applied
+to the d’s. With n = 0, no constant denotes a pure entity.</li>
+<li><strong>¬ Witnessed Possibility.</strong> For pure-formulas P with
+free variables among a finite tuple x, and distinct matching nonlogical
+constants c, a witness to P entails that P at those constants is
+possible.</li>
+<li><strong>¬ Separated Structure.</strong> For each typed nonlogical
+constant c and closed same-typed terms F,G not containing c, equality
+after application to c implies equality of F and G.</li>
+<li><strong>¬ Maximalism (signature Σ).</strong> The Maximalism schema
+for the fixed nonlogical signature Σ: every closed identity of its
+language not provable in C(Σ) is false.</li>
 </ul>
 <h2 id="definition">Definition</h2>
 <p>A
@@ -426,13 +463,13 @@ return</a> <span class="math inline">j_b</span> from it, with <span
 class="math inline">j_bh_b=1_r</span>. Every ordinary arrow <span
 class="math inline">m</span> from <span class="math inline">b</span> to
 <span class="math inline">c</span> satisfies <span
-class="math inline">mh_b=h_c</span> and <span
-class="math inline">j_cm=j_b</span>; the resets <span
-class="math inline">h_cj_b</span> are distinct from the ordinary arrows,
-and a path through <span class="math inline">r</span> reduces to the
-unique such arrow with its endpoints. The individual sort is a singleton
-at every object. There are countably many stages. Their ordinary arrows
-combine
+class="math inline">mh_b=h_c</span>. Ordinary transport preserves the
+return coordinates. With one return this says <span
+class="math inline">j_cm=j_b</span>. A path passing through <span
+class="math inline">r</span> reduces to an entrance, a return, an
+identity at the root or a reset <span class="math inline">h_cj_b</span>,
+keeping track of which return was taken. There are countably many
+stages. Their ordinary arrows combine
 <a class="xref" data-xref="words-and-coefficients" href="../index.html#background/models/words-and-coefficients">coefficients</a>:
 rank-tagged partial injections on an auxiliary countable set of index
 points divided into infinitely many infinite classes, finite multisets
@@ -442,8 +479,8 @@ finite pins and finite tag cutoffs for the partial injections, countable
 pins for the multisets, and left equivariance under class automorphisms,
 which are the designated symmetries. The single propositional name
 denotes top. Allow every partial injection on the auxiliary index
-points. Every stage has exactly one return. At each relational type a
-root relation has an unrestricted
+points. Every stage has exactly one return. Individuals form a singleton
+throughout. At each relational type a root relation has an unrestricted
 <a class="xref" data-xref="tagged-tuples" href="../index.html#background/models/tagged-tuples">actual
 extension</a> and an independent extension at each stage, invariant
 under the stage’s designated symmetries. A stage relation has an
@@ -460,6 +497,115 @@ at the root.</p>
 supplies this definition with the record’s settings, and the arguments
 marked as shared.</em></p>
 <h2 id="arguments">Arguments</h2>
+<h3
+id="holds-functional-choice-well-ordering-boolean-completeness-atomicity-5.">Holds
+Functional Choice, Well-Ordering, Boolean Completeness, Atomicity,
+5.</h3>
+<p>Choose literal outputs <span class="math inline">d(x)</span> for a
+serial relation at the root. In the actual row use the current extension
+of <span class="math inline">d(x)</span> at input <span
+class="math inline">x</span>. At <span class="math inline">b</span> use
+its <span class="math inline">b</span>-extension at <span
+class="math inline">h_bx</span>, empty off the entrance image. These
+instructions are unambiguous since <span
+class="math inline">j_bh_b=1</span>, and invariant since the inputs in
+that image are fixed pointwise and every output row is invariant.
+Application recovers all coordinates of <span
+class="math inline">d(x)</span>. An external well-order is admitted as a
+current extension. Unions are taken coordinatewise, and any occupied
+coordinate contains an atom, a single current tuple or a single stage
+orbit confined to that coordinate. Finally any possibility at the root
+is still possible after each entrance by returning, which proves 5.</p>
+<p><em>From the group </em>Split-return roots over stages<em>, shared
+argument
+<code>atomic-partial-injection-and-multiset-returns#choices-and-unions</code>.
+It requires that Evaluate at the root with unrestricted current
+extensions and independent invariant entrance rows. Here: The evaluation
+point is the root. By GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi,
+2026-12-25.</em></p>
+<h3 id="holds-weak-rigid-comprehension.">Holds Weak Rigid
+Comprehension.</h3>
+<p>For a current extension <span class="math inline">E</span> take the
+relation <span class="math inline">H_E</span> with rows <span
+class="math inline">E</span> and <span
+class="math inline">h_b[E]</span>. All members persist from the root.
+Every tester necessarily accepting each of them includes all these rows,
+so <span class="math inline">H_E</span> is weakly rigid. This argument
+uses only the tests from the root itself.</p>
+<p><em>From the group </em>Split-return roots over stages<em>, shared
+argument
+<code>atomic-partial-injection-and-multiset-returns#exact-entrance-images</code>.
+It requires that Evaluate at the root with unrestricted current
+extensions and independent invariant entrance rows. Here: The evaluation
+point is the root. By GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi,
+2026-12-25.</em></p>
+<h3 id="holds-gallin-extensional-comprehension.">Holds Gallin
+Extensional Comprehension.</h3>
+<p>Take <span class="math inline">E</span> and the inverse images <span
+class="math inline">j_b^{-1}[E]</span>. The return ignores stage
+symmetries, so these rows are invariant. For every tuple, including a
+new tuple at a stage, membership is unchanged along ordinary arrows by
+<span class="math inline">j_cm=j_b</span>, at returns by definition and
+at entrances by <span class="math inline">j_bh_b=1</span>. This gives
+persistence for both signs. In the paired model with large-set tests the
+equalities hold on every tag.</p>
+<p><em>From the group </em>Split-return roots over stages<em>, shared
+argument
+<code>atomic-partial-injection-and-multiset-returns#return-preimages</code>.
+It requires that Evaluate at the root with unrestricted current
+extensions and independent invariant entrance rows. Here: The evaluation
+point is the root. By GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi,
+2026-12-25.</em></p>
+<h3
+id="holds-rigid-comprehension-tame-rigidity-rigid-power-weakly-rigid-power.">Holds
+Rigid Comprehension, Tame Rigidity, Rigid Power, Weakly Rigid
+Power.</h3>
+<p>Here every further box tests individual arrows and every target
+tuple. Along each arrow after an entrance the current members of <span
+class="math inline">H_E</span> map onto its next extension, by the
+composition identities. Thus the weak argument for exact images applies
+at every such point, proving rigidity. Two weakly rigid coextensions are
+equal, by testing each with the other. This gives Tame Rigidity at the
+root. For either power of <span class="math inline">H_E</span>, every
+member at an entrance has extension <span
+class="math inline">h_b[D]</span> for some <span
+class="math inline">D\subseteq E</span>, since <span
+class="math inline">h_b</span> is injective. It is weakly rigid there
+and hence identical to the transport of <span
+class="math inline">H_D</span>. Conversely every such <span
+class="math inline">H_D</span> transports into both powers. Their rows
+are therefore exactly the images of the root family of the <span
+class="math inline">H_D</span>, which proves rigidity of the powers.
+This step would require additional justification with a large-set test
+in place of separate arrows.</p>
+<p><em>From the group </em>Split-return roots over stages<em>, shared
+argument
+<code>atomic-partial-injection-and-multiset-returns#pointwise-entrance-powers</code>.
+It requires that Evaluate at the root with unrestricted current
+extensions and independent invariant entrance rows. Here: The evaluation
+point is the root. By GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi,
+2026-12-25.</em></p>
+<h3
+id="holds-nd-actuality-transversal.-fails-truths-are-nd-necessary.">Holds
+ND, Actuality, Transversal. Fails Truths are ND-necessary.</h3>
+<p>Different entities of the root are never sent to the same one, since
+every entrance can be undone by a return. The proposition true at the
+root and false at every entrance is a true atom. Of the relations at the
+root with a given actual extension just one has an empty extension at
+every entrance, and the property of having empty extensions at every
+entrance is itself the actual extension of some property, every actual
+extension at the root being admitted: this gives Transversal. Finally
+the true proposition just mentioned is false after an entrance, although
+every truth of the root is still possible there, by returning; so it is
+not ND-necessary.</p>
+<p><em>Write-up: <a
+href="functional-choice-over-supported-stages.html">functional-choice-over-supported-stages</a>.
+From the group </em>Split-return roots over stages<em>, shared argument
+<code>atomic-partial-injection-and-multiset-returns#ordinary-source</code>.
+It requires that Evaluate at the root with unrestricted current
+extensions and independent invariant entrance rows. Here: The evaluation
+point is the root. By GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi,
+2026-12-25.</em></p>
 <h3
 id="fails-boolean-completeness-type-t-countable-boolean-completeness.">Fails
 □Boolean Completeness (type t), □Countable Boolean Completeness.</h3>
@@ -495,65 +641,102 @@ Relations on the labels and the power families have exact-image
 profiles. The standard Frege numeral cut is invariant at every
 point.</p>
 <p><em>Write-up: <a
-href="atomic-partial-injection-and-multiset-returns.html">atomic-partial-injection-and-multiset-returns</a>.
+href="functional-choice-over-supported-stages.html">functional-choice-over-supported-stages</a>.
 From the group </em>Split-return roots over stages<em>, shared argument
 <code>atomic-partial-injection-and-multiset-returns#arithmetic-and-analysis</code>.
 By OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi,
 2026-11-27.</em></p>
 <h3 id="holds-self-atoms-are-strong-atoms.">Holds □Self-atoms are strong
 atoms.</h3>
-<p>Any ordinary instantiation at a site splits on two finite tags. A
-self-atom can therefore live only on a unique root tuple or on its
-single return copy. All transports of either are atoms or bottom.</p>
+<p>An occupied return is a single copy of a root-only atom. An occupied
+identity at a partial-injection site splits on two finite tags, and an
+occupied pinned exit splits on two unrestricted addresses. Invertible
+loops preserve the remaining ordinary atoms.</p>
 <p><em>Write-up: <a
-href="atomic-partial-injection-and-multiset-returns.html">atomic-partial-injection-and-multiset-returns</a>.
+href="self-atoms-at-split-return-stages.html">self-atoms-at-split-return-stages</a>.
 From the group </em>Split-return roots over stages<em>, shared argument
 <code>atomic-partial-injection-and-multiset-returns#unique-returns</code>.
 By OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi,
 2026-11-27.</em></p>
-<h3
-id="holds-functional-choice-mathematical-possibilism-boolean-completeness-well-ordering-rigid-comprehension-tame-rigidity-rigid-power-weakly-rigid-power.-fails-transversal-transversal-choice-relational-choice-rigid-power-weakly-rigid-power-actuality-atoms-are-self-atoms-type-t-truths-are-nd-necessary.">Holds
-Functional Choice, Mathematical Possibilism, Boolean Completeness,
-Well-Ordering, Rigid Comprehension, Tame Rigidity, Rigid Power, Weakly
-Rigid Power. Fails □Transversal, □Transversal Choice, □Relational
-Choice, □Rigid Power, □Weakly Rigid Power, □Actuality, Atoms are
-self-atoms (type t), Truths are ND-necessary.</h3>
-<p>Each source choice can prescribe its outputs on the pointwise fixed
-entrance images, and every current set has a rigid exact-image relation.
-Inverse images in a bound lift its rigid subrelations. Free extensions
-and infinitely many site atoms suffice for revised Mathematical
-Possibilism. Site-only scalar atoms split at their instantiation; the
-root-only truth is lost at the entrance although every source truth is
-recoverable. One accessible site fails the three choices and both rigid
-powers.</p>
+<h3 id="holds-mathematical-possibilism.">Holds Mathematical
+Possibilism.</h3>
+<p>The pointwise entrance argument gives both powers. The singleton
+individual bounds the ordinal tables by a finite palette. Full current
+extensions detect a power-closed countably infinite subset in every
+infinite field, and the site atoms realize all finite Boolean
+intervals.</p>
 <p><em>Write-up: <a
-href="atomic-partial-injection-and-multiset-returns.html">atomic-partial-injection-and-multiset-returns</a>.
+href="functional-choice-over-supported-stages.html">functional-choice-over-supported-stages</a>.
 From the group </em>Split-return roots over stages<em>, shared argument
 <code>atomic-partial-injection-and-multiset-returns#source-choice-and-powers</code>.
 By OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi,
 2026-11-27.</em></p>
-<h3 id="holds-strong-actuality.">Holds Strong Actuality.</h3>
-<p>The root-only true proposition transports to a single return
-atom.</p>
+<h3
+id="fails-transversal-transversal-choice-relational-choice-actuality-atoms-are-self-atoms-type-t.">Fails
+□Transversal, □Transversal Choice, □Relational Choice, □Actuality, Atoms
+are self-atoms (type t).</h3>
+<p>At a partial-injection site the live-input predicates code infinite
+classes. Their permutations defeat choice and partial identities defeat
+a transversal of coextension classes and Actuality. The corresponding
+site-only scalar atom at the root splits at the site on two tags.</p>
+<p><em>Write-up: <a
+href="functional-choice-over-supported-stages.html">functional-choice-over-supported-stages</a>.
+From the group </em>Split-return roots over stages<em>, shared argument
+<code>atomic-partial-injection-and-multiset-returns#live-inputs</code>.
+By OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi,
+2026-11-27.</em></p>
+<h3 id="fails-rigid-power-weakly-rigid-power.">Fails □Rigid Power,
+□Weakly Rigid Power.</h3>
+<p>At the same partial-injection site a rigid subrelation seen after one
+word would, before the word, have to distinguish multiset addresses
+outside every countable pin.</p>
 <p><em>Write-up: <a
 href="atomic-partial-injection-and-multiset-returns.html">atomic-partial-injection-and-multiset-returns</a>.
 From the group </em>Split-return roots over stages<em>, shared argument
-<code>atomic-partial-injection-and-multiset-returns#source-strong-actuality</code>.
+<code>atomic-partial-injection-and-multiset-returns#multiset-restriction</code>.
 By OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi,
 2026-11-27.</em></p>
+<h3 id="holds-strong-actuality.">Holds Strong Actuality.</h3>
+<p>Take the proposition true at the root and false at every entrance. It
+entails every proposition of the root or its negation. After an entrance
+its ordinary extensions are empty and its return coordinate is the
+original proposition, so it is true only after a return, where it again
+entails every proposition or its negation. As each stage has only one
+return, it does so at the stage too.</p>
+<p><em>Write-up: <a
+href="functional-choice-over-supported-stages.html">functional-choice-over-supported-stages</a>.
+From the group </em>Split-return roots over stages<em>, shared argument
+<code>atomic-partial-injection-and-multiset-returns#source-strong-actuality</code>.
+It requires that Evaluate at the root with unrestricted current
+extensions and independent invariant entrance rows. Here: The evaluation
+point is the root. By OpenAI Codex (GPT-6.2 Astra), prompted by Daniel
+Kodsi, 2026-11-27.</em></p>
 <h3 id="holds-truths-are-two-hat-necessary.">Holds Truths are two-hat
 necessary.</h3>
-<p>The root-only current truth can recur from an entrance only on a
-return to the root. Every such return makes the site’s current ordinary
-truth permanently impossible. Therefore the root-only truth witnesses
-two-hat necessity of each root truth, also when two returns reach the
-root.</p>
+<p>Let <span class="math inline">q</span> be the proposition true at the
+root and false at every entrance. It is enough that <span
+class="math inline">q</span> is not ND-possible after any entrance <span
+class="math inline">h_b</span>: then <span class="math inline">q</span>
+is a truth such that necessarily, if it is ND-possible, every truth of
+the root holds. After <span class="math inline">h_b</span> the
+proposition <span class="math inline">q</span> is false at every
+ordinary arrow and true only when the root is reached again. Let <span
+class="math inline">s</span> be the proposition of the stage true at
+every ordinary arrow out of it, with the impossible proposition as its
+coordinate at every return. It is admitted, being constant, and it is
+true. Once the root is reached <span class="math inline">s</span> is
+impossible. So wherever <span class="math inline">q</span> is true, the
+truth <span class="math inline">s</span> is no longer possible, which is
+to say that <span class="math inline">q</span> is not ND-possible at the
+stage. This holds also when several returns lead to the root.</p>
 <p><em>Write-up: <a
 href="class-embeddings-and-two-hat-necessity-at-return-sites.html">class-embeddings-and-two-hat-necessity-at-return-sites</a>.
 From the group </em>Split-return roots over stages<em>, shared argument
 <code>atomic-partial-injection-and-multiset-returns#source-two-hat-guard</code>.
-By OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi,
-2026-11-27.</em></p>
+It requires that Evaluate at the root with unrestricted current
+extensions and independent invariant entrance rows. Here: The evaluation
+point is the root. By OpenAI Codex (GPT-6.2 Astra), prompted by Daniel
+Kodsi, 2026-11-27.</em></p>
 <h3 id="fails-truths-are-two-hat-necessary.">Fails □Truths are two-hat
 necessary.</h3>
 <p>At a site, membership of the live images of a chosen pair in the same
@@ -567,6 +750,122 @@ From the group </em>Split-return roots over stages<em>, shared argument
 <code>atomic-partial-injection-and-multiset-returns#ordinary-units-and-qualitative-truth</code>.
 By OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi,
 2026-11-27.</em></p>
+<h3 id="holds-.2.">Holds □.2.</h3>
+<p>The argument directed-dot-two at the identity of every reachable
+object gives .2 there, so .2 is necessary.</p>
+<p><em>General argument
+<code>arguments/directed-necessary-dot-two</code>. It requires that At
+every object reachable from the evaluation point, any two arrows <span
+class="math inline">h,h^{\prime}</span> out of it have a common later
+world, <span class="math inline">m\circ h=m^{\prime}\circ
+h^{\prime}</span> for some arrows <span
+class="math inline">m,m^{\prime}</span>. Here: Every ordinary arrow
+<span class="math inline">m</span> from <span
+class="math inline">b</span> to <span class="math inline">c</span>
+satisfies <span class="math inline">j_cm=j_b</span>, and <span
+class="math inline">j_bh_b=1_r</span>, so any two arrows out of an
+object can be followed by arrows that make them equal. By Claude Opus
+5.5 (Anthropic), prompted by Cian Dorr, 2026-12-09.</em></p>
+<h3 id="fails-truths-are-5-necessary.">Fails □Truths are
+5-necessary.</h3>
+<p>Let <span class="math inline">X</span> be the operator of the
+condition. We check that, at every arrow <span
+class="math inline">k</span>, it is N, K and B, as an S5 operator must
+be. If <span class="math inline">k</span> is in the class on which <span
+class="math inline">X</span> holds just of the true propositions, all
+three are trivial, since each <span class="math inline">X</span>-claim
+is evaluated at <span class="math inline">k</span> alone. Otherwise
+<span class="math inline">X</span> holds at <span
+class="math inline">k</span> of the propositions true at every
+invertible arrow out of the target <span class="math inline">U</span>.
+If <span class="math inline">m</span> out of <span
+class="math inline">U</span> is invertible, <span
+class="math inline">m\circ k</span> is not in the class either, since
+<span class="math inline">k=m^{-1}\circ(m\circ k)</span> and the class
+is closed under following by invertible arrows. <span
+class="math inline">X</span> holds at <span class="math inline">k</span>
+of whatever is necessary, distributes over the conditional, and holds
+only of truths, identities being invertible. Suppose <span
+class="math inline">X</span> does not hold of <span
+class="math inline">q</span> at <span class="math inline">k</span>,
+because <span class="math inline">q</span> is false at an invertible
+<span class="math inline">n</span>. For invertible <span
+class="math inline">m</span> out of <span class="math inline">U</span>,
+<span class="math inline">n\circ m^{-1}</span> is invertible and <span
+class="math inline">q</span> is false at <span
+class="math inline">(n\circ m^{-1})\circ m</span>, so <span
+class="math inline">X</span> does not hold of <span
+class="math inline">q</span> at <span class="math inline">m\circ
+k</span>; thus <span class="math inline">X</span> holds of <span
+class="math inline">\neg Xq</span>. Now if <span
+class="math inline">r</span> is true at <span
+class="math inline">k</span>, <span class="math inline">X</span> does
+not hold of <span class="math inline">\neg r</span>, so it holds of
+<span class="math inline">\neg X\neg r</span>: this is B. So <span
+class="math inline">X</span> is an S5 operator, necessarily. Now let
+<span class="math inline">V</span> be the object and <span
+class="math inline">p</span> the proposition of the condition. At <span
+class="math inline">V</span>, <span class="math inline">p</span> is true
+but <span class="math inline">X</span> does not hold of it, so it is not
+necessary under every S5 operator. So at some object reached from the
+evaluation object not every truth is 5-necessary.</p>
+<p><em>General argument
+<code>arguments/five-necessity-isomorphism-somewhere</code>. It requires
+that At the evaluation object, or at the target <span
+class="math inline">V</span> of some arrow out of it, some proposition
+in the domain is true at the identity and false at an invertible arrow
+out of <span class="math inline">V</span>, and the domain at <span
+class="math inline">V</span> contains the operator that holds, at each
+arrow <span class="math inline">k</span>, of the propositions at the
+target <span class="math inline">U</span> of <span
+class="math inline">k</span> that are true at every invertible arrow out
+of <span class="math inline">U</span>. (On some class of arrows that is
+closed under following by invertible arrows and does not contain the
+identity, it may instead hold just of the true propositions.) Where the
+model is an ultraproduct or is obtained by compactness, this is asked of
+the models it is obtained from; in other models that are not literally
+action models, the invertible arrows are those that act on entities and
+have an inverse. Here: At a stage some permutation of the index points
+takes two of one class to different classes; with the top tag, the empty
+multiset and the empty word it is an invertible ordinary arrow. The
+proposition that the two are both live and sent to one class has a
+finite pin and respects the class automorphisms; it is false there. In
+the ordinary part the operator holds of the propositions true at every
+invertible ordinary arrow; at the root, and in the return coordinate, it
+depends likewise only on the target. By Claude Opus 5.6 (Anthropic),
+prompted by Cian Dorr, 2026-12-26.</em></p>
+<h3
+id="fails-independence-signature-σ-witnessed-possibility-separated-structure-maximalism-signature-σ.">Fails
+Independence (signature Σ), Witnessed Possibility, Separated Structure,
+Maximalism (signature Σ).</h3>
+<p>Let <span class="math inline">c</span> be the constant, of relational
+type <span class="math inline">\tau</span>, and <span
+class="math inline">A</span> a closed pure term with <span
+class="math inline">c=A</span> true. True identities are necessary, so
+<span class="math inline">\Box(c=A)</span>. Independence (signature Σ)
+fails, since its instance with no further constants says that <span
+class="math inline">c\ne A</span>. Witnessed Possibility fails for the
+pure formula <span class="math inline">x\ne A</span>: some entity of
+type <span class="math inline">\tau</span> is distinct from <span
+class="math inline">A</span>, its complement for one, but <span
+class="math inline">c\ne A</span> is impossible. Separated Structure
+fails, since <span class="math inline">\lambda x\, .\,x</span> and <span
+class="math inline">\lambda x\, .\,A</span> agree on <span
+class="math inline">c</span> but not on the complement of <span
+class="math inline">A</span>, and neither contains <span
+class="math inline">c</span>. Distinctness Maximalism (signature Σ)
+fails, since <span class="math inline">c=A</span> is true but not
+provable in C(Σ), where <span class="math inline">c</span> may be
+interpreted by any entity of its type. Nothing is assumed about the
+arrows, or about whether the model is literally an
+<a class="xref" data-xref="action-model" href="../index.html#background/models/action-model">action
+model</a>.</p>
+<p><em>General argument <code>arguments/pure-named-constant</code>. It
+requires that Some relational constant of Σ denotes, at the evaluation
+object, the same entity as some closed pure term of its type, for
+instance the top or the bottom element. Here: The constant of Σ denotes
+the top element of its type. By Claude Opus 5.6 (Anthropic), prompted by
+Cian Dorr, 2026-12-26.</em></p>
 <h2 id="sources">Sources</h2>
 <ul>
 <li><strong>Partial injections and multiset words with split

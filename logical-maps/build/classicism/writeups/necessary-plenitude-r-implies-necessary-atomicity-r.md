@@ -12,13 +12,11 @@
 
 ## Proof
 
-The recorded implication from □Plenitude to Atomicity is a theorem of C, so its necessitation $\Box(\Box\mathrm{Plenitude}\to\mathrm{Atomicity})$ holds. From □Plenitude, 4 gives □□Plenitude, and K gives □Atomicity.
+The necessitated version of [[necessary-plenitude-r-implies-atomicity-r]].
 
 ## Notes
 
-The boxed form of [[necessary-plenitude-r-implies-atomicity-r]].
-
-The general pattern: a theorem whose premise is already boxed yields the boxed conclusion from the same premise, by 4 and K. With □ND ⇒ □BF and □Atomicity + □BF ⇒ □Strong Atomicity this recovers the book’s remark (p. 176) that □Functional Choice yields Strong Atomicity.
+With □ND ⇒ □BF and □Atomicity + □BF ⇒ □Strong Atomicity this recovers the book’s remark (p. 176) that □Functional Choice yields Strong Atomicity.
 
 ## Sources
 

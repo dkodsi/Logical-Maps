@@ -396,9 +396,10 @@ class="math inline">\Box\exists y\, .\,\neg\varphi(y)</span>, that is
 <span class="math inline">\operatorname{Atom}_t</span> are built from
 identity propositions by connectives and quantifiers, so by Lemma 1 the
 hypothesis</p>
-<p><span
-class="math display">H(w,w&#39;):=\operatorname{Atom}_t(w)\land\operatorname{Atom}_t(w&#39;)\land
-w\ne w&#39;</span></p>
+<p><span class="math display">
+H(w,w&#39;):=\operatorname{Atom}_t(w)\land\operatorname{Atom}_t(w&#39;)\land
+w\ne w&#39;
+</span></p>
 <p>is rigid: <span class="math inline">H\to\Box H</span>. This is what
 lets material reasoning under <span class="math inline">H</span> be
 lifted to identities.</p>
@@ -467,14 +468,18 @@ class="math inline">\square</span></p>
 <h2 id="the-automorphism-f">3. The automorphism <span
 class="math inline">F</span></h2>
 <p>Define</p>
-<p><span class="math display">F:=\lambda p\, .\,(u\land
-p)\lor(w\land(w&#39;\le p))\lor(w&#39;\land(w\le p)).</span></p>
+<p><span class="math display">
+F:=\lambda p\, .\,(u\land p)\lor(w\land(w&#39;\le
+p))\lor(w&#39;\land(w\le p)).
+</span></p>
 <p><strong>Lemma 4.</strong> Under <span class="math inline">H</span>,
 for all <span class="math inline">p,q,G^{\sigma
 t},x^\sigma,y^\sigma</span>, the following hold as identities:</p>
-<p><span class="math display">FFp=p,\quad F\neg p=\neg Fp,\quad F(p\land
-q)=Fp\land Fq,\quad F\top=\top,\quad
-F(\forall y\, .\,Gy)=\forall y\, .\,F(Gy),\quad F(x=y)=(x=y).</span></p>
+<p><span class="math display">
+FFp=p,\quad F\neg p=\neg Fp,\quad F(p\land q)=Fp\land Fq,\quad
+F\top=\top,\quad
+F(\forall y\, .\,Gy)=\forall y\, .\,F(Gy),\quad F(x=y)=(x=y).
+</span></p>
 <p>Moreover <span class="math inline">w\le Fp</span> iff <span
 class="math inline">w&#39;\le p</span>, and <span
 class="math inline">w&#39;\le Fp</span> iff <span
@@ -526,10 +531,11 @@ class="math inline">F\bot=\bot</span>.</p>
 <p>Define closed terms <span
 class="math inline">F^*_\sigma:\sigma\to\sigma</span> (with parameters
 <span class="math inline">w,w&#39;</span>) by recursion on the type:</p>
-<p><span class="math display">F^*_e:=\lambda x\, .\,x,\qquad
-F^*_t:=F,\qquad
+<p><span class="math display">
+F^*_e:=\lambda x\, .\,x,\qquad F^*_t:=F,\qquad
 F^*_{\sigma\tau}:=\lambda X\, .\,\lambda y\,
-.\,F^*_\tau\bigl(X(F^*_\sigma y)\bigr).</span></p>
+.\,F^*_\tau\bigl(X(F^*_\sigma y)\bigr).
+</span></p>
 <p><strong>Lemma 5.</strong> Under <span class="math inline">H</span>:
 <span class="math inline">F^*_\sigma(F^*_\sigma x)=x</span> for every
 type <span class="math inline">\sigma</span> and every <span
@@ -589,7 +595,9 @@ class="math inline">A</span> of type <span
 class="math inline">\tau</span> with free variables among <span
 class="math inline">\bar x</span>, under <span
 class="math inline">H</span>:</p>
-<p><span class="math display">F^*_\tau A=A[F^*\bar x/\bar x].</span></p>
+<p><span class="math display">
+F^*_\tau A=A[F^*\bar x/\bar x].
+</span></p>
 <p><em>Proof.</em> Induction on <span class="math inline">A</span>. A
 variable is immediate; a logical constant is Lemma 6. For an application
 <span class="math inline">AB</span> with <span

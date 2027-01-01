@@ -1,0 +1,270 @@
+id: decorated-retractions-at-the-source
+name: Two retractions with finite bit flips
+group: forks-and-split-returns
+settings:
+  construction: source
+parameters:
+  construction:
+    text: The evaluation point, and an object that may be added before the others.
+    generate: true
+    values:
+      source:
+        label: evaluated at the first object
+        text: >-
+          Evaluation is at the identity of $0$.
+        meets:
+          retractions: >-
+            At $0$, an arrow with undecorated form $1_0$ or $s$ is undone by the arrow with the same decoration
+            and undecorated form $1_0$ or $r_0$.
+          returning-arrow: The arrow $s$ with empty decoration, which is undone by $r_0$ with empty decoration.
+          separated-retractions: >-
+            The arrow $s$ with empty decoration has the left inverses $r_0$ and $r_1$ with empty decorations.
+            The proposition at $1$ true at every decoration of $r_0$ separates them.
+          directed-arrows: >-
+            Every arrow out of $0$ can be followed by one that gives the identity of $0$, and so by one
+            that gives any other arrow.
+          comparable-arrows: >-
+            Every arrow out of $0$ can be followed by one that gives the identity of $0$, and so by one
+            that gives any other arrow.
+          recurrent-proposition: 'At $0$, true at every decoration of $1_0$: go along $s$ and return by
+            $r_0$.'
+          split-proposition: >-
+            At $0$, true at every decoration of $1_0$: after any arrow one can go to $0$, and then to
+            $1$.
+          split-proposition-somewhere: >-
+            At $0$, true at every decoration of $1_0$: after any arrow one can go to $0$, and then to
+            $1$.
+          disjoint-persistent-propositions-somewhere: >-
+            At $1$, true at every decoration of $r_0$ and $s\circ r_0$, and true at every decoration of
+            $r_1$ and $s\circ r_1$. What follows an arrow of one of these kinds is of the same kind, since
+            $r_b\circ s=1_0$.
+          crossing-persistent-propositions-somewhere: >-
+            At $1$, true at every decoration of $r_0$ and $s\circ r_0$, and true at every decoration of
+            $r_1$ and $s\circ r_1$. What follows an arrow of one of these kinds is of the same kind, since
+            $r_b\circ s=1_0$.
+      branch:
+        label: evaluated at the second object
+        text: >-
+          Evaluation is at the identity of $1$, from which $r_0$ and $r_1$ lead to worlds that see
+          no world in common.
+        meets:
+          disjoint-persistent-propositions: >-
+            At $1$, true at every decoration of $r_0$ and $s\circ r_0$, and true at every decoration of
+            $r_1$ and $s\circ r_1$. What follows an arrow of one of these kinds is of the same kind, since
+            $r_b\circ s=1_0$.
+          crossing-persistent-propositions: >-
+            At $1$, true at every decoration of $r_0$ and $s\circ r_0$, and true at every decoration of
+            $r_1$ and $s\circ r_1$. What follows an arrow of one of these kinds is of the same kind, since
+            $r_b\circ s=1_0$.
+          recurrent-proposition: 'At $1$, true at the arrows into $1$: go along $r_0$ and return by $s$.'
+          split-proposition: 'At $1$, true at the arrows into $1$: after any arrow one can go to $1$,
+            and to $0$.'
+          split-proposition-somewhere: 'At $1$, true at the arrows into $1$: after any arrow one can go
+            to $1$, and to $0$.'
+          disjoint-persistent-propositions-somewhere: >-
+            At $1$, true at every decoration of $r_0$ and $s\circ r_0$, and true at every decoration of
+            $r_1$ and $s\circ r_1$. What follows an arrow of one of these kinds is of the same kind, since
+            $r_b\circ s=1_0$.
+          crossing-persistent-propositions-somewhere: >-
+            At $1$, true at every decoration of $r_0$ and $s\circ r_0$, and true at every decoration of
+            $r_1$ and $s\circ r_1$. What follows an arrow of one of these kinds is of the same kind, since
+            $r_b\circ s=1_0$.
+      predecessor:
+        label: evaluated at an added predecessor
+        text: >-
+          A further object $R$ has as its arrows to itself the finite sets of natural numbers,
+          composed by union. Its arrows to $0$ and $1$ are copies of the decorated arrows from $0$
+          to those objects; they are unchanged when preceded by an arrow from $R$ to itself, and no
+          arrow leads back to $R$. There is one individual at $R$ too, and the condition on
+          intensions is the same there: it applies to the arrows of each undecorated form, and
+          likewise to the arrows from $R$ to itself. Evaluation is at the identity of $R$.
+        meets:
+          directed-arrows: >-
+            From $R$, every arrow can be followed by one that gives an arrow into $0$, and any two arrows
+            from $R$ to $0$ lead to each other, because the decorations of $1_0$ form a group.
+          crossing-persistent-propositions: >-
+            At $R$, the proposition true at every arrow to $0$ or $1$ and at those arrows to $R$ whose
+            set contains $0$, and the one obtained by putting the number $1$ for the number $0$ in the
+            set. Both are persistent, since sets are composed by union and an arrow that leaves $R$ never
+            returns.
+          recurrent-proposition: 'At $R$, true at the arrows to $R$ and to $0$: go to $1$, and from there
+            to $0$.'
+          split-proposition: 'At $R$, true at the arrows to $0$: after any arrow one can go to $0$, and
+            then to $1$.'
+          split-proposition-somewhere: 'At $R$, true at the arrows to $0$: after any arrow one can go
+            to $0$, and then to $1$.'
+          disjoint-persistent-propositions-somewhere: >-
+            At $1$, true at every decoration of $r_0$ and $s\circ r_0$, and true at every decoration of
+            $r_1$ and $s\circ r_1$. What follows an arrow of one of these kinds is of the same kind, since
+            $r_b\circ s=1_0$.
+          crossing-persistent-propositions-somewhere: >-
+            At $1$, true at every decoration of $r_0$ and $s\circ r_0$, and true at every decoration of
+            $r_1$ and $s\circ r_1$. What follows an arrow of one of these kinds is of the same kind, since
+            $r_b\circ s=1_0$.
+certificate:
+  source_id: misc
+  produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  recorded_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  checked_by:
+    - >-
+      Original construction (Decorated retractions). GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi,
+      independent mathematical review, 24 December 2026
+    - >-
+      Original construction (Union loops before decorated retractions). GPT-6.3 Astra (OpenAI), prompted
+      by Daniel Kodsi, independent mathematical review, 24 December 2026
+  date: '2026-12-24'
+sources:
+  - >-
+    GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Unique retractions and decorated branching, 24 December
+    2026.
+source_names:
+  - Astra via Kodsi, 24 Dec
+references:
+  - paper: bacon-dorr-classicism
+    role: background
+    locator: §1.3, the definition of C
+purpose: >-
+  Varies [[full-two-object-double-retraction]] by letting each arrow also flip finitely many bits, which
+  makes □Atomlessness hold; □Vicinity holds too. ND holds at the first object and .2 fails at the second.
+  At an added predecessor every truth is ND-necessary, although Everything Entails Its ND-Necessity fails.
+sigma_scope: any Σ
+definition: >-
+  The objects are $0$ and $1$. An arrow consists of an arrow of the category generated by $s:0\to1$
+  and $r_0,r_1:1\to0$ with $r_0\circ s=r_1\circ s=1_0$, and a finite set of natural numbers, the
+  *decoration*. Decorations are composed by symmetric difference, so they form a group of finite bit
+  flips. There is one individual. An intension is admitted when, for each arrow of the undecorated
+  category, there are finitely many numbers such that its extension at a decorated arrow depends
+  only on which of them are in the decoration. The constants of Σ may denote any admitted entities,
+  since the recorded verdicts do not concern them. {{construction}}
+meets:
+  one-individual: By construction.
+  finitely-many-individuals-everywhere: Every object has one individual.
+  codomain-intensions: >-
+    The condition compares the extensions of an intension only at arrows with the same undecorated arrow,
+    and so with the same target. An intension whose extension at an arrow depends only on the arrow's
+    target therefore satisfies it.
+  finite-extension-properties-everywhere: >-
+    The condition compares the extensions of an intension only at arrows with the same undecorated arrow,
+    and so with the same target. An intension whose extension at an arrow depends only on the arrow's
+    target therefore satisfies it.
+  extensionally-full: >-
+    Any set of tuples can be made the extension at every decoration of the identity arrow (or, at $R$,
+    at every arrow from $R$ to itself), with empty extensions elsewhere.
+  infinitely-many-propositions: >-
+    At every object, for each $n$, the proposition true at the arrows whose decoration contains $n$.
+  infinitely-many-propositions-everywhere: >-
+    At every object, for each $n$, the proposition true at the arrows whose decoration contains $n$.
+  countably-many-propositions-everywhere: >-
+    There are finitely many undecorated arrows out of each object. A proposition is given by a finite
+    set of numbers for each of them, and by the set of those subsets of it whose presence in the decoration
+    makes the proposition true. So there are countably many propositions, and infinitely many by the preceding
+    condition.
+  no-atoms-anywhere: >-
+    Let a proposition be true at some arrow, and let $n$ be a number outside the finite set on which its
+    truth at decorations of the same undecorated arrow depends. Putting $n$ into the decoration or taking
+    it out leaves the proposition true. So its conjunction with the proposition that $n$ is in the decoration,
+    and its conjunction with the negation of that, are both possible, and it is not an atom.
+  no-actuality-anywhere: >-
+    Let a proposition be true at some arrow, and let $n$ be a number outside the finite set on which its
+    truth at decorations of the same undecorated arrow depends. Putting $n$ into the decoration or taking
+    it out leaves the proposition true. So its conjunction with the proposition that $n$ is in the decoration,
+    and its conjunction with the negation of that, are both possible, and it is not an atom.
+  nonidentity-arrow: Any arrow whose decoration is not empty.
+  truth-regained-after-losses:
+    when:
+      construction:
+        - branch
+        - predecessor
+    text: >-
+      In the version `branch`: Take $p$ to be true at the arrows to $1$ and false at those to $0$. From
+      a $p$-world go to $0$: $p$ is false there, the truth that one had not yet left the object, whatever
+      the decoration, is lost for good, and $s$ leads to $1$, where $p$ is true again. In the version
+      `predecessor`: Take $p$ to be true at the arrows to $R$ and to $1$, and false at those to $0$. From
+      a $p$-world go to $0$: $p$ is false there, the truth that one had not yet left the object, whatever
+      the decoration, is lost for good, and $s$ leads to $1$, where $p$ is true again.
+  untransported-proposition:
+    when:
+      construction: branch
+    text: >-
+      At $s\circ r_0$, the property of having the same truth value after $r_0$ as after $r_1$. Since $r_b\circ
+      s=1_0$, the transport of any proposition has it, while a proposition true at $r_0$ and false at
+      $r_1$ lacks it. The property holds of everything at the other arrows, and depends on no decorations.
+  pure-truths-recur:
+    when:
+      construction: branch
+    text: From $0$ the arrows with $s$ lead back to $1$.
+arguments:
+  - id: common
+    choice: uses
+    writeup: cantor-sections-with-unique-retraction
+    text: >-
+      A fresh bit splits any occupied row at a fixed base arrow, including any loop at the predecessor.
+    holds:
+      - necessary-atomlessness
+  - id: source
+    when:
+      construction: source
+    choice: uses
+    holds:
+      - distinctness-necessary-r
+    fails:
+      - necessary-modal-dot-two
+    writeup: cantor-sections-with-unique-retraction
+    text: >-
+      Left inverses at the source preserve all distinctions. At the other end the two retractions have
+      disjoint continuation cones, defeating necessary .2.
+  - id: branch
+    when:
+      construction: branch
+    choice: uses
+    fails:
+      - modal-dot-two
+    writeup: cantor-sections-with-unique-retraction
+    text: >-
+      The two retractions have disjoint continuation cones already at this point. The proposition selecting
+      one cone refutes .2.
+  - id: vicinity
+    when:
+      construction:
+        - source
+        - branch
+    by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+    date: '2026-12-25'
+    choice: uses
+    writeup: cantor-sections-with-unique-retraction
+    text: Above the base identity all decorations are invertible.
+    holds:
+      - necessary-vicinity
+  - id: finite-guard
+    when:
+      construction: predecessor
+    by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+    date: '2026-12-25'
+    choice: uses
+    writeup: cantor-sections-with-unique-retraction
+    text: >-
+      Union makes failure of a finite guard permanent. At the later site a reversible flip falsifies the
+      transported bit test.
+    holds:
+      - truths-are-nd-necessary
+    fails:
+      - everything-entails-its-nd-necessity
+  - id: no-countable-joins
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    choice: free
+    fails:
+      - countable-boolean-completeness-t
+    text: >-
+      For each $n$ let $p_n$ be true at just those arrows from the evaluation object to itself that have
+      the undecorated form of the identity and whose decoration has $2n+1$ as its least member. Actual
+      extensions are unrestricted, so some property $X$ holds of exactly the $p_n$. It is countable: some
+      relation pairs each $p_n$ with just the $n$th finite cardinality of properties of propositions,
+      and these cardinalities are all distinct, since there are infinitely many propositions. Now let
+      $p$ be any upper bound of $X$. For some $N$, whether $p$ is true at one of these arrows depends
+      only on which numbers less than $N$ are in the decoration. Choose $n$ with $2n+1\ge N$. A set whose
+      least member is $2n+2$ and one whose least member is $2n+1$ both have no members less than $N$;
+      and $p$ is true at the arrow with the latter as its decoration, since $p_n$ is. So $p$ is true at
+      every one of these arrows whose decoration has $2n+2$ as its least member. No $p_m$ is true at any
+      of those. So the proposition that is false at them and otherwise like $p$, which is admitted, is
+      an upper bound of $X$ too, and $p$ does not entail it. So $X$ has no least upper bound.

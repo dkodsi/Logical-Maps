@@ -1,0 +1,101 @@
+id: recurrent-worlds-with-changing-arithmetic
+name: Recurrent worlds with changing arithmetic
+about: >-
+  There are two kinds of world, *positive* and *negative*, and each can see the other. They disagree about
+  a sentence of arithmetic. After a visit to a world of the other kind one can come back to a world of the
+  first kind, where the same sentences are true as before; so either verdict can always be reached again.
+  So B holds for pure sentences and for sentences of the signature, while Necessity of Arithmetic fails:
+  the arithmetical truths can vary even among worlds each of which is possible from the other.
+
+
+  [[recurrent-worlds-with-disagreeing-arithmetic]] is the basic model, with one world of each kind; in some
+  versions the two also disagree about CH, and in one a relation at the negative world has an array of
+  extensions. The others keep the way it combines three set universes, and
+  change what a relation at one kind of world may be and which arrows each kind of world has to itself. In
+  [[recurrent-discrete]], [[recurrent-priorities]] and [[recurrent-arithmetic-with-shifts]] a relation has many extensions, arranged in
+  an array, by ordinal priorities, or by words or integers, so that worlds have loops of their own; this decides which
+  truths are strong atoms and which forms of choice are necessary, and lets possibilities be witnessed. In [[branching-forecasts-with-barcan]]
+  a relation has a tree of extensions, one branch of which is chosen on the way back, and the Barcan Formula and Weakly Rigid Weak Rigidity are necessary. In [[duplicated-generic-rows]] and
+  [[recurrent-labelled-partitions]] the relations come from a forcing construction with symmetries. There no
+  type has real number structures at worlds of both kinds, so that the worlds cannot disagree about
+  analysis or about CH.
+
+
+  All are [[action-model|action models]] except [[recurrent-priorities]], a [[large-set-model|large-set model]], where a single move does not act
+  on the priority tables, which are compared only up to finitely many columns, and the version of
+  [[recurrent-worlds-with-disagreeing-arithmetic]] with arrays, for the same sort of reason.
+definition: >-
+  The basic construction, which each member uses or modifies as described below, is this. There are two
+  kinds of world, positive and negative, and each can see the other. $A$ is a set universe; $B$ is another,
+  a set structure in $A$, which denies an arithmetical sentence true in $A$; and $T$ is an elementary copy
+  of $A$, a set structure in $B$ that $B$ regards as countably saturated. The individuals are the natural
+  numbers of $A$ at a positive world and those of $B$ at a negative one, except where another domain is
+  specified. A relation at a negative world consists of an extension there, from $B$, and an entire
+  relation of $T$, its *return part*. The arrow back to a positive world identifies $T$ with $A$ and reads
+  the return part. A relation at a positive world consists of an extension there and enough information to
+  compute its extension at the negative worlds, coded by reals of $B$; its return part there is its own
+  image in $T$. So going to a negative world and back acts as an elementary map of $A$, and saturation
+  makes the interpretation of every term denote. Names are interpreted by zero and by relations true of
+  everything at every world.
+parameters: {}
+order:
+  - recurrent-worlds-with-disagreeing-arithmetic
+  - recurrent-arithmetic-with-shifts
+  - recurrent-discrete
+  - duplicated-generic-rows
+  - recurrent-labelled-partitions
+  - recurrent-priorities
+  - branching-forecasts-with-barcan
+conditions:
+  - id: opposite-continua
+    text: The two set universes give opposite answers to the continuum hypothesis.
+  - id: positive-start
+    text: The world of evaluation is positive.
+  - id: mixed-return
+    text: >-
+      The opposite-CH excursion has numerical individuals, unrestricted positive current extensions and
+      the two sets of parameters of the mixed witness lemma. Constant local numerical tables with empty
+      forecast or tail are available at both kinds of site.
+arguments:
+  - id: comparison-on-local-codes
+    members:
+      - recurrent-discrete
+      - recurrent-priorities
+    requires:
+      - mixed-return
+    choice: uses
+    writeup: array-shift
+    by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+    date: '2026-12-25'
+    holds:
+      - signature-b-r
+      - necessary-axiom-of-infinity-e
+      - well-ordering-r
+    fails:
+      - necessity-of-arithmetic
+      - necessity-of-analysis
+      - non-contingency-of-ch
+    text: >-
+      Constant local numerical extensions with empty future readings code the reals. All local sets of
+      tuples of these codes occur by positive fullness or by the mixed test of a local numerical extension
+      and empty return. Conversely restriction to canonical codes gives local sets. Thus arithmetic and
+      continuum disagreement survive. Repeated visits with the same names give Signature B. Arbitrary
+      positive current extensions give well-orders on the quotient.
+  - id: singleton-forecasts
+    members:
+      - recurrent-discrete
+      - recurrent-priorities
+    requires:
+      - mixed-return
+    choice: uses
+    writeup: array-shift
+    by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+    date: '2026-12-25'
+    holds:
+      - intensional-choice-r
+    text: >-
+      In each inhabited forecast use the mixed witness lemma to isolate a single quotient tuple. Choose
+      the codes jointly for the entries of one given property. Choose once per period in the periodic
+      case and repeat the current choice beyond a cutoff in the priority case. The tests for necessity
+      at the positive point inspect exactly these local and forecast readings, including their specified
+      repetitions.

@@ -402,6 +402,8 @@ second is.</li>
 necessary is necessarily possible.</li>
 <li><strong>¬ □.2.</strong> Necessarily, whatever is possibly necessary
 is necessarily possible.</li>
+<li><strong>¬ Truths are 5-necessary.</strong> Every truth is
+5-necessary: necessary under every S5 operator.</li>
 <li><strong>¬ Weakly Inextensible Comprehension.</strong> Every
 relation, including a proposition, is coextensive with a weakly
 inextensible one.</li>
@@ -425,17 +427,17 @@ necessarily possible is possibly necessary.</li>
 possible is possibly necessary.</li>
 </ul>
 <h2 id="definition">Definition</h2>
-<p>The objects are
-<a class="xref" data-xref="core-and-stages" href="../index.html#background/models/core-and-stages">stages</a>
-indexed by the integers. At stage <span class="math inline">n</span>
-there is a labelled coordinate for every <span
-class="math inline">i\in\mathbb Z</span>; each coordinate has <span
-class="math inline">\aleph_1</span> ordinary pairs
+<p>There are objects indexed by the integers, the
+<a class="xref" data-xref="core-and-stages" href="../index.html#background/models/core-and-stages">stages</a>.
+At stage <span class="math inline">n</span> there is a labelled
+coordinate for every <span class="math inline">i\in\mathbb Z</span>;
+each coordinate has <span class="math inline">\aleph_1</span> ordinary
+pairs
 (<a class="xref" data-xref="markers-and-doublets" href="../index.html#background/models/markers-and-doublets">doublets</a>)
 of points and, just when <span class="math inline">i\le n</span>, also a
 singleton block. The coordinates are external: the individual domain is
 a singleton at every stage, and the coefficients act only on the points.
-Every arrow carries a
+Every arrow between stages carries a
 <a class="xref" data-xref="words-and-coefficients" href="../index.html#background/models/words-and-coefficients">coefficient</a>,
 relating the points of its source stage to those of its target as
 follows. The ordinary coefficients are all coordinate-preserving
@@ -449,15 +451,15 @@ unrestricted. Each arrow is also decorated by a word of a free monoid
 words</a>) on an alphabet of <span
 class="math inline">\max(\aleph_0,|\Sigma|)</span> letters; composition
 composes coefficients and concatenates words. At a relational type an
-entity is a
+entity of a stage is a
 <a class="xref" data-xref="tagged-tuples" href="../index.html#background/models/tagged-tuples">profile</a>
 assigning to each arrow out of its stage an extension of argument tuples
 at the arrow’s target. Among ordinary arrows with common target and
 word, the extension depends only on the images of a countable
 <a class="xref" data-xref="pins-and-supports" href="../index.html#background/models/pins-and-supports">pin</a>
 of source points, except as the coefficients above allow. No further
-condition is imposed on profiles. Transport is precomposition. Evaluate
-at the identity at stage 0.</p>
+condition is imposed on profiles. Transport is precomposition. There are
+no other objects. Evaluate at the identity at stage 0.</p>
 <p>Σ is one propositional name, denoting top.</p>
 <p><em>A member of the group Translation-homogeneous integer stages,
 which supplies this definition with the record’s settings, and the
@@ -646,6 +648,71 @@ nonempty disjoint persistent propositions, as in
 disjoint-persistent-propositions. Here: At the evaluation object, as in
 disjoint-persistent-propositions. By Claude Opus 5.5 (Anthropic),
 prompted by Cian Dorr, 2026-12-11.</em></p>
+<h3 id="fails-truths-are-5-necessary.">Fails Truths are
+5-necessary.</h3>
+<p>Let <span class="math inline">X</span> be the operator of the
+condition. We check that, at every arrow <span
+class="math inline">k</span>, it is N, K and B, as an S5 operator must
+be. If <span class="math inline">k</span> is in the class on which <span
+class="math inline">X</span> holds just of the true propositions, all
+three are trivial, since each <span class="math inline">X</span>-claim
+is evaluated at <span class="math inline">k</span> alone. Otherwise
+<span class="math inline">X</span> holds at <span
+class="math inline">k</span> of the propositions true at every
+invertible arrow out of the target <span class="math inline">U</span>.
+If <span class="math inline">m</span> out of <span
+class="math inline">U</span> is invertible, <span
+class="math inline">m\circ k</span> is not in the class either, since
+<span class="math inline">k=m^{-1}\circ(m\circ k)</span> and the class
+is closed under following by invertible arrows. <span
+class="math inline">X</span> holds at <span class="math inline">k</span>
+of whatever is necessary, distributes over the conditional, and holds
+only of truths, identities being invertible. Suppose <span
+class="math inline">X</span> does not hold of <span
+class="math inline">q</span> at <span class="math inline">k</span>,
+because <span class="math inline">q</span> is false at an invertible
+<span class="math inline">n</span>. For invertible <span
+class="math inline">m</span> out of <span class="math inline">U</span>,
+<span class="math inline">n\circ m^{-1}</span> is invertible and <span
+class="math inline">q</span> is false at <span
+class="math inline">(n\circ m^{-1})\circ m</span>, so <span
+class="math inline">X</span> does not hold of <span
+class="math inline">q</span> at <span class="math inline">m\circ
+k</span>; thus <span class="math inline">X</span> holds of <span
+class="math inline">\neg Xq</span>. Now if <span
+class="math inline">r</span> is true at <span
+class="math inline">k</span>, <span class="math inline">X</span> does
+not hold of <span class="math inline">\neg r</span>, so it holds of
+<span class="math inline">\neg X\neg r</span>: this is B. So <span
+class="math inline">X</span> is an S5 operator, necessarily. Now let
+<span class="math inline">p</span> be true at the identity and false at
+an invertible arrow. Then <span class="math inline">X</span> does not
+hold of <span class="math inline">p</span> at the identity, so the truth
+<span class="math inline">p</span> is not necessary under every S5
+operator.</p>
+<p><em>General argument
+<code>arguments/five-necessity-isomorphism</code>. It requires that Some
+proposition in the domain at the evaluation object is true at the
+identity and false at an invertible arrow, and the domain there contains
+the operator that holds, at each arrow <span
+class="math inline">k</span>, of the propositions at the target <span
+class="math inline">U</span> of <span class="math inline">k</span> that
+are true at every invertible arrow out of <span
+class="math inline">U</span>. (On some class of arrows that is closed
+under following by invertible arrows and does not contain the identity,
+it may instead hold just of the true propositions.) Where the model is
+an ultraproduct or is obtained by compactness, this is asked of the
+models it is obtained from; in other models that are not literally
+action models, the invertible arrows are those that act on entities and
+have an inverse. Here: The coefficient that exchanges two members of a
+pair at stage <span class="math inline">0</span> and fixes all else,
+with the empty word, is its own inverse. The proposition true at the
+arrows to stage <span class="math inline">0</span> with the empty word
+and a coefficient fixing one of the two is pinned by that point, and is
+false there. No symmetry is required; the operator depends only on the
+target stage and zero coefficients never count as invertible, so it is
+admitted. By Claude Opus 5.6 (Anthropic), prompted by Cian Dorr,
+2026-12-26.</em></p>
 <h3 id="fails-weakly-inextensible-comprehension.">Fails Weakly
 Inextensible Comprehension.</h3>
 <p>Give one proposition per ordinary pair a different nonempty-word

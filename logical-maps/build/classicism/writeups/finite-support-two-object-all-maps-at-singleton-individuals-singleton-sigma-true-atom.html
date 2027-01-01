@@ -355,6 +355,14 @@ sentence for each type <span class="math inline">\sigma</span>.</li>
 necessary is necessarily possible.</li>
 <li><strong>□.2.</strong> Necessarily, whatever is possibly necessary is
 necessarily possible.</li>
+<li><strong>□Intensional Choice.</strong> Necessarily, if a property is
+necessarily instantiated, then some property entailing it is necessarily
+uniquely instantiated.</li>
+<li><strong>□Relational Choice.</strong> Necessarily, every serial
+binary relation has a functional subrelation.</li>
+<li><strong>□Transversal Choice.</strong> Necessarily, every equivalence
+relation, at any type including e, has a transversal, that is, a
+property with exactly one instance in each of its cells.</li>
 <li><strong>Necessity of Arithmetic.</strong> Every arithmetical
 sentence is either necessarily true or necessarily false, given that
 possibly zero is not a successor and successor is injective on numbers,
@@ -390,6 +398,61 @@ counted at type <span class="math inline">e</span> possibly holds of
 some property of individuals.</li>
 <li><strong>¬ McKinsey.</strong> The McKinsey axiom: whatever is
 necessarily possible is possibly necessary.</li>
+<li><strong>¬ □Actuality.</strong> Necessarily, there is a true
+proposition that entails every true proposition.</li>
+<li><strong>¬ □Boolean Completeness.</strong> Necessarily, every
+property of entities of a relational type has a greatest lower bound in
+that type.</li>
+<li><strong>¬ □Boolean Completeness (type t).</strong> Necessarily,
+every property of propositions has a greatest lower bound.</li>
+<li><strong>¬ □Inextensible Comprehension.</strong> Necessarily, every
+relation, including a proposition, is coextensive with an inextensible
+one.</li>
+<li><strong>¬ □Persistent Comprehension.</strong> Necessarily, every
+relation, including a proposition, is coextensive with a persistent
+one.</li>
+<li><strong>¬ □Rigid Comprehension.</strong> Necessarily, every
+relation, including a proposition, is coextensive with a rigid one.</li>
+<li><strong>¬ □Self-Atomicity.</strong> Necessarily, at each relational
+type, every possible entity (one distinct from bottom) is entailed by a
+self-atom: a possible entity that necessarily, if instantiated, is an
+atom.</li>
+<li><strong>¬ □Self-Atomicity (type t).</strong> Necessarily, every
+possible proposition is entailed by a self-atom: a possible proposition
+that necessarily, if true, is an atom, that is, one that entails that it
+is the actual world.</li>
+<li><strong>¬ □Strong Actuality.</strong> Necessarily, there is a true
+strong atom: a true proposition that necessarily entails every
+proposition or its negation.</li>
+<li><strong>¬ □Strong Atomicity.</strong> Necessarily, at each
+relational type, every possible entity (one distinct from bottom) is
+entailed by a strong atom: a possible entity that necessarily entails
+every entity of the type or its negation.</li>
+<li><strong>¬ □Strong Atomicity (type t).</strong> Necessarily, every
+possible proposition is entailed by a strong atom, one that is possible
+and necessarily entails every proposition or its negation.</li>
+<li><strong>¬ □Truths are 5-necessary.</strong> Necessarily, every truth
+is 5-necessary: necessary under every S5 operator. In C this is the
+identity <span class="math inline">\Box_5=\lambda p\, .\,p</span>.</li>
+<li><strong>¬ □Truths are two-hat necessary.</strong> Necessarily, every
+truth is two-hat necessary. In C this is the identity <span
+class="math inline">\hat{\hat\Box}=\lambda p\, .\,p</span>.</li>
+<li><strong>¬ □Truths are ND-necessary.</strong> Necessarily, every
+truth is ND-necessary. In C this is the identity <span
+class="math inline">\Box_{\ne}=\lambda p\, .\,p</span>.</li>
+<li><strong>¬ □Vanishing Actuality.</strong> Necessarily, there is an
+actual-world proposition that is, necessarily, impossible if false.</li>
+<li><strong>¬ □Vicinity.</strong> Necessarily, there is a true
+proposition that entails the possibility of each true proposition.</li>
+<li><strong>¬ □Weak Rigid Comprehension.</strong> Necessarily, every
+relation, including a proposition, is coextensive with a weakly rigid
+one.</li>
+<li><strong>¬ □Weakly Inextensible Comprehension.</strong> Necessarily,
+every relation, including a proposition, is coextensive with a weakly
+inextensible one.</li>
+<li><strong>¬ Finitude.</strong> Every type is finite: for every tuple
+of types, including a single type, the universal relation is
+finite.</li>
 </ul>
 <h2 id="definition">Definition</h2>
 <p>An ideally full action model in the sense of Classicism, Appendix D
@@ -588,15 +651,19 @@ class="math inline">\mathbb N_\sigma</span> is rigid, and Arithmetic
 Necessitism holds at every type. No choice is used.</p>
 <p><em>General argument
 <code>arguments/arithmetic-necessitism-extensionally-full</code>. It
-requires that The model is extensionally full at every object: every set
-of tuples from the domains at an object is the extension, at the
-identity arrow, of an element of the domain of the matching relational
-type there. Here: The model is ideally full, hence extensionally full at
-every object (Appendix D, the remark after Definition D.3): for any set
-<span class="math inline">R</span> of tuples from the domains at an
-object <span class="math inline">V</span>, the intension that assigns to
-every arrow out of <span class="math inline">V</span> into an object
-<span class="math inline">U</span> a fixed set <span
+requires that The model is an action model, its domains perhaps
+restricted, that is extensionally full at every object: every set of
+tuples from the domains at an object is the extension, at the identity
+arrow, of an element of the domain of the matching relational type
+there. (A model whose tables are compared only up to a filter is not an
+action model: what is necessary need not hold at any one arrow, and the
+arguments that use this condition can fail.) Here: The model is ideally
+full, hence extensionally full at every object (Appendix D, the remark
+after Definition D.3): for any set <span class="math inline">R</span> of
+tuples from the domains at an object <span class="math inline">V</span>,
+the intension that assigns to every arrow out of <span
+class="math inline">V</span> into an object <span
+class="math inline">U</span> a fixed set <span
 class="math inline">R_U</span> of tuples from <span
 class="math inline">U</span>’s domains, with <span
 class="math inline">R_V=R</span>, is pinned down by <span
@@ -657,6 +724,71 @@ class="math inline">W_1</span> every arrow leads back to its identity;
 out of <span class="math inline">W_0</span> every arrow leads to <span
 class="math inline">u</span>. By Claude Opus 5.5 (Anthropic), prompted
 by Cian Dorr, 2026-12-09.</em></p>
+<h3 id="holds-intensional-choice.">Holds □Intensional Choice.</h3>
+<p>For each object <span class="math inline">U</span> and type <span
+class="math inline">\sigma</span> fix a well-ordering <span
+class="math inline">&lt;_U</span> of the domain <span
+class="math inline">D^\sigma_U</span>, and let <span
+class="math inline">W</span> be the intension of type <span
+class="math inline">\sigma\to\sigma\to t</span> with <span
+class="math inline">W(h):={&lt;_{\operatorname{cod}h}}</span>. Its value
+depends only on the arrow’s codomain, so by the condition it is in the
+domain, and at every world its extension well-orders that world’s
+type-<span class="math inline">\sigma</span> domain. Given <span
+class="math inline">F</span> with <span class="math inline">\Box\exists
+x\, .\,Fx</span>, put <span class="math inline">G:=\lambda x\,
+.\,Fx\land\forall y\, .\,(Fy\to\neg Wyx)</span>, the <span
+class="math inline">W</span>-least <span class="math inline">F</span>.
+It is definable from <span class="math inline">F</span> and <span
+class="math inline">W</span>, so in the domain; <span
+class="math inline">G\le F</span>, and its extension at every arrow is
+the singleton of the least element of <span
+class="math inline">F</span>’s. So Intensional Choice holds, and the
+same at every reachable object gives <span
+class="math inline">\Box</span>Intensional Choice. Cian Dorr’s
+observation that such models are qualitatively full, made precise.</p>
+<p><em>General argument
+<code>arguments/intensional-choice-well-ordering</code>. It requires
+that The model is an action model, its domains perhaps restricted, and
+at every object reachable from the evaluation point the domain contains
+every intension whose value at an arrow depends only on the arrow’s
+codomain. (As for extensionally-full, this excludes models whose tables
+are compared only up to a filter.) Here: An intension whose value at an
+arrow depends only on the arrow’s codomain is pinned down by the empty
+set, so it belongs to the domain at each object; and the domains are
+subject to no symmetry condition. This is so whether or not the points
+are the individuals. By Claude Fable 5.1 (Anthropic), prompted by Cian
+Dorr, at Cian Dorr’s suggestion, 2026-10-03.</em></p>
+<h3 id="holds-relational-choice-transversal-choice.">Holds □Relational
+Choice, □Transversal Choice.</h3>
+<p>At any reachable object <span class="math inline">W</span>, let <span
+class="math inline">U</span> be a serial relation in the domain there.
+Using the axiom of choice, pick for each <span
+class="math inline">x</span> a <span class="math inline">y</span> with
+<span class="math inline">(x,y)</span> in the extension of <span
+class="math inline">U</span> at the identity, and let <span
+class="math inline">S</span> be the intension whose value at every arrow
+<span class="math inline">W\to W</span> is the graph of this choice and
+whose value at arrows with any other codomain is empty; it depends only
+on the codomain, so the condition puts it in the domain, and at the
+identity it is a functional subrelation of <span
+class="math inline">U</span>. Likewise a set of representatives of an
+equivalence relation at <span class="math inline">W</span>, made into
+such an intension, is a transversal. Since <span
+class="math inline">W</span> was any reachable object, both principles
+hold at every world.</p>
+<p><em>General argument
+<code>arguments/necessary-relational-choice-codomain-intensions</code>.
+It requires that The model is an action model, its domains perhaps
+restricted, and at every object reachable from the evaluation point the
+domain contains every intension whose value at an arrow depends only on
+the arrow’s codomain. (As for extensionally-full, this excludes models
+whose tables are compared only up to a filter.) Here: An intension whose
+value at an arrow depends only on the arrow’s codomain is pinned down by
+the empty set, so it belongs to the domain at each object; and the
+domains are subject to no symmetry condition. This is so whether or not
+the points are the individuals. By Claude Fable 5.1 (Anthropic), at Cian
+Dorr’s direction, 2026-10-14.</em></p>
 <h3 id="holds-necessity-of-arithmetic.">Holds Necessity of
 Arithmetic.</h3>
 <p>At each type <span class="math inline">\sigma</span>. At any object
@@ -692,15 +824,19 @@ class="math inline">\Box(I_\sigma\to\neg A)</span> when it is false. No
 choice is used.</p>
 <p><em>General argument
 <code>arguments/necessity-of-arithmetic-extensionally-full</code>. It
-requires that The model is extensionally full at every object: every set
-of tuples from the domains at an object is the extension, at the
-identity arrow, of an element of the domain of the matching relational
-type there. Here: The model is ideally full, hence extensionally full at
-every object (Appendix D, the remark after Definition D.3): for any set
-<span class="math inline">R</span> of tuples from the domains at an
-object <span class="math inline">V</span>, the intension that assigns to
-every arrow out of <span class="math inline">V</span> into an object
-<span class="math inline">U</span> a fixed set <span
+requires that The model is an action model, its domains perhaps
+restricted, that is extensionally full at every object: every set of
+tuples from the domains at an object is the extension, at the identity
+arrow, of an element of the domain of the matching relational type
+there. (A model whose tables are compared only up to a filter is not an
+action model: what is necessary need not hold at any one arrow, and the
+arguments that use this condition can fail.) Here: The model is ideally
+full, hence extensionally full at every object (Appendix D, the remark
+after Definition D.3): for any set <span class="math inline">R</span> of
+tuples from the domains at an object <span class="math inline">V</span>,
+the intension that assigns to every arrow out of <span
+class="math inline">V</span> into an object <span
+class="math inline">U</span> a fixed set <span
 class="math inline">R_U</span> of tuples from <span
 class="math inline">U</span>’s domains, with <span
 class="math inline">R_V=R</span>, is pinned down by <span
@@ -797,15 +933,19 @@ the Non-contingency of the Continuum Hypothesis, as recorded. No choice
 is used.</p>
 <p><em>General argument
 <code>arguments/second-order-analysis-extensionally-full</code>. It
-requires that The model is extensionally full at every object: every set
-of tuples from the domains at an object is the extension, at the
-identity arrow, of an element of the domain of the matching relational
-type there. Here: The model is ideally full, hence extensionally full at
-every object (Appendix D, the remark after Definition D.3): for any set
-<span class="math inline">R</span> of tuples from the domains at an
-object <span class="math inline">V</span>, the intension that assigns to
-every arrow out of <span class="math inline">V</span> into an object
-<span class="math inline">U</span> a fixed set <span
+requires that The model is an action model, its domains perhaps
+restricted, that is extensionally full at every object: every set of
+tuples from the domains at an object is the extension, at the identity
+arrow, of an element of the domain of the matching relational type
+there. (A model whose tables are compared only up to a filter is not an
+action model: what is necessary need not hold at any one arrow, and the
+arguments that use this condition can fail.) Here: The model is ideally
+full, hence extensionally full at every object (Appendix D, the remark
+after Definition D.3): for any set <span class="math inline">R</span> of
+tuples from the domains at an object <span class="math inline">V</span>,
+the intension that assigns to every arrow out of <span
+class="math inline">V</span> into an object <span
+class="math inline">U</span> a fixed set <span
 class="math inline">R_U</span> of tuples from <span
 class="math inline">U</span>’s domains, with <span
 class="math inline">R_V=R</span>, is pinned down by <span
@@ -862,15 +1002,19 @@ its least upper bound.</p>
 <p><em>General argument <code>arguments/three-numbers</code>. It
 requires that There is exactly one individual, at every world. Here: The
 only individual is fixed by every arrow, at every object. It requires
-that The model is extensionally full at every object: every set of
-tuples from the domains at an object is the extension, at the identity
-arrow, of an element of the domain of the matching relational type
-there. Here: The model is ideally full, hence extensionally full at
-every object (Appendix D, the remark after Definition D.3): for any set
-<span class="math inline">R</span> of tuples from the domains at an
-object <span class="math inline">V</span>, the intension that assigns to
-every arrow out of <span class="math inline">V</span> into an object
-<span class="math inline">U</span> a fixed set <span
+that The model is an action model, its domains perhaps restricted, that
+is extensionally full at every object: every set of tuples from the
+domains at an object is the extension, at the identity arrow, of an
+element of the domain of the matching relational type there. (A model
+whose tables are compared only up to a filter is not an action model:
+what is necessary need not hold at any one arrow, and the arguments that
+use this condition can fail.) Here: The model is ideally full, hence
+extensionally full at every object (Appendix D, the remark after
+Definition D.3): for any set <span class="math inline">R</span> of
+tuples from the domains at an object <span class="math inline">V</span>,
+the intension that assigns to every arrow out of <span
+class="math inline">V</span> into an object <span
+class="math inline">U</span> a fixed set <span
 class="math inline">R_U</span> of tuples from <span
 class="math inline">U</span>’s domains, with <span
 class="math inline">R_V=R</span>, is pinned down by <span
@@ -884,22 +1028,33 @@ Dorr’s question whether the failure of Boolean Completeness at type
 <p><em>Revised 2026-10-02 by Claude Opus 5.5 (Anthropic), at Cian Dorr’s
 direction:</em> Moved from the group finite-support-one-object to the
 topic.</p>
-<h3 id="holds-transversal-choice.">Holds Transversal Choice.</h3>
-<p>For an equivalence relation at the evaluation point, a transversal of
-its extension there, chosen in the metatheory, is by extensional
-fullness the extension of an element of the domain; the equivalence and
-transversal conditions are unboxed.</p>
+<h3
+id="holds-transversal-choice-transversal-choice-relational-choice.">Holds
+Transversal Choice, □Transversal Choice, □Relational Choice.</h3>
+<p>Take any object reachable from the evaluation point. For an
+equivalence relation there, a transversal of its extension, chosen in
+the metatheory, is by extensional fullness the extension of an element
+of the domain. For a serial relation there, so is a function, chosen in
+the metatheory, that picks for each input one of its outputs. The
+equivalence, transversal, serial and functional conditions contain no
+modal operator, so extensions at the object are all that matters. The
+condition is about every object, so both principles hold
+necessarily.</p>
 <p><em>General argument
 <code>arguments/transversal-choice-extensionally-full</code>. It
-requires that The model is extensionally full at every object: every set
-of tuples from the domains at an object is the extension, at the
-identity arrow, of an element of the domain of the matching relational
-type there. Here: The model is ideally full, hence extensionally full at
-every object (Appendix D, the remark after Definition D.3): for any set
-<span class="math inline">R</span> of tuples from the domains at an
-object <span class="math inline">V</span>, the intension that assigns to
-every arrow out of <span class="math inline">V</span> into an object
-<span class="math inline">U</span> a fixed set <span
+requires that The model is an action model, its domains perhaps
+restricted, that is extensionally full at every object: every set of
+tuples from the domains at an object is the extension, at the identity
+arrow, of an element of the domain of the matching relational type
+there. (A model whose tables are compared only up to a filter is not an
+action model: what is necessary need not hold at any one arrow, and the
+arguments that use this condition can fail.) Here: The model is ideally
+full, hence extensionally full at every object (Appendix D, the remark
+after Definition D.3): for any set <span class="math inline">R</span> of
+tuples from the domains at an object <span class="math inline">V</span>,
+the intension that assigns to every arrow out of <span
+class="math inline">V</span> into an object <span
+class="math inline">U</span> a fixed set <span
 class="math inline">R_U</span> of tuples from <span
 class="math inline">U</span>’s domains, with <span
 class="math inline">R_V=R</span>, is pinned down by <span
@@ -916,6 +1071,62 @@ merged into one, stated for every extensionally full model.</p>
 direction:</em> Moved from the group finite-support-one-object to the
 topic. Its first sentence, deriving extensional fullness from ideal
 fullness, is now the group’s reason for meeting extensionally-full.</p>
+<p><em>Revised 2026-12-26 by Claude Opus 5.6 (Anthropic), prompted by
+Cian Dorr:</em> The necessary forms added: the condition is about every
+object, and so is the argument.</p>
+<h3
+id="fails-actuality-boolean-completeness-boolean-completeness-type-t-inextensible-comprehension-persistent-comprehension-rigid-comprehension-self-atomicity-self-atomicity-type-t-strong-actuality-strong-atomicity-strong-atomicity-type-t-truths-are-5-necessary-truths-are-two-hat-necessary-truths-are-nd-necessary-vanishing-actuality-vicinity-weak-rigid-comprehension-weakly-inextensible-comprehension-finitude.">Fails
+□Actuality, □Boolean Completeness, □Boolean Completeness (type t),
+□Inextensible Comprehension, □Persistent Comprehension, □Rigid
+Comprehension, □Self-Atomicity, □Self-Atomicity (type t), □Strong
+Actuality, □Strong Atomicity, □Strong Atomicity (type t), □Truths are
+5-necessary, □Truths are two-hat necessary, □Truths are ND-necessary,
+□Vanishing Actuality, □Vicinity, □Weak Rigid Comprehension, □Weakly
+Inextensible Comprehension, Finitude.</h3>
+<p><a class="xref" data-xref="finite-support-two-object-all-maps-individuals-singleton" data-default="1" href="finite-support-two-object-all-maps-individuals-singleton.html">Finite-support
+action model: N and singleton, all maps [one individual]</a> is seen
+from this model: The two records evaluate the same model at different
+objects, and there are arrows from this one to the other. So every pure
+sentence necessary here is true there. Not necessary here, since they or
+their necessitations fail there:
+<a class="xref" data-xref="actuality" data-default="1" href="../index.html#principle/actuality">Actuality</a>,
+<a class="xref" data-xref="boolean-completeness-r" data-default="1" href="../index.html#principle/boolean-completeness-r">Boolean
+Completeness</a>,
+<a class="xref" data-xref="boolean-completeness-t" data-default="1" href="../index.html#principle/boolean-completeness-t">Boolean
+Completeness (type t)</a>,
+<a class="xref" data-xref="inextensible-comprehension-r" data-default="1" href="../index.html#principle/inextensible-comprehension-r">Inextensible
+Comprehension</a>,
+<a class="xref" data-xref="persistent-comprehension-r" data-default="1" href="../index.html#principle/persistent-comprehension-r">Persistent
+Comprehension</a>,
+<a class="xref" data-xref="rigid-comprehension-r" data-default="1" href="../index.html#principle/rigid-comprehension-r">Rigid
+Comprehension</a>,
+<a class="xref" data-xref="self-atomicity-r" data-default="1" href="../index.html#principle/self-atomicity-r">Self-Atomicity</a>,
+<a class="xref" data-xref="self-atomicity-t" data-default="1" href="../index.html#principle/self-atomicity-t">Self-Atomicity
+(type t)</a>,
+<a class="xref" data-xref="strong-actuality" data-default="1" href="../index.html#principle/strong-actuality">Strong
+Actuality</a>,
+<a class="xref" data-xref="strong-atomicity-r" data-default="1" href="../index.html#principle/strong-atomicity-r">Strong
+Atomicity</a>,
+<a class="xref" data-xref="strong-atomicity-t" data-default="1" href="../index.html#principle/strong-atomicity-t">Strong
+Atomicity (type t)</a>,
+<a class="xref" data-xref="truth-implies-five-necessity" data-default="1" href="../index.html#principle/truth-implies-five-necessity">Truths
+are 5-necessary</a>,
+<a class="xref" data-xref="truth-implies-two-hat-necessity" data-default="1" href="../index.html#principle/truth-implies-two-hat-necessity">Truths
+are two-hat necessary</a>,
+<a class="xref" data-xref="truths-are-nd-necessary" data-default="1" href="../index.html#principle/truths-are-nd-necessary">Truths
+are ND-necessary</a>,
+<a class="xref" data-xref="vanishing-actuality" data-default="1" href="../index.html#principle/vanishing-actuality">Vanishing
+Actuality</a>,
+<a class="xref" data-xref="vicinity" data-default="1" href="../index.html#principle/vicinity">Vicinity</a>,
+<a class="xref" data-xref="weak-rigid-comprehension-r" data-default="1" href="../index.html#principle/weak-rigid-comprehension-r">Weak
+Rigid Comprehension</a>,
+<a class="xref" data-xref="weakly-inextensible-comprehension-r" data-default="1" href="../index.html#principle/weakly-inextensible-comprehension-r">Weakly
+Inextensible Comprehension</a>. These fail there, and so fail here:
+<a class="xref" data-xref="finitude-r" data-default="1" href="../index.html#principle/finitude-r">Finitude</a>.</p>
+<p><em>Address:
+<code>finite-support-two-object-all-maps-at-singleton-individuals-singleton-sigma-true-atom#sees-finite-support-two-object-all-maps-individuals-singleton</code>.
+By Claude Opus 5.6 (Anthropic), prompted by Cian Dorr,
+2026-12-26.</em></p>
 <h2 id="notes">Notes</h2>
 <p>Suggested by Cian Dorr on 16 October 2026 as a separation of
 Atomicity from □Atomicity, which no recorded model gave: Atomicity holds

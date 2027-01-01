@@ -2,6 +2,7 @@
 // Resolved historical questions must not re-enter graph arrows or deductions.
 const fs = require('node:fs'), path = require('node:path'), assert = require('node:assert/strict');
 const {JSDOM, VirtualConsole} = require('jsdom');
+const siteData = require('./site_data.cjs');
 const root = path.resolve(__dirname, '..'), template = fs.readFileSync(path.join(root, 'viewer/template.html'), 'utf8');
 const pages = [], errors = [], certificate = {source_id: 'paper', lean: 'none'};
 const rule = (id, premises, conclusion, status = 'conjectured') => ({id, premises, conclusion, status, certificate});
@@ -19,6 +20,26 @@ function page(data) {
 }
 const absent = (w, id) => assert.ok(w.eval(`!buildGraph().edges.some(e=>e.r?.id===${JSON.stringify(id)}||e.via?.includes(${JSON.stringify(id)}))`), id + ' supplies neither arrows nor derived paths');
 try {
+  // Classicism opens on the lattice. Changing evidence there must also affect
+  // the first graph and explorer the reader opens, with no hidden layout.
+  {
+    const w = page({...data, topic:{...data.topic, default_tab:'lattice'}}), d = w.document;
+    assert.ok(d.querySelector('#pane-lattice[data-active="true"] .lat-node'));
+    assert.equal(d.querySelector('#graph .node, #models .ex, #theorems .theorems-list'), null);
+    assert.equal(w.eval("witnesses(['a','!b']).limited"), false);
+    d.querySelector('[data-source-filter="witness"]').click();
+    assert.equal(w.eval("witnesses(['a','!b']).limited"), true);
+    assert.equal(w.eval('layout'), null);
+    d.querySelector('[data-tab="graph"]').click();
+    assert.ok(d.querySelector('#graph .node'));
+    assert.equal(w.eval("pairStatus('a','b').status"), 'open');
+    d.querySelector('[data-tab="models"]').click();
+    assert.ok(d.querySelector('#models .ex'));
+    assert.equal(d.querySelector('#models [data-ex-inspect][data-id="counterexample"]'), null);
+    d.querySelector('[data-tab="graph"]').click();
+    d.querySelector('[data-source-filter="witness"]').click();
+    assert.equal(w.eval("pairStatus('a','b').status"), 'independent');
+  }
   const w = page(data), d = w.document;
   d.getElementById('show-conj').click();
   for (const id of ['refuted','resolved']) absent(w,id);
@@ -42,7 +63,7 @@ try {
   d.querySelector('[data-tab="open"]').click();
   assert.ok(d.getElementById('open-recorded'),'The Conjectures tab keeps its recorded-conjectures section');
   assert.equal(w.eval("byRid.get('refuted').status"),'conjectured','Resolution preserves question history');
-  const real = page(JSON.parse(fs.readFileSync(path.join(root,'build/unbounded-utility/data.json'),'utf8')));
+  const real = page(siteData('unbounded-utility'));
   const shift = 'conjectured-dtu-shift-implies-transfer';
   real.addBackgroundPreset('dtu'); real.document.getElementById('show-conj').click();
   assert.equal(real.eval(`allEvidenceE.resolveConjecture(byRid.get('${shift}')).status`),'refuted'); absent(real,shift);

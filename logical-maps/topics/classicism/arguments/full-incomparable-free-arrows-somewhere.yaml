@@ -1,0 +1,17 @@
+id: full-incomparable-free-arrows-somewhere
+requires:
+- full-model
+- incomparable-free-arrows-somewhere
+choice: free
+fails:
+- necessary-self-atoms-are-atoms-t
+by: Claude Fable 5.1 (Anthropic), prompted by Cian Dorr; this formulation, Claude Opus 5.6 (Anthropic),
+  prompted by Cian Dorr
+date: '2026-12-26'
+text: >-
+  At the object in question the proposition true at $k$ and $k'$ only is a self-atom. Its
+  transport along $k$ is true at $m$ just when $m\circ k$ is $k$ or $k'$; only the identity fixes
+  $k$, and $k'$ is not a left multiple of $k$, so this is the proposition true at the identity
+  only, an atom. The same holds for $k'$, and at every other arrow the proposition is false. It is
+  not an atom, since the proposition true at $k$ only lies strictly below it. So Self-atoms are
+  atoms (type t) fails at a reachable object, and is not necessary.

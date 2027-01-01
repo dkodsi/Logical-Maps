@@ -1,0 +1,820 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Shifted pairs</title><link rel="icon" type="image/png" href="../favicon.png">
+<style>/* Fixed forest palette, adapted from the supplied style example.
+   Semantic and source hues retain their meaning in both modes. */
+:root {
+  --bg: #f3f1e8;
+  --panel: #f8f7f0;
+  --panel-2: #e9ecdf;
+  --line: #d4d9c9;
+  --line-strong: #a2ae97;
+  --ink: #283c28;
+  --ink-2: #4f604b;
+  --ink-3: #5f6d58;
+  --accent: #356044;
+  --link-hover: #914b30;
+  --human: #3e7052;
+  --assisted: #746044;
+  --ai: #a35b36;
+  --derived: #7b8271;
+  --indep: #a0483a;
+  --open: #e2e5d9;
+  --open-ink: #65705f;
+  --conj: #896b27;
+  --star-new: #b07a12;
+  --star-lit: #3b67a0;
+  --node-fill: #f8f7f0;
+  --node-stroke: #98a68b;
+  --junction: #52634b;
+  --hl: #e0e7cd;
+  --focus: #914b30;
+  --badge-ink: #ffffff;
+  --warning-bg: #f4e6dc;
+  --source-forest: #3e7052;
+  --source-rust: #a25336;
+  --source-ochre: #896b27;
+  --source-slate: #4c7279;
+  --source-berry: #80556d;
+  --source-olive: #69753c;
+  --source-misc: #696d61;
+  --shadow: 0 4px 24px rgb(40 60 40 / 12%);
+  --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  --serif: var(--sans);
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --bg: #0e1912;
+  --panel: #142018;
+  --panel-2: #1d2b20;
+  --line: #304332;
+  --line-strong: #596e51;
+  --ink: #d7dfca;
+  --ink-2: #b3c1a7;
+  --ink-3: #96aa8d;
+  --accent: #a6c699;
+  --link-hover: #dfab89;
+  --human: #94bc95;
+  --assisted: #c1ad8d;
+  --ai: #dca17b;
+  --derived: #83937c;
+  --indep: #e09b86;
+  --open: #243327;
+  --open-ink: #a2b398;
+  --conj: #d0b36b;
+  --star-new: #e0b24e;
+  --star-lit: #93b6e2;
+  --node-fill: #19261c;
+  --node-stroke: #627957;
+  --junction: #b3c1a7;
+  --hl: #30422a;
+  --focus: #dfab89;
+  --badge-ink: #0e1912;
+  --warning-bg: #32251f;
+  --source-forest: #94bc95;
+  --source-rust: #dca17b;
+  --source-ochre: #d0b36b;
+  --source-slate: #95bcc1;
+  --source-berry: #c5a0b7;
+  --source-olive: #b6c383;
+  --source-misc: #a9b09c;
+  --shadow: 0 4px 24px rgb(0 0 0 / 25%);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); scrollbar-color: var(--line-strong) var(--bg); }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.6 var(--sans); }
+button, input, select { font: inherit; color: inherit; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { color: var(--link-hover); text-decoration: underline; text-underline-offset: 3px; }
+input[type="checkbox"] { accent-color: var(--accent); }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+::selection { background: var(--hl); color: var(--ink); }
+.theme-toggle { border: 0; padding: 6px 0; background: transparent; color: var(--ink-2); cursor: pointer; font: 13px var(--sans); white-space: nowrap; }
+.theme-toggle:hover { color: var(--link-hover); }
+.display-toggles { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 16px; }
+.theme-toggle[aria-pressed="true"] { color: var(--accent); }
+
+/* A prismatic name: one rainbow wheel around a point in the word, spinning;
+   --prism-x and --prism-y move that point off the middle.
+   Pure spectral stops, turned by a registered angle rather than a hue
+   filter, which would muddy them. */
+@property --prism { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+.prismatic { font-weight: 600; color: transparent; background: conic-gradient(from var(--prism) at var(--prism-x, 50%) var(--prism-y, 50%), #ff1a1a, #ff8a00, #ffd000, #22c33a, #00a8f0, #3d4bff, #b026ff, #ff1a1a); -webkit-background-clip: text; background-clip: text; animation: prism-spin 6s linear infinite; }
+/* As a link it keeps the gradient on hover, under an accent underline. */
+a.prismatic, a.prismatic:hover { color: transparent; }
+a.prismatic:hover { text-decoration-color: var(--accent); }
+@keyframes prism-spin { to { --prism: 360deg; } }
+@media (prefers-reduced-motion: reduce) { .prismatic { animation: none; } }
+
+/* Standalone write-ups use the same quiet, ruled typography as the map. */
+html:has(body.writeup-page) { background: var(--bg); }
+body.writeup-page { max-width: 82ch; margin: 3em auto; padding: 0 1.5em 3em; font: 16px/1.7 var(--sans); overflow-wrap: anywhere; }
+.writeup-nav { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 16px; border-bottom: 1px solid var(--line); padding-bottom: 12px; margin-bottom: 24px; font-size: 13px; }
+.writeup-page h1 { font-size: 1.4em; line-height: 1.4; margin: 0 0 20px; color: var(--ink); }
+.writeup-page h2 { font-size: 1.15em; line-height: 1.4; margin: 1.8em 0 .5em; padding-top: 14px; border-top: 1px solid var(--line); }
+.writeup-page h3 { font-size: 1em; }
+.writeup-page p { margin: 0 0 12px; }
+.writeup-page .cert { color: var(--ink-2); font-size: .85em; }
+.writeup-page code, .writeup-page pre { font: .85em/1.6 var(--mono); color: var(--ink); }
+.writeup-page pre { padding: 14px; background: var(--panel-2); overflow-x: auto; }
+.writeup-page blockquote { color: var(--ink-2); border-left: 2px solid var(--line-strong); margin-left: 0; padding-left: 20px; }
+.writeup-page math[display="block"] { display: block; overflow-x: auto; padding: 8px 0; }
+.writeup-page table { display: block; overflow-x: auto; border-collapse: collapse; }
+.writeup-page th, .writeup-page td { border-bottom: 1px solid var(--line); padding: 8px 12px; }
+@media (max-width: 600px) {
+  body.writeup-page { margin: 1.5em auto; padding: 0 1em 2em; }
+}
+@media print {
+  :root, :root[data-theme="dark"] { --bg: white; --ink: #283c28; --ink-2: #4f604b; --accent: #356044; --line: #d4d9c9; color-scheme: light; }
+  .writeup-nav { display: none; }
+  body.writeup-page { max-width: none; margin: 0; padding: 0; }
+}
+
+/* Teal-grey, muted rust, deep teal and warm stone. Screen-only overrides
+   preserve print styling. */
+@media screen {
+  :root {
+    --bg: #ebf1f1;
+    --panel: #e1eae9;
+    --panel-2: #d0dfde;
+    --line: #c0cecd;
+    --line-strong: #849997;
+    --ink: #303b3a;
+    --ink-2: #4a5a59;
+    --ink-3: #526160;
+    --accent: #884932;
+    --link-hover: #6f3827;
+    --derived: #6f8180;
+    --open: #d6e2e1;
+    --open-ink: #526160;
+    --node-fill: #f1f6f6;
+    --node-stroke: #7f9391;
+    --junction: #596b6a;
+    --human: #2f6b66;
+    --source-forest: #2f6b66;
+    --hl: #e6ddd0;
+    --focus: #884932;
+    --shadow: 0 4px 24px rgb(48 59 58 / 10%);
+  }
+
+  :root[data-theme="dark"] {
+    --bg: #171e1d;
+    --panel: #202a29;
+    --panel-2: #2b3736;
+    --line: #3d4b4a;
+    --line-strong: #6b817f;
+    --ink: #dbe8e7;
+    --ink-2: #b9cbca;
+    --ink-3: #a6bdbb;
+    --accent: #e2ad92;
+    --link-hover: #f0c3aa;
+    --derived: #87a09e;
+    --open: #303d3c;
+    --open-ink: #aec6c4;
+    --node-fill: #263130;
+    --node-stroke: #738d8b;
+    --junction: #b3cbc9;
+    --human: #86c0b6;
+    --source-forest: #86c0b6;
+    --hl: #463f37;
+    --focus: #e2ad92;
+    --badge-ink: #171e1a;
+    --shadow: 0 4px 24px rgb(0 0 0 / 24%);
+  }
+}
+
+/* Shared Okabe–Ito palette: https://jfly.uni-koeln.de/color/#pallet
+   Loaded after topic themes. Sky blue and orange distinguish positive and
+   negative relations; darker inks keep small labels readable in light mode.
+   Neutral surfaces are identical across maps. Print uses the shared theme. */
+@media screen {
+  :root[data-palette="colourblind"] {
+    --bg: #f4f5f6;
+    --panel: #ffffff;
+    --panel-2: #e9edf0;
+    --line: #d0d6da;
+    --line-strong: #87949d;
+    --ink: #202930;
+    --ink-2: #45535d;
+    --ink-3: #586670;
+    --accent: #0072b2;
+    --link-hover: #925f00;
+    --human: #0072b2;
+    --assisted: #80506a;
+    --ai: #a44500;
+    --derived: #687780;
+    --indep: #925f00;
+    --open: #e9edf0;
+    --open-ink: #586670;
+    --conj: #80506a;
+    --node-fill: #ffffff;
+    --node-stroke: #7a8b96;
+    --junction: #45535d;
+    --hl: #dce4ea;
+    --focus: #0072b2;
+    --badge-ink: #ffffff;
+    --warning-bg: #fff0ce;
+    --source-forest: #56b4e9;
+    --source-rust: #e69f00;
+    --source-ochre: #d55e00;
+    --source-slate: #0072b2;
+    --source-berry: #cc79a7;
+    --source-olive: #009e73;
+    --source-misc: #687780;
+    --rel-positive: #56b4e9;
+    --rel-negative: #e69f00;
+    --shadow: 0 4px 24px rgb(32 41 48 / 12%);
+  }
+  :root[data-palette="colourblind"][data-theme="dark"] {
+    --bg: #111820;
+    --panel: #18222b;
+    --panel-2: #23303b;
+    --line: #354550;
+    --line-strong: #718492;
+    --ink: #edf2f5;
+    --ink-2: #c1ced7;
+    --ink-3: #a5b5c1;
+    --accent: #56b4e9;
+    --link-hover: #e69f00;
+    --human: #56b4e9;
+    --assisted: #cc79a7;
+    --ai: #e69f00;
+    --derived: #91a1ad;
+    --indep: #e69f00;
+    --open: #23303b;
+    --open-ink: #a5b5c1;
+    --conj: #cc79a7;
+    --node-fill: #1c2933;
+    --node-stroke: #8094a3;
+    --junction: #c1ced7;
+    --hl: #354654;
+    --focus: #56b4e9;
+    --badge-ink: #111820;
+    --warning-bg: #352b18;
+    --source-misc: #91a1ad;
+    --shadow: 0 4px 24px rgb(0 0 0 / 25%);
+  }
+  /* Source swatches use the unmodified palette; outlined badges allow their
+     text to keep the normal contrast on both light and dark surfaces. */
+  :root[data-palette="colourblind"] .badge.source {
+    background: var(--panel);
+    color: var(--ink);
+    border: 1px solid var(--source-color);
+    border-left-width: 4px;
+  }
+}
+</style>
+<script>/* Apply before paint; share the preference between every map and write-up. */
+(() => {
+  const key = 'pmap-theme';
+  const paletteKey = 'pmap-palette';
+  const system = window.matchMedia?.('(prefers-color-scheme: dark)');
+  let preference;
+  let palette;
+  try { preference = localStorage.getItem(key); } catch (_) {}
+  try { palette = localStorage.getItem(paletteKey); } catch (_) {}
+  if (!['light', 'dark'].includes(preference)) preference = null;
+  if (palette !== 'colourblind') palette = 'default';
+  function apply(theme) {
+    document.documentElement.dataset.theme = theme;
+    document.querySelectorAll('[data-theme-toggle]').forEach(button => {
+      button.textContent = theme === 'dark' ? '[Light mode]' : '[Dark mode]';
+      button.setAttribute('aria-label', `Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`);
+    });
+  }
+  function applyPalette() {
+    document.documentElement.dataset.palette = palette;
+    document.querySelectorAll('[data-colourblind-toggle]').forEach(button => {
+      button.setAttribute('aria-pressed', String(palette === 'colourblind'));
+      button.textContent = `[Colourblind mode: ${palette === 'colourblind' ? 'on' : 'off'}]`;
+    });
+  }
+  const initial = () => preference || (system?.matches ? 'dark' : 'light');
+  apply(initial());
+  applyPalette();
+  document.addEventListener('DOMContentLoaded', () => {
+    apply(initial());
+    applyPalette();
+    document.querySelectorAll('[data-theme-toggle]').forEach(button => {
+      button.addEventListener('click', () => {
+        preference = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+        apply(preference);
+        try { localStorage.setItem(key, preference); } catch (_) {}
+      });
+    });
+    document.querySelectorAll('[data-colourblind-toggle]').forEach(button => {
+      button.addEventListener('click', () => {
+        palette = palette === 'colourblind' ? 'default' : 'colourblind';
+        applyPalette();
+        try { localStorage.setItem(paletteKey, palette); } catch (_) {}
+      });
+    });
+  });
+  system?.addEventListener('change', () => { if (!preference) apply(initial()); });
+  window.addEventListener('storage', event => {
+    if (event.key === key || event.key === null) {
+      preference = ['light', 'dark'].includes(event.newValue) ? event.newValue : null;
+      apply(initial());
+    }
+    if (event.key === paletteKey || event.key === null) {
+      palette = event.newValue === 'colourblind' ? 'colourblind' : 'default';
+      applyPalette();
+    }
+  });
+})();
+</script>
+<link rel="stylesheet" href="../math/katex.min.css">
+<script defer src="../math/katex.min.js"></script>
+<script defer src="../math/contrib/auto-render.min.js"></script>
+<script defer src="../math/math.js"></script></head><body class="writeup-page"><nav class="writeup-nav" aria-label="Write-up navigation"><a href="../index.html">← Back to map</a><div class="display-toggles"><button type="button" class="theme-toggle" data-theme-toggle>[Dark mode]</button><button type="button" class="theme-toggle" data-colourblind-toggle aria-label="Colourblind mode" aria-pressed="false">[Colourblind mode: off]</button></div></nav><header id="title-block-header"><h1>Shifted pairs</h1></header><p class="cert">
+Model — Source: Misc.; produced by GPT-6.3 Astra (OpenAI), prompted by
+Daniel Kodsi; recorded by GPT-6.3 Astra (OpenAI), prompted by Daniel
+Kodsi; checked by GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi,
+independent mathematical review, 24 December 2026.
+</p>
+<h2 id="package">Package</h2>
+<ul>
+<li><strong>□Finite Weak Inextensibility.</strong> Necessarily, every
+weakly inextensible relation, including a proposition, is finite.</li>
+<li><strong>□Atomlessness.</strong> Necessarily, every possible
+proposition has a possible proposition strictly below it.</li>
+<li><strong>Modal Well-Ordering.</strong> Every type, including e, has a
+relation that is necessarily a well-order of it.</li>
+<li><strong>□Axiom of Infinity (type e).</strong> Necessarily, there are
+not finitely many individuals.</li>
+<li><strong>No Contingency (signature Σ).</strong> Each closed sentence
+of the language of the fixed signature Sigma, if true, is necessary. A
+sentence schema, standing to No Pure Contingency as Possibility
+Maximalism (signature Σ) stands to Possibility Maximalism (pure).</li>
+<li><strong>¬ 5-necessities are two-hat necessary.</strong> Whatever is
+5-necessary is two-hat necessary.</li>
+<li><strong>¬ Truths are 5-necessary.</strong> Every truth is
+5-necessary: necessary under every S5 operator.</li>
+<li><strong>¬ McKinsey.</strong> The McKinsey axiom: whatever is
+necessarily possible is possibly necessary.</li>
+<li><strong>¬ Countable Boolean Completeness (type t).</strong> Every
+countable property of propositions has a least upper bound, where a
+property is countable relative to a type <span
+class="math inline">\sigma</span> when it injects into the finite
+cardinalities of properties of type <span
+class="math inline">\sigma</span>; one instance for each <span
+class="math inline">\sigma</span>.</li>
+<li><strong>¬ .2.</strong> The Geach axiom, or .2: whatever is possibly
+necessary is necessarily possible.</li>
+<li><strong>¬ Independence (signature Σ).</strong> No constant of Sigma
+is a pure operation applied to other constants: for a closed pure term A
+and distinct constants c, d_1,…,d_n with n ≥ 0, c differs from A applied
+to the d’s. With n = 0, no constant denotes a pure entity.</li>
+<li><strong>¬ Witnessed Possibility.</strong> For pure-formulas P with
+free variables among a finite tuple x, and distinct matching nonlogical
+constants c, a witness to P entails that P at those constants is
+possible.</li>
+<li><strong>¬ Separated Structure.</strong> For each typed nonlogical
+constant c and closed same-typed terms F,G not containing c, equality
+after application to c implies equality of F and G.</li>
+<li><strong>¬ Maximalism (signature Σ).</strong> The Maximalism schema
+for the fixed nonlogical signature Σ: every closed identity of its
+language not provable in C(Σ) is false.</li>
+</ul>
+<h2 id="definition">Definition</h2>
+<p>There is an object whose arrows act on a set of points that are not
+individuals: at each integer there are infinitely many disjoint pairs of
+points and, if the integer is positive, one more point on its own; there
+are also infinitely many <em>control pairs</em>, which stand at no
+integer. A <em>move</em> is a function on the points that, for some
+integer <span class="math inline">s</span>, sends the points at <span
+class="math inline">l</span> to points at <span
+class="math inline">l+s</span> and each pair, or point on its own, into
+a pair or a point on its own, and that either exchanges or fixes the two
+members of each control pair. An arrow is a finite path made up of moves
+and the letters <span class="math inline">H_{i,n}</span> and <span
+class="math inline">R_i</span> of
+<a class="xref" data-xref="priority-profiles" data-default="1" href="priority-profiles.html">Priority
+profiles</a>.</p>
+<p>An entity of relational type is given by a table, which assigns to
+each path a set of tuples of entities. After any path, moves with the
+same <span class="math inline">s</span> have different effects on the
+table only if they differ on some fixed finite set of points; letters of
+high enough priority change nothing; <span
+class="math inline">R_i</span> undoes an immediately preceding <span
+class="math inline">H_{i,n}</span>; and immediately after <span
+class="math inline">H_{i,n}</span> no letter of priority above <span
+class="math inline">i</span> changes anything. Two tables give the same
+entity when they agree on a broad tree of paths, one that keeps every
+continuation of its members except, for each <span
+class="math inline">i</span>, finitely many <span
+class="math inline">H_{i,n}</span>. So this is a
+<a class="xref" data-xref="large-set-model" href="../index.html#background/large-sets/large-set-model">large-set
+model</a>, not literally an
+<a class="xref" data-xref="action-model" href="../index.html#background/models/action-model">action
+model</a>.</p>
+<p>The individuals are the natural numbers, which no arrow moves. The
+evaluation point is the empty path. Relational constants denote top, and
+individual constants denote one individual.</p>
+<p><em>A member of the group Moves that a matching return undoes, which
+supplies this definition with the record’s settings, and the arguments
+marked as shared.</em></p>
+<h2 id="arguments">Arguments</h2>
+<h3
+id="holds-finite-weak-inextensibility-atomlessness-modal-well-ordering.">Holds
+□Finite Weak Inextensibility, □Atomlessness, Modal Well-Ordering.</h3>
+<p><em>□Finite Weak Inextensibility.</em> Let <span
+class="math inline">F</span> have infinitely many instances, and let
+<span class="math inline">j</span> be a priority above the bound for
+<span class="math inline">F</span>. One can choose instances <span
+class="math inline">b_n</span> such that each tuple becomes <span
+class="math inline">b_n</span> after <span
+class="math inline">H_{j,n}</span> for only finitely many <span
+class="math inline">n</span>: if <span class="math inline">R_j</span>
+takes the instances of <span class="math inline">F</span> to infinitely
+many tuples, choose the <span class="math inline">b_n</span> so that
+these are distinct; if not, choose them among infinitely many taken to
+one tuple <span class="math inline">u</span>, with <span
+class="math inline">b_n</span> different from what <span
+class="math inline">u</span> becomes after <span
+class="math inline">H_{j,n}</span>. Let <span
+class="math inline">X</span> hold of everything, except that it does not
+hold of <span class="math inline">b_n</span> when, after cancelling
+matched entrances and returns, just <span
+class="math inline">H_{j,n}</span> is left, the moves since then have
+total shift zero and fix the finitely many points that may matter, and
+no return has gone unmatched and no sentence letter has occurred. Then
+everything necessarily has <span class="math inline">X</span>: remove
+from the tree of paths, wherever nothing is left after cancelling, the
+finitely many <span class="math inline">H_{j,n}</span> after which the
+tuple is <span class="math inline">b_n</span> or the points provided for
+are too few. But after <span class="math inline">H_{j,n}</span> with
+<span class="math inline">n</span> arbitrary, <span
+class="math inline">F</span> still holds of <span
+class="math inline">b_n</span>. With the ordinal entrance the argument
+at the evaluation point is that of
+<a class="xref" data-xref="ordinal-priority-cofinite-full" data-default="1" href="ordinal-priority-cofinite-full.html">Well-ordered
+priorities</a>. <em>□Atomlessness.</em> Take a control pair on which a
+given entity <span class="math inline">X\ne\bot</span> does not depend,
+and the proposition that its members have been exchanged an even number
+of times. The move that exchanges them leaves <span
+class="math inline">X</span> unchanged and reverses this proposition, so
+if one of the two parts of <span class="math inline">X</span> were <span
+class="math inline">\bot</span>, both would be. With the ordinal
+entrance, at the evaluation point, split infinitely many columns, or an
+open set of exits, into two. <em>Modal Well-Ordering.</em> Every set of
+tuples may be used at every path, so take a well-order of each domain
+and use it throughout.</p>
+<p><em>Write-up: <a
+href="shifted-pairs-and-ordinal-entrances.html">shifted-pairs-and-ordinal-entrances</a>.
+Address: <code>shifted-pair-stack#shared-construction</code>. By GPT-6.3
+Astra (OpenAI), prompted by Daniel Kodsi, 2026-12-24.</em></p>
+<h3 id="holds-axiom-of-infinity-type-e.">Holds □Axiom of Infinity (type
+e).</h3>
+<p>The individuals are the natural numbers at every object, and no arrow
+moves them. Every set is an actual extension, so the standard numerals
+are all the finite cardinalities, and none of them holds of the
+universal property. For the ordinal entrance, the passage to a model in
+which the constants are independent keeps the truth values of all pure
+sentences.</p>
+<p><em>Write-up: <a
+href="shifted-pairs-and-ordinal-entrances.html">shifted-pairs-and-ordinal-entrances</a>.
+Address: <code>shifted-pair-stack#case-lower-ordinal</code>. By GPT-6.3
+Astra (OpenAI), prompted by Daniel Kodsi, 2026-12-24.</em></p>
+<h3 id="holds-no-contingency-signature-σ.">Holds No Contingency
+(signature Σ).</h3>
+<p>There is one object, and the constants denote entities that no arrow
+changes. So a closed sentence has the same truth value after every path,
+and if true it is necessary.</p>
+<p><em>Write-up: <a
+href="shifted-pairs-and-ordinal-entrances.html">shifted-pairs-and-ordinal-entrances</a>.
+Address: <code>shifted-pair-stack#case-lower</code>. By GPT-6.3 Astra
+(OpenAI), prompted by Daniel Kodsi, 2026-12-24.</em></p>
+<h3
+id="fails-5-necessities-are-two-hat-necessary-truths-are-5-necessary-mckinsey.">Fails
+5-necessities are two-hat necessary, Truths are 5-necessary,
+McKinsey.</h3>
+<p><em>A 5-necessary proposition that is not two-hat necessary.</em> Let
+<span class="math inline">s</span> be the total shift of the moves so
+far, and let <span class="math inline">Y</span> be the property that
+holds of every proposition when <span class="math inline">s\le0</span>,
+and when <span class="math inline">s&gt;0</span> of exactly the
+propositions that can be given without reference to the single point at
+position <span class="math inline">s</span>, to which position <span
+class="math inline">0</span> has been moved. Some proposition always
+fails to be of this kind, so the proposition <span
+class="math inline">P</span> that every proposition has <span
+class="math inline">Y</span> is true just when <span
+class="math inline">s\le0</span>. <em><span class="math inline">P</span>
+is 5-necessary.</em> For a proposition <span
+class="math inline">z</span>, take whole pairs and single points that
+include all those on which <span class="math inline">z</span> depends,
+and let <span class="math inline">q</span> say that the total shift is
+zero, that these points are where they were, and that no entrance is
+unmatched. It is true. Where it is ND-possible, no entrance is unmatched
+and none of these points have been merged; so none from position <span
+class="math inline">0</span>, where all points are in pairs, has gone to
+a single point, and <span class="math inline">z</span> has <span
+class="math inline">Y</span>. So <span class="math inline">Yz</span> is
+two-hat necessary, hence 5-necessary, for every <span
+class="math inline">z</span>; and the Barcan principle holds for
+5-necessity. <em><span class="math inline">P</span> is not two-hat
+necessary.</em> A move with shift one that merges nothing makes <span
+class="math inline">P</span> false. For any truth <span
+class="math inline">q</span> before it and any truth <span
+class="math inline">r</span> after it, some move with shift minus one
+makes <span class="math inline">q</span> true again and leaves <span
+class="math inline">r</span> possible: it sends the single point at
+position <span class="math inline">1</span> into a pair on which <span
+class="math inline">r</span> does not depend. <em>A truth that is not
+5-necessary, and McKinsey.</em> Let <span class="math inline">a</span>
+be the move that exchanges the members of one control pair and changes
+nothing else. That <span class="math inline">p</span> is true both now
+and after <span class="math inline">a</span> defines an S5 operator,
+since <span class="math inline">a\circ a=1</span>. The truth that the
+members of this pair have been exchanged an even number of times does
+not satisfy it. A further move always reverses its truth value, so it is
+never settled.</p>
+<p><em>Write-up: <a
+href="shifted-pairs-and-ordinal-entrances.html">shifted-pairs-and-ordinal-entrances</a>.
+Address: <code>shifted-pair-stack#case-lower-glued</code>. By GPT-6.3
+Astra (OpenAI), prompted by Daniel Kodsi, 2026-12-24.</em></p>
+<h3 id="fails-countable-boolean-completeness-type-t.">Fails Countable
+Boolean Completeness (type t).</h3>
+<p>Let <span class="math inline">F</span> be the property whose actual
+extension is <span class="math inline">\{p_0,p_1,\dots\}</span>. The
+relation given with it maps its instances one to one into the numerals,
+so <span class="math inline">F</span> is countable. Let <span
+class="math inline">z</span> be any upper bound of <span
+class="math inline">F</span>, that is, a proposition entailed by every
+<span class="math inline">p_n</span>, and let <span
+class="math inline">r</span> be a proposition compatible with <span
+class="math inline">z</span> and incompatible with every <span
+class="math inline">p_n</span>. Then every <span
+class="math inline">p_n</span> entails <span
+class="math inline">z\wedge\neg r</span>, which is therefore an upper
+bound; and <span class="math inline">z</span> does not entail it, since
+<span class="math inline">z</span> is compatible with <span
+class="math inline">r</span>. So no upper bound is least.</p>
+<p><em>General argument
+<code>arguments/countable-family-without-join</code>. It requires that
+At the evaluation object there are pairwise distinct propositions <span
+class="math inline">p_0,p_1,\dots</span> such that every proposition
+there entailed by all of them is compatible with some proposition <span
+class="math inline">r</span> that is incompatible with each of them.
+Some property in the domain has <span
+class="math inline">\{p_0,p_1,\dots\}</span> as its actual extension,
+and some relation in the domain has as its actual extension a pairing of
+these propositions with numerals of some type, different propositions
+being paired with different numerals. (Where a model is obtained by
+compactness, this is asked of the models it is obtained from: no
+constant of Σ occurs in the principle.) Here: Divide the numbers <span
+class="math inline">n</span> of the moves of the lowest priority into
+infinitely many infinite sets <span
+class="math inline">D_0,D_1,\dots</span>, and let <span
+class="math inline">p_k</span> be true immediately after those numbered
+by members of <span class="math inline">D_k</span> and false elsewhere.
+More exactly, <span class="math inline">p_k</span> is true at a word
+just when a single letter <span class="math inline">H_{0,n}</span> with
+<span class="math inline">n\in D_k</span> is left after deleting the
+moves, the letters of positive priority and then, repeatedly, each <span
+class="math inline">H_{0,n}</span> with an <span
+class="math inline">R_0</span> just after it. This obeys the rules on
+tables, and the propositions below are to be understood in the same way.
+They are false after a letter for a sentence. In the version
+<code>ordinal</code> the letters are <span
+class="math inline">(i,n)</span>, and <span
+class="math inline">p_k</span> is true just at the words with the effect
+of some <span class="math inline">(0,n)</span> with <span
+class="math inline">n\in D_k</span>. A proposition <span
+class="math inline">z</span> entailed by every <span
+class="math inline">p_k</span> is true after all but finitely many of
+those in each <span class="math inline">D_k</span>; choose the least
+such <span class="math inline">d_k</span> in each <span
+class="math inline">D_k</span> and let <span
+class="math inline">r</span> be true immediately after those numbered
+<span class="math inline">d_0,d_1,\dots</span>. Then <span
+class="math inline">r</span> is compatible with <span
+class="math inline">z</span>, and is incompatible with <span
+class="math inline">p_k</span>, since they overlap at one number only
+and tables that agree at all but finitely many numbers are identified.
+The function that an arrow carries makes no difference to them, and
+their components at entrances and exits are false. Any set of tuples may
+be the actual extension of an admitted entity here, so the property and
+the pairing with numerals are in the domain. By GPT-6.3 Astra (OpenAI),
+prompted by Daniel Kodsi; this formulation, Claude Opus 5.6 (Anthropic),
+prompted by Cian Dorr, 2026-12-26.</em></p>
+<h3 id="fails-.2.">Fails .2.</h3>
+<p>At a world <span class="math inline">h</span> in <span
+class="math inline">p</span> every later world is in <span
+class="math inline">p</span>, so <span class="math inline">\Box p</span>
+holds there; at a world <span class="math inline">h^{\prime}</span> in
+<span class="math inline">q</span> every later world is in <span
+class="math inline">q</span> and so outside <span
+class="math inline">p</span>, so <span class="math inline">\Box\neg
+p</span> holds there. So <span class="math inline">\Diamond\Box
+p\land\Diamond\Box\neg p</span> holds at the evaluation point, against
+.2. This is undirected-dot-two without fullness: in a full model the
+sets of worlds after two arrows with no common later world are such
+propositions.</p>
+<p><em>General argument
+<code>arguments/disjoint-persistent-dot-two</code>. It requires that Two
+nonempty propositions <span class="math inline">p,q</span> at the
+evaluation object are disjoint and persistent: <span
+class="math inline">h\in p</span> implies <span
+class="math inline">m\circ h\in p</span> for every arrow <span
+class="math inline">m</span> out of the target of <span
+class="math inline">h</span>, and likewise for <span
+class="math inline">q</span>. Here: Checked for tables compared on broad
+trees. Ignore moves and sentence letters, and reduce the rest of the
+path by cancelling matched entrances and returns; of the unmatched <span
+class="math inline">R_0</span> and <span class="math inline">R_1</span>,
+the first to occur, if any, makes one of the two propositions true for
+good. (After an unmatched entrance <span
+class="math inline">H_{i,n}</span>, letters of priority above <span
+class="math inline">i</span> are ignored until it is matched.) Returns
+are never omitted from a broad tree, so each proposition is nonempty and
+persistent. By Claude Opus 5.5 (Anthropic), prompted by Cian Dorr,
+2026-12-11.</em></p>
+<h3 id="holds-finite-weak-inextensibility.">Holds □Finite Weak
+Inextensibility.</h3>
+<p>Let <span class="math inline">F</span> be a relation at an object
+<span class="math inline">V</span> that can be reached whose actual
+extension <span class="math inline">E</span> is infinite, and take <span
+class="math inline">b_n</span>, <span class="math inline">h_n</span> and
+<span class="math inline">X</span> as the condition provides. By (c)
+every present instance of <span class="math inline">F</span> necessarily
+has <span class="math inline">X</span>. But after each <span
+class="math inline">h_n</span> something, namely the tuple <span
+class="math inline">b_n</span> itself (not its image), has <span
+class="math inline">F</span> and lacks <span
+class="math inline">X</span>; so by (d) it is not necessary that
+whatever has <span class="math inline">F</span> has <span
+class="math inline">X</span>, that is, not <span
+class="math inline">F\le X</span>. Hence <span
+class="math inline">F</span> is not weakly inextensible. So a weakly
+inextensible relation has a finite actual extension, and is therefore
+<a class="xref" data-xref="finite-relations" href="../index.html#background/arithmetic/finite-relations">finite</a>.</p>
+<p>The work lies in checking (c), and it is done in one of two ways. In
+both, <span class="math inline">X</span> is given by a table that is
+full except that after <span class="math inline">h_n</span> it omits
+<span class="math inline">b_n</span> alone (or <span
+class="math inline">b_n</span> with its finitely many images under the
+symmetries that <span class="math inline">X</span> must respect, in
+which case the <span class="math inline">b_n</span> are chosen from
+different orbits, and ‘is <span class="math inline">b_n</span>’ below
+means ‘is one of those images’); and the filter makes failure after only
+finitely many of the <span class="math inline">h_n</span> harmless, so
+it is enough that a given tuple becomes <span
+class="math inline">b_n</span> after <span
+class="math inline">h_n</span> for only finitely many <span
+class="math inline">n</span>. This is applied anew at each point where
+<span class="math inline">X</span> is still, or again, in its initial
+state, to what the tuple has become there; so finitely many moves are
+discarded at each such point.</p>
+<p><em>Lower priority.</em> Moves have a priority and a column, and a
+move of lower priority overrides those of higher priority. <span
+class="math inline">F</span> and all the <span
+class="math inline">b_n</span> are unchanged by moves of priority at or
+above some <span class="math inline">k</span>, and <span
+class="math inline">h_n</span> is the move of priority <span
+class="math inline">j&gt;k</span> and column <span
+class="math inline">n</span>. Suppose <span class="math inline">a</span>
+becomes <span class="math inline">b_n</span> after <span
+class="math inline">h_n</span> and <span
+class="math inline">b_{n&#39;}</span> after <span
+class="math inline">h_{n&#39;}</span>. Apply next a move of priority
+<span class="math inline">k</span> and column <span
+class="math inline">m</span>. It leaves <span
+class="math inline">b_n</span> and <span
+class="math inline">b_{n&#39;}</span> as they are, but its effect after
+<span class="math inline">h_n</span> is the same as after <span
+class="math inline">h_{n&#39;}</span>. So for almost all <span
+class="math inline">m</span> the results are the same, and <span
+class="math inline">b_n=b_{n&#39;}</span>. So <span
+class="math inline">a</span> meets at most one omission.</p>
+<p><em>Return.</em> The move <span class="math inline">h_n</span>, of
+index <span class="math inline">j</span> above the bound of <span
+class="math inline">F</span>, is undone by a return <span
+class="math inline">R_j</span> that may follow it. If <span
+class="math inline">R_j</span> takes the members of <span
+class="math inline">E</span> to infinitely many tuples, choose the <span
+class="math inline">b_n</span> to have different images; a tuple <span
+class="math inline">a</span> that becomes <span
+class="math inline">b_n</span> after <span
+class="math inline">h_n</span> is the image of <span
+class="math inline">b_n</span> under <span
+class="math inline">R_j</span>, which fixes <span
+class="math inline">n</span>. Otherwise <span
+class="math inline">R_j</span> takes infinitely many members of <span
+class="math inline">E</span> to one tuple <span
+class="math inline">u</span>, and only <span
+class="math inline">u</span> can become one of them after an <span
+class="math inline">h_n</span>; choose the <span
+class="math inline">b_n</span> among them so that <span
+class="math inline">b_n</span> is not what <span
+class="math inline">u</span> becomes after <span
+class="math inline">h_n</span>. The table of <span
+class="math inline">X</span> omits <span class="math inline">b_n</span>
+just when <span class="math inline">h_n</span> is the only entrance not
+yet undone, letters of index above <span class="math inline">j</span>
+being ignored, and it is full for good after any other letter; so <span
+class="math inline">X</span> satisfies the restrictions on tables. Since
+<span class="math inline">V</span> was any object that can be reached,
+Finite Weak Inextensibility is necessary.</p>
+<p><em>General argument
+<code>arguments/finite-weak-inextensibility-by-fresh-moves</code>. It
+requires that At every object <span class="math inline">V</span> that
+can be reached from the evaluation object, either every type has
+finitely many entities, or the following holds. Let <span
+class="math inline">F</span> be an entity of relational type at <span
+class="math inline">V</span> and <span class="math inline">E</span> an
+infinite set of members of its actual extension. Then there are distinct
+members <span class="math inline">b_0,b_1,\dots</span> of <span
+class="math inline">E</span>, moves <span
+class="math inline">h_0,h_1,\dots</span> from <span
+class="math inline">V</span> to itself (each <span
+class="math inline">h_n</span> may be a family of moves), and an entity
+<span class="math inline">X</span> at <span
+class="math inline">V</span>, such that: (a) after <span
+class="math inline">h_n</span>, <span class="math inline">F</span> holds
+of <span class="math inline">b_n</span> itself; (b) after <span
+class="math inline">h_n</span>, <span class="math inline">X</span> does
+not hold of <span class="math inline">b_n</span> itself; (c) <span
+class="math inline">X</span> necessarily holds of every tuple of <span
+class="math inline">V</span>; (d) nothing that is false after every
+<span class="math inline">h_n</span> is necessary at <span
+class="math inline">V</span>. (Since <span
+class="math inline">h_n</span> leads back to <span
+class="math inline">V</span>, <span class="math inline">b_n</span> is
+also a tuple of the object it leads to. In (a) and (b) that tuple is
+meant, and not what <span class="math inline">b_n</span> becomes after
+<span class="math inline">h_n</span>, of which <span
+class="math inline">X</span> does hold, by (c).) A single <span
+class="math inline">h_n</span> need only act on the tables that
+represent entities, not on the entities themselves. Where the entities
+at an object are those of a model of set theory, ‘finite’, ‘infinite’
+and ‘sequence’ are understood in that model. Here: By the return <span
+class="math inline">R_j</span> at the object with the letters <span
+class="math inline">H_{i,n}</span> and <span
+class="math inline">R_i</span>. <span class="math inline">X</span>
+starts with an empty pin. After <span class="math inline">H_{j,n}</span>
+it records what the maps on points have since done, with their total
+shift, to the finite set of points that entities can depend on there,
+and it omits <span class="math inline">b_n</span> only while the shift
+is zero and those points are where they were; it is full after a return
+that does not match and after a sentence letter. For a given tuple one
+discards the finitely many entrances whose finite set does not include
+its pin. In the ordinal version the evaluation object has the
+lower-priority form, with <span class="math inline">X</span> full at the
+exits. There the constants are interpreted by passing to a model with
+the same true pure sentences, which does not affect this principle. By
+GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi; this formulation,
+Claude Opus 5.6 (Anthropic), prompted by Cian Dorr, 2026-12-26.</em></p>
+<h3
+id="fails-independence-signature-σ-witnessed-possibility-separated-structure-maximalism-signature-σ.">Fails
+Independence (signature Σ), Witnessed Possibility, Separated Structure,
+Maximalism (signature Σ).</h3>
+<p>Let <span class="math inline">c</span> be the constant, of relational
+type <span class="math inline">\tau</span>, and <span
+class="math inline">A</span> a closed pure term with <span
+class="math inline">c=A</span> true. True identities are necessary, so
+<span class="math inline">\Box(c=A)</span>. Independence (signature Σ)
+fails, since its instance with no further constants says that <span
+class="math inline">c\ne A</span>. Witnessed Possibility fails for the
+pure formula <span class="math inline">x\ne A</span>: some entity of
+type <span class="math inline">\tau</span> is distinct from <span
+class="math inline">A</span>, its complement for one, but <span
+class="math inline">c\ne A</span> is impossible. Separated Structure
+fails, since <span class="math inline">\lambda x\, .\,x</span> and <span
+class="math inline">\lambda x\, .\,A</span> agree on <span
+class="math inline">c</span> but not on the complement of <span
+class="math inline">A</span>, and neither contains <span
+class="math inline">c</span>. Distinctness Maximalism (signature Σ)
+fails, since <span class="math inline">c=A</span> is true but not
+provable in C(Σ), where <span class="math inline">c</span> may be
+interpreted by any entity of its type. Nothing is assumed about the
+arrows, or about whether the model is literally an
+<a class="xref" data-xref="action-model" href="../index.html#background/models/action-model">action
+model</a>.</p>
+<p><em>General argument <code>arguments/pure-named-constant</code>. It
+requires that Some relational constant of Σ denotes, at the evaluation
+object, the same entity as some closed pure term of its type, for
+instance the top or the bottom element. Here: Every relational constant
+denotes the top element of its type. By Claude Opus 5.6 (Anthropic),
+prompted by Cian Dorr, 2026-12-26.</em></p>
+<h2 id="sources">Sources</h2>
+<ul>
+<li><strong>OpenAI via Kodsi, 24 Dec</strong> — GPT-6.3 Astra (OpenAI),
+prompted by Daniel Kodsi, A shifted priority model and an ordinal
+entrance, 24 December 2026.</li>
+</ul>
+<p class="cert">
+Record: <code>topics/classicism/models/shifted-pair-stack.yaml</code>
+</p>
+<h2 id="paper-references">Paper references</h2>
+<ul>
+<li><strong>Background: Classicism.</strong> Bacon, Andrew, and Cian
+Dorr (2024). Classicism. In Peter Fritz and Nicholas K. Jones (eds),
+Higher-Order Metaphysics, Oxford University Press, pp. 109–190. The map
+was built from the draft dated 16 May 2023, 87 pages, which does not
+differ materially from the published version; all page, proposition and
+footnote locators in this map refer to that draft’s numbering. — §1.3,
+the definition of C</li>
+</ul>
+</body></html>

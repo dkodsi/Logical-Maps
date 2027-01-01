@@ -13,11 +13,7 @@
 
 ## Proof
 
-Necessitate the implication from Actuality and BF (type t) to Strong Actuality, a theorem of C; □Actuality and □BF (type t) supply the boxed antecedents, and K distributes.
-
-## Notes
-
-The boxed form of [[actuality-and-bf-t-imply-strong-actuality]].
+The necessitated version of [[actuality-and-bf-t-imply-strong-actuality]].
 
 ## Sources
 

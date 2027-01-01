@@ -1,0 +1,209 @@
+id: forecast-floor-cofinite-full
+name: Reduced-power stack with a bottom stage
+group: reduced-power-stacks
+settings:
+  table: cofinite-full
+parameters:
+  table:
+    text: >-
+      Which sets of numbers count as large, which entities are admitted, and how Σ is interpreted.
+    generate: true
+    values:
+      cofinite-full:
+        label: cofinite full
+        text: >-
+          A set of numbers is large when it omits only finitely many. All such entities are admitted.
+          Individual constants denote one fixed individual and relational constants denote top.
+      cofinite-supported:
+        label: cofinite supported
+        text: >-
+          A set of numbers is large when it omits only finitely many. An entity is admitted when it has
+          a countable *support*: a countable set of individuals such that every permutation of the individuals
+          fixing each of its members fixes the entity ([[external-support]]). Individual constants denote
+          one fixed individual and relational constants denote top.
+      ultra-full:
+        label: ultrafilter full
+        text: >-
+          A set of numbers is large when it belongs to a fixed free ultrafilter. All such entities are
+          admitted. Individual constants denote one fixed individual and relational constants denote top.
+      ultra-supported:
+        label: ultrafilter supported
+        text: >-
+          A set of numbers is large when it belongs to a fixed free ultrafilter. An entity is admitted
+          when it has a countable *support*: a countable set of individuals such that every permutation
+          of the individuals fixing each of its members fixes the entity ([[external-support]]). Individual
+          constants denote one fixed individual and relational constants denote top.
+certificate:
+  source_id: misc
+  produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026
+  recorded_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026
+  checked_by:
+    - GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
+  date: '2026-12-24'
+sources:
+  - GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026.
+source_names:
+  - Astra via Kodsi, 24 Dec
+references:
+  - paper: bacon-dorr-classicism
+    role: background
+    locator: §1.3, the definition of C
+sigma_scope: any Σ
+purpose: >-
+  Adds a bottom stage to [[reduced-power-stack]] and keeps Finite Inextensibility and Finite Weak Rigidity
+  necessary: at the bottom a different tuple can be omitted after each entrance. The filter decides between
+  Atomicity (ultrafilter) and its failure (cofinite filter). Admitting all entities gives Functional Choice;
+  admitting only those with countable support refutes Relational Choice.
+definition: >-
+  There is a [[core-and-stages|stage]] for each depth 0, 1, 2, …, and one uncountable set of individuals,
+  the same at every stage and unaffected by all moves. A relational entity at depth $d$ has an actual
+  extension, which is a set of tuples of entities of depth $d$; a *forecast*, which assigns to each nonempty
+  finite sequence $s$ of natural numbers a set of tuples of entities of depth $d+|s|$; and, if $d>0$,
+  a predecessor, which is an entity of depth $d-1$. Forecasts are identified when they agree at every
+  nonempty member of some *broad tree*: a tree of sequences in which the one-step continuations of each
+  member are given by a large set of numbers.
+
+
+  The [[loops-and-returns|return]] takes an entity to its predecessor. The [[roots-and-entrances|entrance]]
+  at a number $n$ makes the old entity the predecessor of a new one, whose extension is the old forecast
+  at $n$ and whose forecast is the part of the old one beyond $n$. A proposition is necessary when it
+  is true now and after any number of returns followed by the sequences of entrances in some broad tree.
+  The model is evaluated at depth 0. This structure, evaluated as it stands, is a [[large-set-model|large-set model]], not an [[action-model|action model]]. {{table}}
+meets:
+  omission-with-returns: >-
+    The entrances from any depth lead to the next depth and are undone by the return, also at depth 0.
+    $X$ omits $b_n$ in the forecast at the one-term sequence $n$; $T$ omits $x$ in its predecessor. In
+    the versions with supports, countably many supports have a countable union, which supports $X$.
+  ultrafilter-forecasts:
+    when:
+      table:
+        - ultra-full
+        - ultra-supported
+    text: >-
+      The empty sequence and each return are tested individually, and the entrances through the ultrafilter.
+      In the version with supports, every tuple has a countable support.
+  pure-named-constant: Every relational constant denotes the top element of its type.
+  layers-with-returns: >-
+    From depth $d+1$ the return leads to depth $d$ and undoes the entrance. At every depth the forecast has an independent
+    value at each entrance.
+  sets-as-extensions: By definition.
+  countable-family-without-join: >-
+    Let $p_k$ be true exactly after $k+2$ successive entrances. Let $z$ be entailed by every $p_k$. For
+    each $n$ let $k(n)$ be the greatest $k\le n$ such that, beyond the entrance numbered $n$, $z$ is true
+    wherever $p_0,\dots,p_k$ are, as the model compares tables (if there is none, let $r$ be false there);
+    $k(n)$ exceeds any given number for almost all $n$. Let $r$ be true, beyond the entrance numbered
+    $n$, exactly where $p_{k(n)}$ is. Then $r$ is compatible with $z$, being true after almost every entrance
+    only where $z$ is, and incompatible with each $p_k$, since $k(n)\ne k$ for almost all $n$. The argument
+    uses only that sets of entrances in the filter are infinite and contain all but finitely many members
+    of the complement of any finite set, so it serves for each kind of table. The symmetries and the restrictions
+    on tables do not affect these propositions, so the property that holds of just the $p$'s, and the
+    pairing with numerals, continued unchanged wherever those restrictions require, are admitted.
+  atomless-interval:
+    when:
+      table:
+        - cofinite-full
+        - cofinite-supported
+    text: >-
+      Let $p$ be true exactly after the single entrances. The propositions entailing it correspond to
+      the sets of numbers, two sets being identified when they differ by a finite set.
+  self-atoms-in-a-line: >-
+    The exact worlds at a stage are the stage itself and those got by successive returns, which are in
+    a line; everything else is reached by an entrance, compared modulo the filter, and an entrance is
+    undone by a return. In the versions with supports, an entity with one tuple at one exact world has
+    the support of that tuple.
+arguments:
+  - id: varying-floor
+    by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026
+    date: '2026-12-24'
+    choice: uses
+    writeup: forecast-floor-stack
+    holds:
+      - necessary-finite-weak-rigidity-r
+    fails:
+      - countable-boolean-completeness-t
+    text: >-
+      *Finite Weak Rigidity*: let distinct $x_0,x_1,\dots$ be instances of a weakly rigid relation. After the entrance $n$ let a relation omit the
+      image of $x_k$, for the greatest $k\le n$ such that $x_0,\dots,x_k$ are all instances after that entrance, and let it hold of
+      everything elsewhere. Since the return identifies the omitted entity, any given entity is omitted after negligibly many entrances. *Countable Boolean Completeness*: for each $k$
+      take the proposition true after just the sequences of $k+1$ entrances. From any upper bound one can remove, after the entrance $n$, the sequences
+      of a length that grows with $n$.
+  - id: case-cofinite-full-cofinite-supported
+    when:
+      table:
+        - cofinite-full
+        - cofinite-supported
+    by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026
+    date: '2026-12-24'
+    choice: uses
+    writeup: forecast-floor-stack
+    holds:
+      - necessary-atoms-are-strong-atoms-r
+    fails:
+      - atomicity-t
+    text: >-
+      A forecast that is not identified with the empty one is occupied, at the first step or somewhere
+      beyond it, for infinitely many first entrances. Dividing these into two infinite sets divides the
+      forecast. So no proposition false now and with a nonzero forecast is entailed by an atom at depth
+      0, which refutes Atomicity at type $t$. It also follows that an atom, at any depth, has only empty
+      forecasts, and consists of a single tuple in the actual extension or in that of one predecessor.
+      After any move it is still such a single tuple or is bottom, so it is an atom that decides every
+      relation, and hence a strong atom.
+  - id: case-cofinite-full-ultra-full
+    when:
+      table:
+        - cofinite-full
+        - ultra-full
+    by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026
+    date: '2026-12-24'
+    choice: uses
+    writeup: forecast-floor-stack
+    holds:
+      - modal-well-ordering-r
+      - functional-choice-r
+    text: >-
+      All entities of the kind described are admitted, so for each type there is a relation whose extension
+      at every stage is a well-ordering chosen once for each depth. This gives Modal Well-Ordering. For
+      Functional Choice, let a relation at depth 0 relate every entity to something, and choose for each
+      entity $z$ of depth 0 one entity $f(z)$ to which it is related. At a later stage, reached by a sequence
+      $s$ of entrances, give an argument $z$ the value that the image of $f$ of its predecessor at depth
+      0 has there. Since entrances followed by the returns give back the original entity, the operation
+      so defined has the value $f(z)$ for each $z$ of depth 0.
+  - id: case-ultra-full-ultra-supported
+    when:
+      table:
+        - ultra-full
+        - ultra-supported
+    by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026
+    date: '2026-12-24'
+    choice: uses
+    writeup: forecast-floor-stack
+    holds:
+      - necessary-atomicity-r
+    fails:
+      - self-atomicity-t
+    text: >-
+      Below any nonzero relation there is an atom. If it has an instance now, or in a predecessor, take
+      one tuple there. Otherwise its forecast is nonzero. Take the sequences of entrances at which it
+      first has an instance, no one of which continues another, and one tuple at each. Since the first
+      entrances, and those at each later step, are compared by an ultrafilter, whatever entails the relation
+      so obtained is either bottom or identical to it. On the other hand let $p$ be the proposition true
+      exactly after a single entrance. It is an atom at depth 0. After an entrance it is true now, and
+      also after a return followed by one entrance, and it can be divided accordingly. So $p$ is not a
+      self-atom, and, being an atom, is entailed by none.
+  - id: case-cofinite-supported-ultra-supported
+    when:
+      table:
+        - cofinite-supported
+        - ultra-supported
+    by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026
+    date: '2026-12-24'
+    choice: uses
+    writeup: forecast-floor-stack
+    fails:
+      - relational-choice-r
+    text: >-
+      Consider the relation between a property $F$ of individuals and an individual $y$ that holds when
+      $y$ is an instance of $F$ or $F$ has no instances. It is serial. A relation choosing one individual
+      for each $F$ would have a countable support. Take two individuals outside it, and let $F$ have just
+      these as instances now and none after any move. A permutation that exchanges them and fixes the
+      support fixes $F$ and the choosing relation, but not the individual chosen.

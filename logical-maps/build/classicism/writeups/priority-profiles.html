@@ -326,7 +326,7 @@ body.writeup-page { max-width: 82ch; margin: 3em auto; padding: 0 1.5em 3em; fon
 <link rel="stylesheet" href="../math/katex.min.css">
 <script defer src="../math/katex.min.js"></script>
 <script defer src="../math/contrib/auto-render.min.js"></script>
-<script defer src="../math/math.js"></script></head><body class="writeup-page"><nav class="writeup-nav" aria-label="Write-up navigation"><a href="../index.html">← Back to map</a><div class="display-toggles"><button type="button" class="theme-toggle" data-theme-toggle>[Dark mode]</button><button type="button" class="theme-toggle" data-colourblind-toggle aria-label="Colourblind mode" aria-pressed="false">[Colourblind mode: off]</button></div></nav><header id="title-block-header"><h1>Priority profiles</h1></header><p>GPT-6.3 Astra (OpenAI Codex), prompted by Daniel Kodsi, 13 December
+<script defer src="../math/math.js"></script></head><body class="writeup-page"><nav class="writeup-nav" aria-label="Write-up navigation"><a href="../index.html">← Back to map</a><div class="display-toggles"><button type="button" class="theme-toggle" data-theme-toggle>[Dark mode]</button><button type="button" class="theme-toggle" data-colourblind-toggle aria-label="Colourblind mode" aria-pressed="false">[Colourblind mode: off]</button></div></nav><header id="title-block-header"><h1>Priority profiles</h1></header><p>GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 13 December
 2026.</p>
 <p><strong>Claim.</strong> There is a model of Classicism in the
 relational type system in which every weakly inextensible relation at
@@ -347,9 +347,10 @@ holds necessarily of every current member of <span
 class="math inline">F</span>. Weak inextensibility requires <span
 class="math inline">F\le X</span> for every such tester. The difference
 is in the scope of the box.</p>
-<p><span class="math display">\forall X\, .\, (\forall\bar a\, .\,
-F[\bar a]\to\Box X[\bar a]) \to
-\Box\forall\bar a\, .\, F[\bar a]\to X[\bar a].</span></p>
+<p><span class="math display">
+\forall X\, .\, (\forall\bar a\, .\, F[\bar a]\to\Box X[\bar a]) \to
+\Box\forall\bar a\, .\, F[\bar a]\to X[\bar a].
+</span></p>
 <p>Finite Weak Inextensibility says every such <span
 class="math inline">F</span> is finite. Finitude requires the universal
 relation at every argument tuple to be finite.</p>
@@ -464,13 +465,15 @@ names and top for relational names.</p>
 each word. Write <span class="math inline">\llbracket
 M\rrbracket_a</span> for the denotation at a class assignment <span
 class="math inline">a</span>.</p>
-<p><span class="math display">\begin{aligned}
+<p><span class="math display">
+\begin{aligned}
 P_{MN}(g)(w)
 &amp;=\{\bar z:(\llbracket N\rrbracket_{[g_w]},\bar z)
                   \in E(\llbracket M\rrbracket_{[g_w]})\},\\
 P_{\lambda x.M}(g)(w)
 &amp;=\{(a,\bar z):\bar z\in E(\llbracket M\rrbracket_{[g_w][x:=a]})\}.
-\end{aligned}</span></p>
+\end{aligned}
+</span></p>
 <p>The body is evaluated for all <span class="math inline">a</span> in
 the whole indicated domain. The observation above applies at each
 inductive step. In particular changed outer representatives agree at
@@ -504,10 +507,12 @@ type system of the map</a>.</p>
 class="math inline">p=\top</span>, necessity means truth on a broad
 tree. In particular for chosen raw representatives, writing <span
 class="math inline">\bar a_w</span> for componentwise residuals,</p>
-<p><span class="math display">\begin{aligned}
+<p><span class="math display">
+\begin{aligned}
 \Box X[\bar a] &amp;\iff [\bar a_w]\in X(w)\text{ on some broad tree},\\
 F\le X &amp;\iff F(w)\subseteq X(w)\text{ on some broad tree}.
-\end{aligned}</span></p>
+\end{aligned}
+</span></p>
 <p>In the second line the universal quantifier ranges over the whole
 tuple domain at each word. Every closed sentence with these signature
 interpretations has a constant profile. Hence each true closed sentence
@@ -534,8 +539,9 @@ class="math inline">F_{H_{j,n}}=F</span> for all <span
 class="math inline">n</span>. We need <span class="math inline">b_n\in
 E</span> such that for every fixed raw argument tuple <span
 class="math inline">a</span>,</p>
-<p><span class="math display">[a_{H_{j,n}}]\ne b_n\qquad\text{for all
-but finitely many }n. \tag{*}</span></p>
+<p><span class="math display">
+[a_{H_{j,n}}]\ne b_n\qquad\text{for all but finitely many }n. \tag{*}
+</span></p>
 <p>Let <span class="math inline">r</span> be the well-defined return
 <span class="math inline">R_j</span> on tuple classes. If <span
 class="math inline">r[E]</span> is infinite, choose <span
@@ -600,8 +606,9 @@ is the same as at its original allowed push.</p>
 <strong>every</strong> current tuple <span class="math inline">a</span>,
 even outside <span class="math inline">E</span>. Yet at every one-letter
 word <span class="math inline">H_{j,n}</span>,</p>
-<p><span class="math display">b_n\in F(H_{j,n})=E,\qquad b_n\notin
-X(H_{j,n}).</span></p>
+<p><span class="math display">
+b_n\in F(H_{j,n})=E,\qquad b_n\notin X(H_{j,n}).
+</span></p>
 <p>No broad tree can avoid this entire row. Therefore <span
 class="math inline">F\not\le X</span>. This contradicts weak
 inextensibility of <span class="math inline">F</span>, which would give
@@ -819,8 +826,9 @@ class="math inline">\neg a</span>, and after a second <span
 class="math inline">R_0</span> we have <span
 class="math inline">a\land\neg\Diamond q</span>. Both returns are
 mandatory. Thus no word satisfies</p>
-<p><span class="math display">a\land\forall q\, .\,q\to\Box(\neg
-a\to\Box(a\to\Diamond q)).</span></p>
+<p><span class="math display">
+a\land\forall q\, .\,q\to\Box(\neg a\to\Box(a\to\Diamond q)).
+</span></p>
 <p>This refutes
 <a class="xref" data-xref="irrecoverability" data-default="1" href="../index.html#principle/irrecoverability">Irrecoverability</a>
 since <span class="math inline">a</span> is true at the root.</p>
@@ -872,6 +880,96 @@ class="math inline">\Box(\Diamond v\to a)</span>. Thus <span
 class="math inline">\Box_{\ne}a</span> fails, refuting
 <a class="xref" data-xref="two-hat-implies-nd-necessity" data-default="1" href="../index.html#principle/two-hat-implies-nd-necessity">Two-hat
 necessities are ND-necessary</a>.</p>
+<h2 id="compulsory-letters-and-whole-components">Compulsory letters and
+whole components</h2>
+<p>GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 25 December 2026.
+This extension uses the arguments of <a
+href="priority-profiles-glued-constants.html">glued constants</a> and <a
+href="priority-profiles-disagreeing-mathematics.html">disagreeing
+mathematics</a>, including the parity example by GPT-6.3 Astra. The Lean
+replay above concerns the original construction only.</p>
+<p>The stack proofs work with <strong>both</strong> of the following
+changes. They apply to the broad-tree members of the group. The
+recurrent comparison between grounds has different rules.</p>
+<ul>
+<li>Allow any set of additional letters. These are unindexed and
+compulsory at every node. The three indexed laws still hold as
+equalities of entire residuals, including their values on continuations
+using additional letters.</li>
+<li>Allow any nonempty fixed individual set. Give each relation finitely
+many independent whole coordinates in ordinary priority interpretations,
+themselves with fixed individuals and no additional letters or
+coordinates. They may be internal to models of Zermelo set theory with
+Choice, as detailed in <a
+href="priority-profiles-disagreeing-mathematics.html">disagreeing
+mathematics</a>. Use fixed maps of individuals to each component.
+Compare coordinates by exact equality and keep them unchanged under the
+word shifts.</li>
+</ul>
+<p><strong>Transfer of terms.</strong> Use the enlarged lower domains at
+all rows in §2. A common witness tree for the finitely many parameters,
+including any assigned names, still gives equal shifted classes at its
+words, uniformly over bound arguments. The three raw identities hold on
+tuples, and concatenation gives the shift law under substitution. In
+each component evaluate the term on projected parameters using all its
+own arguments under binders. Substitution and conversion hold there by
+its interpretation of C. An H-equivalence gives equal abstracts in each
+component as well as identical ordinary rows. Current fullness and §3
+are unchanged.</p>
+<p>A box requires truth on a broad tree and equality to top in each
+component. For a closed pure formula the root rows and each component’s
+rows are constant. So a closed pure instance true at the root and in
+every component is necessary at the root. Internal proofs use only the
+respective grounds’ own sets and words.</p>
+<p><strong>Omissions and splitting.</strong> Sections 4–5 use equality
+of the entire tuples, so the return remembers the extra coordinates in
+the diagonal choice. Give the tester full extra coordinates. Every
+additional letter sends it immediately to its absorbing full state. This
+respects each indexed identity, and after such a letter no omission can
+be reached. The same bound therefore holds necessarily by applying the
+proof also inside each component. The live bits <span
+class="math inline">L_j</span> with bottom extra data, killed by
+additional letters, still distinguish infinitely many propositions.
+Above the cutoff of any truth the return <span
+class="math inline">R_j</span> preserves it and makes <span
+class="math inline">L_j</span> impossible, excluding Vicinity and
+Actuality.</p>
+<p>For the two absorbing outputs used in splitting, let any additional
+letter send a live stack to permanent falsity and keep a settled output
+fixed. If only a component is nonzero, split it internally and lift a
+proper nonzero part with bottom elsewhere. Thus Atomlessness holds
+necessarily. For the tests <span class="math inline">P_C</span> of a
+single exposed frame, use bottom extra coordinates and let additional
+letters kill the stack. Pruning the selected column at every node still
+preserves each separate bound while the selected first entrances witness
+strict decrease.</p>
+<p><strong>Choice.</strong> Use independent constant well-orders in the
+root and each component. Choosing the least output in each nonempty
+fibre preserves all three identities and cutoffs on rows. A necessarily
+serial input has serial rows throughout a broad tree and is necessarily
+serial in each component. Apply the same construction internally there.
+The resulting subrelation is necessarily functional, giving Modalized
+Relational Choice also under the box by the closed pure test. Functional
+Choice still fails on <span class="math inline">d_k\mapsto L_k</span> as
+above. A mandatory <span class="math inline">R_k</span> fixes the pure
+numeral with all its extra coordinates.</p>
+<p><strong>Returns.</strong> For the live-base argument use bottom extra
+coordinates for both the live base and the fresh live bit. Additional
+letters kill both stacks. Up to such a letter the tracking proof above
+is unchanged and afterwards the live base cannot be recovered. In the
+components <span class="math inline">\Diamond_{\ne}\bot=\bot</span>, so
+the required implication holds regardless of the truth’s components.
+This gives necessary truth-to-two-hats by the same internal proof. For
+the alternating proposition ignore all extra letters and use each
+component’s own parity proposition. The first-entrance test against ND
+still works by the mandatory return. Both the McKinsey and
+Irrecoverability counterexamples persist. At the root take <span
+class="math inline">L_0</span> with bottom coordinates for the truth
+lost after one return. The oscillation and two-return arguments also
+apply inside every component, giving <span
+class="math inline">\Box\Diamond a</span>, <span
+class="math inline">\neg\Diamond\Box a</span> and impossibility of the
+proposed irrecoverable instance throughout the product.</p>
 <h2 id="paper-references">Paper references</h2>
 <ul>
 <li><strong>Background: Classicism.</strong> Bacon, Andrew, and Cian

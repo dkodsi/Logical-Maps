@@ -1,6 +1,7 @@
 // Run with Node and jsdom available (e.g. NODE_PATH=/path/to/node_modules).
 const fs=require('node:fs'), path=require('node:path'), assert=require('node:assert/strict');
 const {JSDOM,VirtualConsole}=require('jsdom');
+const siteData = require('./site_data.cjs');
 const root=path.resolve(__dirname,'..');
 const template=fs.readFileSync(path.join(root,'viewer/template.html'),'utf8');
 const pages=[],errors=[];
@@ -32,6 +33,7 @@ d.querySelector('[data-source-filter="submission"]').click();assert.equal(d.getE
 d.querySelector('[data-source-filter="submission"]').click();assert.equal(d.getElementById('graph-warning').hidden,false);
 d.getElementById('background-reset').click();assert.equal(d.getElementById('graph-warning').hidden,true);
 // Models derive violations from incompatibility even when violates is empty.
+d.querySelector('.tab[data-tab="models"]').click();
 d.querySelector('#models [data-ex-inspect][data-id="m"]').click();
 const flag=d.querySelector('#models [data-assumption-row="d"] .model-flag');assert.match(flag.textContent,/✗ derived/);
 // A derived verdict opens its derivation in place: the supposition, the clash, and the result's source.
@@ -53,12 +55,14 @@ assert.equal(cd.getElementById('graph-warning').hidden,true);
 cd.getElementById('background-reset').click();assert.ok(cd.querySelector('#graph .edge.conjectured'));
 assert.equal(c.window.eval("baseE.fails.get('m').has('d')"),false);
 // Check the actual migrated topic, including source-filtered proofs and singular popups.
-const data=JSON.parse(fs.readFileSync(path.join(root,'build/unbounded-utility/data.json'),'utf8'));
+const data=siteData('unbounded-utility');
 for(const id of ['dtu-refutes-archimedean-gambles','dominance-refutes-antitonic-sum']){
  assert.equal(data.results.find(r=>r.id===id)?.conclusion,'false');
 }
 assert.ok(!data.principles.some(p=>p.negates||p.id==='false'));
 const real=page(data),rd=real.window.document;
+rd.querySelector('.tab[data-tab="models"]').click();
+rd.querySelector('.tab[data-tab="graph"]').click();
 assert.ok(rd.querySelector('#graph .falsity'));
 // DU excludes Totality; DTU adds it. Both tabs share these removable presets.
 const du=['rich-outcomes','archimedean-outcomes','stochastic-equivalence','stochastic-dominance','independence'].sort();

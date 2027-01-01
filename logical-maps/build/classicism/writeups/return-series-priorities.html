@@ -1,0 +1,641 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Ordinal priorities with a second mathematical universe</title><link rel="icon" type="image/png" href="../favicon.png">
+<style>/* Fixed forest palette, adapted from the supplied style example.
+   Semantic and source hues retain their meaning in both modes. */
+:root {
+  --bg: #f3f1e8;
+  --panel: #f8f7f0;
+  --panel-2: #e9ecdf;
+  --line: #d4d9c9;
+  --line-strong: #a2ae97;
+  --ink: #283c28;
+  --ink-2: #4f604b;
+  --ink-3: #5f6d58;
+  --accent: #356044;
+  --link-hover: #914b30;
+  --human: #3e7052;
+  --assisted: #746044;
+  --ai: #a35b36;
+  --derived: #7b8271;
+  --indep: #a0483a;
+  --open: #e2e5d9;
+  --open-ink: #65705f;
+  --conj: #896b27;
+  --star-new: #b07a12;
+  --star-lit: #3b67a0;
+  --node-fill: #f8f7f0;
+  --node-stroke: #98a68b;
+  --junction: #52634b;
+  --hl: #e0e7cd;
+  --focus: #914b30;
+  --badge-ink: #ffffff;
+  --warning-bg: #f4e6dc;
+  --source-forest: #3e7052;
+  --source-rust: #a25336;
+  --source-ochre: #896b27;
+  --source-slate: #4c7279;
+  --source-berry: #80556d;
+  --source-olive: #69753c;
+  --source-misc: #696d61;
+  --shadow: 0 4px 24px rgb(40 60 40 / 12%);
+  --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  --serif: var(--sans);
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --bg: #0e1912;
+  --panel: #142018;
+  --panel-2: #1d2b20;
+  --line: #304332;
+  --line-strong: #596e51;
+  --ink: #d7dfca;
+  --ink-2: #b3c1a7;
+  --ink-3: #96aa8d;
+  --accent: #a6c699;
+  --link-hover: #dfab89;
+  --human: #94bc95;
+  --assisted: #c1ad8d;
+  --ai: #dca17b;
+  --derived: #83937c;
+  --indep: #e09b86;
+  --open: #243327;
+  --open-ink: #a2b398;
+  --conj: #d0b36b;
+  --star-new: #e0b24e;
+  --star-lit: #93b6e2;
+  --node-fill: #19261c;
+  --node-stroke: #627957;
+  --junction: #b3c1a7;
+  --hl: #30422a;
+  --focus: #dfab89;
+  --badge-ink: #0e1912;
+  --warning-bg: #32251f;
+  --source-forest: #94bc95;
+  --source-rust: #dca17b;
+  --source-ochre: #d0b36b;
+  --source-slate: #95bcc1;
+  --source-berry: #c5a0b7;
+  --source-olive: #b6c383;
+  --source-misc: #a9b09c;
+  --shadow: 0 4px 24px rgb(0 0 0 / 25%);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); scrollbar-color: var(--line-strong) var(--bg); }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.6 var(--sans); }
+button, input, select { font: inherit; color: inherit; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { color: var(--link-hover); text-decoration: underline; text-underline-offset: 3px; }
+input[type="checkbox"] { accent-color: var(--accent); }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+::selection { background: var(--hl); color: var(--ink); }
+.theme-toggle { border: 0; padding: 6px 0; background: transparent; color: var(--ink-2); cursor: pointer; font: 13px var(--sans); white-space: nowrap; }
+.theme-toggle:hover { color: var(--link-hover); }
+.display-toggles { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 16px; }
+.theme-toggle[aria-pressed="true"] { color: var(--accent); }
+
+/* A prismatic name: one rainbow wheel around a point in the word, spinning;
+   --prism-x and --prism-y move that point off the middle.
+   Pure spectral stops, turned by a registered angle rather than a hue
+   filter, which would muddy them. */
+@property --prism { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+.prismatic { font-weight: 600; color: transparent; background: conic-gradient(from var(--prism) at var(--prism-x, 50%) var(--prism-y, 50%), #ff1a1a, #ff8a00, #ffd000, #22c33a, #00a8f0, #3d4bff, #b026ff, #ff1a1a); -webkit-background-clip: text; background-clip: text; animation: prism-spin 6s linear infinite; }
+/* As a link it keeps the gradient on hover, under an accent underline. */
+a.prismatic, a.prismatic:hover { color: transparent; }
+a.prismatic:hover { text-decoration-color: var(--accent); }
+@keyframes prism-spin { to { --prism: 360deg; } }
+@media (prefers-reduced-motion: reduce) { .prismatic { animation: none; } }
+
+/* Standalone write-ups use the same quiet, ruled typography as the map. */
+html:has(body.writeup-page) { background: var(--bg); }
+body.writeup-page { max-width: 82ch; margin: 3em auto; padding: 0 1.5em 3em; font: 16px/1.7 var(--sans); overflow-wrap: anywhere; }
+.writeup-nav { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 16px; border-bottom: 1px solid var(--line); padding-bottom: 12px; margin-bottom: 24px; font-size: 13px; }
+.writeup-page h1 { font-size: 1.4em; line-height: 1.4; margin: 0 0 20px; color: var(--ink); }
+.writeup-page h2 { font-size: 1.15em; line-height: 1.4; margin: 1.8em 0 .5em; padding-top: 14px; border-top: 1px solid var(--line); }
+.writeup-page h3 { font-size: 1em; }
+.writeup-page p { margin: 0 0 12px; }
+.writeup-page .cert { color: var(--ink-2); font-size: .85em; }
+.writeup-page code, .writeup-page pre { font: .85em/1.6 var(--mono); color: var(--ink); }
+.writeup-page pre { padding: 14px; background: var(--panel-2); overflow-x: auto; }
+.writeup-page blockquote { color: var(--ink-2); border-left: 2px solid var(--line-strong); margin-left: 0; padding-left: 20px; }
+.writeup-page math[display="block"] { display: block; overflow-x: auto; padding: 8px 0; }
+.writeup-page table { display: block; overflow-x: auto; border-collapse: collapse; }
+.writeup-page th, .writeup-page td { border-bottom: 1px solid var(--line); padding: 8px 12px; }
+@media (max-width: 600px) {
+  body.writeup-page { margin: 1.5em auto; padding: 0 1em 2em; }
+}
+@media print {
+  :root, :root[data-theme="dark"] { --bg: white; --ink: #283c28; --ink-2: #4f604b; --accent: #356044; --line: #d4d9c9; color-scheme: light; }
+  .writeup-nav { display: none; }
+  body.writeup-page { max-width: none; margin: 0; padding: 0; }
+}
+
+/* Teal-grey, muted rust, deep teal and warm stone. Screen-only overrides
+   preserve print styling. */
+@media screen {
+  :root {
+    --bg: #ebf1f1;
+    --panel: #e1eae9;
+    --panel-2: #d0dfde;
+    --line: #c0cecd;
+    --line-strong: #849997;
+    --ink: #303b3a;
+    --ink-2: #4a5a59;
+    --ink-3: #526160;
+    --accent: #884932;
+    --link-hover: #6f3827;
+    --derived: #6f8180;
+    --open: #d6e2e1;
+    --open-ink: #526160;
+    --node-fill: #f1f6f6;
+    --node-stroke: #7f9391;
+    --junction: #596b6a;
+    --human: #2f6b66;
+    --source-forest: #2f6b66;
+    --hl: #e6ddd0;
+    --focus: #884932;
+    --shadow: 0 4px 24px rgb(48 59 58 / 10%);
+  }
+
+  :root[data-theme="dark"] {
+    --bg: #171e1d;
+    --panel: #202a29;
+    --panel-2: #2b3736;
+    --line: #3d4b4a;
+    --line-strong: #6b817f;
+    --ink: #dbe8e7;
+    --ink-2: #b9cbca;
+    --ink-3: #a6bdbb;
+    --accent: #e2ad92;
+    --link-hover: #f0c3aa;
+    --derived: #87a09e;
+    --open: #303d3c;
+    --open-ink: #aec6c4;
+    --node-fill: #263130;
+    --node-stroke: #738d8b;
+    --junction: #b3cbc9;
+    --human: #86c0b6;
+    --source-forest: #86c0b6;
+    --hl: #463f37;
+    --focus: #e2ad92;
+    --badge-ink: #171e1a;
+    --shadow: 0 4px 24px rgb(0 0 0 / 24%);
+  }
+}
+
+/* Shared Okabe–Ito palette: https://jfly.uni-koeln.de/color/#pallet
+   Loaded after topic themes. Sky blue and orange distinguish positive and
+   negative relations; darker inks keep small labels readable in light mode.
+   Neutral surfaces are identical across maps. Print uses the shared theme. */
+@media screen {
+  :root[data-palette="colourblind"] {
+    --bg: #f4f5f6;
+    --panel: #ffffff;
+    --panel-2: #e9edf0;
+    --line: #d0d6da;
+    --line-strong: #87949d;
+    --ink: #202930;
+    --ink-2: #45535d;
+    --ink-3: #586670;
+    --accent: #0072b2;
+    --link-hover: #925f00;
+    --human: #0072b2;
+    --assisted: #80506a;
+    --ai: #a44500;
+    --derived: #687780;
+    --indep: #925f00;
+    --open: #e9edf0;
+    --open-ink: #586670;
+    --conj: #80506a;
+    --node-fill: #ffffff;
+    --node-stroke: #7a8b96;
+    --junction: #45535d;
+    --hl: #dce4ea;
+    --focus: #0072b2;
+    --badge-ink: #ffffff;
+    --warning-bg: #fff0ce;
+    --source-forest: #56b4e9;
+    --source-rust: #e69f00;
+    --source-ochre: #d55e00;
+    --source-slate: #0072b2;
+    --source-berry: #cc79a7;
+    --source-olive: #009e73;
+    --source-misc: #687780;
+    --rel-positive: #56b4e9;
+    --rel-negative: #e69f00;
+    --shadow: 0 4px 24px rgb(32 41 48 / 12%);
+  }
+  :root[data-palette="colourblind"][data-theme="dark"] {
+    --bg: #111820;
+    --panel: #18222b;
+    --panel-2: #23303b;
+    --line: #354550;
+    --line-strong: #718492;
+    --ink: #edf2f5;
+    --ink-2: #c1ced7;
+    --ink-3: #a5b5c1;
+    --accent: #56b4e9;
+    --link-hover: #e69f00;
+    --human: #56b4e9;
+    --assisted: #cc79a7;
+    --ai: #e69f00;
+    --derived: #91a1ad;
+    --indep: #e69f00;
+    --open: #23303b;
+    --open-ink: #a5b5c1;
+    --conj: #cc79a7;
+    --node-fill: #1c2933;
+    --node-stroke: #8094a3;
+    --junction: #c1ced7;
+    --hl: #354654;
+    --focus: #56b4e9;
+    --badge-ink: #111820;
+    --warning-bg: #352b18;
+    --source-misc: #91a1ad;
+    --shadow: 0 4px 24px rgb(0 0 0 / 25%);
+  }
+  /* Source swatches use the unmodified palette; outlined badges allow their
+     text to keep the normal contrast on both light and dark surfaces. */
+  :root[data-palette="colourblind"] .badge.source {
+    background: var(--panel);
+    color: var(--ink);
+    border: 1px solid var(--source-color);
+    border-left-width: 4px;
+  }
+}
+</style>
+<script>/* Apply before paint; share the preference between every map and write-up. */
+(() => {
+  const key = 'pmap-theme';
+  const paletteKey = 'pmap-palette';
+  const system = window.matchMedia?.('(prefers-color-scheme: dark)');
+  let preference;
+  let palette;
+  try { preference = localStorage.getItem(key); } catch (_) {}
+  try { palette = localStorage.getItem(paletteKey); } catch (_) {}
+  if (!['light', 'dark'].includes(preference)) preference = null;
+  if (palette !== 'colourblind') palette = 'default';
+  function apply(theme) {
+    document.documentElement.dataset.theme = theme;
+    document.querySelectorAll('[data-theme-toggle]').forEach(button => {
+      button.textContent = theme === 'dark' ? '[Light mode]' : '[Dark mode]';
+      button.setAttribute('aria-label', `Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`);
+    });
+  }
+  function applyPalette() {
+    document.documentElement.dataset.palette = palette;
+    document.querySelectorAll('[data-colourblind-toggle]').forEach(button => {
+      button.setAttribute('aria-pressed', String(palette === 'colourblind'));
+      button.textContent = `[Colourblind mode: ${palette === 'colourblind' ? 'on' : 'off'}]`;
+    });
+  }
+  const initial = () => preference || (system?.matches ? 'dark' : 'light');
+  apply(initial());
+  applyPalette();
+  document.addEventListener('DOMContentLoaded', () => {
+    apply(initial());
+    applyPalette();
+    document.querySelectorAll('[data-theme-toggle]').forEach(button => {
+      button.addEventListener('click', () => {
+        preference = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+        apply(preference);
+        try { localStorage.setItem(key, preference); } catch (_) {}
+      });
+    });
+    document.querySelectorAll('[data-colourblind-toggle]').forEach(button => {
+      button.addEventListener('click', () => {
+        palette = palette === 'colourblind' ? 'default' : 'colourblind';
+        applyPalette();
+        try { localStorage.setItem(paletteKey, palette); } catch (_) {}
+      });
+    });
+  });
+  system?.addEventListener('change', () => { if (!preference) apply(initial()); });
+  window.addEventListener('storage', event => {
+    if (event.key === key || event.key === null) {
+      preference = ['light', 'dark'].includes(event.newValue) ? event.newValue : null;
+      apply(initial());
+    }
+    if (event.key === paletteKey || event.key === null) {
+      palette = event.newValue === 'colourblind' ? 'colourblind' : 'default';
+      applyPalette();
+    }
+  });
+})();
+</script>
+<link rel="stylesheet" href="../math/katex.min.css">
+<script defer src="../math/katex.min.js"></script>
+<script defer src="../math/contrib/auto-render.min.js"></script>
+<script defer src="../math/math.js"></script></head><body class="writeup-page"><nav class="writeup-nav" aria-label="Write-up navigation"><a href="../index.html">← Back to map</a><div class="display-toggles"><button type="button" class="theme-toggle" data-theme-toggle>[Dark mode]</button><button type="button" class="theme-toggle" data-colourblind-toggle aria-label="Colourblind mode" aria-pressed="false">[Colourblind mode: off]</button></div></nav><header id="title-block-header"><h1>Ordinal priorities with a second mathematical universe</h1></header><p>GPT-6.3 Astra (OpenAI) via Codex and the API, prompted by Daniel
+Kodsi, 24 December 2026.</p>
+<p>Use <a href="ordinal-priority.html">well-ordered priorities</a> in
+two universes. Give each outer relation one extra coordinate, an entire
+inner relation. This combines <a
+href="priority-profiles-disagreeing-mathematics.html">disagreeing
+grounds</a> with the single component idea from <a
+href="return-series-forecasts.html">the atomic stack</a>. Work in
+ZFC.</p>
+<h2 id="fixed-internal-components">Fixed internal components</h2>
+<p>The same operation works on priorities and on stacks. Start with a
+finite list of internal models. Enlarge each outer relation by one
+independent <strong>whole value</strong> of the same type per model,
+using the enlarged tuple domains for the outer rows. Compare the extra
+coordinates by their internal equalities. Outer shifts and symmetries
+fix them. Individuals project constantly to zero, and we interpret
+symbols by zero and top.</p>
+<p>Two checks are needed on the outer construction. Its term rules must
+still work on those enlarged domains, with the same shift laws, and
+current singleton tests must separate even values differing only in
+their extra coordinates. At each added coordinate compute application
+and abstraction in that model on the projected parameters, using
+<strong>all</strong> its own arguments at binders. No surjectivity of
+the individual projection is needed. Induction on each fixed standard
+term gives agreement with the internal computation, including its own
+tests of equality and necessity. Projection commutes with every outer
+shift. Thus substitution and both conversions hold coordinatewise, and
+logical equivalence on all assignments gives identical abstracts in all
+coordinates. With the ordinary outer current truth and quantifiers this
+gives C.</p>
+<p>There is a useful restriction of this construction. At a one-object
+component allow as incoming values just those fixed by every shift,
+provided the projected individuals and constants are fixed too. The same
+induction works. Indeed transport of the abstract is the abstract with
+transported parameters, so it is fixed. The bound variables still range
+over <strong>all</strong> local values. This argument also applies
+pointwise to locally constant sections on dense open sets. Finitely many
+parameters have a common dense open domain, and on each patch where they
+are constant the result is constant. Equality on a dense open set
+therefore suffices. See <a
+href="arithmetic-constant-projections.html">constant
+projections</a>.</p>
+<p>A box requires both the outer top test and top at every added
+coordinate. In particular, for the necessary Axiom of Infinity at <span
+class="math inline">e</span>, each calculation has its own natural
+numbers as individuals. The successor orbit for induction is admitted,
+by constant tables in the unrestricted rows and by invariance of the
+numerals in the supported variant. Finite counts by deletion never
+exhaust the individuals. Run this argument <strong>internally</strong>
+at each component. The different number systems need never be
+identified.</p>
+<h2 id="interpretation">Interpretation</h2>
+<p>The inner set model M satisfies Zermelo theory with well-ordering
+Choice and has a limit ordinal θ of uncountable cofinality and a free
+ultrafilter on its naturals. Each universe uses its own naturals,
+priority ordinal and filter. In particular the outer priority ordinal
+can always be taken to be <span class="math inline">\omega_1</span>.
+Call a set of columns large if it belongs to the chosen filter and null
+if its complement is large. Both use the cofinite filter or both use
+their free ultrafilter. Build the ordinary priority model inside M. At
+the outer point use the following domains.</p>
+<ul>
+<li>Individuals are the outer naturals, fixed by all outer shifts and
+projecting to the inner zero.</li>
+<li>At each relational type take pairs (P,B). Here B is a whole inner
+value and P is a table of arbitrary extensions on the already enlarged
+outer argument domains, with the singleton argument product at t. Give
+it a current entry and entries (i,n) for i below θ and n natural. Above
+some cutoff entries repeat the current extension. Compare entire
+extensions currently and on a filter-large set of columns separately at
+each row. All such classes and components vary independently. In M use
+the same tables without an extra coordinate.</li>
+</ul>
+<p>A nonempty word of shifts reduces to the first letter of least
+priority. Thus shifting at (i,n) makes its entry current and constant at
+every j ≥ i, leaving lower rows unchanged. Shifts keep B fixed. This
+associative law preserves admissibility. Changing representatives gives
+equal shifted values at a large set of columns of each row, since the
+earlier rows already agree in class. No individual column must act on
+the quotient.</p>
+<p>Compute application by slicing the current extension at the argument
+and abstraction by testing the body on every tuple of bound arguments.
+Use the same rules on shifted assignments for the other rows. Use zero
+and top for the initial interpretation of the individual and relational
+symbols, respectively. Above the common cutoff of the finitely many
+parameters they have their original values. At a binder the shifted
+parameters agree as values on a large set, so the whole output extension
+over all actual bound arguments agrees there. The shift word law is
+unchanged because the extra coordinate is fixed. Current singleton rows
+distinguish the enlarged arguments. Thus the two outer checks hold. For
+each standard type all required inner tables and quotients are
+constructed by finite products, power sets and separation in M.</p>
+<p>A proposition is top exactly when its current bit is true, each row
+is true on a large set, and its projection is inner top. Necessary
+inclusion is likewise coordinatewise. A pure closed sentence has
+constant outer table and its projection is the same sentence in the
+ordinary inner model, itself constant there.</p>
+<h2 id="common-signs">Common signs</h2>
+<p><strong>Finite Weak Inextensibility.</strong> For a relation with
+infinite extension take distinct current tuples <span
+class="math inline">b_n</span>. Choose <span
+class="math inline">k&lt;j</span> above the cutoffs of the relation and
+all the chosen representatives by uncountable cofinality. Each fixed
+tuple a shifted at (j,n) can equal <span class="math inline">b_n</span>
+for at most one n. A hit implies equality after shifting further at
+(k,m) for a large set of m. By the word law, the left side becomes the
+shift of a at <span class="math inline">(k,m)</span> independently of n,
+and the right side stays <span class="math inline">b_n</span>. Two hits
+contradict distinctness by intersection. Components remain fixed. Make a
+tester full except for omitting <span class="math inline">b_n</span> at
+(j,n), with inner top. It necessarily accepts each fixed tuple and still
+fails to contain the relation throughout row j. This proves the bound.
+The inner proof uses the inner numbers, yielding necessity.</p>
+<p><strong>Grz.</strong> Put <span
+class="math inline">G(p)=p\land\Box(\neg p\to\Box\neg p)</span>. In an
+ordinary priority model every nonzero p has nonzero G(p). Take its least
+row with a positive set of true columns, where positive means the
+complement is not large. Such a row exists by eventual constancy if p is
+currently true. A true shift there makes that row and all higher rows
+true. At each lower row almost all shifts make the scalar bottom, since
+the earlier true sets are null. Thus G holds at a positive set of
+columns. Outside, a nonzero projection gives a nonzero projection of G
+by the inner result. With bottom projection the outer least-row proof
+works directly, since the lower false shifts are bottom in both
+coordinates and the inner implication holds necessarily. This proves
+necessary Grz. For McKinsey, suppose □◇p. By transitivity, <span
+class="math inline">\Box\Diamond p</span> persists. Wherever it holds
+together with <span class="math inline">G(p)</span>, a further <span
+class="math inline">\neg p</span> would imply <span
+class="math inline">\Box\neg p</span>, contradicting that persistence.
+Hence <span class="math inline">G(p)</span> entails <span
+class="math inline">\Box p</span> under the hypothesis, and <span
+class="math inline">G(p)</span> is possible since p is nonzero. Directly
+for ND use a true guard with bottom projection, true only above the
+cutoff and currently. A lower shift renders it impossible.</p>
+<p><strong>Choice and infinity.</strong> Full current extensions within
+each universe give necessary Relational Choice. Choose an outer
+well-order as a constant table with an independently chosen inner
+constant well-order as projection for Modal Well-Ordering. All sorts are
+infinite by the individuals and single-row scalar indicators lifted to
+any relational type. Successor and deletion count finite extensions, and
+the entire successor orbit is an available inductive predicate. Thus
+both necessary Axioms of Infinity hold.</p>
+<h2 id="a-common-signature-argument">A common signature argument</h2>
+<p>We can add Independence to any of these ordinal models while
+retaining the pure signs. The following argument will also apply to
+other constructions with infinitely many values at every relational
+sort. It suffices that the scalar sort is infinite, since the bit of a
+proposition can be repeated on every tuple of any relational type.</p>
+<p>Preserve the complete pure theory of that point. In a finite part of
+the desired Independence scheme let m be the number of excluded
+equations. Fix individual constants arbitrarily and give each relational
+constant in the fragment a pool of m+1 distinct values. Each forbidden
+equation fixes the left-hand symbol uniquely given all the other
+symbols, so rules out at most 1/(m+1) of the assignments. The union
+bound gives a simultaneous assignment even for cyclic dependencies. The
+left-hand symbol is absent from the right-hand side by the scheme.</p>
+<p>For finite consistency these values may be treated as parameters at
+the designated point. In a putative finite proof replace the constants
+simultaneously by fresh variables, renaming eigenvariables and bound
+variables, also in the H proofs used for Logical Equivalence. The
+resulting proof is sound on every assignment to those parameters. Thus
+the fragment has no proof of contradiction. Apply finitary Henkin
+compactness as in <a href="independent-numeral-predicates.html">the
+independent relation argument</a>. The resulting model satisfies
+Independence for the prescribed set signature and preserves the pure
+verdicts. This step need not preserve the presentation or give No
+Contingency for arbitrary new constants. When a forcing extension is
+used, apply this step after returning the pure signed theory to the
+ground.</p>
+<h2 id="two-filters">Two filters</h2>
+<p>With the <strong>ultrafilter</strong> every scalar row has a single
+bit modulo the filter. Place all internal priorities first, followed by
+the internal current position, then the external priorities followed by
+the external current position. At each position a box tests all bits up
+to and including it, by the shift and projection laws. Possible □p ∧ ¬q
+and possible □q ∧ ¬p cannot coexist by comparing positions. This gives
+necessary .3 without external well-foundedness of the inner order. Every
+nonzero ordinary table has a row occupied on a large set. Keep one tuple
+per occupied column there, empty all other entries and use bottom in any
+other factor. This is an atom, since a selection among those singletons
+is full or empty modulo the ultrafilter. Inner atoms lift with zero
+outer coordinate. This proves necessary Atomicity at every relational
+type.</p>
+<p>With the <strong>cofinite filter</strong> split an infinite set of
+occupied columns into two infinite parts, emptying other rows. This
+gives atomlessness at every type, also internally and in the product.
+The implication from atoms to strong atoms is therefore necessary. A
+split of the inner zeroth row into even and odd columns gives both
+possible □p and possible □¬p outside, refuting .2.</p>
+<h2 id="five-settings">Five settings</h2>
+<p>The first four numbered cases give five models, since the first case
+allows either filter. At every counting type Frege arithmetic computes
+the relevant universe’s arithmetic. The available successor orbit gives
+induction and the ordinary recursive operations are available. In each
+real structure the numbers identify with those naturals and the reals
+with all their subsets by extensionality and full current comprehension.
+Number and real variables have their respective roles even when their
+carriers overlap. A structure exists at et using constant tables for
+subsets of the individuals, bottom projections at the outer point and
+singleton number labels. The CH comparison tests every actual subset and
+comparison graph of the relevant universe.</p>
+<ol type="1">
+<li><p><strong>Different arithmetic and CH, both filters.</strong> Take
+T comprising the indicated set axioms and the structural CH verdict
+opposite to the ambient one. Either choice is consistent by the rank
+segment of height ω₁+ω in L or after adding ω₂ Cohen reals. It contains
+θ = ω₁. For the forcing case a finite contradiction in the ground would
+persist in the extension. T is recursive. Choose a countable M
+satisfying T and ¬Con(T) by Gödel’s second incompleteness theorem and
+completeness. Con(T) is true externally. This refutes Necessity of
+Arithmetic at e and Necessity of Analysis at et. Structural CH disagrees
+at et. These are two instances.</p></li>
+<li><p><strong>Same CH, different arithmetic, ultrafilter.</strong>
+Change the CH sign to the outer one. Arithmetic and analysis still
+disagree. Non-contingency of CH holds at all types by the <a
+href="fixed-ch-and-disagreeing-arithmetic.html">fixed CH
+argument</a>.</p></li>
+<li><p><strong>Same arithmetic, different analysis,
+ultrafilter.</strong> Work in L. Require of M the same background set
+axioms, the complete true arithmetic of L, failure of CH and failure of
+the analytical sentence “every real is constructible.” Use the <a
+href="cohen-returns-and-countable-joins.html">projective formulation</a>
+by countable well-founded constructible levels. In the extension adding
+ω₂ Cohen reals the segment of height ω₁+ω has all those reals, the
+opposite analytical verdict and unchanged arithmetic. Any finite
+inconsistency would persist there. In L take a countable model of the
+theory. Agreement on standard sentences gives Necessity of Arithmetic at
+all types even if M is nonstandard. Analysis and CH disagree at et.
+Satisfaction in the set-sized pure Henkin structure built in L is
+absolute.</p></li>
+<li><p><strong>Same reals, different CH, ultrafilter.</strong> First
+force failure of CH by adding ω₂ Cohen reals, obtaining W. Collapse the
+size of its reals onto ω₁ by countable partial functions from ω₁ to the
+W-reals ordered by extension. Countable closure adds no countable
+sequences of old objects and preserves ω₁. The generic map is onto by
+density. In the final universe use as M the transitive rank segment of
+height ω₁+ω in W. Numbers and reals are unchanged. Hence Necessity of
+Arithmetic and Necessity of Analysis hold. The new enumeration is absent
+in M so CH disagrees.</p>
+<p>Here necessary Countable Boolean Completeness at t holds. For every
+counting type, least numerical indices show that each countable family
+is externally countable at the outer point. Its projection is an old
+countable family in W by closure of the forcing and belongs to M by the
+bounded rank of scalar objects and such sequences. Reduce each scalar to
+its ultrafilter-selected row bits <strong>before</strong> taking unions.
+Each component’s union has a common cutoff by uncountable cofinality and
+gives the least upper bound. Pair the independent joins. The same proof
+works internally. Only scalar countable joins are used here. A finite
+contradiction in the specified ground-language signed theory, with fixed
+negative witnesses, would survive forcing. Apply Henkin completeness in
+the ground. The countability argument uses the particular transitive M
+of this construction.</p></li>
+</ol>
+<h2 id="scalar-joins-with-disagreement-at-a-classical-exit">Scalar joins
+with disagreement at a classical exit</h2>
+<p>Use the first choice of M in <a href="#five-settings">the
+two-coordinate argument</a>, with the CH verdict opposite to the ambient
+one and with ¬Con(T). At the inner point simply use its ordinary full
+finite-type hierarchy with individuals its natural numbers and two
+propositions. Everything here is internal to M. At the outer point use
+<a href="homogeneous-priority-tables.html">homogeneous priorities</a>
+with natural-number individuals, each projecting to the inner zero. Give
+each outer relational table one independent component in the
+corresponding inner sort. Shifts and symmetries leave that component
+fixed.</p>
+<p>In detail, take the lexicographic order ω₁ × ℚ and the pointwise
+stabilizers of bounded initial segments in its order automorphism group.
+Individuals are fixed. At each type the entries of a table are supported
+sets of tuples of already enlarged arguments, at the current position
+and at each priority and natural-number column. The current entry
+repeats above a bound. Relabel priorities and arguments together. Each
+whole table is supported since only countably many entries need support
+bounds. Identify entire extensions modulo a fixed free ultrafilter
+separately at each priority, retaining current and inner coordinates
+exactly. Evaluate terms on shifts and projections as in <a
+href="#interpretation">the interpretation</a>. The shift word law
+commutes with relabeling. Thus abstract entries are supported by the
+parameter bounds and the priority in use. The component calculation uses
+its own full argument domains. This gives C.</p>
+<p><strong>Local finite weak inextensibility.</strong> Use the <a
+href="#common-signs">earlier omission test</a>. Choose the two
+priorities above the supports and cutoffs of a countable sequence of
+distinct tuples and of the relation. Omitting tuple n in column n of the
+later priority is supported by a bound including that priority. The
+comparison at the earlier priority is unchanged since shifts fix the
+component. Give the tester inner top.</p>
+<p><strong>Necessary Boolean Completeness at t.</strong> Reduce each
+outer scalar row to one bit by the ultrafilter. The order is the product
+of the eventually constant priority functions with an independent inner
+bit. For an admitted family take the union of its priority bits
+pointwise. Above a support bound the stabilizer is transitive, so this
+union is eventually constant. Give the result that eventual value as its
+current bit, even if the disjunction of the current bits is smaller.
+Take the independent disjunction of the projected bits. Every upper
+bound dominates these coordinates and consequently the current bit too.
+Internally the two-element algebra is complete.</p>
+<p><strong>The numerical verdicts.</strong> At the root all subsets of
+individuals occur, and the current Frege numerals are fixed by every
+symmetry. The finite counts are correct by deletion and successor. The
+successor orbit is available for induction. At et the constant tables
+for subsets of the individuals with bottom projection are fixed
+individually too. Use singleton labels for the numbers. Every graph on
+these labels is supported, so the real structure sees the actual
+continuum and all comparison graphs. Inside, these same calculations are
+internal. Thus the necessary Axiom of Infinity at e holds, while Con(T)
+witnesses failure of Necessity of Arithmetic at e and Necessity of
+Analysis at et. The CH difference refutes Non-contingency of CH there.
+The inner scalar domain is finite. Its infinite universal predicate of
+individuals is rigid in the classical hierarchy. This refutes the
+necessary Axiom of Infinity at t and each boxed finite bound, including
+the boxed version of the local bound above.</p>
+</body></html>

@@ -12,11 +12,7 @@
 
 ## Proof
 
-The implication from Strong Actuality to Actuality is a theorem of C between closed sentences; necessitate it and distribute by K.
-
-## Notes
-
-The boxed form of [[strong-actuality-implies-actuality]].
+The necessitated version of [[strong-actuality-implies-actuality]].
 
 ## Sources
 

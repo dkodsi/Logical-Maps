@@ -1,0 +1,118 @@
+id: an-atomless-witnessed-tower-with-vicinity
+name: An atomless witnessed tower with Vicinity
+certificate:
+  source_id: misc
+  produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  recorded_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  checked_by:
+    - >-
+      GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 25 December 2026
+  date: '2026-12-25'
+sources:
+  - >-
+    GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Interpretation towers with and without atomless
+    layers, 25 December 2026.
+source_names:
+  - Astra via Kodsi, 25 Dec
+references:
+  - paper: bacon-dorr-classicism
+    role: background
+    locator: §1.3, the definition of C
+purpose: >-
+  Iterates the construction of [[coalesced-pinned-interpretations-root]], so that the interpretations
+  of the constants include any witnesses required at earlier levels, and multiplies every object by a
+  set of reversibly connected copies. □Atomlessness, □Vicinity and Possibly Witnessed Possibility hold,
+  while Tame Rigidity fails, already for the property of being an individual.
+definition: >-
+  The *levels* are $D$, with two individuals, $B$, with one, and then $W_0,W_1,\ldots$. There is one arrow
+  from $B$ to $D$. The individuals of each $W_n$ are the individual constants of an enlarged signature
+  $L$, with infinitely many constants of each type. For each earlier level $V$ and each interpretation
+  $I$ of $L$ by entities at $V$ there is an arrow from $W_n$ to $V$, which sends each constant to its
+  value under $I$. Followed by an arrow of $V$, it gives the arrow for the interpretation transported
+  along that arrow.
+
+
+  Each level has one copy for every infinite binary sequence. Any two copies of a level are connected
+  by one arrow in each direction, which changes nothing, and the arrows between levels are available from
+  every copy to every copy.
+
+
+  Two conditions restrict the relational entities. There must be a finite set of digits such that changing
+  the other digits, by the same changes for all copies, leaves the entity unchanged ([[external-support]]).
+  And at $W_n$ an entity's extensions at arrows to a given object must depend on the values of finitely
+  many constants of $L$ ([[pinning]]). Its transports to earlier levels must be entities there.
+
+
+  A relational constant denotes at $W_n$ the entity whose transport under each interpretation is its value
+  there, with empty actual extension. The model is an ultraproduct of the levels $W_n$, evaluated at the
+  all-zero copy, by a nonprincipal ultrafilter on the natural numbers. Like any ultraproduct of
+  action models, it is an action model.
+sigma_scope: >-
+  Every set-sized signature Σ, including signatures with constants of arbitrary higher types.
+arguments:
+  - id: construction
+    choice: uses
+    holds:
+      - necessary-atomlessness
+      - vicinity
+      - possibly-witnessed-possibility-r
+    fails:
+      - tame-rigidity-r
+    writeup: an-atomless-witnessed-tower-with-vicinity
+    text: >-
+      Reversible colour layers split every possible proposition while preserving Vicinity, witnessed possibilities
+      and the failure of Tame Rigidity.
+  - id: unused-constant
+    choice: uses
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    holds:
+      - barcan-r
+      - necessary-barcan-relational
+    fails:
+      - necessary-barcan-r
+    text: >-
+      Let $G$ be an entity at $W_n$, pinned by a finite set $S$ of constants of $L$, that necessarily
+      holds of each entity at $W_n$ of the type of its argument. Take an arrow from $W_n$ to an earlier
+      level given by an interpretation $I$, and an entity $y$ of that type there. Choose a constant $c$
+      of the type outside $S$, and let $I^{\prime}$ be like $I$ except that $c$ is interpreted by $y$.
+      The denotation of $c$ at $W_n$ is carried by $I^{\prime}$ to $y$, so $G$ holds of $y$ at $I^{\prime}$,
+      and therefore at $I$. The arrows within a level change nothing. So BF holds at every $W_n$ at every
+      type. The arrow from $B$ to $D$ takes the relational entities at $B$ onto those at $D$, since any
+      entity at $D$, with any extension at $B$, makes an entity at $B$; so BF is necessary at relational
+      types. At type $e$ it fails at $B$: the property whose extension is $\{b\}$ at $B$ and $\{0\}$ at
+      $D$ holds necessarily of the only individual at $B$, but there is another at $D$. As each instance
+      has the same verdict at every $W_n$, it has it in the ultraproduct.
+  - id: levels
+    choice: free
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    holds:
+      - necessary-irrecoverability
+      - necessary-vicinity
+    text: >-
+      The levels are well-ordered, later arrows never return to a higher level, and any two points of
+      one level are connected by arrows both ways, which change nothing but the copy. The proposition
+      that the level present has not been left is admitted; from every point where it is true, any point
+      of the level can be reached, so every truth is still possible, and this is a vicinity. For Irrecoverability,
+      given a true $p$, go to an occurrence of $p$ at the lowest level where it occurs. If from there
+      $p$ is lost and regained, it is regained at the same level, where every truth is possible again.
+  - id: first-digit
+    choice: free
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    holds:
+      - axiom-of-infinity-e
+    fails:
+      - mckinsey
+      - no-pure-contingency-r
+      - pure-b-r
+    text: >-
+      The proposition that the first digit of the copy is 0 is admitted, and from any point one can go
+      to copies of both kinds; this refutes McKinsey. The sentence that there are at least three individuals
+      is true at each $W_n$, which has infinitely many, and false at $B$ and $D$, which have one and two,
+      so it is a pure truth that is not necessary, and at $B$ not even possible. At $W_n$ the entity that
+      holds, at arrows within the level, of just the properties of finite extension, and becomes $\bot$
+      at earlier levels, is admitted: changing digits carries finite extensions to finite extensions,
+      and no constants are needed to pin it. So the Axiom of Infinity (type $e$) holds at each $W_n$.
+      All these are matters of single sentences, true or false at every $W_n$ alike, and so in the ultraproduct.

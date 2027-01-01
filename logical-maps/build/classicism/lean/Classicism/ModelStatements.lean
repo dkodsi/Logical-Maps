@@ -957,6 +957,166 @@ def Models.full_idempotent_monoid_sigma_true_atom.modal_freedom_signature_r : Pr
 def Models.full_idempotent_monoid_sigma_true_atom.independence_signature_r : Prop :=
   (Classicism.Meta.Intensional.R3.withTrueAtom (Classicism.Meta.Intensional.MSet.model Classicism.Meta.Intensional.Idem) (Classicism.Meta.Intensional.MSet.model_isModel Classicism.Meta.Intensional.Idem)).Admitted ∧ (Classicism.Meta.Intensional.R3.withTrueAtom (Classicism.Meta.Intensional.MSet.model Classicism.Meta.Intensional.Idem) (Classicism.Meta.Intensional.MSet.model_isModel Classicism.Meta.Intensional.Idem)).IsModel ∧ ¬ (Classicism.Meta.Intensional.R3.withTrueAtom (Classicism.Meta.Intensional.MSet.model Classicism.Meta.Intensional.Idem) (Classicism.Meta.Intensional.MSet.model_isModel Classicism.Meta.Intensional.Idem)).HoldsAx (Classicism.Meta.AxiomSet.independence _)
 
+/-- `full-idempotent-monoid-sigma-one-moving`: Analytic Necessitism holds. -/
+def Models.full_idempotent_monoid_sigma_one_moving.analytic_necessitism : Prop :=
+  (Classicism.Meta.Intensional.MSet.model Classicism.Meta.Intensional.Idem).IsModel ∧ (Classicism.Meta.Intensional.MSet.model Classicism.Meta.Intensional.Idem).HoldsAx (Classicism.Meta.AxiomSet.ofPure Classicism.Meta.AxiomSet.analyticNecessitism)
+
+/-- `full-idempotent-monoid-sigma-one-moving`: Second-Order Analytic Necessitism holds. -/
+def Models.full_idempotent_monoid_sigma_one_moving.second_order_analytic_necessitism : Prop :=
+  (Classicism.Meta.Intensional.MSet.model Classicism.Meta.Intensional.Idem).IsModel ∧ (Classicism.Meta.Intensional.MSet.model Classicism.Meta.Intensional.Idem).HoldsAx (Classicism.Meta.AxiomSet.ofPure Classicism.Meta.AxiomSet.secondOrderAnalyticNecessitism)
+
+/-- `full-idempotent-monoid-sigma-one-moving`: Necessity of Second-Order Analysis holds. -/
+def Models.full_idempotent_monoid_sigma_one_moving.necessity_of_second_order_analysis : Prop :=
+  (Classicism.Meta.Intensional.MSet.model Classicism.Meta.Intensional.Idem).IsModel ∧ (Classicism.Meta.Intensional.MSet.model Classicism.Meta.Intensional.Idem).HoldsAx (Classicism.Meta.AxiomSet.ofPure Classicism.Meta.AxiomSet.necessityOfSecondOrderAnalysis)
+
+/-- `full-idempotent-monoid-sigma-one-moving`: Arithmetic Necessitism holds. -/
+def Models.full_idempotent_monoid_sigma_one_moving.arithmetic_necessitism : Prop :=
+  (Classicism.Meta.Intensional.MSet.model Classicism.Meta.Intensional.Idem).IsModel ∧ (Classicism.Meta.Intensional.MSet.model Classicism.Meta.Intensional.Idem).HoldsAx Classicism.P.ArithmeticNecessitism.schemaIn
+
+/-- `full-idempotent-monoid-sigma-one-moving`: Potential Infinity (type t) fails. -/
+def Models.full_idempotent_monoid_sigma_one_moving.potential_infinity_t : Prop :=
+  (Classicism.Meta.Intensional.MSet.model Classicism.Meta.Intensional.Idem).IsModel ∧ ¬ (Classicism.Meta.Intensional.MSet.model Classicism.Meta.Intensional.Idem).HoldsAx Classicism.P.PotentialInfinityT.schemaIn
+
+/-- `full-idempotent-monoid-sigma-one-moving`: .3 holds. -/
+def Models.full_idempotent_monoid_sigma_one_moving.modal_dot_three : Prop :=
+  (Classicism.Meta.Intensional.MSet.model Classicism.Meta.Intensional.Idem).IsModel ∧ (Classicism.Meta.Intensional.MSet.model Classicism.Meta.Intensional.Idem).HoldsAx Classicism.P.DotThree.schemaIn
+
+/-- `full-idempotent-monoid-sigma-one-moving`: □.3 holds. -/
+def Models.full_idempotent_monoid_sigma_one_moving.necessary_modal_dot_three : Prop :=
+  (Classicism.Meta.Intensional.MSet.model Classicism.Meta.Intensional.Idem).IsModel ∧ (Classicism.Meta.Intensional.MSet.model Classicism.Meta.Intensional.Idem).HoldsAx Classicism.P.NecDotThree.schemaIn
+
+/-- `full-idempotent-monoid-sigma-one-moving`: McKinsey holds. -/
+def Models.full_idempotent_monoid_sigma_one_moving.mckinsey : Prop :=
+  (Classicism.Meta.Intensional.MSet.model Classicism.Meta.Intensional.Idem).IsModel ∧ (Classicism.Meta.Intensional.MSet.model Classicism.Meta.Intensional.Idem).HoldsAx Classicism.P.McKinsey.schemaIn
+
+/-- `full-idempotent-monoid-sigma-one-moving`: □McKinsey holds. -/
+def Models.full_idempotent_monoid_sigma_one_moving.necessary_mckinsey : Prop :=
+  (Classicism.Meta.Intensional.MSet.model Classicism.Meta.Intensional.Idem).IsModel ∧ (Classicism.Meta.Intensional.MSet.model Classicism.Meta.Intensional.Idem).HoldsAx Classicism.P.NecMcKinsey.schemaIn
+
+/-- `full-idempotent-monoid-sigma-one-moving`: .2 holds. -/
+def Models.full_idempotent_monoid_sigma_one_moving.modal_dot_two : Prop :=
+  (Classicism.Meta.Intensional.MSet.model Classicism.Meta.Intensional.Idem).IsModel ∧ (Classicism.Meta.Intensional.MSet.model Classicism.Meta.Intensional.Idem).HoldsAx Classicism.P.DotTwo.schemaIn
+
+/-- `full-idempotent-monoid-sigma-one-moving`: □.2 holds. -/
+def Models.full_idempotent_monoid_sigma_one_moving.necessary_modal_dot_two : Prop :=
+  (Classicism.Meta.Intensional.MSet.model Classicism.Meta.Intensional.Idem).IsModel ∧ (Classicism.Meta.Intensional.MSet.model Classicism.Meta.Intensional.Idem).HoldsAx Classicism.P.NecDotTwo.schemaIn
+
+/-- `full-idempotent-monoid-sigma-one-moving`: Finite Weak Inextensibility holds. -/
+def Models.full_idempotent_monoid_sigma_one_moving.finite_weak_inextensibility_r : Prop :=
+  (Classicism.Meta.Intensional.MSet.model Classicism.Meta.Intensional.Idem).IsModel ∧ (Classicism.Meta.Intensional.MSet.model Classicism.Meta.Intensional.Idem).HoldsAx Classicism.P.FiniteWeakInextensibility.listSchemaIn
+
+/-- `full-idempotent-monoid-sigma-one-moving`: □Finite Weak Inextensibility holds. -/
+def Models.full_idempotent_monoid_sigma_one_moving.necessary_finite_weak_inextensibility_r : Prop :=
+  (Classicism.Meta.Intensional.MSet.model Classicism.Meta.Intensional.Idem).IsModel ∧ (Classicism.Meta.Intensional.MSet.model Classicism.Meta.Intensional.Idem).HoldsAx Classicism.P.NecFiniteWeakInextensibility.listSchemaIn
+
+/-- `full-idempotent-monoid-sigma-one-moving`: Finitude holds. -/
+def Models.full_idempotent_monoid_sigma_one_moving.finitude_r : Prop :=
+  (Classicism.Meta.Intensional.MSet.model Classicism.Meta.Intensional.Idem).IsModel ∧ (Classicism.Meta.Intensional.MSet.model Classicism.Meta.Intensional.Idem).HoldsAx Classicism.P.Finitude.listSchemaIn
+
+/-- `full-idempotent-monoid-sigma-one-moving`: Possible Infinity (type t) fails. -/
+def Models.full_idempotent_monoid_sigma_one_moving.possible_infinity_t : Prop :=
+  (Classicism.Meta.Intensional.MSet.model Classicism.Meta.Intensional.Idem).IsModel ∧ ¬ (Classicism.Meta.Intensional.MSet.model Classicism.Meta.Intensional.Idem).HoldsAx Classicism.P.PossibleInfinityT.schemaIn
+
+/-- `full-idempotent-monoid-sigma-one-moving`: Infinity Schema (type t) fails. -/
+def Models.full_idempotent_monoid_sigma_one_moving.infinity_t : Prop :=
+  (Classicism.Meta.Intensional.MSet.model Classicism.Meta.Intensional.Idem).IsModel ∧ ¬ (Classicism.Meta.Intensional.MSet.model Classicism.Meta.Intensional.Idem).HoldsAx (Classicism.Meta.AxiomSet.pureVersion Classicism.Meta.AxiomSet.infinityT)
+
+/-- `full-idempotent-monoid-sigma-one-moving`: Axiom of Infinity (type t) fails. -/
+def Models.full_idempotent_monoid_sigma_one_moving.axiom_of_infinity_t : Prop :=
+  (Classicism.Meta.Intensional.MSet.model Classicism.Meta.Intensional.Idem).IsModel ∧ ¬ (Classicism.Meta.Intensional.MSet.model Classicism.Meta.Intensional.Idem).HoldsAx Classicism.P.AxiomOfInfinityT.schemaIn
+
+/-- `full-idempotent-monoid-sigma-one-moving`: □Atomicity holds. -/
+def Models.full_idempotent_monoid_sigma_one_moving.necessary_atomicity_r : Prop :=
+  (Classicism.Meta.Intensional.MSet.model Classicism.Meta.Intensional.Idem).IsModel ∧ (Classicism.Meta.Intensional.MSet.model Classicism.Meta.Intensional.Idem).HoldsAx Classicism.P.NecAtomicity.schemaIn
+
+/-- `full-idempotent-monoid-sigma-one-moving`: □Self-atoms are atoms holds. -/
+def Models.full_idempotent_monoid_sigma_one_moving.necessary_self_atoms_are_atoms_r : Prop :=
+  (Classicism.Meta.Intensional.MSet.model Classicism.Meta.Intensional.Idem).IsModel ∧ (Classicism.Meta.Intensional.MSet.model Classicism.Meta.Intensional.Idem).HoldsAx Classicism.P.NecSelfAtomsAreAtoms.schemaIn
+
+/-- `full-idempotent-monoid-sigma-one-moving`: Self-Atomicity (type t) fails. -/
+def Models.full_idempotent_monoid_sigma_one_moving.self_atomicity_t : Prop :=
+  (Classicism.Meta.Intensional.MSet.model Classicism.Meta.Intensional.Idem).IsModel ∧ ¬ (Classicism.Meta.Intensional.MSet.model Classicism.Meta.Intensional.Idem).HoldsAx Classicism.P.SelfAtomicityT.schemaIn
+
+/-- `full-idempotent-monoid-sigma-one-moving`: Atoms are self-atoms (type t) fails. -/
+def Models.full_idempotent_monoid_sigma_one_moving.atoms_are_self_atoms_t : Prop :=
+  (Classicism.Meta.Intensional.MSet.model Classicism.Meta.Intensional.Idem).IsModel ∧ ¬ (Classicism.Meta.Intensional.MSet.model Classicism.Meta.Intensional.Idem).HoldsAx Classicism.P.AtomsAreSelfAtomsT.schemaIn
+
+/-- `full-idempotent-monoid-sigma-one-moving`: □Rigid Comprehension holds. -/
+def Models.full_idempotent_monoid_sigma_one_moving.necessary_rigid_comprehension_r : Prop :=
+  (Classicism.Meta.Intensional.MSet.model Classicism.Meta.Intensional.Idem).IsModel ∧ (Classicism.Meta.Intensional.MSet.model Classicism.Meta.Intensional.Idem).HoldsAx Classicism.P.NecRigidComprehension.schemaIn
+
+/-- `full-idempotent-monoid-sigma-one-moving`: □Self-atoms are strong atoms holds. -/
+def Models.full_idempotent_monoid_sigma_one_moving.necessary_self_atoms_are_strong_atoms_r : Prop :=
+  (Classicism.Meta.Intensional.MSet.model Classicism.Meta.Intensional.Idem).IsModel ∧ (Classicism.Meta.Intensional.MSet.model Classicism.Meta.Intensional.Idem).HoldsAx Classicism.P.NecSelfAtomsAreStrongAtoms.schemaIn
+
+/-- `full-idempotent-monoid-sigma-one-moving`: □Intensional Choice holds. -/
+def Models.full_idempotent_monoid_sigma_one_moving.necessary_intensional_choice_r : Prop :=
+  (Classicism.Meta.Intensional.MSet.model Classicism.Meta.Intensional.Idem).IsModel ∧ (Classicism.Meta.Intensional.MSet.model Classicism.Meta.Intensional.Idem).HoldsAx Classicism.P.NecIntensionalChoice.schemaIn
+
+/-- `full-idempotent-monoid-sigma-one-moving`: Truths are ND-necessary holds. -/
+def Models.full_idempotent_monoid_sigma_one_moving.truths_are_nd_necessary : Prop :=
+  (Classicism.Meta.Intensional.MSet.model Classicism.Meta.Intensional.Idem).IsModel ∧ (Classicism.Meta.Intensional.MSet.model Classicism.Meta.Intensional.Idem).HoldsAx Classicism.P.TruthsAreNDNecessary.schemaIn
+
+/-- `full-idempotent-monoid-sigma-one-moving`: □Relational Choice holds. -/
+def Models.full_idempotent_monoid_sigma_one_moving.necessary_relational_choice_r : Prop :=
+  (Classicism.Meta.Intensional.MSet.model Classicism.Meta.Intensional.Idem).IsModel ∧ (Classicism.Meta.Intensional.MSet.model Classicism.Meta.Intensional.Idem).HoldsAx Classicism.P.NecRelationalChoice.schemaIn
+
+/-- `full-idempotent-monoid-sigma-one-moving`: □Transversal Choice holds. -/
+def Models.full_idempotent_monoid_sigma_one_moving.necessary_transversal_choice_r : Prop :=
+  (Classicism.Meta.Intensional.MSet.model Classicism.Meta.Intensional.Idem).IsModel ∧ (Classicism.Meta.Intensional.MSet.model Classicism.Meta.Intensional.Idem).HoldsAx Classicism.P.NecTransversalChoice.schemaIn
+
+/-- `full-idempotent-monoid-sigma-one-moving`: Necessity of Arithmetic holds. -/
+def Models.full_idempotent_monoid_sigma_one_moving.necessity_of_arithmetic : Prop :=
+  (Classicism.Meta.Intensional.MSet.model Classicism.Meta.Intensional.Idem).IsModel ∧ (Classicism.Meta.Intensional.MSet.model Classicism.Meta.Intensional.Idem).HoldsAx (Classicism.Meta.AxiomSet.ofPure Classicism.Meta.AxiomSet.necessityOfArithmetic)
+
+/-- `full-idempotent-monoid-sigma-one-moving`: No Pure Contingency holds. -/
+def Models.full_idempotent_monoid_sigma_one_moving.no_pure_contingency_r : Prop :=
+  (Classicism.Meta.Intensional.MSet.model Classicism.Meta.Intensional.Idem).IsModel ∧ (Classicism.Meta.Intensional.MSet.model Classicism.Meta.Intensional.Idem).HoldsAx (Classicism.Meta.AxiomSet.pureVersion Classicism.Meta.AxiomSet.noContingency)
+
+/-- `full-idempotent-monoid-sigma-one-moving`: Strong Atomicity (type t) fails. -/
+def Models.full_idempotent_monoid_sigma_one_moving.strong_atomicity_t : Prop :=
+  (Classicism.Meta.Intensional.MSet.model Classicism.Meta.Intensional.Idem).IsModel ∧ ¬ (Classicism.Meta.Intensional.MSet.model Classicism.Meta.Intensional.Idem).HoldsAx Classicism.P.StrongAtomicityT.schemaIn
+
+/-- `full-idempotent-monoid-sigma-one-moving`: Fregean Axiom fails. -/
+def Models.full_idempotent_monoid_sigma_one_moving.fregean_axiom : Prop :=
+  (Classicism.Meta.Intensional.MSet.model Classicism.Meta.Intensional.Idem).IsModel ∧ ¬ (Classicism.Meta.Intensional.MSet.model Classicism.Meta.Intensional.Idem).HoldsAx Classicism.P.FregeanAxiom.schemaIn
+
+/-- `full-idempotent-monoid-sigma-one-moving`: Infinity Schema (type e) fails. -/
+def Models.full_idempotent_monoid_sigma_one_moving.infinity_e : Prop :=
+  (Classicism.Meta.Intensional.MSet.model Classicism.Meta.Intensional.Idem).IsModel ∧ ¬ (Classicism.Meta.Intensional.MSet.model Classicism.Meta.Intensional.Idem).HoldsAx (Classicism.Meta.AxiomSet.pureVersion Classicism.Meta.AxiomSet.infinityE)
+
+/-- `full-idempotent-monoid-sigma-one-moving`: Axiom of Infinity (type e) fails. -/
+def Models.full_idempotent_monoid_sigma_one_moving.axiom_of_infinity_e : Prop :=
+  (Classicism.Meta.Intensional.MSet.model Classicism.Meta.Intensional.Idem).IsModel ∧ ¬ (Classicism.Meta.Intensional.MSet.model Classicism.Meta.Intensional.Idem).HoldsAx Classicism.P.AxiomOfInfinityE.schemaIn
+
+/-- `full-idempotent-monoid-sigma-one-moving`: Possible Infinity (type e) fails. -/
+def Models.full_idempotent_monoid_sigma_one_moving.possible_infinity_e : Prop :=
+  (Classicism.Meta.Intensional.MSet.model Classicism.Meta.Intensional.Idem).IsModel ∧ ¬ (Classicism.Meta.Intensional.MSet.model Classicism.Meta.Intensional.Idem).HoldsAx Classicism.P.PossibleInfinityE.schemaIn
+
+/-- `full-idempotent-monoid-sigma-one-moving`: Potential Infinity (type e) fails. -/
+def Models.full_idempotent_monoid_sigma_one_moving.potential_infinity_e : Prop :=
+  (Classicism.Meta.Intensional.MSet.model Classicism.Meta.Intensional.Idem).IsModel ∧ ¬ (Classicism.Meta.Intensional.MSet.model Classicism.Meta.Intensional.Idem).HoldsAx Classicism.P.PotentialInfinityE.schemaIn
+
+/-- `full-idempotent-monoid-sigma-one-moving`: Relational Choice holds. -/
+def Models.full_idempotent_monoid_sigma_one_moving.relational_choice_r : Prop :=
+  (Classicism.Meta.Intensional.MSet.model Classicism.Meta.Intensional.Idem).IsModel ∧ (Classicism.Meta.Intensional.MSet.model Classicism.Meta.Intensional.Idem).HoldsAx Classicism.P.RelationalChoice.schemaIn
+
+/-- `full-idempotent-monoid-sigma-one-moving`: Rigid Power holds. -/
+def Models.full_idempotent_monoid_sigma_one_moving.rigid_power_r : Prop :=
+  (Classicism.Meta.Intensional.MSet.model Classicism.Meta.Intensional.Idem).IsModel ∧ (Classicism.Meta.Intensional.MSet.model Classicism.Meta.Intensional.Idem).HoldsAx Classicism.P.RigidPower.schemaIn
+
+/-- `full-idempotent-monoid-sigma-one-moving`: □Rigid Power holds. -/
+def Models.full_idempotent_monoid_sigma_one_moving.necessary_rigid_power_r : Prop :=
+  (Classicism.Meta.Intensional.MSet.model Classicism.Meta.Intensional.Idem).IsModel ∧ (Classicism.Meta.Intensional.MSet.model Classicism.Meta.Intensional.Idem).HoldsAx Classicism.P.NecRigidPower.schemaIn
+
+/-- `full-idempotent-monoid-sigma-one-moving`: Transversal Choice holds. -/
+def Models.full_idempotent_monoid_sigma_one_moving.transversal_choice_r : Prop :=
+  (Classicism.Meta.Intensional.MSet.model Classicism.Meta.Intensional.Idem).IsModel ∧ (Classicism.Meta.Intensional.MSet.model Classicism.Meta.Intensional.Idem).HoldsAx Classicism.P.TransversalChoice.schemaIn
+
+/-- `full-idempotent-monoid-sigma-one-moving`: ND (type t) fails. -/
+def Models.full_idempotent_monoid_sigma_one_moving.distinctness_necessary_t : Prop :=
+  (Classicism.Meta.Intensional.MSet.model Classicism.Meta.Intensional.Idem).IsModel ∧ ¬ (Classicism.Meta.Intensional.MSet.model Classicism.Meta.Intensional.Idem).HoldsAx Classicism.P.NecessityOfDistinctnessT.schemaIn
+
 /-- `full-involution-group`: Analytic Necessitism holds. -/
 def Models.full_involution_group.analytic_necessitism : Prop :=
   (Classicism.Meta.Intensional.MSet.model Classicism.Meta.Intensional.Invol).IsModel ∧ (Classicism.Meta.Intensional.MSet.model Classicism.Meta.Intensional.Invol).HoldsAx (Classicism.Meta.AxiomSet.ofPure Classicism.Meta.AxiomSet.analyticNecessitism)
@@ -1212,6 +1372,126 @@ def Models.full_involution_group_sigma_true_atom.modal_freedom_signature_r : Pro
 /-- `full-involution-group-sigma-true-atom`: Independence (signature Σ) fails. -/
 def Models.full_involution_group_sigma_true_atom.independence_signature_r : Prop :=
   (Classicism.Meta.Intensional.R3.withTrueAtom (Classicism.Meta.Intensional.MSet.model Classicism.Meta.Intensional.Invol) (Classicism.Meta.Intensional.MSet.model_isModel Classicism.Meta.Intensional.Invol)).Admitted ∧ (Classicism.Meta.Intensional.R3.withTrueAtom (Classicism.Meta.Intensional.MSet.model Classicism.Meta.Intensional.Invol) (Classicism.Meta.Intensional.MSet.model_isModel Classicism.Meta.Intensional.Invol)).IsModel ∧ ¬ (Classicism.Meta.Intensional.R3.withTrueAtom (Classicism.Meta.Intensional.MSet.model Classicism.Meta.Intensional.Invol) (Classicism.Meta.Intensional.MSet.model_isModel Classicism.Meta.Intensional.Invol)).HoldsAx (Classicism.Meta.AxiomSet.independence _)
+
+/-- `full-involution-group-sigma-one-moving`: Analytic Necessitism holds. -/
+def Models.full_involution_group_sigma_one_moving.analytic_necessitism : Prop :=
+  (Classicism.Meta.Intensional.MSet.model Classicism.Meta.Intensional.Invol).IsModel ∧ (Classicism.Meta.Intensional.MSet.model Classicism.Meta.Intensional.Invol).HoldsAx (Classicism.Meta.AxiomSet.ofPure Classicism.Meta.AxiomSet.analyticNecessitism)
+
+/-- `full-involution-group-sigma-one-moving`: Second-Order Analytic Necessitism holds. -/
+def Models.full_involution_group_sigma_one_moving.second_order_analytic_necessitism : Prop :=
+  (Classicism.Meta.Intensional.MSet.model Classicism.Meta.Intensional.Invol).IsModel ∧ (Classicism.Meta.Intensional.MSet.model Classicism.Meta.Intensional.Invol).HoldsAx (Classicism.Meta.AxiomSet.ofPure Classicism.Meta.AxiomSet.secondOrderAnalyticNecessitism)
+
+/-- `full-involution-group-sigma-one-moving`: Necessity of Second-Order Analysis holds. -/
+def Models.full_involution_group_sigma_one_moving.necessity_of_second_order_analysis : Prop :=
+  (Classicism.Meta.Intensional.MSet.model Classicism.Meta.Intensional.Invol).IsModel ∧ (Classicism.Meta.Intensional.MSet.model Classicism.Meta.Intensional.Invol).HoldsAx (Classicism.Meta.AxiomSet.ofPure Classicism.Meta.AxiomSet.necessityOfSecondOrderAnalysis)
+
+/-- `full-involution-group-sigma-one-moving`: Arithmetic Necessitism holds. -/
+def Models.full_involution_group_sigma_one_moving.arithmetic_necessitism : Prop :=
+  (Classicism.Meta.Intensional.MSet.model Classicism.Meta.Intensional.Invol).IsModel ∧ (Classicism.Meta.Intensional.MSet.model Classicism.Meta.Intensional.Invol).HoldsAx Classicism.P.ArithmeticNecessitism.schemaIn
+
+/-- `full-involution-group-sigma-one-moving`: Gallin Extensional Comprehension holds. -/
+def Models.full_involution_group_sigma_one_moving.gallin_extensional_comprehension_r : Prop :=
+  (Classicism.Meta.Intensional.MSet.model Classicism.Meta.Intensional.Invol).IsModel ∧ (Classicism.Meta.Intensional.MSet.model Classicism.Meta.Intensional.Invol).HoldsAx Classicism.P.GallinExtensionalComprehension.schemaIn
+
+/-- `full-involution-group-sigma-one-moving`: Finite Weak Inextensibility holds. -/
+def Models.full_involution_group_sigma_one_moving.finite_weak_inextensibility_r : Prop :=
+  (Classicism.Meta.Intensional.MSet.model Classicism.Meta.Intensional.Invol).IsModel ∧ (Classicism.Meta.Intensional.MSet.model Classicism.Meta.Intensional.Invol).HoldsAx Classicism.P.FiniteWeakInextensibility.listSchemaIn
+
+/-- `full-involution-group-sigma-one-moving`: □Finite Weak Inextensibility holds. -/
+def Models.full_involution_group_sigma_one_moving.necessary_finite_weak_inextensibility_r : Prop :=
+  (Classicism.Meta.Intensional.MSet.model Classicism.Meta.Intensional.Invol).IsModel ∧ (Classicism.Meta.Intensional.MSet.model Classicism.Meta.Intensional.Invol).HoldsAx Classicism.P.NecFiniteWeakInextensibility.listSchemaIn
+
+/-- `full-involution-group-sigma-one-moving`: Finitude holds. -/
+def Models.full_involution_group_sigma_one_moving.finitude_r : Prop :=
+  (Classicism.Meta.Intensional.MSet.model Classicism.Meta.Intensional.Invol).IsModel ∧ (Classicism.Meta.Intensional.MSet.model Classicism.Meta.Intensional.Invol).HoldsAx Classicism.P.Finitude.listSchemaIn
+
+/-- `full-involution-group-sigma-one-moving`: Possible Infinity (type t) fails. -/
+def Models.full_involution_group_sigma_one_moving.possible_infinity_t : Prop :=
+  (Classicism.Meta.Intensional.MSet.model Classicism.Meta.Intensional.Invol).IsModel ∧ ¬ (Classicism.Meta.Intensional.MSet.model Classicism.Meta.Intensional.Invol).HoldsAx Classicism.P.PossibleInfinityT.schemaIn
+
+/-- `full-involution-group-sigma-one-moving`: Infinity Schema (type t) fails. -/
+def Models.full_involution_group_sigma_one_moving.infinity_t : Prop :=
+  (Classicism.Meta.Intensional.MSet.model Classicism.Meta.Intensional.Invol).IsModel ∧ ¬ (Classicism.Meta.Intensional.MSet.model Classicism.Meta.Intensional.Invol).HoldsAx (Classicism.Meta.AxiomSet.pureVersion Classicism.Meta.AxiomSet.infinityT)
+
+/-- `full-involution-group-sigma-one-moving`: Axiom of Infinity (type t) fails. -/
+def Models.full_involution_group_sigma_one_moving.axiom_of_infinity_t : Prop :=
+  (Classicism.Meta.Intensional.MSet.model Classicism.Meta.Intensional.Invol).IsModel ∧ ¬ (Classicism.Meta.Intensional.MSet.model Classicism.Meta.Intensional.Invol).HoldsAx Classicism.P.AxiomOfInfinityT.schemaIn
+
+/-- `full-involution-group-sigma-one-moving`: □Atomicity holds. -/
+def Models.full_involution_group_sigma_one_moving.necessary_atomicity_r : Prop :=
+  (Classicism.Meta.Intensional.MSet.model Classicism.Meta.Intensional.Invol).IsModel ∧ (Classicism.Meta.Intensional.MSet.model Classicism.Meta.Intensional.Invol).HoldsAx Classicism.P.NecAtomicity.schemaIn
+
+/-- `full-involution-group-sigma-one-moving`: □BF holds. -/
+def Models.full_involution_group_sigma_one_moving.necessary_barcan_r : Prop :=
+  (Classicism.Meta.Intensional.MSet.model Classicism.Meta.Intensional.Invol).IsModel ∧ (Classicism.Meta.Intensional.MSet.model Classicism.Meta.Intensional.Invol).HoldsAx Classicism.P.NecBarcan.schemaIn
+
+/-- `full-involution-group-sigma-one-moving`: □Rigid Comprehension holds. -/
+def Models.full_involution_group_sigma_one_moving.necessary_rigid_comprehension_r : Prop :=
+  (Classicism.Meta.Intensional.MSet.model Classicism.Meta.Intensional.Invol).IsModel ∧ (Classicism.Meta.Intensional.MSet.model Classicism.Meta.Intensional.Invol).HoldsAx Classicism.P.NecRigidComprehension.schemaIn
+
+/-- `full-involution-group-sigma-one-moving`: □Intensional Choice holds. -/
+def Models.full_involution_group_sigma_one_moving.necessary_intensional_choice_r : Prop :=
+  (Classicism.Meta.Intensional.MSet.model Classicism.Meta.Intensional.Invol).IsModel ∧ (Classicism.Meta.Intensional.MSet.model Classicism.Meta.Intensional.Invol).HoldsAx Classicism.P.NecIntensionalChoice.schemaIn
+
+/-- `full-involution-group-sigma-one-moving`: □ND holds. -/
+def Models.full_involution_group_sigma_one_moving.necessary_distinctness_necessary_r : Prop :=
+  (Classicism.Meta.Intensional.MSet.model Classicism.Meta.Intensional.Invol).IsModel ∧ (Classicism.Meta.Intensional.MSet.model Classicism.Meta.Intensional.Invol).HoldsAx Classicism.P.NecNecessityOfDistinctness.schemaIn
+
+/-- `full-involution-group-sigma-one-moving`: Truths are ND-necessary fails. -/
+def Models.full_involution_group_sigma_one_moving.truths_are_nd_necessary : Prop :=
+  (Classicism.Meta.Intensional.MSet.model Classicism.Meta.Intensional.Invol).IsModel ∧ ¬ (Classicism.Meta.Intensional.MSet.model Classicism.Meta.Intensional.Invol).HoldsAx Classicism.P.TruthsAreNDNecessary.schemaIn
+
+/-- `full-involution-group-sigma-one-moving`: □Relational Choice holds. -/
+def Models.full_involution_group_sigma_one_moving.necessary_relational_choice_r : Prop :=
+  (Classicism.Meta.Intensional.MSet.model Classicism.Meta.Intensional.Invol).IsModel ∧ (Classicism.Meta.Intensional.MSet.model Classicism.Meta.Intensional.Invol).HoldsAx Classicism.P.NecRelationalChoice.schemaIn
+
+/-- `full-involution-group-sigma-one-moving`: □Transversal Choice holds. -/
+def Models.full_involution_group_sigma_one_moving.necessary_transversal_choice_r : Prop :=
+  (Classicism.Meta.Intensional.MSet.model Classicism.Meta.Intensional.Invol).IsModel ∧ (Classicism.Meta.Intensional.MSet.model Classicism.Meta.Intensional.Invol).HoldsAx Classicism.P.NecTransversalChoice.schemaIn
+
+/-- `full-involution-group-sigma-one-moving`: Necessity of Arithmetic holds. -/
+def Models.full_involution_group_sigma_one_moving.necessity_of_arithmetic : Prop :=
+  (Classicism.Meta.Intensional.MSet.model Classicism.Meta.Intensional.Invol).IsModel ∧ (Classicism.Meta.Intensional.MSet.model Classicism.Meta.Intensional.Invol).HoldsAx (Classicism.Meta.AxiomSet.ofPure Classicism.Meta.AxiomSet.necessityOfArithmetic)
+
+/-- `full-involution-group-sigma-one-moving`: No Pure Contingency holds. -/
+def Models.full_involution_group_sigma_one_moving.no_pure_contingency_r : Prop :=
+  (Classicism.Meta.Intensional.MSet.model Classicism.Meta.Intensional.Invol).IsModel ∧ (Classicism.Meta.Intensional.MSet.model Classicism.Meta.Intensional.Invol).HoldsAx (Classicism.Meta.AxiomSet.pureVersion Classicism.Meta.AxiomSet.noContingency)
+
+/-- `full-involution-group-sigma-one-moving`: Fregean Axiom fails. -/
+def Models.full_involution_group_sigma_one_moving.fregean_axiom : Prop :=
+  (Classicism.Meta.Intensional.MSet.model Classicism.Meta.Intensional.Invol).IsModel ∧ ¬ (Classicism.Meta.Intensional.MSet.model Classicism.Meta.Intensional.Invol).HoldsAx Classicism.P.FregeanAxiom.schemaIn
+
+/-- `full-involution-group-sigma-one-moving`: Infinity Schema (type e) fails. -/
+def Models.full_involution_group_sigma_one_moving.infinity_e : Prop :=
+  (Classicism.Meta.Intensional.MSet.model Classicism.Meta.Intensional.Invol).IsModel ∧ ¬ (Classicism.Meta.Intensional.MSet.model Classicism.Meta.Intensional.Invol).HoldsAx (Classicism.Meta.AxiomSet.pureVersion Classicism.Meta.AxiomSet.infinityE)
+
+/-- `full-involution-group-sigma-one-moving`: Axiom of Infinity (type e) fails. -/
+def Models.full_involution_group_sigma_one_moving.axiom_of_infinity_e : Prop :=
+  (Classicism.Meta.Intensional.MSet.model Classicism.Meta.Intensional.Invol).IsModel ∧ ¬ (Classicism.Meta.Intensional.MSet.model Classicism.Meta.Intensional.Invol).HoldsAx Classicism.P.AxiomOfInfinityE.schemaIn
+
+/-- `full-involution-group-sigma-one-moving`: Possible Infinity (type e) fails. -/
+def Models.full_involution_group_sigma_one_moving.possible_infinity_e : Prop :=
+  (Classicism.Meta.Intensional.MSet.model Classicism.Meta.Intensional.Invol).IsModel ∧ ¬ (Classicism.Meta.Intensional.MSet.model Classicism.Meta.Intensional.Invol).HoldsAx Classicism.P.PossibleInfinityE.schemaIn
+
+/-- `full-involution-group-sigma-one-moving`: Potential Infinity (type e) fails. -/
+def Models.full_involution_group_sigma_one_moving.potential_infinity_e : Prop :=
+  (Classicism.Meta.Intensional.MSet.model Classicism.Meta.Intensional.Invol).IsModel ∧ ¬ (Classicism.Meta.Intensional.MSet.model Classicism.Meta.Intensional.Invol).HoldsAx Classicism.P.PotentialInfinityE.schemaIn
+
+/-- `full-involution-group-sigma-one-moving`: Relational Choice holds. -/
+def Models.full_involution_group_sigma_one_moving.relational_choice_r : Prop :=
+  (Classicism.Meta.Intensional.MSet.model Classicism.Meta.Intensional.Invol).IsModel ∧ (Classicism.Meta.Intensional.MSet.model Classicism.Meta.Intensional.Invol).HoldsAx Classicism.P.RelationalChoice.schemaIn
+
+/-- `full-involution-group-sigma-one-moving`: Rigid Power holds. -/
+def Models.full_involution_group_sigma_one_moving.rigid_power_r : Prop :=
+  (Classicism.Meta.Intensional.MSet.model Classicism.Meta.Intensional.Invol).IsModel ∧ (Classicism.Meta.Intensional.MSet.model Classicism.Meta.Intensional.Invol).HoldsAx Classicism.P.RigidPower.schemaIn
+
+/-- `full-involution-group-sigma-one-moving`: □Rigid Power holds. -/
+def Models.full_involution_group_sigma_one_moving.necessary_rigid_power_r : Prop :=
+  (Classicism.Meta.Intensional.MSet.model Classicism.Meta.Intensional.Invol).IsModel ∧ (Classicism.Meta.Intensional.MSet.model Classicism.Meta.Intensional.Invol).HoldsAx Classicism.P.NecRigidPower.schemaIn
+
+/-- `full-involution-group-sigma-one-moving`: Transversal Choice holds. -/
+def Models.full_involution_group_sigma_one_moving.transversal_choice_r : Prop :=
+  (Classicism.Meta.Intensional.MSet.model Classicism.Meta.Intensional.Invol).IsModel ∧ (Classicism.Meta.Intensional.MSet.model Classicism.Meta.Intensional.Invol).HoldsAx Classicism.P.TransversalChoice.schemaIn
 
 /-- `full-involution-group-sigma-opposite-singletons`: Analytic Necessitism holds. -/
 def Models.full_involution_group_sigma_opposite_singletons.analytic_necessitism : Prop :=

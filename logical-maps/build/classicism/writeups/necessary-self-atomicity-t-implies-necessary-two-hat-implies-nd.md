@@ -12,11 +12,7 @@
 
 ## Proof
 
-Necessitate the proof of [[self-atomicity-t-implies-two-hat-implies-nd]]: under the boxed premise the argument holds at every world.
-
-## Notes
-
-The boxed form of [[self-atomicity-t-implies-two-hat-implies-nd]].
+The necessitated version of [[self-atomicity-t-implies-two-hat-implies-nd]].
 
 ## Sources
 

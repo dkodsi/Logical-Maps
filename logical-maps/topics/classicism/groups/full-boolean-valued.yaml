@@ -9,8 +9,8 @@ about: >-
   Bacon's full Boolean-valued models (Could the truths of mathematics have been different?, online
   appendix §B.2). These are not [[action-model|action models]]: every type has a single domain, the
   full function-space hierarchy over the individuals with the propositions the elements of a complete
-  Boolean algebra $B=\mathbf 2\times A$, quantifiers taking meets and joins and identity crisp; $\Box p$
-  is the claim that $p$ is top. Truth is evaluated at the atom $(1,0_A)$, so the model looks from a
+  Boolean algebra $B$, in most members $\mathbf 2\times A$, quantifiers taking meets and joins and identity crisp; $\Box p$
+  is the claim that $p$ is top. In those members truth is evaluated at the atom $(1,0_A)$, so the model looks from a
   two-valued point, where the set theory is that of the universe the construction is carried out in,
   towards the possibilities of $A$, where it is that of the forcing extension by $A$. So claims about the
   reals that the forcing changes, such as CH or the constructibility of every real, can be made
@@ -18,12 +18,40 @@ about: >-
 
 
   The members vary the algebra $A$ (Bacon's, chosen by cases on CH so as to reverse it; the Cohen
-  algebra; countably closed algebras that add no reals), the individuals (one, or countably many), and
+  algebra; countably closed algebras that add no reals), the individuals (a singleton, the natural
+  numbers, or enough individuals to label every name for a real), and
   the universe the construction is carried out in (an arbitrary model of ZFC, a stated extension of $L$,
   or Gödel's $L$, given as a generated variant where it is new). The clouds of
   [[modalized-atomless-cloud]] carry the same Boolean-valued models below an isolated root, and
   [[stone-terminal-root]] is an action model with the same propositions $\mathbf 2\times A$, though fewer
   entities of higher type.
+
+
+  In two members the forcing reverses CH whatever its truth value in the universe, and also adds a
+  Cohen real: [[full-boolean-valued-atom-and-atomless]], with one individual, and
+  [[mixed-boolean-model-with-infinitely-many-individuals]], with infinitely many. In
+  [[infinite-individuals-in-the-full-boolean-valued-hierarchy]] there are enough individuals for the real
+  number structures to be made of them. There the forcing adds a real only if CH holds in the
+  universe, so whether necessary Countable Boolean Completeness and Analytic Necessitism hold depends
+  on the universe.
+
+
+  In three members the algebra need not have a two-element factor.
+  [[homogeneous-cohen-model-with-witnessed-evaluation]] uses the Cohen algebra alone, whose symmetries
+  settle every closed sentence. [[two-atomless-coordinates-without-new-reals]] and
+  [[two-atomless-forcings-with-the-same-analysis-and-different-ch]] take products of two algebras, so that
+  CH is contingent although, in the first and in the main version of the second, propositions are
+  necessarily atomless. With no designated atom, truth is membership in an ultrafilter that contains, with
+  each existential statement, some instance of it. Neither
+  factor of the first adds a real, so there Analytic Necessitism holds as well.
+
+
+  The last two members are built in models of ZF without the axiom of choice, and only the arguments that
+  have been checked not to use it apply to them. In both, forcing with $A$ adds no reals and leaves $A$
+  complete, so that Boolean Completeness at type $t$ is necessary.
+  [[sections-of-eventual-classes]] adds a set with one member in each class of eventually
+  equal reals, and [[bounded-reals-and-finite-positive-conditions]] adds an infinite set of reals with no
+  countably infinite subset, which refutes CH.
 
 
 # Bacon's full Boolean-valued models (Could the truths of mathematics have been different?, online
@@ -32,16 +60,108 @@ about: >-
 # construction in ZFC, and its variant carried out inside Gödel's L is generated. Each member keeps
 # its own file, id and arguments; the member's definition is its setting for `construction`, its
 # text unchanged.
-
+# Revised 25 December 2026 (GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi). The members
+# now specify the algebra, the individuals and the signature separately. The
+# universe parameter still generates exactly the earlier variants. The two new
+# members use the same designated atom and full domains at all types.
 definition: >-
-  {{construction}}
+  Work in the indicated universe. {{algebra}} {{individuals}}
+  {{evaluation}} Set $D_t=B$ and $D_{\sigma\tau}=D_\tau^{D_\sigma}$ for each
+  admitted type $\sigma\tau$ with $\tau\ne e$. Use ordinary application and abstraction,
+  Boolean connectives, meets and joins for the quantifiers, and crisp identity at every type.
+  Thus $\Box p$ has value $\top$ if $p=\top$ and $\bot$ otherwise. {{signature}}
 
 
   {{universe}}
 
 parameters:
-  construction:
-    text: The algebra, the domains and the evaluation point, as the member's source gives them.
+  algebra:
+    text: The forcing algebra $A$ in the second coordinate.
+    values:
+      reverse-with-cohen:
+        text: >-
+          If CH holds, take $A=\operatorname{RO}(\operatorname{Add}(\omega,\omega_2))$,
+          adding $\aleph_2$ Cohen reals as in Bacon's §B.2. If CH fails, take
+          $A=\operatorname{RO}(\operatorname{Col}(\omega_1,2^{\aleph_0})\times
+          \operatorname{Add}(\omega,1))$, collapsing the ground continuum to $\aleph_1$
+          by countable partial functions and adding one Cohen real.
+        meets:
+          adds-a-real: Both forcings add a Cohen real.
+          real-carrier: >-
+            Use $D_t=B$. Completeness and a countably infinite antichain give at least
+            continuum many ground elements. Under CH the algebra has at least $\aleph_2$
+            distinct coordinate tests and the countable name bound gives forced continuum
+            at most $(\aleph_2)^{\aleph_0}=\aleph_2$. In the collapse case $B$ still
+            contains a copy of the preserved $\omega_1$, now sufficient even after one
+            Cohen real.
+      reverse-with-bare-collapse:
+        text: >-
+          If CH holds, take $A=\operatorname{RO}(\operatorname{Add}(\omega,\omega_2))$.
+          If CH fails, take the Boolean completion of the countable partial functions
+          from $\omega_1$ to the ground reals, ordered by extension.
+      one-cohen-real:
+        text: >-
+          Take $A=\operatorname{RO}(\operatorname{Add}(\omega,1))$, the algebra adding
+          one Cohen real.
+        meets:
+          adds-a-real: Forcing with $A$ adds a Cohen real.
+      collapse:
+        text: >-
+          Take $A=\operatorname{RO}(\operatorname{Col}(\omega_1,2^{\aleph_0}))$, the
+          regular-open algebra of the countable partial functions from $\omega_1$ to
+          $2^{\aleph_0}$, ordered by extension.
+        meets:
+          adds-no-countable-sequences: The collapse is countably closed.
+      cohen-subset:
+        text: >-
+          Take $A$ to be the regular-open algebra of countable partial binary functions
+          on $\omega_1$, adding a Cohen subset of $\omega_1$.
+        meets:
+          adds-no-countable-sequences: Countable partial functions from $\omega_1$ to 2 form a countably closed forcing.
+  evaluation:
+    text: Whether the algebra has a two-element factor, and what truth is.
+    values:
+      atom:
+        text: >-
+          Set $B=\mathbf 2\times A$, and evaluate at the atom $a=(1,0_A)$, so truth means that the first coordinate is $1$.
+      ultrafilter:
+        text: >-
+          Set $B=A$. To obtain ordinary truth values, pass to a countable elementary substructure of the structure
+          described next, and choose an ultrafilter on its algebra which, whenever it contains the value of an existential
+          statement with parameters from the substructure, also contains the value of some instance. A proposition
+          is true when it belongs to the ultrafilter, and necessary when it is top. The set of all such
+          ultrafilters, each seeing every other, gives an equivalent model with ordinary worlds.
+  individuals:
+    text: The ground domain of individuals.
+    values:
+      singleton:
+        text: Take $D_e=\{*\}$.
+        meets:
+          one-individual: There is one individual.
+      natural-numbers:
+        text: Take $D_e=\omega$.
+        meets:
+          infinitely-many-individuals: $D_e=\omega$.
+      real-names:
+        text: Take $D_e=K$ for an infinite ground ordinal $K$ of cardinality at least $|A^\omega|$.
+        meets:
+          infinitely-many-individuals: $K$ is infinite.
+          real-carrier: >-
+            Use $D_e=K$. It contains enough ground labels for all sequences of membership
+            values in $A^\omega$. Such sequences include the constant truth values coding
+            each ground real and provide a name for every real in the forcing extension.
+            The ground enumeration evaluated in that extension thus surjects onto its reals.
+  signature:
+    text: The signature and the interpretation of its constants.
+    values:
+      relational:
+        text: Every constant of Σ is relational and denotes the top element of its type.
+        meets:
+          sigma-top: This is the interpretation the definition fixes.
+      mixed:
+        text: Interpret all individual constants of Σ by zero and all relational constants by top.
+      pure:
+        text: Use the pure language of C.
   universe:
     text: Where the construction is carried out. A member is recorded as a construction in ZFC, or in a
       universe of its own stated in its setting; its variants carried out in an arbitrary model of ZFC
@@ -70,6 +190,26 @@ parameters:
         label: built in L
         brief: built inside L, where CH holds
         requires: [new-in-l]
+      bounded:
+        label: built over reals of bounded stages
+        requires: [bounded-positives]
+        choiceless: true
+        text: >-
+          Universe, fixed for this record. For each $n<\omega$, stage $n$ is the product of the forcings
+          $\operatorname{Coll}(\omega,\aleph_i^L)$, $i\le n$, which make $\aleph_i^L$ countable by finite
+          conditions. Force over $L$ with the product of all the stages with finite supports, and let $R$ be
+          the set of all reals that belong to the extension by finitely many stages. The construction is
+          carried out in $W=L(R)$, a model of ZF whose reals are just the members of $R$.
+      symmetric:
+        label: built in a symmetric Cohen model
+        requires: [finite-sections]
+        choiceless: true
+        text: >-
+          Universe, fixed for this record. Add mutually generic Cohen reals $x_0,x_1,\dots$ to a model of ZFC.
+          The construction is carried out in the model $W$ of ZF of everything with a hereditarily symmetric
+          name. A name is symmetric if some finite set $S$ of indices is such that the name is unaffected by
+          any permutation of the indices that fixes $S$ and any change of finitely many bits of the reals
+          whose indices are not in $S$.
 
 # Revised 1 December 2026 (Claude Opus 5.5, prompted by Cian Dorr): the group takes the two
 # countably closed members, boolean-valued-collapse-without-new-reals (over a ground where CH fails,
@@ -88,8 +228,33 @@ order:
 - full-boolean-valued-atom-and-cohen-real
 - boolean-valued-collapse-without-new-reals
 - boolean-valued-cohen-with-fixed-analysis
+- mixed-boolean-model-with-infinitely-many-individuals
+- two-atomless-coordinates-without-new-reals
+- infinite-individuals-in-the-full-boolean-valued-hierarchy
+- homogeneous-cohen-model-with-witnessed-evaluation
+- two-atomless-forcings-with-the-same-analysis-and-different-ch
+- sections-of-eventual-classes
+- bounded-reals-and-finite-positive-conditions
 
 conditions:
+- id: bounded-positives
+  text: >-
+    $A$ is the algebra of the forcing whose conditions specify finitely many reals to include in a set
+    and countably many to exclude, in the universe given by the value `bounded` of `universe`.
+- id: finite-sections
+  text: >-
+    $A$ is the algebra of the finite partial functions choosing a member of each of finitely many
+    classes from the family $C$, in the universe given by the value `symmetric` of `universe`.
+- id: preserves-regular-opens
+  text: >-
+    $A$ is the algebra of regular open subsets of a forcing $P$ in the universe $W$ of the construction,
+    where every condition of $P$ belongs to a generic filter $H$ such that $W[H]$ has no new reals and no new
+    regular open subsets of $P$. The reals of $W$ can be mapped one-to-one into $D_t$ in $W$, and have no
+    well-order in $W$.
+- id: real-carrier
+  text: >-
+    At the specified type the same ground carrier has room for a real number structure
+    on a subset in the ground universe and, with Boolean value one, in the forcing extension.
 - id: adds-a-real
   text: >-
     Forcing with $A$ adds a real: some subset of $\omega$ in $V^A$ is not in the universe of the
@@ -109,6 +274,202 @@ conditions:
     another record of the group; so its variant built in $L$ is generated.
 
 arguments:
+
+- id: crisp-identity-and-barcan
+  holds: [necessary-distinctness-necessary-r, necessary-barcan-r]
+  choice: free
+  by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, combining the Boolean calculations in the members
+  date: '2026-12-25'
+  text: >-
+    At any type $\sigma$, the value of $x\ne y$ is $\bot$ or $\top$ and is therefore fixed
+    by $\Box$. For a predicate $X$ on $D_\sigma$, both $\bigwedge_x\Box X(x)$ and
+    $\Box\bigwedge_x X(x)$ are $\top$ if all the $X(x)$ are $\top$, and $\bot$ otherwise.
+    So each universally closed instance of ND and BF has value $\top$, as does its box.
+
+- id: unchanged-completion
+  when: {evaluation: atom}
+  requires: [preserves-regular-opens]
+  holds: [necessary-boolean-completeness-t]
+  fails: [relational-choice-r]
+  choice: free
+  by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  date: '2026-12-26'
+  writeup: preserving-regular-opens
+  text: >-
+    After the forcing, a property of propositions has as its extension a family of members of $B$ in
+    $W[H]$. Take the union of the regular open sets in it and regularize: the result is a regular open
+    set in $W[H]$, so it is in $W$, and it is the join. So Boolean Completeness holds at every
+    generic filter, and at the atom since $B$ is complete in $W$. At the atom, Relational Choice for the
+    relation between the names of nonempty sets of reals and their members would give a function in $W$
+    choosing a member of each nonempty set of reals, and so a well-order of the reals in $W$.
+
+- id: functional-choice-at-the-atom
+  when: {evaluation: atom}
+  holds: [functional-choice-r]
+  choice: uses
+  by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, after the specializations by GPT-6 for Zachary Goodsell and GPT-6 Astra for Daniel Kodsi
+  date: '2026-12-25'
+  text: >-
+    Projection $\pi$ onto the first coordinate preserves arbitrary meets and joins. If
+    $\forall x^\sigma\,.\,\exists y^\tau\,.\,Uxy$ is true there, each $x$ has a $y$
+    with $\pi(Uxy)=1$. Choose such a $y=f(x)$ simultaneously in the universe of construction.
+    For $\tau\ne e$, fullness puts $f$ in $D_{\sigma\tau}$, so it selects actual values of the
+    required type and $\pi(\bigwedge_x U(x,f(x)))=1$. This proves Functional Choice at the
+    designated atom alone.
+
+- id: disjoint-refinement
+  choice: uses
+  holds: [necessary-intensional-choice-r]
+  by: Claude Fable 5.1 (Anthropic), prompted by Cian Dorr, at Cian Dorr's suggestion
+  date: '2026-10-03'
+  text: >-
+    Here $\Box p$ is $p=\top$, so $\Box\exists x\, .\,Fx$ says $\bigvee_{x\in D_\sigma}F(x)=1_B$. Well-order
+    $D_\sigma$ and put $G(x):=F(x)\land\neg\bigvee_{y<x}F(y)$. Then $G\le F$ pointwise, the $G(x)$ are
+    pairwise disjoint, and $\bigvee_xG(x)=\bigvee_xF(x)=1_B$. With crisp equality
+    $\exists x\, .\,(Gx\land\forall y\, .\,(Gy\to y=x))$ has value
+    $\bigvee_x(G(x)\land\bigwedge_{y\ne x}\neg G(y))=\bigvee_xG(x)=1_B$, and so does its box. The function
+    domains are full, so $G$ is in the domain. Every closed instance has value $1_B$, so Intensional
+    Choice holds necessarily.
+  revisions:
+  - date: '2026-12-25'
+    by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+    note: >-
+      Transferred from full-boolean-valued-atom-and-atomless. The argument uses only
+      complete Boolean values, full domains, crisp equality and a ground well-order.
+
+- id: first-in-each-class
+  holds: [modal-well-ordering-r, necessary-transversal-choice-r]
+  choice: uses
+  by: Claude Fable 5.1 (Anthropic), at Cian Dorr's request
+  date: '2026-10-03'
+  text: >-
+    Give $D_\sigma$ a ground well-order, interpreted by its crisp characteristic function
+    (reflexive for the order, strict for $<$). For any predicate $P$, the values
+    $P(y)\land\neg\bigvee_{z<y}P(z)$ are disjoint with join $\bigvee_y P(y)$, by
+    induction on the initial segments of the order. These are exactly the values of being
+    the least instance of $P$. Hence the order is necessarily a well-order.
+
+
+    For a binary relation $R$ let $b$ be the Boolean value of its being an equivalence
+    relation. Fullness supplies the single predicate
+    $F(y)=\neg\bigvee_{z<y}R(z,y)$. On $b\land R(x,y)$ we have
+    $R(z,y)\leftrightarrow R(x,z)$ for every $z$, by symmetry and transitivity.
+    Thus $b\land R(x,y)\land F(y)$ is the preceding disjoint refinement for
+    $P(y)=b\land R(x,y)$. Its join over $y$ is $b$ by reflexivity. With crisp
+    identity this gives exactly one selected member in each class throughout $b$.
+    The closed implication therefore has value $\top$, as does its box.
+  revisions:
+  - date: '2026-12-25'
+    by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+    note: >-
+      Transferred the least-member argument from full-boolean-valued-atom-and-atomless
+      and included the well-order calculation used by the two countably closed members.
+      The calculation works directly below the equivalence value, avoiding any transfer
+      claim for arbitrary box-free formulas with identity between relations.
+
+- id: intervals-under-propositions
+  when: {evaluation: atom}
+  holds: [strong-actuality]
+  fails: [atomicity-t, forcing-possibilism]
+  choice: free
+  by: Claude Fable 5.1 (Anthropic), prompted by Zachary Goodsell
+  date: '2026-10-23'
+  text: >-
+    Each forcing in the family has two incompatible refinements below every condition,
+    obtained by deciding a fresh coordinate in different ways. Hence $A$ is atomless.
+    The true atom $(1,0_A)$ decides every proposition in the crisp Boolean order, giving
+    Strong Actuality, whereas $(0,1_A)$ is nonzero with no atom below it. The interval
+    below $(i,a)$ has one or two elements if $a=0_A$ and infinitely many otherwise.
+
+
+    At the designated atom, full relations on any four propositions present the
+    four-element complete Boolean algebra. It meets the smallness test for Mathematical
+    Possibilism. Indeed, a nonempty subcollection of size $m$ cannot be power-closed,
+    since the subsets of $m-1$ of its elements require $2^{m-1}\ge m$ codes, too many
+    for a strictly smaller subcollection. The empty subcollection cannot exceed the
+    ordinal benchmark. An isomorphism would therefore require a four-element interval,
+    which the calculation excludes.
+  revisions:
+  - date: '2026-12-25'
+    by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+    note: >-
+      Transferred from full-boolean-valued-atom-and-atomless, including its atomicity
+      calculation by OpenAI Codex (GPT-6), prompted by Zachary Goodsell. The argument
+      allows the representing proposition to be top and makes finite smallness explicit.
+
+- id: new-real-and-rigidity
+  when: {evaluation: atom}
+  fails: [analytic-necessitism]
+  requires: [adds-a-real]
+  by: Claude Fable 5.1 (Anthropic), prompted by Zachary Goodsell
+  date: '2026-10-23'
+  choice: free
+  text: >-
+    The atomless algebra $A$ has a countably infinite antichain. Its subjoins put at
+    least continuum many elements in $B$. Thus the numbers and all subsets of the numbers
+    have ground labels in $D_t$. Full domains give their crisp predicates, successor
+    and membership, so a real number structure exists at the designated atom. Its
+    existence has nonzero value, making its possibility $\top$.
+
+
+    If a rigid structure satisfied $\Box\operatorname{Real}_t$ at the atom, every
+    entry of each of its relations would be crisp. Indeed the boxed persistence test
+    gives $u\le\Box u$ for every membership value $u$, and only $\top$ and $\bot$
+    satisfy that inequality. The number part is a standard copy of $\omega$ in the
+    ground since every ground subset is available for induction. Every real label
+    therefore codes a fixed ground subset of its numbers. On a nonzero condition
+    forcing a new real, transport that real to the number part by the ground
+    enumeration. Its membership values give a predicate in the full domain, yet
+    no ground real label codes the predicate on any nonzero refinement. This
+    contradicts the required value $\top$ of the real number structure assertion.
+  revisions:
+  - date: '2026-10-24'
+    by: Claude Opus 5.5 (Anthropic), prompted by Cian Dorr
+    note: The argument used only that forcing with $A$ adds a real and that $B$ has at least continuum many
+      elements, true of the algebras now fixed by cases on CH; the text says so instead of naming the
+      regular open algebra of the real line.
+  - date: '2026-11-26'
+    by: Claude Fable 5.2 (Anthropic), prompted by Zachary Goodsell
+    note: >-
+      Reworded for real number structures as numbers and reals with a membership relation (Background,
+      Analysis), in place of complete ordered fields. The verdict is unchanged. The new real is a set of
+      the structure's numbers with no real for it, where it was a cut with no least upper bound.
+  - date: '2026-12-25'
+    by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+    note: >-
+      Moved from full-boolean-valued-atom-and-atomless. The ground labels come from
+      subjoins of a countable antichain and the obstruction needs only a nonzero
+      condition adding a real.
+
+- id: ch-reversal
+  when: {algebra: [reverse-with-cohen, reverse-with-bare-collapse]}
+  requires: [real-carrier]
+  fails: [non-contingency-of-ch]
+  choice: uses
+  by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, adapting ch-contingent by Cian Dorr with Claude Opus 5.5 (Anthropic), after Bacon’s §B.2
+  date: '2026-12-25'
+  text: >-
+    If CH holds, adding $\aleph_2$ Cohen reals preserves cardinals by the countable chain
+    condition and forces its failure. If CH fails, the countably closed collapse preserves
+    $\omega_1$ and adds no reals, so it forces CH. A subsequent single Cohen real preserves
+    CH by the countable name bound. Here one may take the product since the Cohen poset of
+    finite conditions is unchanged by the collapse.
+
+
+    Fix the carrier $D_\sigma$ in the hypothesis. The box-free tests for real number structures
+    and CH use equality only on carrier elements and use relation variables only by application
+    to tuples of such elements. Projection to the first coordinate gives the ordinary ground
+    interpretation. Projection to $A$ gives the forcing interpretation on the checked carrier.
+    Indeed, for a name of a subset of a ground tuple domain, its membership values on the ground
+    tuples are the second coordinates of a single relation in the full domain. Conversely each
+    such table gives a name. Thus the quantified joins and meets range over all relations needed,
+    including graphs for the cardinal comparisons. This transfer would fail for identity between
+    relations, which is crisp even when their extensions agree only on part of $B$.
+
+
+    Real number structures exist on both sides and are unique up to isomorphism on each.
+    Hence the assertions that all these structures satisfy CH and that all satisfy its negation
+    have values $(1,0_A)$ and $(0,1_A)$ in some order. Both boxes are $\bot$.
 
 - id: necessary-axiom-of-infinity-t
   holds: [necessary-axiom-of-infinity-t]
@@ -183,6 +544,7 @@ arguments:
 
 - id: necessary-countable-boolean-completeness-t-new-real
   requires: [adds-a-real]
+  when: {evaluation: atom}
   fails: [necessary-countable-boolean-completeness-t]
   choice: uses
   by: Claude Opus 5.5 (Anthropic), prompted by Cian Dorr

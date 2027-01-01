@@ -12,6 +12,8 @@
 - **Modal Well-Ordering.** Every type, including e, has a relation that is necessarily a well-order of it.
 - **□Strong Actuality.** Necessarily, there is a true strong atom: a true proposition that necessarily entails every proposition or its negation.
 - **Arithmetic Necessitism.** Given that necessarily zero is not a successor and successor is injective on numbers, the numbers at $\sigma$ form a rigid property. One sentence for each type $\sigma$.
+- **□Vanishing Actuality.** Necessarily, there is an actual-world proposition that is, necessarily, impossible if false.
+- **□Truths are ND-necessary.** Necessarily, every truth is ND-necessary. In C this is the identity $\Box_{\ne}=\lambda p\, .\,p$.
 - **¬ Rigid Power.** If a relation is rigid, so is the property of being a rigid relation that entails it.
 - **¬ Weakly Rigid Power.** If a relation is weakly rigid, so is the property of being a weakly rigid relation that entails it.
 - **¬ Infinity Schema (type e).** There are arbitrarily many pairwise distinct entities of this fixed type; one sentence for each positive integer n.
@@ -25,7 +27,7 @@
 
 ## Definition
 
-Let $Q$ consist of the finite partial functions from omega to two. Each object is a countable set universe; start, at the base object, after one generic extension for $Q$. The arrows are [[words-and-coefficients|words]] in three letters: from each object two ordinary letters preserve the current universe and a forcing letter takes it to any further generic extension. A relation has an independent name for its extension at each finite word, using one forcing factor for each forcing letter. Individuals form a singleton.
+Let $Q$ consist of the finite partial functions from omega to two. Start, at the base object, after one generic extension for $Q$. Each object is a countable set universe. The arrows are [[words-and-coefficients|words]] in three letters: from each object two ordinary letters preserve the current universe and a forcing letter takes it to any further generic extension. A relation has an independent name for its extension at each finite word, using one forcing factor for each forcing letter. Individuals form a singleton.
 
 The finite-condition version of [[closed-cohen-forcing-with-free-words]].
 
@@ -54,6 +56,12 @@ The canonical arithmetic instance follows from [[necessary-rigid-comprehension-i
 *Write-up: [homogeneous-forcing-with-free-words](homogeneous-forcing-with-free-words.html). From the group *Homogeneous forcing with free words*, shared argument `homogeneous-forcing-with-free-words#finite-continuum`. By OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi, 2026-11-27.*
 
 *Revised 2026-12-01 by Claude Opus 5.5 (Anthropic), prompted by Cian Dorr:* The first part of finite-cohen-forcing-with-free-words's argument continuum-and-power.
+
+### Holds □Vanishing Actuality, □Truths are ND-necessary.
+
+At each object in question let $a$ be the proposition of the condition. It is true there and entails every truth. No world outside $a$ sees a world in $a$, so $\Box(\Diamond a\to a)$. That is Vanishing Actuality. If $p$ is true there, $a$ entails $p$, so $\Box(\Diamond a\to p)$, and $a$ witnesses that $p$ is ND-necessary. As this is so at the evaluation object and at the target of every arrow out of it, both principles are necessary.
+
+*General argument `arguments/actual-world-isolated-everywhere`. It requires that At the evaluation object, and at the target of every arrow out of it, some proposition $a$ in the domain is true and entails every truth there, and no world outside $a$ sees a world in $a$: once false, $a$ is false for good. (So it is when the proposition true at the identity alone is in the domain and no arrow but the identity has a left inverse.) In a model that is not literally an action model, the last clause says that, necessarily, $a$ is impossible if false; in a Boolean-valued model, that these claims have value one. Where a model is obtained by compactness, this is asked of the models it is obtained from: no constant of Σ occurs in the principles concerned. Here: A relation has an independent name for its extension at each word, so the proposition true at the empty word alone is available after any history, and a nonempty word cannot be continued to the empty one. By Claude Fable 5.1 (Anthropic), prompted by Cian Dorr, and GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi; this formulation, Claude Opus 5.6 (Anthropic), prompted by Cian Dorr, 2026-12-26.*
 
 ### Fails .3.
 

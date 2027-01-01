@@ -4,8 +4,9 @@
 
 ## Package
 
-- **Functional Choice.** Every serial binary relation admits a selecting operation. Its output type is relational, as required by the type system.
 - **Modal Well-Ordering.** Every type, including e, has a relation that is necessarily a well-order of it.
+- **ND.** Distinct things of any type are necessarily distinct.
+- **Functional Choice.** Every serial binary relation admits a selecting operation. Its output type is relational, as required by the type system.
 - **Boolean Completeness.** Every property of entities of a relational type has a greatest lower bound in that type.
 - **□Countable Boolean Completeness.** Necessarily, every countable property of entities of a relational type has a least upper bound in that type, with countability relative to a type $\sigma$ as in Countable Boolean Completeness; one instance for each $\sigma$.
 - **Weak Rigid Comprehension.** Every relation, including a proposition, is coextensive with a weakly rigid one, that is, with one that is weakly persistent and weakly inextensible.
@@ -34,40 +35,47 @@
 
 ## Definition
 
-Two kinds of [[core-and-stages|stage]] alternate: [[roots-and-entrances|roots]], and *ordinary sites*, the targets of the principal [[roots-and-entrances|entrances]] from a root. A root relation has its actual extension and one independent extension at the site for each principal entrance, which that entrance evaluates; an *entrance address* is the proposition whose only true coordinate is its bit at one principal entrance. A site relation has its actual extension and a return coordinate, a sequence of entire root entities indexed by $K=\lambda^+$, for the $\lambda$ given below, sequences agreeing outside at most $\lambda$ indices being identified. The returns are all the generic ultrapowers by the corresponding quotient of $\mathcal P(K)$. An entrance also keeps the entire root entity, as the constant [[reduced-returns|germ]] of the site's return coordinate. Use countably many principal entrances and singleton individuals, the one propositional name denoting an entrance address. Take $\lambda$ equal to the size of the powerset of the reals. Iterate along finite histories, starting from a countable ground structure with standard natural numbers (unless said otherwise, a countable elementary substructure of a sufficiently large regular $H_\theta$), and evaluate at the initial root.
+Start with two kinds of [[core-and-stages|stage]], [[roots-and-entrances|roots]] and *ordinary sites*, the targets of the principal [[roots-and-entrances|entrances]] from a root. A root relation has its actual extension and one independent extension at the site for each principal entrance, which that entrance evaluates. In the rotation setting each such extension, and the actual extension at either kind of stage, is a table of extensions indexed by rotations, evaluated at the identity. Outside that setting an *entrance address* is the proposition whose only true coordinate is its bit at one principal entrance. A site relation has its actual extension and a return coordinate, a sequence of entire root entities indexed by $K=\lambda^+$, for the $\lambda$ given below, sequences agreeing outside at most $\lambda$ indices being identified. The returns are all the generic ultrapowers by the corresponding quotient of $\mathcal P(K)$. An ordinary entrance remembers the entire root entity in the return coordinate, by a constant [[reduced-returns|germ]] or a constant value. Use countably many principal entrances and singleton individuals, the one propositional name denoting an entrance address. Take $\lambda$ equal to the size of the powerset of the reals. Iterate along finite histories, starting from a countable ground structure with standard natural numbers (unless said otherwise, a countable elementary substructure of a sufficiently large regular $H_\theta$), and evaluate at the initial root.
 
-*A member of the group Principal entrances with ultrapower returns, which supplies this definition with the record's settings, and the arguments marked as shared.*
+*A member of the group Principal entrances with reduced returns, which supplies this definition with the record's settings, and the arguments marked as shared.*
 
 ## Arguments
 
-### Holds Functional Choice, Modal Well-Ordering, Boolean Completeness, □Countable Boolean Completeness, Weak Rigid Comprehension, □Weakly Inextensible Comprehension. Fails Rigid Power, Weakly Rigid Power, Tame Rigidity, Inextensible Comprehension, BF (type t).
+### Holds Modal Well-Ordering, ND. Fails Rigid Power, Weakly Rigid Power, Tame Rigidity, Inextensible Comprehension, BF (type t).
 
-A set has a rigid exact-image representative up to size $\lambda$. Above the cutoff a tester omitting a varying member at the low return eliminates every inextensible coextension. At the cutoff a new subset in the ultrapower gives a rigid subrelation missed by a second tester. Constant entrance tags give completely independent selector tables. Countable unions of null sets remain null at every ordinary site.
+Entrances are injective and completed excursions from a root preserve distinctions and well-orders. A variable return tag refutes Barcan. For a field fixed pointwise under any rotations the cutoff argument applies unchanged. Above the cutoff an omitted tuple prevents inextensibility. At the cutoff the tester excludes a different rigid subrelation at each index.
 
-*Write-up: [principal-entrances-over-cardinal-ideals](principal-entrances-over-cardinal-ideals.html). From the group *Principal entrances with ultrapower returns*, shared argument `principal-entrances#cutoff`. By OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi, 2026-11-27.*
+*Write-up: [principal-entrances-over-cardinal-ideals](principal-entrances-over-cardinal-ideals.html). From the group *Principal entrances with reduced returns*, shared argument `principal-entrances#cutoff`. By OpenAI Codex (GPT-6.2 Astra) and GPT-6.3 Astra (OpenAI) in New R-to-T, prompted by Daniel Kodsi, 2026-12-25.*
+
+### Holds Functional Choice, Boolean Completeness, □Countable Boolean Completeness, Weak Rigid Comprehension, □Weakly Inextensible Comprehension.
+
+Independent rows give all root joins and weakly rigid representatives, while constant entrance tags distinguish the inputs of selectors. Countable unions of null sets remain null at every ordinary site.
+
+*Write-up: [principal-entrances-over-cardinal-ideals](principal-entrances-over-cardinal-ideals.html). From the group *Principal entrances with reduced returns*, shared argument `principal-entrances#unrotated-cutoff`. By OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi, 2026-11-27.*
 
 ### Holds □Truths are two-hat necessary, Self-atoms are atoms, Mathematical Possibilism, □Axiom of Infinity (type t), Independence (signature Σ), Arithmetic Necessitism. Fails Potential Infinity (type e), Possibly Witnessed Possibility, Strong Actuality, Self-Atomicity (type t), Self-atoms are strong atoms (type t), □Atomicity (type t), Two-hat necessities are ND-necessary.
 
 Countably many isolated addresses represent all finite Boolean algebras, exhausting the small algebras under the finite ordinal bound. A permutation moves the named address, and it stays nonbottom. At an ordinary site each nonzero scalar germ splits. The current root bit guards two-hat necessity but fails ND-necessity. Every return is onto the internal naturals.
 
-*Write-up: [principal-entrances-over-cardinal-ideals](principal-entrances-over-cardinal-ideals.html). From the group *Principal entrances with ultrapower returns*, shared argument `principal-entrances#principal-addresses`. By OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi, 2026-11-27.*
+*Write-up: [principal-entrances-over-cardinal-ideals](principal-entrances-over-cardinal-ideals.html). From the group *Principal entrances with reduced returns*, shared argument `principal-entrances#principal-addresses`. By OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi, 2026-11-27.*
 
 ### Holds Atomicity, Necessity of Second-Order Analysis.
 
 The root factors are full powersets. All actual extensions realize their set model's second-order analytical quantifiers, and every completed excursion is elementary.
 
-*Write-up: [principal-entrances-over-cardinal-ideals](principal-entrances-over-cardinal-ideals.html). From the group *Principal entrances with ultrapower returns*, shared argument `principal-entrances#elementary-stages`. By OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi, 2026-11-27.*
+*Write-up: [principal-entrances-over-cardinal-ideals](principal-entrances-over-cardinal-ideals.html). From the group *Principal entrances with reduced returns*, shared argument `principal-entrances#elementary-stages`. By OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi, 2026-11-27.*
 
 ### Holds Second-Order Analytic Necessitism.
 
 Each family of canonical representatives of subsets of a finite product of real labels now lies within the rigidity bound.
 
-*Write-up: [principal-entrances-over-cardinal-ideals](principal-entrances-over-cardinal-ideals.html). From the group *Principal entrances with ultrapower returns*, shared argument `principal-entrances#higher-analysis`. By OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi, 2026-11-27.*
+*Write-up: [principal-entrances-over-cardinal-ideals](principal-entrances-over-cardinal-ideals.html). From the group *Principal entrances with reduced returns*, shared argument `principal-entrances#higher-analysis`. By OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi, 2026-11-27.*
 
 
 ## Sources
 
 - **Codex via Kodsi** — OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi, principal entrances with generic returns and retractions over cardinal ideals, 27 November 2026.
+- **Astra via Kodsi 25 Dec** — GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Cantor rotations on both sides of a return, 25 December 2026.
 
 <p class='cert'>Record: <code>topics/classicism/models/principal-entrances-over-cardinal-ideals.yaml</code></p>
 

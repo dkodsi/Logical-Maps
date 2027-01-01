@@ -4,6 +4,7 @@
 // that scripts/pmap.py stores at build time (Lynchpins.rank); nothing is scored here.
 const fs=require('node:fs'), path=require('node:path'), assert=require('node:assert/strict');
 const {JSDOM,VirtualConsole}=require('jsdom');
+const siteData = require('./site_data.cjs');
 const root=path.resolve(__dirname,'..');
 const template=fs.readFileSync(path.join(root,'viewer/template.html'),'utf8');
 const pages=[],errors=[];
@@ -119,8 +120,8 @@ try {
   assert.equal(det().querySelector('summary').textContent.trim(),'High-Value Questions');
   assert.equal(auto().querySelector('summary').textContent.trim(),'Automatically Generated Conjectures');
   assert.equal(recorded().querySelector('summary').textContent.trim(),'Conjectures','no count on the dropdown');
-  assert.ok(det().compareDocumentPosition(recorded())&dom.window.Node.DOCUMENT_POSITION_FOLLOWING,'central questions, then the conjectures');
-  assert.ok(recorded().compareDocumentPosition(auto())&dom.window.Node.DOCUMENT_POSITION_FOLLOWING,'then the generated ones');
+  assert.ok(recorded().compareDocumentPosition(det())&dom.window.Node.DOCUMENT_POSITION_FOLLOWING,'conjectures, then the central questions');
+  assert.ok(det().compareDocumentPosition(auto())&dom.window.Node.DOCUMENT_POSITION_FOLLOWING,'then the generated ones');
   assert.equal(recorded().open,false); assert.equal(auto().open,false);
   assert.equal(body('open-recorded').innerHTML,''); assert.equal(body('open-auto').innerHTML,'');
   show(dom,'open');
@@ -449,7 +450,7 @@ try {
   // default principle filters and star that model's actual central checks.
   // It runs on whichever such conjecture the classicism data currently records (the first, Base 1's
   // Transversal, was settled on 1 October 2026), and is skipped while there is none.
-  const classicism=JSON.parse(fs.readFileSync(path.join(root,'build/classicism/data.json'),'utf8'));
+  const classicism=siteData('classicism');
   const named=classicism.models.find(m=>m.status==='conjectured'&&m.model_check&&m.tier);
   if(named) {
   const real=page(classicism),rd=real.window.document;

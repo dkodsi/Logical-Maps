@@ -1,0 +1,139 @@
+id: paired-reset-root
+name: A split root over paired individuals
+certificate:
+  source_id: misc
+  produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  recorded_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  checked_by:
+  - GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
+  date: '2026-12-24'
+sources:
+- GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, A Functional Choice point with paired sites, 24 December 2026.
+source_names:
+- OpenAI via Kodsi, 24 Dec
+references:
+- paper: bacon-dorr-classicism
+  role: background
+  locator: §1.3, the definition of C
+purpose: >-
+  Adds a [[roots-and-entrances|root]] with a [[loops-and-returns|split return]] leading to
+  copies of the two objects of [[paired-individuals-two-object]]. The return gives
+  [[functional-choice-r]] at the root, along with [[relational-choice-r]] and
+  [[weakly-rigid-power-r]] as necessary truths. The maps between paired sets, which can collapse
+  a pair, still provide a 5-necessity which is not two-hat necessary at one of the copies, so
+  that [[five-implies-two-hat-necessity]] holds but not necessarily.
+group: atomic-partial-injection-and-multiset-returns
+settings:
+  stages: paired-maps
+  coefficients:
+    text: No additional coefficient parameter is used.
+  returns: one
+  point: root
+  case:
+    text: >-
+      There is a fixed set of continuum many individuals. No arrow or symmetry moves them;
+      the paired points of the stages are auxiliary and are not individuals.
+
+
+      The constants of Σ are interpreted as follows. To each relational constant $c$ is assigned a
+      set $D_c$ of copies of the pair of stages $W,V$, in such a way that for any distinct
+      constants $c_1,\dots,c_n$ and any choice, for each $i$, between belonging and not belonging
+      to $D_{c_i}$, some copy meets all $n$ demands. Countably many copies are enough for this if Σ
+      has no more relational constants than there are sets of natural numbers; if it has more, take
+      as many copies as it has constants. Then $c$ denotes the entity of the root that holds of
+      everything at the entrance to $W$ in each copy belonging to $D_c$, and of nothing at the root
+      or at any other entrance. All individual constants denote one fixed individual.
+sigma_scope: any Σ
+arguments:
+- id: construction
+  choice: uses
+  holds:
+  - modal-well-ordering-r
+  - necessary-axiom-of-infinity-t
+  - necessary-axiom-of-infinity-e
+  - second-order-analytic-necessitism
+  - necessary-weakly-rigid-power-r
+  fails:
+  - necessary-five-implies-two-hat-necessity
+  writeup: paired-reset-root
+  text: At each entrance prescribe the output transported from the source. The return makes the transported
+    input unique.
+- id: independent-constants
+  by: "Claude Opus 5.6 (Anthropic), prompted by Cian Dorr"
+  date: '2026-12-26'
+  choice: uses
+  holds:
+  - independence-signature-r
+  text: >-
+    Let $A$ be a closed pure term, and $c,d_1,\dots,d_n$ distinct constants such that $A\,d_1\cdots
+    d_n$ has the type of $c$, which is then relational. Choose two copies of the pair of stages, one
+    belonging to $D_c$ and the other not, such that for every relational $d_i$ both belong to
+    $D_{d_i}$ or neither does. Exchanging these two copies, and leaving everything else as it is, is
+    an automorphism of the model that fixes the root and every individual. So it fixes what $A$
+    denotes, and it fixes what each $d_i$ denotes, by the choice of the two copies. Hence it fixes
+    what $A\,d_1\cdots d_n$ denotes. But it does not fix what $c$ denotes, which holds of everything
+    at the entrance to $W$ in one of the two copies and of nothing at the entrance to $W$ in the
+    other. So $c\ne A\,d_1\cdots d_n$.
+- id: atoms-at-the-stages
+  by: "Claude Opus 5.6 (Anthropic), prompted by Cian Dorr"
+  date: '2026-12-26'
+  choice: free
+  holds:
+  - necessary-self-atoms-are-strong-atoms-r
+  fails:
+  - necessary-atomicity-t
+  text: >-
+    An entity at a stage consists of an ordinary part, a set of pairs $(f,x)$ of an ordinary arrow
+    and a tuple, and an entity of the root as its return coordinate. No entity with a nonempty
+    ordinary part is an atom. For suppose its ordinary part contains $(f,x)$ and has the finite pin
+    $N$. Take a two-element block of auxiliary points, disjoint from $N$. The pairs $(f^{\prime},x^{\prime})$ for which $f^{\prime}$ collapses those two
+    points, and those for which it does not, are two parts of it. Both are nonempty, since $f$ can
+    be altered on those two points alone to collapse them or to send them to a two-element block;
+    the new arrow agrees with $f$ on $N$, so with $x$ it still makes a pair belonging to the entity.
+
+
+    So the proposition at a stage true at every ordinary arrow and false at the return is possible
+    and has no atom below it, and Atomicity at type $t$ is not necessary. And a self-atom of a stage
+    has an empty ordinary part, since otherwise it would have an instance after some ordinary arrow
+    without being an atom there; so its return coordinate is a self-atom of the root. A self-atom of
+    the root has an empty extension at every entrance, since otherwise its transport to that stage
+    would have an instance and a nonempty ordinary part. So it is an atom of the root with a single
+    tuple as its extension there. Every entity of the root either holds of that tuple or does not,
+    and the transport to a stage has only that atom as its return coordinate. So it is a strong
+    atom.
+meets:
+  codomain-intensions: >-
+    No symmetry is required. An entity whose extension at each arrow depends only on the object the
+    arrow leads to has the empty pin, and its return coordinate is the entity of the root with the
+    same extensions.
+  finite-extension-properties-everywhere: >-
+    The property whose extension at every arrow is the family of all properties with finite
+    extension at the object the arrow leads to is in the domain, as codomain-intensions says.
+  directed-arrows-everywhere: >-
+    Every ordinary arrow $m$ from $b$ to $c$ satisfies $j_c\circ m=j_b$, and $j_b\circ h_b=1$, so
+    any two arrows out of an object can be followed by arrows that make them equal.
+  fixed-infinite-individuals: >-
+    There are continuum many, the same at every object and fixed by every arrow.
+  infinitely-many-individuals: There are continuum many.
+  infinitely-many-individuals-everywhere: There are continuum many at every object.
+  infinitely-many-propositions: >-
+    A proposition at the root has an independent truth value at each of infinitely many entrances.
+  infinitely-many-propositions-everywhere: >-
+    A proposition at the root has an independent truth value at each of infinitely many entrances,
+    and a proposition at a stage has any proposition of the root as its return coordinate.
+  crossing-persistent-propositions-somewhere: >-
+    At a stage, for two different pairs of auxiliary points, the propositions that the arrow
+    collapses the first pair and that it collapses the second, both true at the return and ever
+    after. A collapsed pair stays collapsed, so both are persistent, and neither includes the other.
+  actual-world-regained-at-a-loss: >-
+    At $r$ take $a$ true at the identity alone: the actual extension is unrestricted. At an
+    entrance $h_c$ let $v$ be the proposition true at every ordinary arrow and empty in the
+    return coordinate. It is true and has the stage's symmetries, and the only later arrow at
+    which $a$ is true is the return, where $v$ has become empty.
+  isomorphism-changes-a-truth-somewhere: >-
+    At a stage, the ordinary arrow that exchanges two paired points and fixes all else is its
+    own inverse. The proposition true at the ordinary arrows that fix one of them, and empty in
+    the return coordinate, has a finite pin, and target symmetries are trivial; it is false
+    there. In the ordinary part the operator holds of the propositions true at every invertible
+    ordinary arrow; at the root, and in the return coordinate, it depends likewise only on the
+    target.

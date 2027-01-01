@@ -12,11 +12,7 @@
 
 ## Proof
 
-Necessitate the recorded implication from Strong Atomicity to Atomicity, which is a theorem of C, and apply K.
-
-## Notes
-
-The boxed form of [[strong-atomicity-r-implies-atomicity-r]].
+The necessitated version of [[strong-atomicity-r-implies-atomicity-r]].
 
 ## Sources
 

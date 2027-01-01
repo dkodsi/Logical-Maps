@@ -13,11 +13,7 @@
 
 ## Proof
 
-Necessitate the recorded [[actuality-and-self-atoms-are-strong-atoms-t-imply-strong-actuality]], a theorem of C between closed sentences, and distribute by K.
-
-## Notes
-
-The boxed form of [[actuality-and-self-atoms-are-strong-atoms-t-imply-strong-actuality]].
+The necessitated version of [[actuality-and-self-atoms-are-strong-atoms-t-imply-strong-actuality]].
 
 ## Sources
 

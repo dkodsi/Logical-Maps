@@ -1,0 +1,137 @@
+id: graded-maps-with-delayed-site-copies
+name: Graded maps with delayed site copies
+certificate:
+  source_id: misc
+  produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  recorded_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  checked_by:
+    - >-
+      GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 25 December 2026
+  date: '2026-12-25'
+sources:
+  - >-
+    GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Delayed site copies and the rigidity of rigidity,
+    25 December 2026.
+source_names:
+  - Astra via Kodsi, 25 Dec
+references:
+  - paper: bacon-dorr-classicism
+    role: background
+    locator: §1.3, the definition of C
+purpose: >-
+  Modifies the version of [[partitioned-graded-maps-with-free-words]] with one individual, changing the
+  graded maps and omitting the free words. It is designed to have [[necessary-rigid-rigidity-r]] while
+  [[tame-rigidity-r]] fails. Every index point has copies that react only after a delay, which lets rigid
+  relations be copied from one world to another; a change that takes two steps gives a weakly rigid property
+  that is not rigid.
+sigma_scope: any Σ
+definition: >-
+  An entity of relational type assigns to each outgoing arrow an extension over the domains at its target.
+  There is one object and one individual. The [[words-and-coefficients|index points]] fall into infinite
+  sets $I_{A,r}$, for $A\in\{L,B,D\}$ and $r\in\mathbb N$; $r$ is the delay after which a point reacts.
+  An arrow is a map on index points together with a *grade* $n\in\mathbb N$. Maps compose as functions,
+  and grades add. An arrow of grade $n$ sends the points of $I_{A,r}$ into $I_{A,r-n}$ if $n\le r$. If
+  $n>r$, it sends the points of $I_{B,r}$ and $I_{D,r}$ into $I_{D,0}$, and those of $I_{L,r}$ into $I_{B,0}$
+  when $n=r+1$ and into $I_{B,0}\cup I_{D,0}$ when $n>r+1$. All such maps are allowed.
+
+
+  An entity is admitted if its extension at an arrow depends only on the grade and on the arrow's values
+  at some finite set of index points, its [[pins-and-supports|pin]]. Relational constants denote bottom.
+meets:
+  one-object-action-model: >-
+    There is one object, and entities are tables of extensions at its arrows, compared exactly.
+  one-individual: There is one individual at each object.
+  finitely-many-individuals-everywhere: There is one individual at each object.
+  boundedly-many-individuals: One individual at each object, so the bound is 1.
+  codomain-intensions: There is one object, so such an assignment is constant, and has the empty pin.
+  extensionally-full: >-
+    Any set of tuples is the actual extension of the entity that has it at every arrow, which has the
+    empty pin.
+  finite-extension-properties-everywhere: >-
+    Identity is literal. The property of properties that holds, at each arrow, of exactly the ones with
+    finite extension at the target depends only on the target, so it is admitted.
+  infinitely-many-propositions: For each $n$, the proposition that the grade is $n$.
+  infinitely-many-propositions-everywhere: There is one object, and there is, for each $n$, the proposition
+    that the grade is $n$.
+  no-atoms-anywhere: >-
+    Let $h$ be in a proposition with finite pin $N$, and let $i$ be an index point outside $N$. There
+    are arrows of the same grade that agree with $h$ on $N$ and send $i$ to different points, so the proposition
+    is split by the one that says that the grade is that of $h$ and $i$ goes to a given one of these.
+  split-proposition: That the grade is even. Grades add, and there are arrows of grade $1$.
+  recurrent-proposition: >-
+    That the grade is even. It is true at the identity; one step of grade $1$ falsifies it and another
+    restores it.
+  recurrent-arrow-colouring: >-
+    Let $f:\mathbb N\to\mathbb N$ take each value infinitely often, and colour an arrow of grade $n$ by
+    $f(n)$. Later arrows have every greater grade. The colour depends only on the grade, so the transport
+    of $d_A$ along an arrow does too, and all the entities required depend only on the grade.
+  individuals-settled-for-analysis: 'Case (a): there is one individual.'
+  isomorphism-changes-a-truth: >-
+    Some permutation of the index points that preserves each $I_{A,r}$ moves a point $x$; at grade $0$
+    it is an invertible arrow. The proposition true at the arrows of grade $0$ that fix $x$ is pinned
+    by $x$, and is false there. The operator has the same extension at every arrow to a given object,
+    so it is admitted.
+  some-truth-lost-within-every-truth: >-
+    Pins are finite. For any finite set of index points some map of grade $0$ is the identity on it and
+    merges two other points of one set $I_{A,r}$. That these are sent to different points is a truth with
+    a finite pin, impossible afterwards.
+  pure-named-constant: >-
+    Every relational constant denotes the bottom element of its type, true of nothing at any world.
+  pure-names: Relational constants denote bottom, and there is one individual.
+  truth-regained-after-losses: >-
+    Take $p$ to say that the grade is even. An arrow of grade 1 makes it false and makes the truth that
+    the grade was no more than it was impossible; another makes it true again.
+arguments:
+  - id: construction
+    choice: uses
+    holds:
+      - necessary-rigid-rigidity-r
+      - second-order-analytic-necessitism
+    fails:
+      - tame-rigidity-r
+    writeup: graded-maps-with-delayed-site-copies
+    text: >-
+      Delayed copies lift every rigid relation through arrows dense on finite pins, making rigidity rigid,
+      although the two-step enlargement of the L-code family defeats tameness; grade labels supply represented
+      real powers.
+  - id: collecting-points
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    choice: free
+    holds:
+      - modal-dot-two
+    text: >-
+      Let $p$ be a proposition with finite pin $N$, and suppose that $\Box p$ is true at an arrow $h$
+      and $\Box\neg p$ at an arrow $h^{\prime}$. Fix a point $z$ of $I_{D,0}$. For every sufficiently
+      large $n$ there is an arrow of grade $n$ that sends all of the finite set $h(N)$ to $z$, since once
+      the grade exceeds the delay of a point by two or more the point may go anywhere in $I_{D,0}$; and
+      likewise for $h^{\prime}(N)$. Choose the two grades so that the composites with $h$ and $h^{\prime}$
+      have the same grade. The composites agree on $N$ and in grade, so $p$ has the same truth value at
+      both, which is impossible. So .2 holds.
+  - id: no-join-across-grades
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    choice: free
+    fails:
+      - countable-boolean-completeness-t
+    text: >-
+      Choose distinct points $i_1,i_2,\dots$ of $I_{B,0}$ and a point $z$ of $I_{D,0}$, and for $n\ge1$
+      let $q_n$ say that the grade is $n$ and $i_n$ goes to $z$. Every set of propositions is an actual
+      extension, so there is a property whose instances are the $q_n$, and it is countable. Let $u$ be
+      an upper bound, with finite pin $N$, and choose $n$ with $i_n\notin N$. Since $u$ is true at the
+      arrows in $q_n$, it is true at every arrow of grade $n$ that agrees with one of these on $N$, and
+      among them are some that send $i_n$ to another point $z^{\prime}$ of $I_{D,0}$. Remove from $u$
+      the arrows of grade $n$ that send $i_n$ to $z^{\prime}$. The result has the pin $N\cup\{i_n\}$,
+      is still an upper bound, and is strictly below $u$. So there is no least upper bound.
+  - id: permuted-points
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    choice: free
+    fails:
+      - truth-implies-five-necessity
+    text: >-
+      The arrows of grade $0$ that permute the index points, preserving each set $I_{A,r}$, form a group
+      $G$. Let $Xp$ say that $p$ is true after every member of $G$. The same definition serves at every
+      arrow, so $X$ is admitted with the empty pin, and since $G$ is a group it is an S5 operator. The
+      proposition that the grade is $0$ and a given point $i$ is fixed is true at the identity, but not
+      at a member of $G$ that moves $i$, so it does not have $X$, and is not 5-necessary.

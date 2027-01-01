@@ -12,11 +12,7 @@
 
 ## Proof
 
-The argument of Rigid Comprehension ⇒ Weak Rigid Comprehension (every rigid relation is weakly rigid, by T) uses Rigid Comprehension only at the conclusion's type tuple and nothing beyond C. Necessitate the resulting theorem of C at each closed instance and apply K with the boxed premise instance.
-
-## Notes
-
-The boxed form of [[rigid-comprehension-r-implies-weak-rigid-comprehension-r]].
+The necessitated version of [[rigid-comprehension-r-implies-weak-rigid-comprehension-r]].
 
 ## Sources
 

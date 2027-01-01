@@ -12,15 +12,11 @@
 
 ## Proof
 
-Necessitate the proof of the unboxed result: under the boxed premise the argument holds at every world, so the conclusion is necessary.
+The necessitated version of [[strong-atomicity-t-implies-two-hat-implies-nd]].
 
 ## Notes
 
-The boxed form of [[strong-atomicity-t-implies-two-hat-implies-nd]].
-
-Boxed form; by the collapse-propagation result it makes $\Box_{\ne}$, $\hat{\hat\Box}$ and $\Box_5$ identical.
-
-Strengthened by [[necessary-self-atomicity-t-implies-necessary-two-hat-implies-nd]].
+By the collapse-propagation result, the conclusion makes $\Box_{\ne}$, $\hat{\hat\Box}$ and $\Box_5$ identical. Strengthened by [[necessary-self-atomicity-t-implies-necessary-two-hat-implies-nd]].
 
 ## Revisions
 

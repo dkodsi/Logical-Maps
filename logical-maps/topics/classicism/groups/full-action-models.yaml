@@ -61,6 +61,18 @@ about: >-
   proposition true at the evaluation arrow alone) when the construction leaves it free, and
   otherwise as the construction says. A few members are also read in choiceless metatheories.
 
+
+  Several members test what happens when an arrow into a later object is left unchanged by some of the arrows
+  after it, so that no relation at the first object can tell those arrows apart. The later object may have an
+  involution ([[full-folded-involution]] and [[invisible-involution-with-terminal]]), idempotents
+  ([[finite-rectangular-band]], [[finite-collapsed-entrance]]) or the bicyclic monoid
+  ([[a-single-fixed-entrance-to-the-bicyclic-monoid]]); the later object can then refute a principle that the first cannot.
+  In [[finite-fork-over-unique-return]] and [[parallel-arrows-over-a-zero-object]] there are also arrows back, which
+  undo the first arrow and so give Functional Choice or Gallin Extensional Comprehension at the start. Two further
+  members lead into an object whose loops are the integers: in [[shrinking-analysis]] infinitely many individuals
+  become one, in [[a-group-entrance-with-rigid-continuum-sized-fields]] one becomes two, and in both Second-Order
+  Analytic Necessitism holds, the numbers and reals being found among the propositions.
+
 definition: >-
   {{construction}} The model is the full [[action-model|action model]] on this category: every
   intension of every relational type is present at every object.
@@ -111,8 +123,8 @@ parameters:
           infinitely-many-individuals-everywhere: $D$ is infinite and the individuals at every object.
           homogeneous-individuals: >-
             A permutation of $D$ commutes with every arrow's action, the identity,
-            so it is an automorphism at type $e$ and extends, by conjugation, to the full domains
-            of the other types, carrying each individual to its image.
+            so it is an automorphism of the pure reduct at type $e$, and it extends, by conjugation, to
+            the full domains of the other types, carrying each individual to its image.
   sigma:
     text: The interpretation of Σ. A member whose construction leaves Σ free is recorded with Σ top
       (or an interpretation of its own), and its variants at the other values whose conditions it
@@ -150,6 +162,15 @@ parameters:
         requires: [sigma-apart, actuality-contingent]
         meets:
           sigma-true-atom: This is the interpretation.
+      one-moving:
+        sigma_scope: "any Σ"
+        text: >-
+          Choose one relational constant, full at the identity and empty at the other arrow.
+          Interpret all other relational constants by top. If there are individual constants,
+          interpret them all by one fixed individual.
+        label: one varying relation name
+        brief: just one constant varies, interpreted by the true atom at every argument
+        requires: [two-arrow-monoid]
       opposite-singletons:
         sigma_scope: "Σ consisting of two propositional constants"
         text: >-
@@ -169,7 +190,8 @@ parameters:
           the propositions $p, q$ given for this record under the condition independent-pair.
         label: Σ independent pair
         brief: two propositional constants for disjoint possible propositions, neither a pure function of the other
-        requires: [independent-pair]
+        # sigma-apart added 26 December 2026: a member whose construction interprets Σ itself has no variant here.
+        requires: [sigma-apart, independent-pair]
         meets:
           sigma-independent-pair: This is the interpretation.
   metatheory:
@@ -186,6 +208,8 @@ parameters:
           mathematics in ZFC, or in Lean's classical type theory for the verdicts certified there.
         label: with choice
         brief: built in ZFC
+        meets:
+          axiom-of-choice: This is the metatheory.
       no-countable-choice-reals:
         text: >-
           Metatheory, fixed for this record: the construction is carried out in ZF together with
@@ -259,9 +283,27 @@ order:
 - full-monoid-ac-equals-bc
 - full-two-object-chain-new-individual
 - full-omega-chain-new-individuals
+- finite-rectangular-band
+- two-generators-square-zero
+- directed-merger
 - countable-terminal-fan-new-individual
 - countably-many-sections
+- transformations-with-many-returns
+- parallel-arrows-over-a-zero-object
+- infinite-collapsed-fork
+- finite-collapsed-entrance
 - full-retraction-independent-constants
+- full-diamond
+- full-folded-involution
+- finite-fork-over-unique-return
+- full-free-loop-with-exit
+- full-involution-with-exit
+- invisible-involution-with-terminal
+- full-two-object-retract-at-w1
+- constant-exit-with-two-inverses
+- a-single-fixed-entrance-to-the-bicyclic-monoid
+- shrinking-analysis
+- a-group-entrance-with-rigid-continuum-sized-fields
 
 meets:
   rigid-haecceity-disjunctions: >-
@@ -291,12 +333,16 @@ meets:
     $1\in k\cdot a$ would need $1\circ k=1$.
 
 conditions:
+- id: two-arrow-monoid
+  text: There is one object and exactly two arrows, both acting identically on individuals.
 - id: two-element-arrow-group
   text: The category has one object and its arrows form a group of order two.
 - id: sigma-apart
   text: >-
     The construction does not itself interpret Σ, so any of the group's interpretations can be
     added to it.
+- id: axiom-of-choice
+  text: The construction is carried out with the axiom of choice.
 - id: individuals-apart
   text: >-
     The construction does not itself specify the individuals, so either of the group's choices of
@@ -329,3 +375,42 @@ arguments:
     subset of each infinite carrier. This subset is power-closed with full current
     extensions and exceeds the benchmark. Thus every revised-small algebra is finite.
     Infinitely many singleton-arrow atoms supply all finite Boolean intervals.
+- id: one-moving-name
+  holds:
+  - modal-freedom-signature-r
+  - necessary-modal-dot-three
+  fails:
+  - no-contingency-signature-r
+  writeup: signature-b-r-and-mckinsey-imply-no-contingency-signature-r
+  text: Of two disjoint tuples of names, one is fixed by both arrows. A pure formula with those parameters
+    has the same truth value at both arrows, so the other possibility suffices for joint possibility.
+    The sentence that the designated relation has an instance is contingent (use the name itself at type
+    $t$). The two arrows are comparable by continuation at the sole object, giving necessary .3.
+  when:
+    sigma: one-moving
+  choice: free
+  by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  date: '2026-12-24'
+- id: one-moving-name-in-a-group
+  requires:
+  - two-element-arrow-group
+  holds:
+  - signature-b-r
+  text: The inverse returns every denotation to itself, including that of the varying constant.
+  when:
+    sigma: one-moving
+  choice: free
+  by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  date: '2026-12-24'
+- id: one-moving-name-at-an-idempotent
+  requires:
+  - unretracted-arrow
+  fails:
+  - signature-b-r
+  text: The second arrow must be idempotent. At that arrow the designated relation is permanently empty,
+    although it has an instance at the identity.
+  when:
+    sigma: one-moving
+  choice: free
+  by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  date: '2026-12-24'

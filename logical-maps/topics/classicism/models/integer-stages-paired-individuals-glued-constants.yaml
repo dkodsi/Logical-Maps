@@ -28,6 +28,7 @@ references:
 # paired-integer-stages and integer-stages-with-new-markers; its settings were renamed to the new parameters.
 group: integer-stages
 settings:
+  point: stage-zero
   coordinates: doublets-and-singletons
   individuals: points
   arrows: block-maps
@@ -58,6 +59,20 @@ meets:
     target automorphisms, which act by bijections. This is an empty-pinned
     profile; equality at each identity is literal. Equivalently, the targetwise
     extension of the external standard closed Frege numerals is admitted and inductive.
+  isomorphism-changes-a-truth: >-
+    The coefficient that exchanges two members of a pair at stage $0$ and fixes all else, with
+    the empty word, is its own inverse. The proposition true at the arrows to stage $0$ with the
+    empty word and a coefficient fixing one of the two is pinned by that point, and is false
+    there. No symmetry is required; the operator depends only on the target stage, so it is
+    admitted.
+  later-witnesses-glued:
+    when: {sigma: glued-signature}
+    text: >-
+      Translations of the stages give all of them the same pure theory, so what is true of
+      some entities at a reachable stage is true of some at the evaluation stage. Each case
+      has a last letter of its own, and the glued extensions still have a countable pin. For
+      this one tuple of witnesses is chosen for each formula and used for every list of
+      constants, there being only countably many formulas.
 arguments:
 # Kept on 2 December 2026 (Claude Opus 5.5, prompted by Cian Dorr) from the pure-reduct argument of
 # integer-stages-paired-individuals-glued-constants-top, now this member's variant at `sigma: top`, restricted to the verdicts the variant would

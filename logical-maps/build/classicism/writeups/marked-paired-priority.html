@@ -1,0 +1,948 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Paired sites with supported assignments and infinite individuals</title><link rel="icon" type="image/png" href="../favicon.png">
+<style>/* Fixed forest palette, adapted from the supplied style example.
+   Semantic and source hues retain their meaning in both modes. */
+:root {
+  --bg: #f3f1e8;
+  --panel: #f8f7f0;
+  --panel-2: #e9ecdf;
+  --line: #d4d9c9;
+  --line-strong: #a2ae97;
+  --ink: #283c28;
+  --ink-2: #4f604b;
+  --ink-3: #5f6d58;
+  --accent: #356044;
+  --link-hover: #914b30;
+  --human: #3e7052;
+  --assisted: #746044;
+  --ai: #a35b36;
+  --derived: #7b8271;
+  --indep: #a0483a;
+  --open: #e2e5d9;
+  --open-ink: #65705f;
+  --conj: #896b27;
+  --star-new: #b07a12;
+  --star-lit: #3b67a0;
+  --node-fill: #f8f7f0;
+  --node-stroke: #98a68b;
+  --junction: #52634b;
+  --hl: #e0e7cd;
+  --focus: #914b30;
+  --badge-ink: #ffffff;
+  --warning-bg: #f4e6dc;
+  --source-forest: #3e7052;
+  --source-rust: #a25336;
+  --source-ochre: #896b27;
+  --source-slate: #4c7279;
+  --source-berry: #80556d;
+  --source-olive: #69753c;
+  --source-misc: #696d61;
+  --shadow: 0 4px 24px rgb(40 60 40 / 12%);
+  --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  --serif: var(--sans);
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --bg: #0e1912;
+  --panel: #142018;
+  --panel-2: #1d2b20;
+  --line: #304332;
+  --line-strong: #596e51;
+  --ink: #d7dfca;
+  --ink-2: #b3c1a7;
+  --ink-3: #96aa8d;
+  --accent: #a6c699;
+  --link-hover: #dfab89;
+  --human: #94bc95;
+  --assisted: #c1ad8d;
+  --ai: #dca17b;
+  --derived: #83937c;
+  --indep: #e09b86;
+  --open: #243327;
+  --open-ink: #a2b398;
+  --conj: #d0b36b;
+  --star-new: #e0b24e;
+  --star-lit: #93b6e2;
+  --node-fill: #19261c;
+  --node-stroke: #627957;
+  --junction: #b3c1a7;
+  --hl: #30422a;
+  --focus: #dfab89;
+  --badge-ink: #0e1912;
+  --warning-bg: #32251f;
+  --source-forest: #94bc95;
+  --source-rust: #dca17b;
+  --source-ochre: #d0b36b;
+  --source-slate: #95bcc1;
+  --source-berry: #c5a0b7;
+  --source-olive: #b6c383;
+  --source-misc: #a9b09c;
+  --shadow: 0 4px 24px rgb(0 0 0 / 25%);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); scrollbar-color: var(--line-strong) var(--bg); }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.6 var(--sans); }
+button, input, select { font: inherit; color: inherit; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { color: var(--link-hover); text-decoration: underline; text-underline-offset: 3px; }
+input[type="checkbox"] { accent-color: var(--accent); }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+::selection { background: var(--hl); color: var(--ink); }
+.theme-toggle { border: 0; padding: 6px 0; background: transparent; color: var(--ink-2); cursor: pointer; font: 13px var(--sans); white-space: nowrap; }
+.theme-toggle:hover { color: var(--link-hover); }
+.display-toggles { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 16px; }
+.theme-toggle[aria-pressed="true"] { color: var(--accent); }
+
+/* A prismatic name: one rainbow wheel around a point in the word, spinning;
+   --prism-x and --prism-y move that point off the middle.
+   Pure spectral stops, turned by a registered angle rather than a hue
+   filter, which would muddy them. */
+@property --prism { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+.prismatic { font-weight: 600; color: transparent; background: conic-gradient(from var(--prism) at var(--prism-x, 50%) var(--prism-y, 50%), #ff1a1a, #ff8a00, #ffd000, #22c33a, #00a8f0, #3d4bff, #b026ff, #ff1a1a); -webkit-background-clip: text; background-clip: text; animation: prism-spin 6s linear infinite; }
+/* As a link it keeps the gradient on hover, under an accent underline. */
+a.prismatic, a.prismatic:hover { color: transparent; }
+a.prismatic:hover { text-decoration-color: var(--accent); }
+@keyframes prism-spin { to { --prism: 360deg; } }
+@media (prefers-reduced-motion: reduce) { .prismatic { animation: none; } }
+
+/* Standalone write-ups use the same quiet, ruled typography as the map. */
+html:has(body.writeup-page) { background: var(--bg); }
+body.writeup-page { max-width: 82ch; margin: 3em auto; padding: 0 1.5em 3em; font: 16px/1.7 var(--sans); overflow-wrap: anywhere; }
+.writeup-nav { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 16px; border-bottom: 1px solid var(--line); padding-bottom: 12px; margin-bottom: 24px; font-size: 13px; }
+.writeup-page h1 { font-size: 1.4em; line-height: 1.4; margin: 0 0 20px; color: var(--ink); }
+.writeup-page h2 { font-size: 1.15em; line-height: 1.4; margin: 1.8em 0 .5em; padding-top: 14px; border-top: 1px solid var(--line); }
+.writeup-page h3 { font-size: 1em; }
+.writeup-page p { margin: 0 0 12px; }
+.writeup-page .cert { color: var(--ink-2); font-size: .85em; }
+.writeup-page code, .writeup-page pre { font: .85em/1.6 var(--mono); color: var(--ink); }
+.writeup-page pre { padding: 14px; background: var(--panel-2); overflow-x: auto; }
+.writeup-page blockquote { color: var(--ink-2); border-left: 2px solid var(--line-strong); margin-left: 0; padding-left: 20px; }
+.writeup-page math[display="block"] { display: block; overflow-x: auto; padding: 8px 0; }
+.writeup-page table { display: block; overflow-x: auto; border-collapse: collapse; }
+.writeup-page th, .writeup-page td { border-bottom: 1px solid var(--line); padding: 8px 12px; }
+@media (max-width: 600px) {
+  body.writeup-page { margin: 1.5em auto; padding: 0 1em 2em; }
+}
+@media print {
+  :root, :root[data-theme="dark"] { --bg: white; --ink: #283c28; --ink-2: #4f604b; --accent: #356044; --line: #d4d9c9; color-scheme: light; }
+  .writeup-nav { display: none; }
+  body.writeup-page { max-width: none; margin: 0; padding: 0; }
+}
+
+/* Teal-grey, muted rust, deep teal and warm stone. Screen-only overrides
+   preserve print styling. */
+@media screen {
+  :root {
+    --bg: #ebf1f1;
+    --panel: #e1eae9;
+    --panel-2: #d0dfde;
+    --line: #c0cecd;
+    --line-strong: #849997;
+    --ink: #303b3a;
+    --ink-2: #4a5a59;
+    --ink-3: #526160;
+    --accent: #884932;
+    --link-hover: #6f3827;
+    --derived: #6f8180;
+    --open: #d6e2e1;
+    --open-ink: #526160;
+    --node-fill: #f1f6f6;
+    --node-stroke: #7f9391;
+    --junction: #596b6a;
+    --human: #2f6b66;
+    --source-forest: #2f6b66;
+    --hl: #e6ddd0;
+    --focus: #884932;
+    --shadow: 0 4px 24px rgb(48 59 58 / 10%);
+  }
+
+  :root[data-theme="dark"] {
+    --bg: #171e1d;
+    --panel: #202a29;
+    --panel-2: #2b3736;
+    --line: #3d4b4a;
+    --line-strong: #6b817f;
+    --ink: #dbe8e7;
+    --ink-2: #b9cbca;
+    --ink-3: #a6bdbb;
+    --accent: #e2ad92;
+    --link-hover: #f0c3aa;
+    --derived: #87a09e;
+    --open: #303d3c;
+    --open-ink: #aec6c4;
+    --node-fill: #263130;
+    --node-stroke: #738d8b;
+    --junction: #b3cbc9;
+    --human: #86c0b6;
+    --source-forest: #86c0b6;
+    --hl: #463f37;
+    --focus: #e2ad92;
+    --badge-ink: #171e1a;
+    --shadow: 0 4px 24px rgb(0 0 0 / 24%);
+  }
+}
+
+/* Shared Okabe–Ito palette: https://jfly.uni-koeln.de/color/#pallet
+   Loaded after topic themes. Sky blue and orange distinguish positive and
+   negative relations; darker inks keep small labels readable in light mode.
+   Neutral surfaces are identical across maps. Print uses the shared theme. */
+@media screen {
+  :root[data-palette="colourblind"] {
+    --bg: #f4f5f6;
+    --panel: #ffffff;
+    --panel-2: #e9edf0;
+    --line: #d0d6da;
+    --line-strong: #87949d;
+    --ink: #202930;
+    --ink-2: #45535d;
+    --ink-3: #586670;
+    --accent: #0072b2;
+    --link-hover: #925f00;
+    --human: #0072b2;
+    --assisted: #80506a;
+    --ai: #a44500;
+    --derived: #687780;
+    --indep: #925f00;
+    --open: #e9edf0;
+    --open-ink: #586670;
+    --conj: #80506a;
+    --node-fill: #ffffff;
+    --node-stroke: #7a8b96;
+    --junction: #45535d;
+    --hl: #dce4ea;
+    --focus: #0072b2;
+    --badge-ink: #ffffff;
+    --warning-bg: #fff0ce;
+    --source-forest: #56b4e9;
+    --source-rust: #e69f00;
+    --source-ochre: #d55e00;
+    --source-slate: #0072b2;
+    --source-berry: #cc79a7;
+    --source-olive: #009e73;
+    --source-misc: #687780;
+    --rel-positive: #56b4e9;
+    --rel-negative: #e69f00;
+    --shadow: 0 4px 24px rgb(32 41 48 / 12%);
+  }
+  :root[data-palette="colourblind"][data-theme="dark"] {
+    --bg: #111820;
+    --panel: #18222b;
+    --panel-2: #23303b;
+    --line: #354550;
+    --line-strong: #718492;
+    --ink: #edf2f5;
+    --ink-2: #c1ced7;
+    --ink-3: #a5b5c1;
+    --accent: #56b4e9;
+    --link-hover: #e69f00;
+    --human: #56b4e9;
+    --assisted: #cc79a7;
+    --ai: #e69f00;
+    --derived: #91a1ad;
+    --indep: #e69f00;
+    --open: #23303b;
+    --open-ink: #a5b5c1;
+    --conj: #cc79a7;
+    --node-fill: #1c2933;
+    --node-stroke: #8094a3;
+    --junction: #c1ced7;
+    --hl: #354654;
+    --focus: #56b4e9;
+    --badge-ink: #111820;
+    --warning-bg: #352b18;
+    --source-misc: #91a1ad;
+    --shadow: 0 4px 24px rgb(0 0 0 / 25%);
+  }
+  /* Source swatches use the unmodified palette; outlined badges allow their
+     text to keep the normal contrast on both light and dark surfaces. */
+  :root[data-palette="colourblind"] .badge.source {
+    background: var(--panel);
+    color: var(--ink);
+    border: 1px solid var(--source-color);
+    border-left-width: 4px;
+  }
+}
+</style>
+<script>/* Apply before paint; share the preference between every map and write-up. */
+(() => {
+  const key = 'pmap-theme';
+  const paletteKey = 'pmap-palette';
+  const system = window.matchMedia?.('(prefers-color-scheme: dark)');
+  let preference;
+  let palette;
+  try { preference = localStorage.getItem(key); } catch (_) {}
+  try { palette = localStorage.getItem(paletteKey); } catch (_) {}
+  if (!['light', 'dark'].includes(preference)) preference = null;
+  if (palette !== 'colourblind') palette = 'default';
+  function apply(theme) {
+    document.documentElement.dataset.theme = theme;
+    document.querySelectorAll('[data-theme-toggle]').forEach(button => {
+      button.textContent = theme === 'dark' ? '[Light mode]' : '[Dark mode]';
+      button.setAttribute('aria-label', `Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`);
+    });
+  }
+  function applyPalette() {
+    document.documentElement.dataset.palette = palette;
+    document.querySelectorAll('[data-colourblind-toggle]').forEach(button => {
+      button.setAttribute('aria-pressed', String(palette === 'colourblind'));
+      button.textContent = `[Colourblind mode: ${palette === 'colourblind' ? 'on' : 'off'}]`;
+    });
+  }
+  const initial = () => preference || (system?.matches ? 'dark' : 'light');
+  apply(initial());
+  applyPalette();
+  document.addEventListener('DOMContentLoaded', () => {
+    apply(initial());
+    applyPalette();
+    document.querySelectorAll('[data-theme-toggle]').forEach(button => {
+      button.addEventListener('click', () => {
+        preference = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+        apply(preference);
+        try { localStorage.setItem(key, preference); } catch (_) {}
+      });
+    });
+    document.querySelectorAll('[data-colourblind-toggle]').forEach(button => {
+      button.addEventListener('click', () => {
+        palette = palette === 'colourblind' ? 'default' : 'colourblind';
+        applyPalette();
+        try { localStorage.setItem(paletteKey, palette); } catch (_) {}
+      });
+    });
+  });
+  system?.addEventListener('change', () => { if (!preference) apply(initial()); });
+  window.addEventListener('storage', event => {
+    if (event.key === key || event.key === null) {
+      preference = ['light', 'dark'].includes(event.newValue) ? event.newValue : null;
+      apply(initial());
+    }
+    if (event.key === paletteKey || event.key === null) {
+      palette = event.newValue === 'colourblind' ? 'colourblind' : 'default';
+      applyPalette();
+    }
+  });
+})();
+</script>
+<link rel="stylesheet" href="../math/katex.min.css">
+<script defer src="../math/katex.min.js"></script>
+<script defer src="../math/contrib/auto-render.min.js"></script>
+<script defer src="../math/math.js"></script></head><body class="writeup-page"><nav class="writeup-nav" aria-label="Write-up navigation"><a href="../index.html">← Back to map</a><div class="display-toggles"><button type="button" class="theme-toggle" data-theme-toggle>[Dark mode]</button><button type="button" class="theme-toggle" data-colourblind-toggle aria-label="Colourblind mode" aria-pressed="false">[Colourblind mode: off]</button></div></nav><header id="title-block-header"><h1>Paired sites with supported assignments and infinite individuals</h1></header><p>GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December
+2026.</p>
+<p>Work in ZFC with any permitted set-sized signature. Evaluate at <span
+class="math inline">W</span>.</p>
+<p>Combine a stack on two sites of pairs with the <a
+href="marked-priority-profiles.html">marker construction</a>. Three
+changes are important. Individuals have their own priority profiles.
+Marker cuts may be followed by a sentence letter which starts a new
+support regime. The omission tester must then work on every marker
+restriction of any fixed tuple even through ordinary site changes. We
+obtain necessary Finite Weak Inextensibility, necessary Infinity at both
+base types and Possibly Witnessed Possibility together with the failure
+of 5-necessity implying two-hat necessity and the failure of
+Transversal.</p>
+<h2 id="sites-supports-and-paths">Sites, supports and paths</h2>
+<p>Use sites <span class="math inline">W=\mathbb N</span> in consecutive
+pairs and <span class="math inline">V=W\cup\{*\}</span> with the
+additional singleton block. An ordinary map takes every block into a
+block. Include all such maps in all directions. Write paths in travel
+order. Choose increasing finite sets <span
+class="math inline">M_n^C</span> exhausting each site <span
+class="math inline">C</span>.</p>
+<p>Independently take an uncountable set <span
+class="math inline">I</span> and the group <span
+class="math inline">G</span> of permutations of <span
+class="math inline">I\times\mathbb Z</span> given by <span
+class="math inline">(b,k)\mapsto(\pi b,k+z_b)</span>. Write <span
+class="math inline">A=(I\times\mathbb Z)^{\mathbb N}</span> for the
+markers, and <span class="math inline">\mathcal L</span> for the finite
+subsets of <span class="math inline">A</span> together with <span
+class="math inline">A</span>. A support is a countable subset of <span
+class="math inline">I\times\mathbb Z</span> fixed pointwise. For finite
+<span class="math inline">E\subset A</span> write <span
+class="math inline">G_E</span> for the stabilizer of the entries of its
+markers pointwise.</p>
+<p>Besides ordinary maps, paths can use the following loops at the
+current site.</p>
+<ul>
+<li>Priority letters <span class="math inline">H_{i,n},R_i</span> of
+index <span class="math inline">i</span> for naturals <span
+class="math inline">i,n</span>.</li>
+<li>Marker cuts <span class="math inline">S_L</span> for <span
+class="math inline">L\in\mathcal L</span>.</li>
+<li>One reset <span class="math inline">J_D</span> for each syntactic
+closed sentence <span class="math inline">D</span> of the fixed
+signature. These are just indices, chosen before interpreting any
+names.</li>
+</ul>
+<p>A broad tree of paths contains the empty path, is prefix closed and
+retains all ordinary maps, returns, cuts and resets at every retained
+path. At such a path it retains cofinitely many entrances in each
+priority separately. Trees intersect finitely and have broad
+continuations at retained paths.</p>
+<h2 id="raw-systems">Raw systems</h2>
+<p>Use a copy of the bit-table construction at <span
+class="math inline">e</span> as well as at <span
+class="math inline">t</span>. Individuals are whole classes of bit
+tables of their own type. An individual’s bit is auxiliary and is never
+used as a truth test in the language. At a relational type <span
+class="math inline">\bar\sigma t</span> use as outputs subsets of the
+product of the previously constructed domains at the current site, with
+bits for the empty tuple. The following construction is simultaneous at
+the two sites, by induction on types.</p>
+<p>A raw table is the output on finite paths of a deterministic system
+with an initial state. States have a site, an output there, a finite
+ordinary pin <span class="math inline">S</span> of points at that site,
+a natural priority cutoff <span class="math inline">c</span> and a
+finite marker core <span class="math inline">E</span>. All paths out of
+the state’s site are enabled. Require the following laws at all
+states.</p>
+<ol type="1">
+<li>Ordinary maps act by identity and composition. Maps to the same site
+agreeing on <span class="math inline">S</span> yield the same state,
+with pin contained in the image of <span class="math inline">S</span>,
+cutoff at most <span class="math inline">c</span> and marker core
+contained in <span class="math inline">E</span>.</li>
+<li>Higher priority letters (index <span
+class="math inline">&gt;c</span>) fix the state. <span
+class="math inline">H_{i,n}R_i</span> restores it exactly. Immediately
+after <span class="math inline">H_{i,n}</span> the cutoff is at most
+<span class="math inline">i</span> and the pin lies in <span
+class="math inline">S\cup M_n^C</span> at the current site <span
+class="math inline">C</span>. Priority letters do not enlarge the marker
+core. Effective returns have no other pin or cutoff bound.</li>
+<li>Marker cuts act by intersection with <span
+class="math inline">S_A</span> the identity and commute with ordinary
+and priority moves. At a state with core <span
+class="math inline">E</span>, <span class="math inline">S_L</span>
+depends only on <span class="math inline">L\cap E</span>, does not
+enlarge the pin or cutoff and has resulting core contained in <span
+class="math inline">L\cap E</span>.</li>
+<li>Every state with core <span class="math inline">E</span> has its
+<strong>entire raw table</strong> fixed by <span
+class="math inline">G_E</span>. Here <span
+class="math inline">(gP)(w)=g[P(g^{-1}w)]</span>, with the obvious
+action on output subsets and trivial action on bits. On paths the group
+changes just the marker cuts by relabelling their sets. At a reset there
+is no additional transition law. In particular it need not commute with
+cuts. Condition 4 still constrains all suffixes after a reset.</li>
+</ol>
+<p>Thus each raw table has a countable support. Using <span
+class="math inline">G_E</span> on the raw suffix is important. Merely
+fixing the output at that state would not give the same argument. The
+specified tables form a set by separation on all tables. One can
+restrict a witnessing system to its reachable states. Relabelling
+states, cores, cut indices and outputs by <span
+class="math inline">g</span> gives a system for <span
+class="math inline">gP</span>; condition 4 is preserved by conjugation.
+All suffixes are admitted by restarting.</p>
+<p>Take classes by agreement of outputs on some broad tree, including at
+<span class="math inline">e</span>. The action descends since it
+permutes broad trees. For a path on a witnessing tree, the two residual
+classes agree by the continuation tree. Mandatory moves therefore act on
+classes. At a fixed priority the entrance classes of equivalent
+representatives agree eventually. No single entrance need act on
+classes.</p>
+<h2 id="the-product-test-for-returns">The product test for returns</h2>
+<p>The same test covers <a href="marked-priority-profiles.html">fixed
+markers</a> and <a href="return-settled-priority.html">settlement</a>,
+with or without <a href="return-settled-unpaired.html">ordinary maps on
+individuals</a>. Keep a state for each free parameter. Their product
+uses the union of pins, union of marker cores and maximum cutoff.
+Ordinary images preserve the union bound. A push needs only the
+<em>same</em> permitted additional points for every factor, and the
+matching return restores each factor. A marker cut intersects each core.
+When settlement is imposed take the maximum of the settling lengths,
+since further returns of index zero commute with the empty cut and
+preserve a settled state.</p>
+<p>At any retained path the subtree witnesses equality of residual
+classes before varying the bound tuple. Thus one tree works for the
+whole body extension. When comparison is simultaneous over all
+insertions of ordinary arrows, intersect the finitely many trees of
+skeletons first. Choosing trees separately after each insertion would be
+weaker.</p>
+<h2 id="verification-of-c">Verification of C</h2>
+<p>Every supported subset at a site is a current extension. At the
+starting site display the subset if a single marker listing its support
+survives, and otherwise display the empty set. At any other site display
+the empty set. Ordinary maps just update the site, priority letters do
+nothing, cuts remove the marker if absent, and resets may go permanently
+empty. Use empty pin and cutoff zero. While the marker survives its
+entries support the entire table, and after erasure the table is empty.
+For invariant extensions dispense with the marker. In particular
+invariant extensions specified separately at the sites have site-only
+tables, ignoring all loops. Singleton current predicates at all types,
+including <span class="math inline">e</span>, separate unequal
+classes.</p>
+<p>For a finite raw assignment take its product state, with union pins
+and cores and maximum cutoff. It satisfies laws 1–3, including the pin
+bound on a push. At each state one may output any fixed site-dependent
+equivariant current function of the parameter classes at that state. To
+verify law 4, a permutation fixing the combined core fixes the parameter
+raw tables. At a relabelled suffix each shifted class is the relabelling
+of the original shifted class, so equivariance fixes the new table in
+the specified sense. Changing representatives leaves the result the same
+on one common broad tree by finite intersection and continuation, even
+with the entire bound domain in a single output subset.</p>
+<p>Variables use their supplied representatives, signature names are
+extra parameters, and logical constants use the ordinary equivariant
+current Boolean tests, diagonals and quantifiers on whole domains. At a
+path <span class="math inline">w</span> take the environment of shifted
+classes. Application takes the current extension of the operator sliced
+at the operand’s class under this environment. Abstraction takes the
+current extension of the body at each bound argument under the same
+shifted outer environment. These rules are equivariant by induction on
+terms. Only variables and names return type <span
+class="math inline">e</span>, so the auxiliary bits never require a rule
+converting a relational output to an individual. The product observation
+supplies the raw tables. Shifting a term table is exactly evaluating the
+term with shifted representatives by concatenation. Substitution follows
+by induction under binders with this identity. Application and
+abstraction give beta and eta rowwise, including the variable case
+because its shifted extension is its raw row. Current quantifiers have
+their classical truth clauses and Leibniz identity agrees with class
+equality by singleton separation. This validates H. Any H-proved
+equivalence holds at all shifted assignments for every bound tuple,
+giving identical rows of the abstracts, hence Logical Equivalence and
+C.</p>
+<p>Consequently a box requires truth throughout one broad tree.
+Necessary inclusion is row inclusion throughout one broad tree. Pure
+closed sentences true at both sites are necessary. Frege finiteness is
+ordinary finiteness of current extensions. The standard iterates of
+successor on zero count finite extensions by induction removing one
+tuple. Their set is an admitted invariant predicate, is inductive and is
+contained in every inductive predicate.</p>
+<h2 id="simultaneous-interpretation-of-the-names">Simultaneous
+interpretation of the names</h2>
+<p>There are only countably many <strong>patterns</strong> of closed
+sentences after renaming all distinct constants of each type in order of
+first occurrence. This uses the countable type grammar and finite
+expressions, also when the signature is uncountable. At each site, for
+each pattern realized there by some assignment of its displayed slots,
+choose one such tuple of whole entities with raw systems. Use empty bit
+tables and empty relations as defaults. The combined supports of all the
+chosen systems’ initial raw tables are countable, so choose one marker
+<span class="math inline">d</span> listing them.</p>
+<p>Each constant starts with empty pin, cutoff zero and core <span
+class="math inline">\{d\}</span>. Ordinary moves just update the site,
+priority letters stutter and cuts remember whether <span
+class="math inline">d</span> survives, dropping the core if lost. Before
+a reset output the default bit or empty extension. On the first <span
+class="math inline">J_D</span>, if <span class="math inline">d</span>
+survives, enter the chosen system at the current site for that
+constant’s slot in <span class="math inline">D</span>, or the default
+system for missing slots or unrealized patterns. If <span
+class="math inline">d</span> has been lost enter the default system.
+Thereafter follow the entered system on the entire suffix. These are
+disjoint attached systems, so all laws hold there. Before reset the laws
+hold since cuts commute with the pre-reset moves and a permutation
+fixing <span class="math inline">d</span> fixes every attached initial
+table, including all its suffixes in the sense of law 4. After losing
+<span class="math inline">d</span> all default outputs and suffixes are
+invariant. This construction is simultaneous over the signature and
+imposes no uniform finite bound on the marker cores of the attached
+systems.</p>
+<p>If a pure matrix has possible witnesses, it has witnesses at some
+site by the semantics above. Move there directly by an ordinary map
+without cuts and then read the reset for its sentence at the distinct
+matching constants. At that path the constants have
+<strong>exactly</strong> the chosen whole entities there. These moves
+are mandatory, proving Possibly Witnessed Possibility, also for the
+empty tuple. No claim that the two sites have the same pure theory is
+needed.</p>
+<h2 id="the-stack-and-the-omission-test">The stack and the omission
+test</h2>
+<p>Here are the details which allow the priority and marker tests to
+operate on the same tuple. Use a stack with base at either site and
+initial cutoff <span class="math inline">j</span>, empty base pin. At a
+live state, higher priority letters stutter. Each effective <span
+class="math inline">H_{i,n}</span> at <span class="math inline">C</span>
+saves the previous state and pushes a frame with cutoff <span
+class="math inline">i</span> and finite set <span
+class="math inline">T=S\cup M_n^C</span>, where <span
+class="math inline">S</span> is the previous exposed pin. Store the
+identity map on <span class="math inline">T</span> into the present
+site. While exposed, ordinary moves postcompose this map <span
+class="math inline">f</span>, with new pin <span
+class="math inline">f[T]</span>. At the base they just update the site.
+An effective return pops precisely if it matches the top index, the
+current site is the push site and <span class="math inline">f</span>
+fixes all of <span class="math inline">T</span>. Restore the saved state
+in that case. Otherwise, including at a live base, go to a dead state. A
+reset always kills the stack. Dead states retain just the site and
+change it on ordinary moves. Cuts have no effect on this stack.</p>
+<p>This satisfies the state laws. At an exposed frame only the current
+image pin is needed for the next ordinary move. Each immediate push and
+matching pop restores the previous state even if both stutter. For a
+tester one may also carry a single marker survival bit separately,
+updated only by cuts, with core its singleton until erased and empty
+afterwards. This bit is <strong>never saved or restored</strong> by a
+frame. Even in a dead state it can be carried along unchanged except for
+cuts, so all commutations hold.</p>
+<p>For a raw tuple tracked above a base, suppose its pin fits in the
+exposed pin just after each retained effective base push and its cutoff
+is then bounded by the frame cutoff. The invariant while a frame is
+exposed is that the tuple equals the immediate post-push tuple
+transformed by the accumulated ordinary map and the intersection of cuts
+since that push. Indeed higher priority letters stutter for the tuple.
+Ordinary moves use its pin, cuts do not enlarge it and commute with
+ordinary and priority moves. Nested pushes save a state whose pin is
+inside the new <span class="math inline">T</span>, and the enlarged pin
+bound holds by law 2. When a nested frame pops, the intervening ordinary
+composite fixes its <span class="math inline">T</span> and returns to
+the push site. Thus it restores the post-push tuple apart from cuts, and
+the mandatory matching return restores the pre-push tuple apart from
+cuts. A nested stutter for the tuple has the same conclusion. This
+proves the invariant by induction until death. At a base, pruning below
+will use the actual current tuple anew.</p>
+<p>Fix either initial site <span class="math inline">C</span> and a
+relation <span class="math inline">P</span> with infinite current
+extension <span class="math inline">U</span>. Take <span
+class="math inline">j</span> above its cutoff. Then <span
+class="math inline">P_{H_{j,n}}=P</span>. Choose <span
+class="math inline">b_n\in U</span> so that for every fixed raw tuple
+<span class="math inline">a</span> at <span
+class="math inline">C</span>, <span class="math display">
+[a_{H_{j,n}}]\ne b_n \quad\text{eventually in } n.
+</span> Indeed <span class="math inline">R_j</span> acts on classes. If
+its image on <span class="math inline">U</span> is infinite, choose
+<span class="math inline">b_n</span> with distinct returns. A hit forces
+the return to be <span class="math inline">[a]</span>. Otherwise take an
+infinite fibre and a representative <span class="math inline">u</span>
+of its common return. Choose <span class="math inline">b_n</span> in the
+fibre different from <span class="math inline">[u_{H_{j,n}}]</span>. A
+hit requires <span class="math inline">[a]=[u]</span>, so eventual
+agreement of their entrance classes proves the assertion. This proof
+includes individual arguments, whose raw systems obey exactly the same
+laws. Moreover for every fixed <span class="math inline">a</span> the
+eventual inequality holds simultaneously after <strong>every</strong>
+cut <span class="math inline">S_L</span> at the entrance, since <span
+class="math inline">a_{S_L}</span> takes only finitely many raw values
+and cuts commute with entrances.</p>
+<p>Choose a single marker <span class="math inline">d&#39;</span>
+listing supports of the entire countable sequence <span
+class="math inline">b_n</span>. Carry its survival bit on the stack.
+Output full except on a frame pushed directly from the base by <span
+class="math inline">H_{j,n}</span> at <span
+class="math inline">C</span>, now exposed again at <span
+class="math inline">C</span> with <span class="math inline">f</span>
+identity on <span class="math inline">T</span>, while <span
+class="math inline">d&#39;</span> survives. There omit the tuple <span
+class="math inline">b_n</span>. This is admissible, since every
+permutation fixing <span class="math inline">d&#39;</span> fixes all
+exceptions and loss of the marker gives a permanently full table.</p>
+<p>For each fixed tuple, at every retained base path <span
+class="math inline">w</span> delete the finitely many children in each
+effective priority whose <span class="math inline">M_n</span> does not
+yet cover the current tuple pin. At <span class="math inline">C</span>
+also delete those <span class="math inline">H_{j,n}</span> where <span
+class="math inline">[a_{wH_{j,n}S_L}]=b_n</span> for some cut. These are
+finite by the simultaneous version just proved. Keep everything else. At
+a retained base push the post-push pin and cutoff bounds hold by
+construction, even if that priority had stuttered for the tuple. By the
+invariant each displayed omission finds the tuple in exactly the allowed
+post-push state up to one cut. This one broad tree proves necessary
+acceptance for that tuple. But every direct <span
+class="math inline">H_{j,n}</span> from the initial state omits a member
+of <span class="math inline">P</span> at that entrance. No broad tree
+witnesses inclusion. This proves Finite Weak Inextensibility at both
+sites, hence necessarily.</p>
+<h2 id="the-strict-gap-between-five-and-two-hats">The strict gap between
+five and two hats</h2>
+<p>This uses the two C theorems in Background, Varieties of necessity,
+that two hats imply 5-necessity and that Barcan holds for 5-necessity.
+Write <span class="math display">
+\Box_{\ne}p=\exists v\,(v\land\Box(\Diamond v\to p)),\qquad
+\hat{\hat\Box}p=\exists q\,(q\land\Box(\neg\Box_{\ne}\neg q\to p)).
+</span> Take the site-only predicate <span class="math inline">Y</span>
+on propositions which accepts all of them at <span
+class="math inline">W</span> and at <span class="math inline">V</span>
+just those with <strong>some</strong> realization whose initial ordinary
+pin misses <span class="math inline">*</span>. These extensions are
+invariant since marker permutations leave ordinary pins unchanged. At
+<span class="math inline">V</span> there is a proposition tracking the
+image of <span class="math inline">*</span> under ordinary arrows,
+testing whether that point is <span class="math inline">*</span> at
+<span class="math inline">V</span>, and ignoring other moves. Its pin is
+the tracked point. No realization of this class can omit <span
+class="math inline">*</span> initially, since the identity and an
+ordinary map changing only <span class="math inline">*</span>
+distinguish it on mandatory paths. Thus <span
+class="math inline">P=\forall z\,Yz</span> holds exactly at paths ending
+at <span class="math inline">W</span>.</p>
+<p>For each fixed <span class="math inline">z</span> at <span
+class="math inline">W</span> take a realizing system and a finite union
+<span class="math inline">S</span> of pairs covering its ordinary pin.
+Use the stack above, with no marker bit, a base cutoff at least the
+starting cutoff and a base which now records the accumulated ordinary
+map on <span class="math inline">S</span>, initially identity. Its pin
+is the image of <span class="math inline">S</span>. Take <span
+class="math inline">q</span> true exactly at a live base at <span
+class="math inline">W</span> with map the identity on <span
+class="math inline">S</span>. The stack laws are unchanged. At a live
+base the original state of <span class="math inline">z</span> has been
+acted on by the ordinary composite on <span class="math inline">S</span>
+and perhaps a marker cut. This follows by the invariant without any
+pruning, since the initial pin and cutoff already cover <span
+class="math inline">z</span>. If the recorded map on <span
+class="math inline">S</span> is injective, its image misses <span
+class="math inline">*</span> since each complete pair must be mapped to
+two distinct members of a block. The pin of the resulting <span
+class="math inline">z</span> misses <span class="math inline">*</span>
+too, so <span class="math inline">Yz</span> holds. If the recorded map
+has identified two points, no further live base can undo that
+identification.</p>
+<p>Accordingly at a live base where <span class="math inline">Yz</span>
+fails, or after death, <span class="math inline">q</span> stays false
+permanently and <span class="math inline">\top</span> witnesses <span
+class="math inline">\Box_{\ne}\neg q</span>. Inside a frame use a fresh
+stack starting at its cutoff, tracking only the priority indices. Ignore
+ordinary moves apart from site updates and ignore cuts. Kill this fresh
+stack on reset or an unmatched effective return. Take <span
+class="math inline">v</span> true while it lives. Until the old frame is
+removed, the nested priorities match whenever the old stack can still
+return to its base. To pop the old frame requires an unmatched return
+for the fresh stack. Thus wherever <span class="math inline">q</span> is
+regained <span class="math inline">v</span> is permanently false. This
+proves <span class="math inline">v\land\Box(\Diamond v\to\neg q)</span>
+there. Hence <span class="math inline">q</span> witnesses two-hat
+necessity of <span class="math inline">Yz</span>. It follows by the two
+C theorems that <span class="math inline">\Box_5 P</span> holds at <span
+class="math inline">W</span>.</p>
+<p>Nevertheless, let <span class="math inline">i:W\to V</span> be
+inclusion. For arbitrary true <span class="math inline">q</span> at
+<span class="math inline">W</span> and true <span
+class="math inline">r</span> at <span class="math inline">V</span>, take
+a pair in <span class="math inline">W</span> disjoint from an initial
+ordinary pin of <span class="math inline">r</span>. Let <span
+class="math inline">f:V\to W</span> fix <span
+class="math inline">W</span> and send <span class="math inline">*</span>
+into the pair. Let <span class="math inline">g:W\to V</span> be
+inclusion except for sending the pair to <span
+class="math inline">*</span>. Then <span class="math inline">if</span>
+is identity on <span class="math inline">W</span> and <span
+class="math inline">fg</span> fixes the pin at <span
+class="math inline">V</span>. Thus <span
+class="math inline">q_{if}</span> and <span
+class="math inline">r_{fg}</span> are true. The mandatory ordinary moves
+show that <span class="math inline">r</span> cannot witness <span
+class="math inline">\Box_{\ne}\neg q_i</span>, since at <span
+class="math inline">f</span> the residual of <span
+class="math inline">q_i</span> is true and <span
+class="math inline">r</span> is still possible. Therefore <span
+class="math inline">\neg\Box_{\ne}\neg q_i</span> holds at the
+inclusion, where <span class="math inline">P</span> fails. This excludes
+every two-hat witness for <span class="math inline">P</span>.</p>
+<h2 id="choice-failures">Choice failures</h2>
+<p>Write <span class="math inline">q_{b,k}</span> for the bit testing
+survival of the constant marker <span class="math inline">(b,k)</span>
+through all cuts so far. It ignores resets too. At the empty path with
+one cut these propositions are pairwise distinguished and the group
+permutes them like their points. The predicate having exactly this
+family at each site, constant on all paths, is necessarily inhabited. A
+necessarily uniquely instantiated subpredicate would have to select an
+invariant singleton after <span
+class="math inline">S_\varnothing</span>, since every shifted table
+there has empty core. No such singleton exists, refuting Intensional
+Choice.</p>
+<p>For Relational Choice use membership on nonempty current predicates
+of propositions and unrestricted answers on empty ones. This is an
+invariant site-only relation. A current selecting graph has countable
+support. At <span class="math inline">W</span> swap two blocks <span
+class="math inline">b,c</span> outside it with zero translations. The
+literal predicate defined by equality to <span
+class="math inline">q_{b,0}</span> or <span
+class="math inline">q_{c,0}</span> is fixed by the swap by equivariance
+and the symmetric disjunction on every row. Both eligible answers move.
+This refutes Relational Choice.</p>
+<p>For Transversal let <span
+class="math inline">U_b=\{q_{b,k}:k\in\mathbb Z\}</span> at <span
+class="math inline">W</span>. It has a supported current predicate. No
+name <span class="math inline">Z</span> of it can be fixed by the unit
+translation <span class="math inline">g</span> on block <span
+class="math inline">b</span>. Indeed for a finite core <span
+class="math inline">E</span> of a representative we have <span
+class="math inline">S_E Z=Z</span>. If <span
+class="math inline">gZ=Z</span> then <span class="math inline">S_{E\cap
+g^n E}Z=Z</span> for every <span class="math inline">n</span>, by
+equivariance and intersection of cuts. For sufficiently large <span
+class="math inline">n</span> this intersection includes no marker
+mentioning <span class="math inline">b</span>, as each such marker has
+infinite orbit. Thus <span class="math inline">Z</span> has a support
+not touching <span class="math inline">b</span>. Swapping <span
+class="math inline">b</span> with a fresh block would fix <span
+class="math inline">Z</span> and change its extension. This is
+impossible. A selector of one name per current extension has countable
+support. At a fresh <span class="math inline">b</span> it would be fixed
+by this translation and select a fixed name of <span
+class="math inline">U_b</span>, a contradiction.</p>
+<h2 id="other-signs-on-the-same-model">Other signs on the same
+model</h2>
+<p>For these tests take simple stacks ignoring ordinary moves except for
+updates of site, ignoring cuts and resets, and tracking just effective
+pushes and pops with their indices and labels. Larger priorities
+stutter, a matching return undoes a push and a mismatch or return at the
+live base enters an absorbing state. These are systems with empty pins
+and cores.</p>
+<ul>
+<li>Take <span class="math inline">j&lt;k</span> above the cutoff of a
+nonbottom relation <span class="math inline">F</span>, and use a
+cutoff-<span class="math inline">k</span> stack with live output false.
+On a return <span class="math inline">R_j</span> at the live base give
+permanent truth, and on any other death permanent falsity. It and its
+complement split <span class="math inline">F</span>, since the two
+mandatory returns <span class="math inline">R_j,R_k</span> preserve
+<span class="math inline">F</span> and settle the bit oppositely. A
+broad witness of emptiness for either piece would give a witness for
+<span class="math inline">F</span> on the corresponding continuation
+tree. Thus at both sites there are no atoms at any relational type and
+no self-atoms, since a broad tree demanding atomhood at every inhabited
+residual would force the profile to be bottom. This proves necessary
+Atomlessness and both necessary strong-atom bridge implications for
+atoms and self-atoms. The opposite settlements refute .2.</li>
+<li>The live bits <span class="math inline">L_j</span> of the
+cutoff-<span class="math inline">j</span> stacks are distinguished by
+returns. Their copies at <span class="math inline">e</span> and <span
+class="math inline">t</span> prove both necessary Axioms of Infinity. A
+return <span class="math inline">R_j</span> above the cutoff of any
+proposed true vicinity preserves that truth and kills <span
+class="math inline">L_j</span>, refuting Vicinity.</li>
+<li>Let <span class="math inline">a</span> be even parity of the number
+of priority-zero letters, ignoring all other moves. Matching pairs
+toggle twice or never. A return <span class="math inline">R_0</span>
+toggles it everywhere, refuting McKinsey. At each true residual a fresh
+<span class="math inline">L_0</span> is true and two such returns lose
+and regain <span class="math inline">a</span> with <span
+class="math inline">L_0</span> permanently false, refuting
+Irrecoverability. The true bit <span class="math inline">q</span> of
+being at the live base of a cutoff-zero stack witnesses two-hat
+necessity of <span class="math inline">a</span>. At a live base the
+number of effective pushes and returns is even. After death <span
+class="math inline">\top</span> witnesses <span
+class="math inline">\Box_{\ne}\neg q</span>, and with a remaining frame
+a fresh <span class="math inline">L_0</span> witnesses it by the same
+tracking argument as above. Yet after each first <span
+class="math inline">H_{0,n}</span>, <span class="math inline">a</span>
+is false and any initial truth is possible by the compulsory return.
+Thus <span class="math inline">a</span> is not ND-necessary.</li>
+<li>For <span class="math inline">C\subseteq\mathbb N</span> take the
+cutoff-zero bit <span class="math inline">P_C</span> for a live stack of
+exactly one frame with label in <span class="math inline">C</span>.
+Partition <span class="math inline">\mathbb N</span> into infinite
+blocks <span class="math inline">B_k</span>. The classes <span
+class="math inline">[P_{B_k}]</span> are distinct by their first
+entrance rows. Their property and its graph to the corresponding
+distinct Frege numerals at <span class="math inline">t</span> are
+invariant, so the property is countable relative to <span
+class="math inline">t</span>. Given an upper bound with representative
+<span class="math inline">Z</span>, for each <span
+class="math inline">k</span> take the least <span
+class="math inline">n_k\in B_k</span> with <span
+class="math inline">Z</span> true at <span
+class="math inline">H_{0,n_k}</span>. These exist by broadness. With
+<span class="math inline">D=\{n_k:k\in\mathbb N\}</span> the bound <span
+class="math inline">Z\land\neg P_D</span> is strictly smaller since
+infinitely many first entrances cannot all be discarded. For fixed <span
+class="math inline">k</span> delete <span
+class="math inline">H_{0,n_k}</span> at every node and intersect with
+the comparison tree for <span class="math inline">[P_{B_k}]\le
+[Z]</span>. On this broad tree the two stack tests are disjoint. Thus
+the smaller bound is still an upper bound, refuting Countable Boolean
+Completeness at <span class="math inline">t</span>.</li>
+<li>The same block construction gives a pointwise invariant copy of
+<span class="math inline">\mathcal P(\mathbb N)</span> in <span
+class="math inline">t</span> by taking <span
+class="math inline">C</span> to be the union of the indicated blocks.
+All relations on such a copy are admitted currently, so a real number
+structure exists. Necessary Finite Weak Inextensibility rules out any
+rigid one by its infinite number domain, refuting Analytic
+Necessitism.</li>
+<li>At either site in any real number structure the finite successor
+orbit is admitted because its countably many members have a common
+countable support. Hence the numbers are standard, and all their subsets
+are admitted by the same support. The pointwise stabilizer of the
+combined support of the structure parameters fixes each number by
+induction and then each represented real by extensionality. Thus all
+relations of every finite arity on these fields are available at the
+site, and the second-order analytical truth values agree across sites
+and structures. This proves Necessity of Second-Order Analysis.
+Similarly at each type there are infinitely many entities, using the
+live bits as full-or-empty rows for every relational type. Frege
+numbers, addition and multiplication are standard since the numerals are
+invariant and every relation on them is available at each site. This
+last observation does not address either of the bracketed one-premise
+questions.</li>
+</ul>
+<h2 id="a-pure-sentence-separating-the-sites">A pure sentence separating
+the sites</h2>
+<p>GPT-6.3 Astra (OpenAI) via the API, prompted by Daniel Kodsi, 24
+December 2026.</p>
+<p>Write <span class="math inline">T</span> for two-hat necessity.
+Consider the pure sentence <span class="math inline">B=\forall
+Y^{tt}((\forall z^t\,T(Yz))\to T(\forall z^t\,Yz))</span>. The predicate
+in the comparison of five with two hats already refutes <span
+class="math inline">B</span> at <span class="math inline">W</span>. Each
+<span class="math inline">Yz</span> is two-hat necessary but their
+universal quantification is not. We show <span
+class="math inline">B</span> at <span class="math inline">V</span>, so
+the mandatory inclusion witnesses contingency of <span
+class="math inline">\neg B</span>. Take <span
+class="math inline">Y</span> satisfying the antecedent at <span
+class="math inline">V</span>. Enlarge its initial pin to <span
+class="math inline">S</span> containing <span
+class="math inline">*</span> and whole pairs. Use the same stack with
+the cutoff of <span class="math inline">Y</span>, tracking the ordinary
+map on <span class="math inline">S</span> at the base and separately
+recording survival through cuts of every marker in the initial core of
+<span class="math inline">Y</span>. A pop never restores lost markers.
+Let <span class="math inline">q</span> hold at a live base at <span
+class="math inline">V</span> with all markers surviving and map identity
+on <span class="math inline">S</span>. This is admitted by the stack
+construction, intersecting the finite core at each cut. At a live base
+with all markers surviving and arbitrary map, the stack invariant gives
+the original <span class="math inline">Y</span> acted on by the base
+map, since cuts retaining the core leave it unchanged. If the base map
+on <span class="math inline">S</span> is injective and sends <span
+class="math inline">*</span> to <span class="math inline">*</span>,
+extend its matching of pairs to an ordinary automorphism <span
+class="math inline">u</span> of <span class="math inline">V</span>. By
+pinning the shifted <span class="math inline">Y</span> is <span
+class="math inline">Y_u</span>. For any local <span
+class="math inline">b</span> put <span
+class="math inline">a=b_{u^{-1}}</span>. Take a true witness <span
+class="math inline">r</span> for <span class="math inline">T(Ya)</span>
+from the antecedent. At <span class="math inline">u</span> we have <span
+class="math inline">\Diamond_{\ne}r</span>, since the inverse restores
+<span class="math inline">r</span> while keeping any local truth
+possible. Thus <span class="math inline">Y_u b</span> holds. After
+death, marker loss or identification of two base images, <span
+class="math inline">q</span> is permanently false. Inside a frame the
+fresh stack tracking priority indices from its cutoff, as above,
+witnesses <span class="math inline">\Box_{\ne}\neg q</span>, since
+regaining the base requires an unmatched return for that fresh stack.
+There remains an injective base map sending <span
+class="math inline">*</span> to an ordinary point <span
+class="math inline">x</span>. Start a fresh stack at that base cutoff
+tracking the whole pair of <span class="math inline">x</span>. Let <span
+class="math inline">v</span> hold at its live base when their images are
+distinct. This is currently true. While both stacks live their depths
+and priorities agree, since different tests on a pop can only kill a
+stack. Whenever <span class="math inline">q</span> is regained the new
+base composite has sent <span class="math inline">x</span> to <span
+class="math inline">*</span>, hence collapsed its pair. Thus <span
+class="math inline">v</span> is permanently false then, whether its
+stack died or the collapse occurred at its base. This gives <span
+class="math inline">v\land\Box(\Diamond v\to\neg q)</span>. These checks
+apply to every raw path, so <span class="math inline">q</span> witnesses
+<span class="math inline">T(\forall z\,Yz)</span> in the broad-tree
+quotient.</p>
+<h2 id="paper-references">Paper references</h2>
+<ul>
+<li><strong>Background: Classicism.</strong> Bacon, Andrew, and Cian
+Dorr (2024). Classicism. In Peter Fritz and Nicholas K. Jones (eds),
+Higher-Order Metaphysics, Oxford University Press, pp. 109–190. The map
+was built from the draft dated 16 May 2023, 87 pages, which does not
+differ materially from the published version; all page, proposition and
+footnote locators in this map refer to that draft’s numbering. — §1.3,
+the definition of C</li>
+</ul>
+</body></html>

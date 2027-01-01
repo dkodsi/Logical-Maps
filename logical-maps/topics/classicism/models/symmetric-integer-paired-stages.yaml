@@ -25,6 +25,7 @@ references:
 # paired-integer-stages and integer-stages-with-new-markers; its settings were renamed to the new parameters.
 group: integer-stages
 settings:
+  point: stage-zero
   coordinates: doublets-and-singletons
   individuals: points
   arrows: block-maps
@@ -41,6 +42,9 @@ purpose: >-
 # its definition is the group's at these settings; its Logical Necessity argument and its two
 # singleton tests are now the group's shared arguments logical-necessity and modal-separations.
 meets:
+  pin-amalgamation: >-
+    Close countable pins under partners and add every singleton. Separate the extra doublets by
+    a permutation and extend blockwise with the word unchanged.
   pure-reduct-top-recorded: >-
     Recorded as symmetric-integer-paired-stages-top by OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi, 26 November 2026.
   infinitely-many-individuals-everywhere: Each stage contains infinitely many doublets in every coordinate.
@@ -51,6 +55,21 @@ meets:
     target automorphisms, which act by bijections. This is an empty-pinned
     profile; equality at each identity is literal. Equivalently, the targetwise
     extension of the external standard closed Frege numerals is admitted and inductive.
+  moved-instances: >-
+    $F$ holds, at every arrow, of the individuals in coordinate $1$ that have a partner. Given a
+    countable $N$, let $h$ be an arrow from stage $0$ to stage $1$, with the empty word, that
+    sends every member of $N$ in coordinate $1$ to the single individual there. Swapping an
+    individual in coordinate $1$ with its partner then fixes $h(N)$. (Where the names are glued,
+    use the words that do not end in one of the reserved letters; $F$ itself does not depend on
+    the word.)
+  later-witnesses-glued:
+    when: {sigma: glued-signature}
+    text: >-
+      Translations of the stages give all of them the same pure theory, so what is true of
+      some entities at a reachable stage is true of some at the evaluation stage. Each case
+      has a last letter of its own, and the glued extensions still have a countable pin. For
+      this one tuple of witnesses is chosen for each formula and used for every list of
+      constants, there being only countably many formulas.
 arguments:
 # Kept on 2 December 2026 (Claude Opus 5.5, prompted by Cian Dorr) from the pure-reduct argument of
 # symmetric-integer-paired-stages-top, now this member's variant at `sigma: top`, restricted to the verdicts the variant would
@@ -67,19 +86,6 @@ arguments:
     necessity from ND-necessity. Simultaneous translation of stages and labels preserves pure truth. The pure
     verdicts below are those of the source or consequences of its recorded verdicts over C. They transfer by
     the pure term induction in the group definition.
-- id: boolean-joins
-  holds: [necessary-boolean-completeness-r]
-  choice: uses
-  writeup: symmetric-integer-paired-stages
-  text: >-
-    Pin a current family by a countable block-closed set $N$ containing all
-    source singletons. At each target, word and map take the union of the
-    members' extensions over maps agreeing there on $N$. The union is pinned and
-    equivariant. For any upper bound, move the additional pin doublets of a
-    chosen member off the upper bound's pin by an automorphism fixing $N$,
-    then amalgamate the two prescribed restrictions on whole blocks. The
-    moved member remains in the family and the upper bound contains the
-    original contribution. The constructed union is least at each type.
 - id: barcan
   holds: [necessary-barcan-r]
   choice: uses

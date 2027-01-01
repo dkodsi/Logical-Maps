@@ -1,0 +1,37 @@
+id: irrecoverability-and-barcan-t-imply-necessary-irrecoverability
+premises:
+- irrecoverability
+- barcan-t
+conclusion: necessary-irrecoverability
+status: proved
+certificate:
+  source_id: misc
+  produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026, with the common proof
+    by GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 25 December 2026
+  recorded_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  checked_by:
+  - GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 24 December 2026 (original proof only)
+  date: '2026-12-24'
+sources:
+- GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Propagating Irrecoverability, and 5 versus ND, 24 December
+  2026.
+- GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Irrecoverability and the loss of a truth, 25 December 2026.
+source_names:
+- Astra via Kodsi, 24 Dec
+- Astra via Kodsi, common proof, 25 Dec
+references: []
+proof: >-
+  Say that $L(p)$ if $p$ is true but could not be true in the way Irrecoverability asks for. Irrecoverability implies
+  that for every truth $q$ and every $p$, $\Box(L(p)\to\Diamond q)$: claim (1) of the write-up. If Irrecoverability is possibly
+  false, BF gives propositions $p$ and $q$ with $\Diamond q$ and $\Diamond(L(p)\land\Box\neg q)$, which contradicts (1) for the truth
+  $\Diamond q$.
+changes:
+- date: '2026-12-25'
+  by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  summary: >-
+    Replaced the case split by a characterization of Irrecoverability shared with the ND and
+    witnessing arguments.
+- date: '2026-12-26'
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  summary: >-
+    Restated the proof in the object language, with no substantive change to the argument.

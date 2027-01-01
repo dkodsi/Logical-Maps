@@ -22,6 +22,7 @@ references:
 # paired-integer-stages and integer-stages-with-new-markers; its settings were renamed to the new parameters.
 group: integer-stages
 settings:
+  point: stage-zero
   coordinates: doublets-and-singletons
   individuals: one-individual
   arrows: block-maps-and-zeros
@@ -49,6 +50,20 @@ meets:
     Adjoining zero coefficients retains every ordinary block map between the external paired coordinates.
   integer-stages-with-countably-pinned-pair-profiles: >-
     The paired coordinates and ordinary arrows are those of the unrestricted stages. Each zero address has an unrestricted extension, and the individual domain is a singleton.
+  isomorphism-changes-a-truth: >-
+    The coefficient that exchanges two members of a pair at stage $0$ and fixes all else, with
+    the empty word, is its own inverse. The proposition true at the arrows to stage $0$ with the
+    empty word and a coefficient fixing one of the two is pinned by that point, and is false
+    there. No symmetry is required; the operator depends only on the target stage and zero
+    coefficients never count as invertible, so it is admitted.
+  later-witnesses-glued:
+    when: {sigma: own}
+    text: >-
+      Translations of the stages give all of them the same pure theory, so what is true of
+      some entities at a reachable stage is true of some at the evaluation stage. Each case
+      has a last letter of its own, and the glued extensions still have a countable pin. For
+      this one tuple of witnesses is chosen for each formula and used for every list of
+      constants, there being only countably many formulas.
 arguments:
 # Kept on 2 December 2026 (Claude Opus 5.5, prompted by Cian Dorr) from the pure-reduct argument of
 # paired-stages-with-zero-arrows-top, now this member's variant at `sigma: top`, restricted to the verdicts the variant would

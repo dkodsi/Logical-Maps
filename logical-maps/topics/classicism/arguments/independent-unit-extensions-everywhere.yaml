@@ -1,0 +1,33 @@
+id: independent-unit-extensions-everywhere
+requires:
+- independent-unit-extensions-everywhere
+choice: free
+holds:
+- necessary-inextensible-comprehension-r
+- necessary-persistent-comprehension-r
+by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+date: '2026-12-26'
+text: >-
+  Let $E$ be the actual extension of a relation. If an arrow $h$ is not invertible, neither is
+  $k\circ h$ for any $k$: a left inverse of $k\circ h$ yields one of $h$. If $h$ is invertible,
+  then $k\circ h$ is invertible just when $k$ is.
+
+
+  *Inextensible Comprehension.* Let $Y$ be the first relation. Its transport along an arrow $h$
+  that is not invertible is empty at every arrow, and the empty relation entails everything. If
+  $h$ is invertible, the transport $h\cdot Y$ has extension $h\cdot E$ at the identity,
+  $u\cdot(h\cdot E)$ at each invertible $u$, and is empty elsewhere. A relation that necessarily
+  holds of the members of $h\cdot E$ has all of $u\cdot(h\cdot E)$ at each invertible $u$, so is
+  entailed by $h\cdot Y$. So every transport of $Y$ is weakly inextensible, and $Y$ is
+  inextensible.
+
+
+  *Persistent Comprehension.* Let $Y$ be the second relation. If it holds of a tuple at an arrow
+  $m$ that is not invertible, it holds of everything at every later arrow. If it holds of $\bar y$
+  at an invertible $u$, then $\bar y=u\cdot\bar x$ with $\bar x\in E$; and for any later arrow $k$
+  either $k\circ u$ is invertible and $k\cdot\bar y=(k\circ u)\cdot\bar x$ is in the extension
+  there, or everything is. So $Y$ is persistent.
+
+
+  The condition holds at every object reachable from the evaluation point, so both principles are
+  necessary.

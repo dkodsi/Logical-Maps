@@ -1,0 +1,28 @@
+id: analytic-necessitism-mckinsey
+requires:
+- real-number-structure-of-propositions-possible
+given:
+- mckinsey
+choice: free
+fails:
+- analytic-necessitism
+by: OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi; this formulation, Claude Opus 5.6 (Anthropic),
+  prompted by Cian Dorr
+date: '2026-12-26'
+text: >-
+  The instance of Analytic Necessitism at type $t$ fails wherever McKinsey holds. Its antecedent
+  is true by the condition. Suppose its consequent were true. Then there are propositions
+  $p_1,p_2,p_3$, for instance three of the numbers of the structure, that are necessarily pairwise
+  distinct. Call a proposition *settled* when it is necessary or its negation is. Two of three
+  settled propositions are both necessary or both impossible, and so identical by Intensionality;
+  hence, necessarily, at least one of $p_1,p_2,p_3$ is not settled. Let $r$ be the proposition
+  that the first of them that is not settled is true, that is, the disjunction of: $p_1$ is not
+  settled and is true; $p_1$ is settled, and $p_2$ is not settled and is true; $p_1$ and $p_2$ are
+  settled, and $p_3$ is not settled and is true. By the S4 principle what is settled is
+  necessarily settled, so the position of the first unsettled one never goes down along the
+  accessibility relation; it is at most $3$, so from every possibility a further one is possible
+  after which it can no longer change. There let $p_i$ be the first unsettled one. Then $p_i$ and
+  $\neg p_i$ are both possible, and in either case $p_i$ is still the first, so that $r$ is true
+  in the one case and false in the other. So $\Box\Diamond r$ and $\Box\Diamond\neg r$. By
+  McKinsey the first gives $\Diamond\Box r$, which contradicts the second. This is reasoning in C,
+  from the unnecessitated principle, and holds in every model of C.

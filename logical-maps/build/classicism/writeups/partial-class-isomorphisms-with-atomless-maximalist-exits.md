@@ -11,6 +11,7 @@
 - **Axiom of Infinity (type e).** There are not finitely many individuals. No finite cardinality holds of the universal property, so the domain of the type cannot be exhausted by finitely many steps from the empty property.
 - **Atomlessness.** Atomlessness in the displayed closed propositional formulation.
 - **¬ Transversal.** There is a property of properties that picks out exactly one property from each coextension class, that is, exactly one property coextensive with any given property.
+- **¬ Transversal Choice.** Every equivalence relation, at any type including e, has a transversal, that is, a property with exactly one instance in each of its cells.
 - **¬ Relational Choice.** Every serial binary relation has a functional subrelation.
 - **¬ Actuality.** There is a true proposition that entails every true proposition.
 - **¬ Countable Boolean Completeness.** Every countable property of entities of a relational type has a least upper bound in that type, where a property is countable relative to a type $\sigma$ when it injects into the finite cardinalities of properties of type $\sigma$; one instance for each $\sigma$.
@@ -19,7 +20,7 @@
 
 ## Definition
 
-A new point has [[core-and-stages|core]] loops built from partial injections of κ⁺ auxiliary classes of size κ⁺ of [[words-and-coefficients|index points]], for an infinite κ. The core loops are the surjective partial class isomorphisms: a loop maps its live subset of each class bijectively onto the whole of the corresponding target class, under a permutation of the classes. Compose partial maps, lost inputs staying lost. Core relation profiles are left-equivariant under the class automorphisms and [[pins-and-supports|pinned]] on at most κ index points. All core loops act identically on the individuals. Each [[roots-and-entrances|entrance]] [[loops-and-returns|absorbs]] the core loops, and at each relational type the entrance coordinates of a relation are independent of its extensions at core arrows and are fixed by core transport. The individuals are the countably many individuals of the coalesced pinned-substitutions point w. Add an independent copy of w and its successors for each point of Cantor space, entered by the identity on individuals. Relations have a [[terminals|locally constant section]] of whole w-entities. The single proposition name has its inherited constant old section and empty other coordinates. Any infinite κ suffices. Evaluate at the core identity.
+A new point has [[core-and-stages|core]] loops built from partial injections of a set of [[words-and-coefficients|index points]]. The index points are divided into κ⁺ auxiliary classes of size κ⁺, for an infinite κ. The core loops are the surjective partial class isomorphisms: a loop maps its live subset of each class bijectively onto the whole of the corresponding target class, under a permutation of the classes. Compose partial maps, lost inputs staying lost. Core relation profiles are left-equivariant under the class automorphisms and [[pins-and-supports|pinned]] on at most κ index points. All core loops act identically on the individuals. Each [[roots-and-entrances|entrance]] [[loops-and-returns|absorbs]] the core loops, and at each relational type the entrance coordinates of a relation are independent of its extensions at core arrows and are fixed by core transport. The individuals are the countably many individuals of the coalesced pinned-substitutions point w. Add an independent copy of w and its successors for each point of Cantor space, entered by the identity on individuals. Relations have a [[terminals|locally constant section]] of whole w-entities. The single proposition name has its inherited constant old section and empty other coordinates. Any infinite κ suffices. Evaluate at the core identity.
 
 The core is that of [[partial-class-isomorphisms-with-terminals]]; the entrances are a Cantor family of copies of [[coalesced-pinned-substitutions-root]].
 
@@ -33,11 +34,17 @@ The identity entrance on individuals preserves each eligible tuple at the old Po
 
 *Write-up: [partial-class-isomorphisms-with-maximalist-exits](partial-class-isomorphisms-with-maximalist-exits.html). From the group *Partial-injection cores with absorbing entrances*, shared argument `partial-class-isomorphisms-with-maximalist-exits#old-possibility-and-barcan`. By OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi, 2026-11-27.*
 
-### Holds Inextensible Comprehension, Truths are ND-necessary. Fails Transversal, Relational Choice, Actuality.
+### Holds Inextensible Comprehension, Truths are ND-necessary.
 
-Transport an actual extension along units while its pin survives and take bottom at the exits. Every member then has a preimage and after losing the pin the relation stays empty. Liveness of a truth's pin witnesses its ND-necessity. Site-liveness codes in a fresh class obstruct Transversal and Relational Choice. Every true scalar splits by a fresh liveness test.
+Transport an actual extension along units while its pin survives and take bottom at the exits. Every member then has a preimage and after losing the pin the relation stays empty. Liveness of a truth's pin witnesses its ND-necessity.
 
 *Write-up: [partial-class-isomorphisms-with-maximalist-exits](partial-class-isomorphisms-with-maximalist-exits.html). From the group *Partial-injection cores with absorbing entrances*, shared argument `partial-class-isomorphisms-with-maximalist-exits#live-pins`. By OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi, 2026-11-27.*
+
+### Fails Transversal, Transversal Choice, Relational Choice, Actuality.
+
+For a fresh class, a selected representative of its liveness codes would have two pins disjoint off the selector pin. Fix one and erase the other there. A class exchange forces the same row to have two extensions. Fresh transpositions also prevent selecting a code or a classmate. Every current truth survives some fresh deletion. In the tagged case use infinite tag and empty word throughout.
+
+*Write-up: [partial-class-isomorphisms-with-maximalist-exits](partial-class-isomorphisms-with-maximalist-exits.html). From the group *Partial-injection cores with absorbing entrances*, shared argument `partial-class-isomorphisms-with-maximalist-exits#two-pins`. By OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi, 2026-11-27.*
 
 ### Holds Axiom of Infinity (type e).
 
@@ -56,6 +63,12 @@ The countable family of old-section bits on the even first-one cylinders has no 
 A nonempty ordinary extension splits on a fresh liveness bit, and a nonzero locally constant old section splits over disjoint clopen pieces of an occupied neighbourhood.
 
 *Write-up: [partial-class-isomorphisms-with-maximalist-exits](partial-class-isomorphisms-with-maximalist-exits.html). From the group *Partial-injection cores with absorbing entrances*, shared argument `partial-class-isomorphisms-with-maximalist-exits#no-terminal-atoms`. By OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi, 2026-11-27.*
+
+### Holds Possibility+ (signature Σ).
+
+Let $P$ be a formula of the language of Σ, consistent with C(Σ), and let $\bar x$ be distinct individuals at the evaluation point, all distinct from the individuals denoted by constants in $P$. The individuals to which they are carried are again distinct from one another and from those the constants of $P$ denote there. So by Possibility+ (signature Σ) at that point $P$ is possible of them there, and hence of $\bar x$ at the evaluation point. The empty list is included.
+
+*General argument `arguments/entrance-to-possibility-plus`. It requires that Some arrow, or some exit to another model, leads from the evaluation object to a point at which Possibility+ (signature Σ) holds when each constant of Σ is interpreted by the entity to which its denotation is carried. It carries distinct individuals to distinct individuals, and whatever is possible there of the entities carried there is possible of the original entities at the evaluation point. Here: The entrance to the old point, where Possibility+ (signature Σ) holds, is the identity on individuals and preserves what every constant denotes. By Claude Opus 5.6 (Anthropic), prompted by Cian Dorr, 2026-12-26.*
 
 
 ## Sources

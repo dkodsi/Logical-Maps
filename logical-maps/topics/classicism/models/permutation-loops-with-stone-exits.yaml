@@ -1,0 +1,109 @@
+id: permutation-loops-with-stone-exits
+name: Permutation loops with exits to a Stone catalogue
+group: stone-terminal-roots
+settings:
+  catalogue:
+    text: >-
+      The algebra is chosen, with Stone space $K$, so that it contains, below suitable members, a copy of
+      every complete Boolean algebra smaller than a certain bound below a large cardinal number $\kappa$.
+  terminals:
+    text: >-
+      The individuals are the same countably infinite set at every object, fixed by every arrow, and each
+      terminal has full domains over them.
+  components: none
+  loops:
+    text: >-
+      Write $r$ for the root. Let $A$ be a set divided into $\kappa^+$ classes of size $\kappa^+$; it serves
+      only for pinning. The loops are all permutations of $A$, and every entrance absorbs them. The extensions
+      of an entity at the loops must be [[symmetry-constraint|symmetric]] under the permutations that carry
+      classes to classes, and [[pinning|pinned down]] by at most $\kappa$ members of $A$.
+  names:
+    text: >-
+      The constants of Σ may denote any admitted entities, for instance fixed individuals and empty relations.
+certificate:
+  source_id: misc
+  produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  recorded_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  checked_by:
+    - >-
+      GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
+  date: '2026-12-24'
+sources:
+  - >-
+    GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Permutation loops with Vicinity and no Transversal,
+    24 December 2026.
+source_names:
+  - Astra via Kodsi, 24 Dec
+references:
+  - paper: bacon-dorr-classicism
+    role: background
+    locator: §1.3, the definition of C
+purpose: >-
+  Varies the permutation object also used in [[symmetric-permutation-entrance-without-return]], where
+  Transversal fails because no pinning set singles out a representative of a fresh class, by adding exits
+  to a [[terminals|Stone catalogue]] of sinks. The invertible loops give □Vicinity, the sinks give □McKinsey,
+  and the catalogue gives Mathematical Possibilism.
+sigma_scope: any Σ
+definition: >-
+  Because the values at the terminals must be locally constant, so that they change only finitely often
+  and along clopen sets, the model is not a symmetric ideally-full model in the strict sense.
+meets:
+  finite-extension-properties-everywhere: >-
+    At $r$, take the property that holds at each permutation of exactly the properties with finite extension
+    there, and at every sink of exactly those with finite extension at the sink. It has the same value
+    at every permutation, is closed under the symmetries, and is constant over the sinks, so it is in
+    the domain. The haecceity of each entity is in the domain too, being locally constant over the sinks
+    because the entity is, so identity is literal. The sinks have full domains.
+  infinitely-many-propositions: >-
+    Each clopen set of sinks gives a proposition false at every permutation, and there are infinitely
+    many clopen sets.
+  infinitely-many-individuals: The same countably infinite set at every object.
+  infinitely-many-individuals-everywhere: The same countably infinite set at every object.
+  dead-end-arrow: From $r$ an arrow to a sink, and from a sink its identity.
+  dead-end-arrows-everywhere: From $r$ an arrow to a sink, and from a sink its identity.
+  finitely-many-propositions-after-an-arrow: A sink sees only itself, so it has two propositions.
+  finitely-many-propositions-somewhere: A sink sees only itself, so it has two propositions.
+  boundedly-many-propositions-somewhere: A sink sees only itself, so it has two propositions.
+  real-number-structure-of-propositions-possible: >-
+    There are at least continuum many clopen sets, since the clopen algebra contains copies of infinite
+    complete Boolean algebras. The corresponding propositions, false at every permutation, are fixed by
+    every symmetry. So for any set of tuples of them there is a relation with that extension at every
+    permutation and the empty one at every sink, and the numbers with all their sets can be copied onto
+    continuum many of them.
+  disjoint-persistent-propositions: >-
+    The propositions that one is at a sink in $C$, and that one is at a sink in $C'$, for disjoint nonempty
+    clopen sets $C,C'$.
+  disjoint-persistent-propositions-somewhere: >-
+    The propositions that one is at a sink in $C$, and that one is at a sink in $C'$, for disjoint nonempty
+    clopen sets $C,C'$.
+  crossing-persistent-propositions: >-
+    The propositions that one is at a sink in $C$, and that one is at a sink in $C'$, for disjoint nonempty
+    clopen sets $C,C'$.
+  recurrent-proposition: >-
+    For two members $a,b$ of one class, the proposition true at the permutations that send $a$ and $b$
+    to members of one class, and false at the sinks. It is true at the identity, and from any permutation
+    one can go on to any other.
+  supported-extensions-in-agreeing-universes: >-
+    Take the universe itself at each object. At the sinks every set of tuples is an actual extension.
+    At $r$ the group is that of the permutations of $A$ carrying classes to classes, with the subgroups
+    fixing at most $\kappa$ members of $A$. A set $E$ fixed by those that fix each member of $N$ is the
+    actual extension of the entity whose extension is $gE$ at a loop agreeing on $N$ with such a permutation
+    $g$, and is empty at other loops and at all sinks.
+  well-founded-layers: Give $r$ rank 1 and the sinks rank 0. The loops at $r$ are permutations.
+  onto-transports-everywhere: >-
+    The loops at $r$ are invertible. Given an entity at a sink, let an entity at $r$ have it at every
+    sink; the individuals are the same everywhere.
+arguments:
+  - id: construction
+    choice: uses
+    holds:
+      - necessary-vicinity
+      - necessary-mckinsey
+      - forcing-possibilism
+      - necessary-axiom-of-infinity-e
+    fails:
+      - transversal-r
+    writeup: permutation-loops-with-stone-exits
+    text: >-
+      The construction verifies □Vicinity, □McKinsey, Mathematical Possibilism, □Axiom of Infinity (type
+      e). It refutes Transversal.

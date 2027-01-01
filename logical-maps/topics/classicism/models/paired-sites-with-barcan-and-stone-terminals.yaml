@@ -19,7 +19,7 @@ references:
   role: background
   locator: Appendices D and E, action models and coalesced sums.
 group: paired-sites-with-absorbing-exits
-settings: {core: two-coordinate, old: cantor-pinned, stone: homogeneous, extra: none}
+settings: {individuals: of-the-old-models, constants: kept, core: two-coordinate, old: cantor-pinned, stone: homogeneous, extra: none}
 definition: >-
   [[paired-sites-with-barcan]] with the Stone terminals of [[stone-terminals-paired-sites]] added.
 purpose: >-
@@ -27,24 +27,6 @@ purpose: >-
   Possibilism with every relational atom strong, while keeping Barcan at every type, signature Possibility+ and
   both strict modal separations.
 arguments:
-- id: barcan-and-witnesses
-  holds: [barcan-r]
-  choice: uses
-  writeup: paired-sites-with-barcan
-  text: >-
-    Reserve a fresh source doublet for each block in the target witness
-    pin and invert its embedding without changing the tester pin. On an
-    old copy use local Barcan there and lift the old witness with a
-    constant section. The old entrance preserves eligible individual
-    tuples and current fullness supplies representing well-orders.
-- id: modal-tests
-  fails: [boolean-completeness-t]
-  choice: free
-  writeup: paired-sites-with-barcan
-  text: >-
-    The paired-site modal guards vanish at every exit and their decisive
-    returns use only core arrows. The old Cantor coordinate has a family
-    of even cylinders with no least clopen upper section.
 - id: stone-factor
   holds: [forcing-possibilism, atoms-are-strong-atoms-r]
   choice: uses
@@ -55,3 +37,7 @@ arguments:
     and transports to an atom or bottom. The separate Stone factor hosts
     all revised-small complete algebras and an atomless self-atom
     interval. Its size is chosen after bounding all old sections.
+meets:
+  entrance-to-possibility-plus: >-
+    Each entrance to the old point, where Possibility+ (signature Σ) holds, is the identity on
+    individuals and preserves what every constant denotes.

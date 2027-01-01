@@ -13,11 +13,7 @@
 
 ## Proof
 
-The proof of [[vicinity-and-atomicity-t-imply-actuality]] is a derivation in C, so C proves $\Box(\mathrm{Vic}\land\mathrm{Atom}_t\to\mathrm{Act})$ by necessitation, and K gives $\Box\mathrm{Act}$ from $\Box\mathrm{Vic}$ and $\Box\mathrm{Atom}_t$.
-
-## Notes
-
-The boxed form of [[vicinity-and-atomicity-t-imply-actuality]].
+The necessitated version of [[vicinity-and-atomicity-t-imply-actuality]].
 
 ## Sources
 

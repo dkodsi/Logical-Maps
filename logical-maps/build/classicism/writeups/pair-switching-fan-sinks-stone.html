@@ -1,0 +1,1996 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Pair-switching fan [Stone sinks]</title><link rel="icon" type="image/png" href="../favicon.png">
+<style>/* Fixed forest palette, adapted from the supplied style example.
+   Semantic and source hues retain their meaning in both modes. */
+:root {
+  --bg: #f3f1e8;
+  --panel: #f8f7f0;
+  --panel-2: #e9ecdf;
+  --line: #d4d9c9;
+  --line-strong: #a2ae97;
+  --ink: #283c28;
+  --ink-2: #4f604b;
+  --ink-3: #5f6d58;
+  --accent: #356044;
+  --link-hover: #914b30;
+  --human: #3e7052;
+  --assisted: #746044;
+  --ai: #a35b36;
+  --derived: #7b8271;
+  --indep: #a0483a;
+  --open: #e2e5d9;
+  --open-ink: #65705f;
+  --conj: #896b27;
+  --star-new: #b07a12;
+  --star-lit: #3b67a0;
+  --node-fill: #f8f7f0;
+  --node-stroke: #98a68b;
+  --junction: #52634b;
+  --hl: #e0e7cd;
+  --focus: #914b30;
+  --badge-ink: #ffffff;
+  --warning-bg: #f4e6dc;
+  --source-forest: #3e7052;
+  --source-rust: #a25336;
+  --source-ochre: #896b27;
+  --source-slate: #4c7279;
+  --source-berry: #80556d;
+  --source-olive: #69753c;
+  --source-misc: #696d61;
+  --shadow: 0 4px 24px rgb(40 60 40 / 12%);
+  --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  --serif: var(--sans);
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --bg: #0e1912;
+  --panel: #142018;
+  --panel-2: #1d2b20;
+  --line: #304332;
+  --line-strong: #596e51;
+  --ink: #d7dfca;
+  --ink-2: #b3c1a7;
+  --ink-3: #96aa8d;
+  --accent: #a6c699;
+  --link-hover: #dfab89;
+  --human: #94bc95;
+  --assisted: #c1ad8d;
+  --ai: #dca17b;
+  --derived: #83937c;
+  --indep: #e09b86;
+  --open: #243327;
+  --open-ink: #a2b398;
+  --conj: #d0b36b;
+  --star-new: #e0b24e;
+  --star-lit: #93b6e2;
+  --node-fill: #19261c;
+  --node-stroke: #627957;
+  --junction: #b3c1a7;
+  --hl: #30422a;
+  --focus: #dfab89;
+  --badge-ink: #0e1912;
+  --warning-bg: #32251f;
+  --source-forest: #94bc95;
+  --source-rust: #dca17b;
+  --source-ochre: #d0b36b;
+  --source-slate: #95bcc1;
+  --source-berry: #c5a0b7;
+  --source-olive: #b6c383;
+  --source-misc: #a9b09c;
+  --shadow: 0 4px 24px rgb(0 0 0 / 25%);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); scrollbar-color: var(--line-strong) var(--bg); }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.6 var(--sans); }
+button, input, select { font: inherit; color: inherit; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { color: var(--link-hover); text-decoration: underline; text-underline-offset: 3px; }
+input[type="checkbox"] { accent-color: var(--accent); }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+::selection { background: var(--hl); color: var(--ink); }
+.theme-toggle { border: 0; padding: 6px 0; background: transparent; color: var(--ink-2); cursor: pointer; font: 13px var(--sans); white-space: nowrap; }
+.theme-toggle:hover { color: var(--link-hover); }
+.display-toggles { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 16px; }
+.theme-toggle[aria-pressed="true"] { color: var(--accent); }
+
+/* A prismatic name: one rainbow wheel around a point in the word, spinning;
+   --prism-x and --prism-y move that point off the middle.
+   Pure spectral stops, turned by a registered angle rather than a hue
+   filter, which would muddy them. */
+@property --prism { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+.prismatic { font-weight: 600; color: transparent; background: conic-gradient(from var(--prism) at var(--prism-x, 50%) var(--prism-y, 50%), #ff1a1a, #ff8a00, #ffd000, #22c33a, #00a8f0, #3d4bff, #b026ff, #ff1a1a); -webkit-background-clip: text; background-clip: text; animation: prism-spin 6s linear infinite; }
+/* As a link it keeps the gradient on hover, under an accent underline. */
+a.prismatic, a.prismatic:hover { color: transparent; }
+a.prismatic:hover { text-decoration-color: var(--accent); }
+@keyframes prism-spin { to { --prism: 360deg; } }
+@media (prefers-reduced-motion: reduce) { .prismatic { animation: none; } }
+
+/* Standalone write-ups use the same quiet, ruled typography as the map. */
+html:has(body.writeup-page) { background: var(--bg); }
+body.writeup-page { max-width: 82ch; margin: 3em auto; padding: 0 1.5em 3em; font: 16px/1.7 var(--sans); overflow-wrap: anywhere; }
+.writeup-nav { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 16px; border-bottom: 1px solid var(--line); padding-bottom: 12px; margin-bottom: 24px; font-size: 13px; }
+.writeup-page h1 { font-size: 1.4em; line-height: 1.4; margin: 0 0 20px; color: var(--ink); }
+.writeup-page h2 { font-size: 1.15em; line-height: 1.4; margin: 1.8em 0 .5em; padding-top: 14px; border-top: 1px solid var(--line); }
+.writeup-page h3 { font-size: 1em; }
+.writeup-page p { margin: 0 0 12px; }
+.writeup-page .cert { color: var(--ink-2); font-size: .85em; }
+.writeup-page code, .writeup-page pre { font: .85em/1.6 var(--mono); color: var(--ink); }
+.writeup-page pre { padding: 14px; background: var(--panel-2); overflow-x: auto; }
+.writeup-page blockquote { color: var(--ink-2); border-left: 2px solid var(--line-strong); margin-left: 0; padding-left: 20px; }
+.writeup-page math[display="block"] { display: block; overflow-x: auto; padding: 8px 0; }
+.writeup-page table { display: block; overflow-x: auto; border-collapse: collapse; }
+.writeup-page th, .writeup-page td { border-bottom: 1px solid var(--line); padding: 8px 12px; }
+@media (max-width: 600px) {
+  body.writeup-page { margin: 1.5em auto; padding: 0 1em 2em; }
+}
+@media print {
+  :root, :root[data-theme="dark"] { --bg: white; --ink: #283c28; --ink-2: #4f604b; --accent: #356044; --line: #d4d9c9; color-scheme: light; }
+  .writeup-nav { display: none; }
+  body.writeup-page { max-width: none; margin: 0; padding: 0; }
+}
+
+/* Teal-grey, muted rust, deep teal and warm stone. Screen-only overrides
+   preserve print styling. */
+@media screen {
+  :root {
+    --bg: #ebf1f1;
+    --panel: #e1eae9;
+    --panel-2: #d0dfde;
+    --line: #c0cecd;
+    --line-strong: #849997;
+    --ink: #303b3a;
+    --ink-2: #4a5a59;
+    --ink-3: #526160;
+    --accent: #884932;
+    --link-hover: #6f3827;
+    --derived: #6f8180;
+    --open: #d6e2e1;
+    --open-ink: #526160;
+    --node-fill: #f1f6f6;
+    --node-stroke: #7f9391;
+    --junction: #596b6a;
+    --human: #2f6b66;
+    --source-forest: #2f6b66;
+    --hl: #e6ddd0;
+    --focus: #884932;
+    --shadow: 0 4px 24px rgb(48 59 58 / 10%);
+  }
+
+  :root[data-theme="dark"] {
+    --bg: #171e1d;
+    --panel: #202a29;
+    --panel-2: #2b3736;
+    --line: #3d4b4a;
+    --line-strong: #6b817f;
+    --ink: #dbe8e7;
+    --ink-2: #b9cbca;
+    --ink-3: #a6bdbb;
+    --accent: #e2ad92;
+    --link-hover: #f0c3aa;
+    --derived: #87a09e;
+    --open: #303d3c;
+    --open-ink: #aec6c4;
+    --node-fill: #263130;
+    --node-stroke: #738d8b;
+    --junction: #b3cbc9;
+    --human: #86c0b6;
+    --source-forest: #86c0b6;
+    --hl: #463f37;
+    --focus: #e2ad92;
+    --badge-ink: #171e1a;
+    --shadow: 0 4px 24px rgb(0 0 0 / 24%);
+  }
+}
+
+/* Shared Okabe–Ito palette: https://jfly.uni-koeln.de/color/#pallet
+   Loaded after topic themes. Sky blue and orange distinguish positive and
+   negative relations; darker inks keep small labels readable in light mode.
+   Neutral surfaces are identical across maps. Print uses the shared theme. */
+@media screen {
+  :root[data-palette="colourblind"] {
+    --bg: #f4f5f6;
+    --panel: #ffffff;
+    --panel-2: #e9edf0;
+    --line: #d0d6da;
+    --line-strong: #87949d;
+    --ink: #202930;
+    --ink-2: #45535d;
+    --ink-3: #586670;
+    --accent: #0072b2;
+    --link-hover: #925f00;
+    --human: #0072b2;
+    --assisted: #80506a;
+    --ai: #a44500;
+    --derived: #687780;
+    --indep: #925f00;
+    --open: #e9edf0;
+    --open-ink: #586670;
+    --conj: #80506a;
+    --node-fill: #ffffff;
+    --node-stroke: #7a8b96;
+    --junction: #45535d;
+    --hl: #dce4ea;
+    --focus: #0072b2;
+    --badge-ink: #ffffff;
+    --warning-bg: #fff0ce;
+    --source-forest: #56b4e9;
+    --source-rust: #e69f00;
+    --source-ochre: #d55e00;
+    --source-slate: #0072b2;
+    --source-berry: #cc79a7;
+    --source-olive: #009e73;
+    --source-misc: #687780;
+    --rel-positive: #56b4e9;
+    --rel-negative: #e69f00;
+    --shadow: 0 4px 24px rgb(32 41 48 / 12%);
+  }
+  :root[data-palette="colourblind"][data-theme="dark"] {
+    --bg: #111820;
+    --panel: #18222b;
+    --panel-2: #23303b;
+    --line: #354550;
+    --line-strong: #718492;
+    --ink: #edf2f5;
+    --ink-2: #c1ced7;
+    --ink-3: #a5b5c1;
+    --accent: #56b4e9;
+    --link-hover: #e69f00;
+    --human: #56b4e9;
+    --assisted: #cc79a7;
+    --ai: #e69f00;
+    --derived: #91a1ad;
+    --indep: #e69f00;
+    --open: #23303b;
+    --open-ink: #a5b5c1;
+    --conj: #cc79a7;
+    --node-fill: #1c2933;
+    --node-stroke: #8094a3;
+    --junction: #c1ced7;
+    --hl: #354654;
+    --focus: #56b4e9;
+    --badge-ink: #111820;
+    --warning-bg: #352b18;
+    --source-misc: #91a1ad;
+    --shadow: 0 4px 24px rgb(0 0 0 / 25%);
+  }
+  /* Source swatches use the unmodified palette; outlined badges allow their
+     text to keep the normal contrast on both light and dark surfaces. */
+  :root[data-palette="colourblind"] .badge.source {
+    background: var(--panel);
+    color: var(--ink);
+    border: 1px solid var(--source-color);
+    border-left-width: 4px;
+  }
+}
+</style>
+<script>/* Apply before paint; share the preference between every map and write-up. */
+(() => {
+  const key = 'pmap-theme';
+  const paletteKey = 'pmap-palette';
+  const system = window.matchMedia?.('(prefers-color-scheme: dark)');
+  let preference;
+  let palette;
+  try { preference = localStorage.getItem(key); } catch (_) {}
+  try { palette = localStorage.getItem(paletteKey); } catch (_) {}
+  if (!['light', 'dark'].includes(preference)) preference = null;
+  if (palette !== 'colourblind') palette = 'default';
+  function apply(theme) {
+    document.documentElement.dataset.theme = theme;
+    document.querySelectorAll('[data-theme-toggle]').forEach(button => {
+      button.textContent = theme === 'dark' ? '[Light mode]' : '[Dark mode]';
+      button.setAttribute('aria-label', `Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`);
+    });
+  }
+  function applyPalette() {
+    document.documentElement.dataset.palette = palette;
+    document.querySelectorAll('[data-colourblind-toggle]').forEach(button => {
+      button.setAttribute('aria-pressed', String(palette === 'colourblind'));
+      button.textContent = `[Colourblind mode: ${palette === 'colourblind' ? 'on' : 'off'}]`;
+    });
+  }
+  const initial = () => preference || (system?.matches ? 'dark' : 'light');
+  apply(initial());
+  applyPalette();
+  document.addEventListener('DOMContentLoaded', () => {
+    apply(initial());
+    applyPalette();
+    document.querySelectorAll('[data-theme-toggle]').forEach(button => {
+      button.addEventListener('click', () => {
+        preference = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+        apply(preference);
+        try { localStorage.setItem(key, preference); } catch (_) {}
+      });
+    });
+    document.querySelectorAll('[data-colourblind-toggle]').forEach(button => {
+      button.addEventListener('click', () => {
+        palette = palette === 'colourblind' ? 'default' : 'colourblind';
+        applyPalette();
+        try { localStorage.setItem(paletteKey, palette); } catch (_) {}
+      });
+    });
+  });
+  system?.addEventListener('change', () => { if (!preference) apply(initial()); });
+  window.addEventListener('storage', event => {
+    if (event.key === key || event.key === null) {
+      preference = ['light', 'dark'].includes(event.newValue) ? event.newValue : null;
+      apply(initial());
+    }
+    if (event.key === paletteKey || event.key === null) {
+      palette = event.newValue === 'colourblind' ? 'colourblind' : 'default';
+      applyPalette();
+    }
+  });
+})();
+</script>
+<link rel="stylesheet" href="../math/katex.min.css">
+<script defer src="../math/katex.min.js"></script>
+<script defer src="../math/contrib/auto-render.min.js"></script>
+<script defer src="../math/math.js"></script></head><body class="writeup-page"><nav class="writeup-nav" aria-label="Write-up navigation"><a href="../index.html">← Back to map</a><div class="display-toggles"><button type="button" class="theme-toggle" data-theme-toggle>[Dark mode]</button><button type="button" class="theme-toggle" data-colourblind-toggle aria-label="Colourblind mode" aria-pressed="false">[Colourblind mode: off]</button></div></nav><header id="title-block-header"><h1>Pair-switching fan [Stone sinks]</h1></header><p class="cert">
+Model — Source: Misc.; produced by GPT-6.3 Astra (OpenAI), prompted by
+Daniel Kodsi; recorded by GPT-6.3 Astra (OpenAI), prompted by Daniel
+Kodsi.
+</p>
+<h2 id="package">Package</h2>
+<ul>
+<li><strong>□BF.</strong> Necessarily, the Barcan Formula holds at every
+type. The predicate formulation closes the formula schema using lambda
+abstraction.</li>
+<li><strong>Mathematical Possibilism.</strong> At each admitted carrier
+type, every complete Boolean algebra whose carrier contains no
+power-closed subcollection strictly larger than the inexact ordinal
+benchmark over individuals is relationally order-isomorphic to the
+propositions entailing some proposition.</li>
+<li><strong>□Vanishing Actuality.</strong> Necessarily, there is an
+actual-world proposition that is, necessarily, impossible if false.</li>
+<li><strong>□Truths are ND-necessary.</strong> Necessarily, every truth
+is ND-necessary. In C this is the identity <span
+class="math inline">\Box_{\ne}=\lambda p\, .\,p</span>.</li>
+<li><strong>Arithmetic Necessitism.</strong> Given that necessarily zero
+is not a successor and successor is injective on numbers, the numbers at
+<span class="math inline">\sigma</span> form a rigid property. One
+sentence for each type <span class="math inline">\sigma</span>.</li>
+<li><strong>Axiom of Infinity (type e).</strong> There are not finitely
+many individuals. No finite cardinality holds of the universal property,
+so the domain of the type cannot be exhausted by finitely many steps
+from the empty property.</li>
+<li><strong>Infinity Schema (type e).</strong> There are arbitrarily
+many pairwise distinct entities of this fixed type; one sentence for
+each positive integer n.</li>
+<li><strong>Axiom of Infinity (type t).</strong> There are not finitely
+many propositions. No finite cardinality holds of the universal
+property, so the domain of the type cannot be exhausted by finitely many
+steps from the empty property.</li>
+<li><strong>Infinity Schema (type t).</strong> There are arbitrarily
+many pairwise distinct entities of this fixed type; one sentence for
+each positive integer n.</li>
+<li><strong>□Transversal Choice.</strong> Necessarily, every equivalence
+relation, at any type including e, has a transversal, that is, a
+property with exactly one instance in each of its cells.</li>
+<li><strong>□Relational Choice.</strong> Necessarily, every serial
+binary relation has a functional subrelation.</li>
+<li><strong>□Well-Ordering.</strong> Necessarily, every type, including
+e, is well-ordered by some relation.</li>
+<li><strong>Transversal Choice.</strong> Every equivalence relation, at
+any type including e, has a transversal, that is, a property with
+exactly one instance in each of its cells.</li>
+<li><strong>Relational Choice.</strong> Every serial binary relation has
+a functional subrelation.</li>
+<li><strong>Well-Ordering.</strong> Every type, including e, is
+well-ordered by some relation.</li>
+<li><strong>McKinsey.</strong> The McKinsey axiom: whatever is
+necessarily possible is possibly necessary.</li>
+<li><strong>□McKinsey.</strong> Necessarily, whatever is necessarily
+possible is possibly necessary.</li>
+<li><strong>□Actuality.</strong> Necessarily, there is a true
+proposition that entails every true proposition.</li>
+<li><strong>□Inextensible Comprehension.</strong> Necessarily, every
+relation, including a proposition, is coextensive with an inextensible
+one.</li>
+<li><strong>□Persistent Comprehension.</strong> Necessarily, every
+relation, including a proposition, is coextensive with a persistent
+one.</li>
+<li><strong>Strong Actuality.</strong> There is a true strong atom: a
+true proposition that necessarily entails every proposition or its
+negation.</li>
+<li><strong>Vanishing Actuality.</strong> There is an actual-world
+proposition that is, necessarily, impossible if false: a true
+proposition that entails every true proposition and that is true at
+every world from which it is possible.</li>
+<li><strong>Truths are ND-necessary.</strong> Every truth is
+ND-necessary, that is, necessary under the distinctness-preserving
+modality.</li>
+<li><strong>Inextensible Comprehension.</strong> Every relation,
+including a proposition, is coextensive with a inextensible one.</li>
+<li><strong>Persistent Comprehension.</strong> Every relation, including
+a proposition, is coextensive with a persistent one.</li>
+<li><strong>Transversal.</strong> There is a property of properties that
+picks out exactly one property from each coextension class, that is,
+exactly one property coextensive with any given property.</li>
+<li><strong>Necessity of Arithmetic.</strong> Every arithmetical
+sentence is either necessarily true or necessarily false, given that
+possibly zero is not a successor and successor is injective on numbers,
+where the numbers are the finite cardinalities of properties of a type
+<span class="math inline">\sigma</span>. One sentence for each type
+<span class="math inline">\sigma</span> and each arithmetical sentence
+at <span class="math inline">\sigma</span>.</li>
+<li><strong>Necessity of Second-Order Analysis.</strong> Every
+second-order analytical sentence is either true in every real number
+structure in every possible world or false in every real number
+structure in every possible world. One sentence for each type <span
+class="math inline">\sigma</span> and each second-order analytical
+sentence.</li>
+<li><strong>Grz.</strong> The Grzegorczyk axiom: every truth could be
+true and necessarily impossible if false.</li>
+<li><strong>□Grz.</strong> Necessarily, every truth could be true and
+necessarily impossible if false.</li>
+<li><strong>Modal Well-Ordering.</strong> Every type, including e, has a
+relation that is necessarily a well-order of it.</li>
+<li><strong>□BF (relational types).</strong> Necessarily, BF holds at
+every relational type.</li>
+<li><strong>□Strong Actuality.</strong> Necessarily, there is a true
+strong atom: a true proposition that necessarily entails every
+proposition or its negation.</li>
+<li><strong>□Truths are two-hat necessary.</strong> Necessarily, every
+truth is two-hat necessary. In C this is the identity <span
+class="math inline">\hat{\hat\Box}=\lambda p\, .\,p</span>.</li>
+<li><strong>□Irrecoverability.</strong> Necessarily, every truth could
+be true in such a way that, once it has been given up, it can be
+regained only at worlds from which everything then true is still
+possible.</li>
+<li><strong>¬ Rigid Rigidity.</strong> Being rigid is a rigid property
+of relations, including propositions.</li>
+<li><strong>¬ Analytic Necessitism.</strong> If there could be a real
+number structure, there is a rigid one that is necessarily a real number
+structure: rigid numbers and reals, necessarily distinct, with rigid
+successor and membership. One sentence for each type <span
+class="math inline">\sigma</span>.</li>
+<li><strong>¬ □Potential Infinity (type e).</strong> Necessarily, for
+every natural number there could be at least that many individuals.</li>
+<li><strong>¬ □Potential Infinity (type t).</strong> Necessarily, for
+every natural number there could be at least that many
+propositions.</li>
+<li><strong>¬ Atomicity (type t).</strong> Every non-bottom proposition
+has an atom below it.</li>
+<li><strong>¬ Countable Boolean Completeness (type t).</strong> Every
+countable property of propositions has a least upper bound, where a
+property is countable relative to a type <span
+class="math inline">\sigma</span> when it injects into the finite
+cardinalities of properties of type <span
+class="math inline">\sigma</span>; one instance for each <span
+class="math inline">\sigma</span>.</li>
+<li><strong>¬ .3.</strong> The axiom .3: of any two propositions,
+necessarily the first is false unless settled true, or necessarily the
+second is.</li>
+<li><strong>¬ .2.</strong> The Geach axiom, or .2: whatever is possibly
+necessary is necessarily possible.</li>
+<li><strong>¬ B for pure sentences.</strong> The B instance for every
+closed sentence in the pure language.</li>
+<li><strong>¬ □Axiom of Infinity (type t).</strong> Necessarily, there
+are not finitely many propositions.</li>
+<li><strong>¬ Self-atoms are atoms (type t).</strong> Every self-atom is
+an atom.</li>
+<li><strong>¬ Self-atoms are strong atoms (type t).</strong> Every
+self-atom is a strong atom.</li>
+<li><strong>¬ Independence (signature Σ).</strong> No constant of Sigma
+is a pure operation applied to other constants: for a closed pure term A
+and distinct constants c, d_1,…,d_n with n ≥ 0, c differs from A applied
+to the d’s. With n = 0, no constant denotes a pure entity.</li>
+<li><strong>¬ Witnessed Possibility.</strong> For pure-formulas P with
+free variables among a finite tuple x, and distinct matching nonlogical
+constants c, a witness to P entails that P at those constants is
+possible.</li>
+<li><strong>¬ Separated Structure.</strong> For each typed nonlogical
+constant c and closed same-typed terms F,G not containing c, equality
+after application to c implies equality of F and G.</li>
+<li><strong>¬ Maximalism (signature Σ).</strong> The Maximalism schema
+for the fixed nonlogical signature Σ: every closed identity of its
+language not provable in C(Σ) is false.</li>
+<li><strong>¬ Weak Rigid Comprehension.</strong> Every relation,
+including a proposition, is coextensive with a weakly rigid one, that
+is, with one that is weakly persistent and weakly inextensible.</li>
+</ul>
+<h2 id="definition">Definition</h2>
+<p>The root <span class="math inline">W</span> has arrows <span
+class="math inline">t_n</span> (<span class="math inline">n\in\mathbb
+N</span>) and <span class="math inline">t_*</span>, each to a
+<a class="xref" data-xref="terminals" href="../index.html#background/models/terminals">sink</a>
+of its own whose only loop is its identity. There is no intermediate
+object and no other arrow, unless one is said below to be added. An
+entity of relational type is given by an extension at each arrow out,
+and transport is precomposition. The sinks have the full hierarchy over
+their individuals. At <span class="math inline">W</span> the actual
+extension and the whole value at <span class="math inline">t_*</span>
+are arbitrary, and the whole values at the <span
+class="math inline">t_n</span> are the same for all but finitely many
+<span class="math inline">n</span>; they need not agree with the value
+at <span class="math inline">t_*</span>. Relational constants denote
+top, and individual constants zero. Evaluate at <span
+class="math inline">W</span>.</p>
+<p>The individuals of <span class="math inline">W</span> and of these
+sinks are the natural numbers. The arrow <span
+class="math inline">t_n</span> exchanges <span
+class="math inline">2n</span> and <span class="math inline">2n+1</span>
+and fixes every other number; <span class="math inline">t_*</span> fixes
+every number. In addition <span class="math inline">W</span> has an
+arrow to one sink with a single individual for each point of the Stone
+space of a product of complete Boolean algebras, in which every
+nontrivial complete Boolean algebra below a suitable size is a factor.
+The values of an entity at these sinks are locally constant in the
+point, and independent of everything else.</p>
+<p><em>A member of the group Fans with a limit arrow, which supplies
+this definition with the record’s settings, and the arguments marked as
+shared.</em></p>
+<h2 id="arguments">Arguments</h2>
+<h3 id="holds-bf.-fails-rigid-rigidity.">Holds □BF. Fails Rigid
+Rigidity.</h3>
+<p>□BF: every entity of a sink, of any type, is the transport of one at
+<span class="math inline">W</span>, by an exception at a single <span
+class="math inline">t_n</span> or because the value at <span
+class="math inline">t_*</span> is free, and each arrow is onto on
+individuals. So a property that necessarily holds of every actual entity
+holds of everything at every arrow.</p>
+<p>Rigid Rigidity: at <span class="math inline">t_*</span> the property
+of being an even number is rigid. Suppose a rigid property of
+individuals at <span class="math inline">W</span> becomes this property
+at <span class="math inline">t_*</span>, and let <span
+class="math inline">E</span> be its actual extension. A rigid property
+has as its extension at each arrow the image of its actual extension: it
+holds of the members of the image by persistence, and of nothing else,
+since a single tuple can be left out at a single <span
+class="math inline">t_n</span> or at <span
+class="math inline">t_*</span>. So <span class="math inline">E</span> is
+the set of even numbers, and its extension at <span
+class="math inline">t_n</span> is the set of even numbers with <span
+class="math inline">2n</span> replaced by <span
+class="math inline">2n+1</span>. These sets are not constant from any
+point on, so there is no such property. Now take the property of
+properties that holds of everything at every arrow, except that at <span
+class="math inline">t_*</span> it does not hold of being an even number.
+Every rigid property at <span class="math inline">W</span> necessarily
+has it, but at <span class="math inline">t_*</span> some rigid property
+lacks it. So being rigid is not weakly inextensible, and hence not
+rigid.</p>
+<p><em>Write-up: <a
+href="pair-switching-fan.html">pair-switching-fan</a>. Address:
+<code>pair-switching-fan-sinks-stone#missing-evens</code>. By GPT-6.3
+Astra (OpenAI), prompted by Daniel Kodsi, 2026-12-26.</em></p>
+<h3 id="holds-mathematical-possibilism.">Holds Mathematical
+Possibilism.</h3>
+<p>The ordinals used to define smallness have a bound that depends only
+on the individuals of <span class="math inline">W</span> and on the
+entities at the <span class="math inline">t_n</span> and <span
+class="math inline">t_*</span>: at <span class="math inline">W</span>
+what they say depends only on extensions, and at the Stone sinks they
+are constant. The size below which every complete Boolean algebra is a
+factor is chosen above this bound. So every small complete Boolean
+algebra is the algebra of the propositions that entail a certain one,
+that true at just the sinks of the corresponding factor.</p>
+<p><em>Write-up: <a
+href="pair-switching-fan.html">pair-switching-fan</a>. Address:
+<code>pair-switching-fan-sinks-stone#bounded-catalogue</code>. By
+GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 2026-12-26.</em></p>
+<h3 id="holds-vanishing-actuality-truths-are-nd-necessary.">Holds
+□Vanishing Actuality, □Truths are ND-necessary.</h3>
+<p>At each object in question let <span class="math inline">a</span> be
+the proposition of the condition. It is true there and entails every
+truth. No world outside <span class="math inline">a</span> sees a world
+in <span class="math inline">a</span>, so <span
+class="math inline">\Box(\Diamond a\to a)</span>. That is Vanishing
+Actuality. If <span class="math inline">p</span> is true there, <span
+class="math inline">a</span> entails <span class="math inline">p</span>,
+so <span class="math inline">\Box(\Diamond a\to p)</span>, and <span
+class="math inline">a</span> witnesses that <span
+class="math inline">p</span> is ND-necessary. As this is so at the
+evaluation object and at the target of every arrow out of it, both
+principles are necessary.</p>
+<p><em>General argument
+<code>arguments/actual-world-isolated-everywhere</code>. It requires
+that At the evaluation object, and at the target of every arrow out of
+it, some proposition <span class="math inline">a</span> in the domain is
+true and entails every truth there, and no world outside <span
+class="math inline">a</span> sees a world in <span
+class="math inline">a</span>: once false, <span
+class="math inline">a</span> is false for good. (So it is when the
+proposition true at the identity alone is in the domain and no arrow but
+the identity has a left inverse.) In a model that is not literally an
+action model, the last clause says that, necessarily, <span
+class="math inline">a</span> is impossible if false; in a Boolean-valued
+model, that these claims have value one. Where a model is obtained by
+compactness, this is asked of the models it is obtained from: no
+constant of Σ occurs in the principles concerned. Here: The proposition
+true at the identity alone is admitted, and nothing returns to <span
+class="math inline">W</span>; at a sink it is <span
+class="math inline">\top</span>. By Claude Fable 5.1 (Anthropic),
+prompted by Cian Dorr, and GPT-6.3 Astra (OpenAI), prompted by Daniel
+Kodsi; this formulation, Claude Opus 5.6 (Anthropic), prompted by Cian
+Dorr, 2026-12-26.</em></p>
+<h3 id="fails-analytic-necessitism.">Fails Analytic Necessitism.</h3>
+<p>The instance at type <span class="math inline">t</span> fails. Its
+antecedent holds by the second condition. Suppose <span
+class="math inline">\mathfrak R</span> were a rigid real number
+structure of propositions at the evaluation object. Its zero and
+iterated successors are infinitely many pairwise distinct numbers, and a
+rigid structure’s numbers are necessarily distinct, so the arrow <span
+class="math inline">h</span> of the first condition would send them to
+pairwise distinct propositions; but it sends the propositions at the
+evaluation object to finitely many. So no rigid real number structure of
+propositions exists there, and the consequent fails. Only persistence of
+distinctness is used, not inextensibility: this is the correct form of
+the withdrawn analytic-necessitism-unretracted-arrow, whose hypothesis,
+an arrow without a retraction, is not enough (the monoid of surjections
+of an infinite set and the chain <span class="math inline">\omega</span>
+have such arrows and satisfy Analytic Necessitism). No choice is
+used.</p>
+<p><em>Write-up: <a
+href="analytic-necessitism-instance-by-instance.html">analytic-necessitism-instance-by-instance</a>.
+General argument
+<code>arguments/analytic-necessitism-propositions-collapsed-after-an-arrow</code>.
+It requires that Some arrow <span class="math inline">h</span> out of
+the evaluation object sends the propositions at the evaluation object to
+only finitely many propositions: as when only finitely many arrows <span
+class="math inline">i\circ h</span> come after <span
+class="math inline">h</span> (a proposition’s transport along <span
+class="math inline">h</span> being determined by which of them it
+contains), or when the target of <span class="math inline">h</span> has
+finitely many propositions. Here: An arrow to a sink, which has two
+propositions. It requires that At some object reachable from the
+evaluation point there is a real number structure at type <span
+class="math inline">t</span> (Background, Analysis): as when the model
+is extensionally full there and the sets of natural numbers inject into
+the propositions at that object. Here: At <span
+class="math inline">W</span> every actual extension is available, and
+the sets of natural numbers inject into the propositions: one of the
+factors is the algebra of all sets of natural numbers. By Claude Fable
+5.2 (Anthropic), prompted by Cian Dorr, who asked for a correct failure
+argument at type <span class="math inline">t</span> in place of the
+withdrawn analytic-necessitism-unretracted-arrow, 2026-12-12.</em></p>
+<h3 id="holds-arithmetic-necessitism.">Holds Arithmetic
+Necessitism.</h3>
+<p>The numbers at a type <span class="math inline">\sigma</span> are the
+instances of <span class="math inline">\mathbb N_\sigma</span>, the
+least property containing <span class="math inline">\mathbf
+0_\sigma</span> and closed under <span
+class="math inline">\operatorname{Suc}_\sigma</span> (Background); the
+numerals <span class="math inline">\mathbf 0_\sigma</span>, <span
+class="math inline">\operatorname{Suc}_\sigma\mathbf
+0_\sigma,\ldots</span> are closed terms, so each denotes at every
+object, and transport along an arrow carries its denotation at the
+source to its denotation at the target. At any object <span
+class="math inline">v</span> reachable from the evaluation point,
+extensional fullness gives a property whose extension at <span
+class="math inline">v</span> is exactly the numerals there; it contains
+<span class="math inline">\mathbf 0_\sigma</span> and is closed under
+successor, so the numbers at <span class="math inline">v</span> are
+exactly the numerals, every numeral being an instance of every inductive
+property. Persistence of <span class="math inline">\mathbb
+N_\sigma</span> and, given <span class="math inline">\Box
+I^*_\sigma</span>, the necessary distinctness of the numbers are
+theorems of C (the proof of
+necessary-rigid-comprehension-implies-arithmetic-necessitism).
+Inextensibility, <span class="math inline">\Box\forall X\,.\,(\forall
+n\,.\,\mathbb N_\sigma n\to\Box Xn)\to\mathbb N_\sigma\le X</span>: at a
+reachable <span class="math inline">v</span> and for an arrow <span
+class="math inline">j</span> from <span class="math inline">v</span> to
+<span class="math inline">u</span>, the numbers at <span
+class="math inline">u</span> are the numerals there, which are the
+transports along <span class="math inline">j</span> of the numbers at
+<span class="math inline">v</span>, so any <span
+class="math inline">X</span> that necessarily holds of the numbers at
+<span class="math inline">v</span> holds at <span
+class="math inline">u</span> of the numbers there. So <span
+class="math inline">\mathbb N_\sigma</span> is rigid, and Arithmetic
+Necessitism holds at every type. No choice is used.</p>
+<p><em>General argument
+<code>arguments/arithmetic-necessitism-extensionally-full</code>. It
+requires that The model is an action model, its domains perhaps
+restricted, that is extensionally full at every object: every set of
+tuples from the domains at an object is the extension, at the identity
+arrow, of an element of the domain of the matching relational type
+there. (A model whose tables are compared only up to a filter is not an
+action model: what is necessary need not hold at any one arrow, and the
+arguments that use this condition can fail.) Here: The actual extension
+is arbitrary at <span class="math inline">W</span>, and the sinks are
+full. By Claude Fable 5.1 (Anthropic), prompted by Zachary Goodsell,
+2026-10-23.</em></p>
+<h3
+id="holds-arithmetic-necessitism.-fails-potential-infinity-type-e-potential-infinity-type-t.">Holds
+Arithmetic Necessitism. Fails □Potential Infinity (type e), □Potential
+Infinity (type t).</h3>
+<p>Arithmetic Necessitism holds, but vacuously, and at every type <span
+class="math inline">\sigma</span>. Let <span
+class="math inline">v</span> be the reachable object at which every type
+has finitely many entities. If <span
+class="math inline">I^*_\sigma</span> were true at <span
+class="math inline">v</span>, the operation <span
+class="math inline">\operatorname{Suc}_\sigma</span> would be one-to-one
+on the finite cardinalities at <span class="math inline">\sigma</span>,
+which it maps into themselves, and <span class="math inline">\mathbf
+0_\sigma</span> would not be one of its values; so there would be
+infinitely many finite cardinalities, different entities of the finite
+type <span class="math inline">(\sigma t)t</span> at <span
+class="math inline">v</span>. So <span
+class="math inline">I^*_\sigma</span> is false at <span
+class="math inline">v</span>, and <span class="math inline">\Box
+I^*_\sigma</span>, the antecedent of the instance at <span
+class="math inline">\sigma</span>, is false at the evaluation point.
+Potential Infinity at <span class="math inline">\sigma</span> is
+equivalent to <span class="math inline">I^*_\sigma</span> in C
+(<a class="xref" data-xref="potential-infinity-forms" data-default="1" href="../index.html#background/arithmetic/potential-infinity-forms">Lemma
+(the forms of Potential Infinity)</a>), so it is false at <span
+class="math inline">v</span> as well, and its necessitation is false at
+types <span class="math inline">e</span> and <span
+class="math inline">t</span>.</p>
+<p><em>General argument
+<code>arguments/arithmetic-necessitism-finite-types-somewhere</code>. It
+requires that At some object reachable from the evaluation point every
+type has finitely many entities: as when the object is an extensionalist
+sink with finitely many individuals, or when it and every object
+reachable from it have finitely many individuals and finitely many
+arrows out. What is true at that object is possible at the evaluation
+point. Here: A sink of the Stone space has one individual, only its
+identity as a loop and the full hierarchy, so every type is finite
+there. By Claude Opus 5.6 (Anthropic), prompted by Cian Dorr,
+2026-12-26.</em></p>
+<h3 id="fails-atomicity-type-t.">Fails Atomicity (type t).</h3>
+<p>An atom that entails <span class="math inline">p</span> would be an
+atom of the algebra of propositions that entail <span
+class="math inline">p</span>, and this has none. So <span
+class="math inline">p</span> is possible and is entailed by no atom.</p>
+<p><em>General argument <code>arguments/atomless-interval</code>. It
+requires that At the evaluation object some proposition <span
+class="math inline">p</span> other than the bottom one is such that the
+propositions that entail it form, under entailment, a Boolean algebra
+without atoms: such as the clopen subsets of Cantor space, or the
+subsets of an infinite set of numbers, two of them being identified when
+they differ by a finite set. Here: One of the factors is the complete
+Boolean algebra of the regular open subsets of Cantor space, which has
+no atoms. The propositions that entail the one true at just the sinks of
+that factor form a copy of it. By GPT-6.3 Astra (OpenAI), prompted by
+Daniel Kodsi; this formulation, Claude Opus 5.6 (Anthropic), prompted by
+Cian Dorr, 2026-12-26.</em></p>
+<h3 id="holds-axiom-of-infinity-type-e-infinity-schema-type-e.">Holds
+Axiom of Infinity (type e), Infinity Schema (type e).</h3>
+<p>The Infinity schema at type <span class="math inline">e</span> holds,
+since for each <span class="math inline">n</span> there are <span
+class="math inline">n</span> different individuals at the evaluation
+object and identity is literal there. For the Axiom, let <span
+class="math inline">\Phi</span> be the entity of type <span
+class="math inline">(et)t</span> whose actual extension is the set of
+properties with finite actual extension. The domains contain what closed
+terms with parameters define, so there is an entity <span
+class="math inline">W:=\lambda Y\, .\,\forall X\, .\,YX\to\Phi X</span>,
+true of exactly the properties of properties that hold only of
+properties with finite actual extension. <span
+class="math inline">W</span> holds of <span class="math inline">\mathbf
+0_e</span>. If <span class="math inline">W</span> holds of <span
+class="math inline">Y</span> and <span
+class="math inline">\operatorname{Suc}_eY</span> holds of <span
+class="math inline">X</span>, then for some <span
+class="math inline">y</span> that has <span class="math inline">X</span>
+the property <span class="math inline">\lambda u\, .\,Xu\land u\ne
+y</span> has <span class="math inline">Y</span>, so its actual extension
+is finite; identity being literal, that of <span
+class="math inline">X</span> has just one member more; so <span
+class="math inline">W</span> holds of <span
+class="math inline">\operatorname{Suc}_eY</span>. Hence <span
+class="math inline">W</span> holds of every finite cardinality, and none
+holds of <span class="math inline">\lambda u\, .\,\top</span>, whose
+actual extension is infinite. Only the evaluation object is considered,
+so it does not matter how necessity is evaluated.</p>
+<p><em>General argument
+<code>arguments/axiom-of-infinity-infinitely-many-actual-individuals</code>.
+It requires that For <span class="math inline">\sigma=e</span> and <span
+class="math inline">\sigma=t</span>, identity at type <span
+class="math inline">\sigma</span> is literal at the evaluation object,
+and some entity of type <span class="math inline">(\sigma t)t</span>
+there has as its actual extension exactly the entities of type <span
+class="math inline">\sigma t</span> there whose actual extensions are
+finite: as when every set of tuples is an actual extension at the
+evaluation object, or every set of tuples with a support of the kind the
+model requires, finiteness being preserved by every symmetry. This is
+finite-extension-properties-everywhere at the evaluation object alone,
+and it does not matter whether the model is literally an action model.
+Here: Every set of tuples is an actual extension at <span
+class="math inline">W</span>, and identity is literal there. It requires
+that There are infinitely many individuals at the evaluation world.
+Here: The natural numbers. By Claude Opus 5.6 (Anthropic), prompted by
+Cian Dorr, 2026-12-26.</em></p>
+<h3 id="holds-axiom-of-infinity-type-t-infinity-schema-type-t.">Holds
+Axiom of Infinity (type t), Infinity Schema (type t).</h3>
+<p>The Infinity schema at type <span class="math inline">t</span> holds,
+since for each <span class="math inline">n</span> there are <span
+class="math inline">n</span> different propositions at the evaluation
+object and identity is literal there. For the Axiom, let <span
+class="math inline">\Phi</span> be the entity of type <span
+class="math inline">(tt)t</span> whose actual extension is the set of
+properties with finite actual extension. The domains contain what closed
+terms with parameters define, so there is an entity <span
+class="math inline">W:=\lambda Y\, .\,\forall X\, .\,YX\to\Phi X</span>,
+true of exactly the properties of properties that hold only of
+properties with finite actual extension. <span
+class="math inline">W</span> holds of <span class="math inline">\mathbf
+0_t</span>. If <span class="math inline">W</span> holds of <span
+class="math inline">Y</span> and <span
+class="math inline">\operatorname{Suc}_tY</span> holds of <span
+class="math inline">X</span>, then for some <span
+class="math inline">y</span> that has <span class="math inline">X</span>
+the property <span class="math inline">\lambda u\, .\,Xu\land u\ne
+y</span> has <span class="math inline">Y</span>, so its actual extension
+is finite; identity being literal, that of <span
+class="math inline">X</span> has just one member more; so <span
+class="math inline">W</span> holds of <span
+class="math inline">\operatorname{Suc}_tY</span>. Hence <span
+class="math inline">W</span> holds of every finite cardinality, and none
+holds of <span class="math inline">\lambda u\, .\,\top</span>, whose
+actual extension is infinite. Only the evaluation object is considered,
+so it does not matter how necessity is evaluated.</p>
+<p><em>General argument
+<code>arguments/axiom-of-infinity-infinitely-many-actual-propositions</code>.
+It requires that For <span class="math inline">\sigma=e</span> and <span
+class="math inline">\sigma=t</span>, identity at type <span
+class="math inline">\sigma</span> is literal at the evaluation object,
+and some entity of type <span class="math inline">(\sigma t)t</span>
+there has as its actual extension exactly the entities of type <span
+class="math inline">\sigma t</span> there whose actual extensions are
+finite: as when every set of tuples is an actual extension at the
+evaluation object, or every set of tuples with a support of the kind the
+model requires, finiteness being preserved by every symmetry. This is
+finite-extension-properties-everywhere at the evaluation object alone,
+and it does not matter whether the model is literally an action model.
+Here: Every set of tuples is an actual extension at <span
+class="math inline">W</span>, and identity is literal there. It requires
+that There are infinitely many propositions at the evaluation world.
+Here: For each <span class="math inline">n</span> there is the
+proposition true just at <span class="math inline">t_n</span>. By Claude
+Opus 5.6 (Anthropic), prompted by Cian Dorr, 2026-12-26.</em></p>
+<h3 id="fails-potential-infinity-type-t.">Fails □Potential Infinity
+(type t).</h3>
+<p>As for individuals (the argument
+boundedly-many-individuals-somewhere), at type <span
+class="math inline">t</span>. With <span class="math inline">v</span>
+and <span class="math inline">n</span> as the condition says, the
+numeral <span class="math inline">\operatorname{Suc}^{n+1}_t\mathbf
+0_t</span> is a finite cardinality at <span class="math inline">v</span>
+and holds of no property of propositions at the identity arrow of any
+object reachable from <span class="math inline">v</span>, so Potential
+Infinity (type <span class="math inline">t</span>) fails at the identity
+arrow of <span class="math inline">v</span>, and at the arrow into <span
+class="math inline">v</span>; its necessitation fails at the evaluation
+point. No choice is used.</p>
+<p><em>General argument
+<code>arguments/boundedly-many-propositions-somewhere</code>. It
+requires that There are an object <span class="math inline">v</span>
+reachable from the evaluation point and a natural number <span
+class="math inline">n</span> such that every object reachable from <span
+class="math inline">v</span> has at most <span
+class="math inline">n</span> propositions. Here: A sink has two
+propositions and sees only itself. By Claude Fable 5.2 (Anthropic),
+prompted by Zachary Goodsell, 2026-11-24.</em></p>
+<h3 id="holds-transversal-choice-relational-choice-well-ordering.">Holds
+□Transversal Choice, □Relational Choice, □Well-Ordering.</h3>
+<p>Take any world that counts for necessity at the evaluation object.
+Let <span class="math inline">M</span> be the universe of the condition;
+it satisfies Choice, and the domains at the world are sets in it.
+Transversal Choice: the extension of an equivalence relation on a type
+is a set in <span class="math inline">M</span>, so <span
+class="math inline">M</span> has a set with exactly one member in each
+class. That set is the extension of some property, and this property is
+a transversal. Relational Choice: the extension of a serial relation is
+a set in <span class="math inline">M</span> in which every input has an
+output, so <span class="math inline">M</span> has a subset of it that is
+a function defined on every input, and this is the extension of some
+relation. Well-Ordering: <span class="math inline">M</span> has a
+well-order of the domain of the type, and this is the extension of some
+relation <span class="math inline">R</span>; the extension of any
+property is a set in <span class="math inline">M</span>, so it has an
+<span class="math inline">R</span>-least member if it is not empty. None
+of the three principles contains a modal operator, so extensions at the
+world are all that matters. The identity in the definition of a
+functional relation is genuine identity there: singletons are
+extensions, so distinct entities at the world differ in some property.
+In a Boolean-valued universe these are theorems of set theory about the
+sets of that universe, so they have value one. In an ultraproduct the
+principles hold because they hold in each factor. Since this holds at
+every world that counts for necessity, the principles hold necessarily.
+At different worlds different transversals, subrelations and well-orders
+may be used, and nothing is said about whether one relation serves at
+all of them; for that see modal-well-ordering-uniform-well-orders.</p>
+<p><em>General argument
+<code>arguments/choice-full-actual-extensions-everywhere</code>. It
+requires that What full-actual-extensions says of the evaluation object
+holds at every world that counts for necessity there, the universe of
+sets being allowed to vary with the world. (Unlike extensionally-full,
+the model need not be an action model.) The worlds that </em>count for
+necessity* at an object are such that a proposition is necessary there
+if and only if it is true at all of them; in an action model they are
+the arrows out of the object. Where tables are compared by a filter or
+on broad trees, no single arrow counts, and “every world that counts”
+may be read as every arrow of some large set. In a Boolean-valued model
+the worlds include all choices of the generic filter that reads the
+values. Here: The actual extension at <span class="math inline">W</span>
+is arbitrary, and the sinks are full. By Claude Opus 5.6 (Anthropic),
+prompted by Cian Dorr, 2026-12-26.*</p>
+<h3
+id="holds-transversal-choice-relational-choice-well-ordering.-1">Holds
+Transversal Choice, Relational Choice, Well-Ordering.</h3>
+<p>Let <span class="math inline">M</span> be the universe of the
+condition; it satisfies Choice, and the domains at the evaluation object
+are sets in it. Transversal Choice: the extension of an equivalence
+relation on a type is a set in <span class="math inline">M</span>, so
+<span class="math inline">M</span> has a set with exactly one member in
+each class. That set is the extension of some property, and this
+property is a transversal. Relational Choice: the extension of a serial
+relation is a set in <span class="math inline">M</span> in which every
+input has an output, so <span class="math inline">M</span> has a subset
+of it that is a function defined on every input, and this is the
+extension of some relation. Well-Ordering: <span
+class="math inline">M</span> has a well-order of the domain of the type,
+and this is the extension of some relation <span
+class="math inline">R</span>; the extension of any property is a set in
+<span class="math inline">M</span>, so it has an <span
+class="math inline">R</span>-least member if it is not empty. None of
+the three principles contains a modal operator, so extensions at the
+evaluation object are all that matters. The identity in the definition
+of a functional relation is genuine identity there: singletons are
+extensions, so distinct entities at the evaluation object differ in some
+property. In a Boolean-valued universe these are theorems of set theory
+about the sets of that universe, so they have value one. In an
+ultraproduct the principles hold because they hold in each factor.</p>
+<p><em>General argument
+<code>arguments/choice-full-actual-extensions</code>. It requires that
+At the evaluation object every set of tuples from the domains there is
+the extension of some entity there. More generally, the sets may be
+taken in a universe <span class="math inline">M</span> that satisfies
+Zermelo set theory with Choice (the universe of sets, a set model of the
+theory, or a forcing extension read through names or Boolean values):
+the domains are then sets of <span class="math inline">M</span>, and the
+extensions of the relational entities are exactly the sets of tuples in
+<span class="math inline">M</span>. If the model is an ultraproduct or
+is obtained by compactness, this is required of each factor. (Unlike
+extensionally-full, the model need not be an action model.) Here: The
+actual extension at <span class="math inline">W</span> is arbitrary. By
+Claude Opus 5.6 (Anthropic), prompted by Cian Dorr, 2026-12-26.</em></p>
+<h3 id="fails-countable-boolean-completeness-type-t.">Fails Countable
+Boolean Completeness (type t).</h3>
+<p>Let <span class="math inline">F</span> be the property whose actual
+extension is <span class="math inline">\{p_0,p_1,\dots\}</span>. The
+relation given with it maps its instances one to one into the numerals,
+so <span class="math inline">F</span> is countable. Let <span
+class="math inline">z</span> be any upper bound of <span
+class="math inline">F</span>, that is, a proposition entailed by every
+<span class="math inline">p_n</span>, and let <span
+class="math inline">r</span> be a proposition compatible with <span
+class="math inline">z</span> and incompatible with every <span
+class="math inline">p_n</span>. Then every <span
+class="math inline">p_n</span> entails <span
+class="math inline">z\wedge\neg r</span>, which is therefore an upper
+bound; and <span class="math inline">z</span> does not entail it, since
+<span class="math inline">z</span> is compatible with <span
+class="math inline">r</span>. So no upper bound is least.</p>
+<p><em>General argument
+<code>arguments/countable-family-without-join</code>. It requires that
+At the evaluation object there are pairwise distinct propositions <span
+class="math inline">p_0,p_1,\dots</span> such that every proposition
+there entailed by all of them is compatible with some proposition <span
+class="math inline">r</span> that is incompatible with each of them.
+Some property in the domain has <span
+class="math inline">\{p_0,p_1,\dots\}</span> as its actual extension,
+and some relation in the domain has as its actual extension a pairing of
+these propositions with numerals of some type, different propositions
+being paired with different numerals. (Where a model is obtained by
+compactness, this is asked of the models it is obtained from: no
+constant of Σ occurs in the principle.) Here: Let <span
+class="math inline">p_n</span> be true at <span
+class="math inline">t_{2n}</span> only. A proposition <span
+class="math inline">z</span> entailed by every <span
+class="math inline">p_n</span> is true at infinitely many numbered
+arrows, so at all but finitely many, and in particular at <span
+class="math inline">t_{2m+1}</span> for some <span
+class="math inline">m</span>. Let <span class="math inline">r</span> be
+true there only. Every set of tuples is an actual extension at <span
+class="math inline">W</span>, so the property and the pairing with
+numerals are in the domain. By GPT-6.3 Astra (OpenAI), prompted by
+Daniel Kodsi; this formulation, Claude Opus 5.6 (Anthropic), prompted by
+Cian Dorr, 2026-12-26.</em></p>
+<h3 id="fails-.3.">Fails .3.</h3>
+<p>Let <span class="math inline">h\in p\setminus q</span> and <span
+class="math inline">h^{\prime}\in q\setminus p</span>. Since <span
+class="math inline">p</span> is persistent, every world after <span
+class="math inline">h</span> is in <span class="math inline">p</span>,
+so <span class="math inline">\Box p\land\neg q</span> holds at <span
+class="math inline">h</span>; symmetrically <span
+class="math inline">\Box q\land\neg p</span> holds at <span
+class="math inline">h^{\prime}</span>. So <span
+class="math inline">\Diamond(\Box p\land\neg q)\land\Diamond(\Box
+q\land\neg p)</span> holds at the evaluation point, against .3. This is
+incomparable-dot-three without fullness: in a full model the sets of
+worlds after two incomparable arrows are such propositions, and in a
+restricted model it is enough that some persistent propositions cross,
+such as the sets of arrows identifying two given points.</p>
+<p><em>General argument
+<code>arguments/crossing-persistent-dot-three</code>. It requires that
+Two propositions <span class="math inline">p,q</span> at the evaluation
+object are persistent, <span class="math inline">h\in p</span> implying
+<span class="math inline">m\circ h\in p</span> for every arrow <span
+class="math inline">m</span> out of the target of <span
+class="math inline">h</span> (and likewise for <span
+class="math inline">q</span>), and neither includes the other. Here: The
+proposition true just at <span class="math inline">t_0</span> and the
+one true just at <span class="math inline">t_1</span>. By Claude Opus
+5.5 (Anthropic), prompted by Cian Dorr, 2026-12-11.</em></p>
+<h3 id="holds-mckinsey.">Holds McKinsey.</h3>
+<p>At a dead end <span class="math inline">h</span> the only world seen
+is <span class="math inline">h</span> itself, so for every proposition
+<span class="math inline">p</span> at the evaluation object, <span
+class="math inline">\Box p</span> holds at <span
+class="math inline">h</span> if <span class="math inline">p</span> does
+and <span class="math inline">\Box\neg p</span> if not. So <span
+class="math inline">\Diamond(\Box p\lor\Box\neg p)</span> holds at the
+evaluation point for every <span class="math inline">p</span>: the
+settled form of McKinsey. No fullness is needed.</p>
+<p><em>General argument <code>arguments/dead-end-mckinsey</code>. It
+requires that Some arrow <span class="math inline">h</span> out of the
+evaluation object is a dead end, a world that sees only itself: <span
+class="math inline">m\circ h=h</span> for every arrow <span
+class="math inline">m</span> out of its target. Here: Each arrow to a
+sink. By Claude Opus 5.5 (Anthropic), prompted by Cian Dorr,
+2026-12-09.</em></p>
+<h3 id="holds-mckinsey-mckinsey.">Holds □McKinsey, McKinsey.</h3>
+<p>The argument dead-end-mckinsey at the identity of every reachable
+object gives McKinsey there; a closed sentence holds at an arrow out of
+the evaluation object just when it holds at the identity of the arrow’s
+target, so McKinsey is necessary, and in particular true.</p>
+<p><em>General argument
+<code>arguments/dead-end-necessary-mckinsey</code>. It requires that Out
+of every object reachable from the evaluation point there is a dead-end
+arrow <span class="math inline">h</span>, with <span
+class="math inline">m\circ h=h</span> for every arrow <span
+class="math inline">m</span> out of its target. Here: At <span
+class="math inline">W</span>, each arrow to a sink; at a sink, its
+identity. By Claude Opus 5.5 (Anthropic), prompted by Cian Dorr,
+2026-12-09.</em></p>
+<h3 id="fails-.2.">Fails .2.</h3>
+<p>At a world <span class="math inline">h</span> in <span
+class="math inline">p</span> every later world is in <span
+class="math inline">p</span>, so <span class="math inline">\Box p</span>
+holds there; at a world <span class="math inline">h^{\prime}</span> in
+<span class="math inline">q</span> every later world is in <span
+class="math inline">q</span> and so outside <span
+class="math inline">p</span>, so <span class="math inline">\Box\neg
+p</span> holds there. So <span class="math inline">\Diamond\Box
+p\land\Diamond\Box\neg p</span> holds at the evaluation point, against
+.2. This is undirected-dot-two without fullness: in a full model the
+sets of worlds after two arrows with no common later world are such
+propositions.</p>
+<p><em>General argument
+<code>arguments/disjoint-persistent-dot-two</code>. It requires that Two
+nonempty propositions <span class="math inline">p,q</span> at the
+evaluation object are disjoint and persistent: <span
+class="math inline">h\in p</span> implies <span
+class="math inline">m\circ h\in p</span> for every arrow <span
+class="math inline">m</span> out of the target of <span
+class="math inline">h</span>, and likewise for <span
+class="math inline">q</span>. Here: The proposition true just at <span
+class="math inline">t_0</span> and the one true just at <span
+class="math inline">t_1</span>. By Claude Opus 5.5 (Anthropic), prompted
+by Cian Dorr, 2026-12-11.</em></p>
+<h3 id="fails-b-for-pure-sentences.">Fails B for pure sentences.</h3>
+<p>The pure sentence <span class="math inline">\exists p_1\ldots
+p_n\bigwedge_{i&lt;j}p_i\ne p_j</span> is true at the evaluation object
+and false at the world <span class="math inline">V</span> after it and
+at every world after <span class="math inline">V</span>; so <span
+class="math inline">\Diamond</span> of it is false at <span
+class="math inline">V</span>, and <span
+class="math inline">\Box\Diamond</span> of it false at the evaluation
+object. (The chain’s own argument of 25 September, stated once.)</p>
+<p><em>General argument <code>arguments/fewer-propositions-after</code>.
+It requires that For some <span class="math inline">n</span>, the
+evaluation object has <span class="math inline">n</span> distinct
+propositions, while some world after it, and every world after that one,
+has fewer. Here: A sink has two propositions and sees only itself; <span
+class="math inline">W</span> has infinitely many. By Claude Opus 5.5
+(Anthropic), at Cian Dorr’s direction, 2026-10-06.</em></p>
+<h3 id="fails-axiom-of-infinity-type-t.">Fails □Axiom of Infinity (type
+t).</h3>
+<p>As for individuals (finitely-many-individuals-somewhere), at type
+<span class="math inline">t</span>: at the identity arrow of a reachable
+object with <span class="math inline">n</span> propositions the Infinity
+schema at type <span class="math inline">t</span> fails, and so does the
+Axiom of Infinity at type <span class="math inline">t</span>, which
+implies it in C (axiom-of-infinity-t-implies-infinity-t); so its
+necessitation fails at the evaluation point.</p>
+<p><em>General argument
+<code>arguments/finitely-many-propositions-somewhere</code>. It requires
+that Some object reachable from the evaluation point has finitely many
+propositions. Here: A sink has two propositions. By Claude Opus 5.5
+(Anthropic), prompted by Cian Dorr, 2026-10-31.</em></p>
+<h3 id="holds-actuality.">Holds □Actuality.</h3>
+<p>At the evaluation object, and at the target <span
+class="math inline">V</span> of any arrow out of it, the proposition
+<span class="math inline">\{1_V\}</span> is in the domain. It is true,
+and every proposition true at <span class="math inline">1_V</span>
+contains <span class="math inline">1_V</span>, so it entails every
+truth. So Actuality holds at every such object, and is necessary.</p>
+<p><em>General argument
+<code>arguments/identity-singletons-actuality</code>. It requires that
+At the evaluation object, and at the target of every arrow out of it,
+the singleton of the identity arrow is in the domain. Here: At <span
+class="math inline">W</span> the proposition true at the identity alone
+is false at every <span class="math inline">t_n</span>, at <span
+class="math inline">t_*</span> and at any further sink, so it is
+admitted; at a sink it is <span class="math inline">\top</span>. By
+Claude Opus 5.6 (Anthropic), prompted by Cian Dorr, 2026-12-26.</em></p>
+<h3
+id="holds-inextensible-comprehension-persistent-comprehension.">Holds
+□Inextensible Comprehension, □Persistent Comprehension.</h3>
+<p>Let <span class="math inline">E</span> be the actual extension of a
+relation. If an arrow <span class="math inline">h</span> is not
+invertible, neither is <span class="math inline">k\circ h</span> for any
+<span class="math inline">k</span>: a left inverse of <span
+class="math inline">k\circ h</span> yields one of <span
+class="math inline">h</span>. If <span class="math inline">h</span> is
+invertible, then <span class="math inline">k\circ h</span> is invertible
+just when <span class="math inline">k</span> is.</p>
+<p><em>Inextensible Comprehension.</em> Let <span
+class="math inline">Y</span> be the first relation. Its transport along
+an arrow <span class="math inline">h</span> that is not invertible is
+empty at every arrow, and the empty relation entails everything. If
+<span class="math inline">h</span> is invertible, the transport <span
+class="math inline">h\cdot Y</span> has extension <span
+class="math inline">h\cdot E</span> at the identity, <span
+class="math inline">u\cdot(h\cdot E)</span> at each invertible <span
+class="math inline">u</span>, and is empty elsewhere. A relation that
+necessarily holds of the members of <span class="math inline">h\cdot
+E</span> has all of <span class="math inline">u\cdot(h\cdot E)</span> at
+each invertible <span class="math inline">u</span>, so is entailed by
+<span class="math inline">h\cdot Y</span>. So every transport of <span
+class="math inline">Y</span> is weakly inextensible, and <span
+class="math inline">Y</span> is inextensible.</p>
+<p><em>Persistent Comprehension.</em> Let <span
+class="math inline">Y</span> be the second relation. If it holds of a
+tuple at an arrow <span class="math inline">m</span> that is not
+invertible, it holds of everything at every later arrow. If it holds of
+<span class="math inline">\bar y</span> at an invertible <span
+class="math inline">u</span>, then <span class="math inline">\bar
+y=u\cdot\bar x</span> with <span class="math inline">\bar x\in E</span>;
+and for any later arrow <span class="math inline">k</span> either <span
+class="math inline">k\circ u</span> is invertible and <span
+class="math inline">k\cdot\bar y=(k\circ u)\cdot\bar x</span> is in the
+extension there, or everything is. So <span class="math inline">Y</span>
+is persistent.</p>
+<p>The condition holds at every object reachable from the evaluation
+point, so both principles are necessary.</p>
+<p><em>General argument
+<code>arguments/independent-unit-extensions-everywhere</code>. It
+requires that The model is an action model, its domains perhaps
+restricted, with tables compared exactly (not only up to a filter). At
+every object reachable from the evaluation point: every arrow out of it
+that has a left inverse is invertible; and for each set <span
+class="math inline">E</span> of tuples that is the actual extension of a
+relation there, some relation in the domain has extension <span
+class="math inline">u\cdot E</span> at each invertible arrow <span
+class="math inline">u</span> and empty extension at every other arrow,
+and some relation in the domain has the same extensions at the
+invertible arrows and holds of everything at every other arrow. Here:
+The only arrows with a left inverse are identities. An entity may have
+any actual extension and be empty at every other arrow, or full at every
+other arrow. By Claude Opus 5.6 (Anthropic), prompted by Cian Dorr,
+2026-12-26.</em></p>
+<h3 id="holds-axiom-of-infinity-type-e-infinity-schema-type-e.-1">Holds
+Axiom of Infinity (type e), Infinity Schema (type e).</h3>
+<p>The Infinity schema holds, there being <span
+class="math inline">n</span> distinct individuals for every <span
+class="math inline">n</span>. For the Axiom: by extensional fullness the
+domain has a property of cardinalities true of <span
+class="math inline">Z</span> exactly when every property <span
+class="math inline">Z</span> holds of has a finite extension. It holds
+of <span class="math inline">\mathbf{0}_e</span>, which holds only of
+empty properties, and passes from <span class="math inline">Y</span> to
+<span class="math inline">\operatorname{Suc}_e Y</span>, which holds of
+<span class="math inline">F</span> only if <span
+class="math inline">Y</span> holds of <span class="math inline">F</span>
+less one of its instances. So every finite cardinality has it, and none
+holds of the universal property, whose extension is infinite.</p>
+<p><em>General argument
+<code>arguments/infinitely-many-individuals</code>. It requires that The
+model is an action model, its domains perhaps restricted, that is
+extensionally full at every object: every set of tuples from the domains
+at an object is the extension, at the identity arrow, of an element of
+the domain of the matching relational type there. (A model whose tables
+are compared only up to a filter is not an action model: what is
+necessary need not hold at any one arrow, and the arguments that use
+this condition can fail.) Here: The actual extension is arbitrary at
+<span class="math inline">W</span>, and the sinks are full. It requires
+that There are infinitely many individuals at the evaluation world.
+Here: The natural numbers. By Claude Opus 5.5 (Anthropic), at Cian
+Dorr’s direction, 2026-10-06.</em></p>
+<h3 id="holds-axiom-of-infinity-type-t-infinity-schema-type-t.-1">Holds
+Axiom of Infinity (type t), Infinity Schema (type t).</h3>
+<p>As for individuals (the argument infinitely-many-individuals), at
+type <span class="math inline">t</span>: the Infinity schema holds, and
+by extensional fullness the property of cardinalities that hold only of
+properties with finite extensions is in the domain, has every finite
+cardinality, and excludes those holding of the universal property of
+propositions, whose extension is infinite.</p>
+<p><em>General argument
+<code>arguments/infinitely-many-propositions</code>. It requires that
+The model is an action model, its domains perhaps restricted, that is
+extensionally full at every object: every set of tuples from the domains
+at an object is the extension, at the identity arrow, of an element of
+the domain of the matching relational type there. (A model whose tables
+are compared only up to a filter is not an action model: what is
+necessary need not hold at any one arrow, and the arguments that use
+this condition can fail.) Here: The actual extension is arbitrary at
+<span class="math inline">W</span>, and the sinks are full. It requires
+that There are infinitely many propositions at the evaluation world.
+Here: For each <span class="math inline">n</span> there is the
+proposition true just at <span class="math inline">t_n</span>. By Claude
+Opus 5.5 (Anthropic), at Cian Dorr’s direction, 2026-10-06.</em></p>
+<h3
+id="holds-strong-actuality-vanishing-actuality-truths-are-nd-necessary-inextensible-comprehension-persistent-comprehension-transversal.">Holds
+Strong Actuality, Vanishing Actuality, Truths are ND-necessary,
+Inextensible Comprehension, Persistent Comprehension, Transversal.</h3>
+<p>By the first part of the condition, the transport of <span
+class="math inline">E^\circ</span> along any arrow <span
+class="math inline">h</span> other than the identity has an empty
+extension at every arrow, so it is the bottom element; for the extension
+of <span class="math inline">h\cdot E^\circ</span> at <span
+class="math inline">k</span> is that of <span
+class="math inline">E^\circ</span> at <span class="math inline">k\circ
+h</span>, which is not the identity. Let <span
+class="math inline">p</span> be the proposition true at the identity
+only.</p>
+<p><em>Strong Actuality, Vanishing Actuality.</em> <span
+class="math inline">p</span> is true, and it entails every truth. After
+any other arrow it is bottom, so there it entails everything, and <span
+class="math inline">\Diamond p\to p</span> holds. So necessarily <span
+class="math inline">p</span> entails every proposition or its negation,
+and necessarily it is true if possible.</p>
+<p><em>Truths are ND-necessary.</em> If <span
+class="math inline">q</span> is true, then <span
+class="math inline">\Box(\Diamond p\to q)</span>, since <span
+class="math inline">\Diamond p</span> is true at the identity only; and
+<span class="math inline">p</span> is true.</p>
+<p><em>Inextensible and Persistent Comprehension.</em> Let <span
+class="math inline">X</span> have actual extension <span
+class="math inline">E</span>. <span class="math inline">E^\circ</span>
+is coextensive with <span class="math inline">X</span>. It is
+inextensible: if <span class="math inline">Y</span> is necessarily true
+of each member of <span class="math inline">E</span>, then <span
+class="math inline">E^\circ\le Y</span>, since the extension of <span
+class="math inline">E^\circ</span> is empty except at the identity; and
+after any other arrow <span class="math inline">E^\circ</span> is
+bottom. The complement of <span class="math inline">D^\circ</span>,
+where <span class="math inline">D</span> is the complement of <span
+class="math inline">E</span>, is also coextensive with <span
+class="math inline">X</span>; it is true of everything after every other
+arrow, so it is persistent.</p>
+<p><em>Transversal.</em> Let <span class="math inline">\mathcal F</span>
+be the set of all <span class="math inline">E^\circ</span> for <span
+class="math inline">E</span> a set of entities of type <span
+class="math inline">\sigma</span>. By the condition some property, <span
+class="math inline">\mathcal F^\circ</span>, has <span
+class="math inline">\mathcal F</span> as its actual extension. Any
+property with actual extension <span class="math inline">E</span> is
+coextensive with <span class="math inline">E^\circ</span> and with no
+other member of <span class="math inline">\mathcal F</span>.</p>
+<p><em>General argument <code>arguments/isolated-free-root</code>. It
+requires that The model is an action model, its domains perhaps
+restricted. No arrow out of the evaluation object, other than its
+identity, can be followed by an arrow that makes the composite the
+identity. For every relational type and every set <span
+class="math inline">E</span> of tuples from the domains there, the
+domain contains the entity <span class="math inline">E^\circ</span>
+whose actual extension is <span class="math inline">E</span> and whose
+extension at every other arrow is empty. Here: Nothing returns to <span
+class="math inline">W</span>. An entity with any actual extension that
+is empty at every other arrow is admitted. By Claude Opus 5.6
+(Anthropic), prompted by Cian Dorr, 2026-12-26.</em></p>
+<h3
+id="fails-self-atoms-are-atoms-type-t-self-atoms-are-strong-atoms-type-t.">Fails
+Self-atoms are atoms (type t), Self-atoms are strong atoms (type
+t).</h3>
+<p>Let <span class="math inline">p</span> be true at exactly <span
+class="math inline">k</span> and <span
+class="math inline">k&#39;</span>. It is a possible proposition. At
+<span class="math inline">k</span> it becomes the proposition true at
+the arrows <span class="math inline">m</span> with <span
+class="math inline">m\circ k\in\{k,k&#39;\}</span>, that is, at the
+identity alone; this is an atom there. Likewise at <span
+class="math inline">k&#39;</span>. So wherever <span
+class="math inline">p</span> is true it is an atom, and <span
+class="math inline">p</span> is a self-atom. But <span
+class="math inline">\{k\}</span> entails <span
+class="math inline">p</span>, is not the bottom proposition and is not
+entailed by <span class="math inline">p</span>. So <span
+class="math inline">p</span> is not an atom, and so not a strong atom,
+since it entails neither <span class="math inline">\{k\}</span> nor its
+negation.</p>
+<p><em>General argument
+<code>arguments/isolated-incomparable-arrows</code>. It requires that
+Out of the evaluation object there are two distinct arrows <span
+class="math inline">k</span> and <span
+class="math inline">k&#39;</span>, neither of the form <span
+class="math inline">m\circ k&#39;</span> or <span
+class="math inline">m\circ k</span> respectively, such that <span
+class="math inline">m\circ k=k</span> and <span
+class="math inline">m\circ k&#39;=k&#39;</span> each hold only when
+<span class="math inline">m</span> is the identity; <span
+class="math inline">\{k\}</span> and <span
+class="math inline">\{k&#39;\}</span> are in the domain of propositions.
+So it is when there are exits to two extensionalist
+<a class="xref" data-xref="terminals" href="../index.html#background/models/terminals">sinks</a>
+at which extensions may be chosen separately. In a model that compares
+tables along a filter or trees, <span class="math inline">k</span> and
+<span class="math inline">k&#39;</span> are arrows that act on entities,
+and the condition is that at the target of each the proposition true at
+exactly <span class="math inline">k</span> and <span
+class="math inline">k&#39;</span> becomes the proposition true at the
+identity alone. Here: The arrows <span class="math inline">t_0</span>
+and <span class="math inline">t_1</span>: the proposition true at just
+one of them differs from <span class="math inline">\bot</span> at one
+numbered arrow. By GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi;
+this formulation, Claude Opus 5.6 (Anthropic), prompted by Cian Dorr,
+2026-12-26.</em></p>
+<h3
+id="holds-necessity-of-arithmetic-necessity-of-second-order-analysis.">Holds
+Necessity of Arithmetic, Necessity of Second-Order Analysis.</h3>
+<p>Fix a reachable object <span class="math inline">v</span>, and argue
+in <span class="math inline">M_v</span>, where “set”, “finite” and
+“number” have the sense of <span class="math inline">M_v</span>. For any
+finite number of entities at <span class="math inline">v</span> some
+subgroup <span class="math inline">H</span> in the family fixes them
+all. If a relation is fixed by <span class="math inline">H</span> then
+so is its actual extension, and a set of tuples each of whose members is
+fixed by <span class="math inline">H</span> is an actual extension, as
+are all its subsets.</p>
+<p><em>Arithmetic.</em> Let <span class="math inline">H</span> fix the
+entities <span class="math inline">\mathbf 0_\sigma</span> and <span
+class="math inline">\lambda YZ\, .\,Z=\operatorname{Suc}_\sigma
+Y</span>. The second relates each <span class="math inline">Y</span> to
+<span class="math inline">\operatorname{Suc}_\sigma Y</span> alone,
+identity being literal, so if <span class="math inline">H</span> fixes
+<span class="math inline">Y</span> it fixes <span
+class="math inline">\operatorname{Suc}_\sigma Y</span>. The recursion
+<span class="math inline">s_0=\mathbf 0_\sigma</span>, <span
+class="math inline">s_{n+1}=\operatorname{Suc}_\sigma s_n</span> is
+carried out in <span class="math inline">M_v</span>, since the actual
+extension of that relation is a set of <span
+class="math inline">M_v</span>, and by induction <span
+class="math inline">H</span> fixes every <span
+class="math inline">s_n</span>. So the set of all <span
+class="math inline">s_n</span> is an actual extension; it contains <span
+class="math inline">\mathbf 0_\sigma</span> and is closed under <span
+class="math inline">\operatorname{Suc}_\sigma</span>, and it is included
+in every actual extension with these two properties. It is therefore the
+extension of <span class="math inline">\mathbb N_\sigma</span> at <span
+class="math inline">v</span>. All relations among the <span
+class="math inline">s_n</span> are actual extensions too, so <span
+class="math inline">\operatorname{Sum}_\sigma</span> and <span
+class="math inline">\operatorname{Prod}_\sigma</span> are given by the
+recursions of <span class="math inline">M_v</span>. If <span
+class="math inline">I_\sigma</span> is true at <span
+class="math inline">v</span>, then so is <span
+class="math inline">I^*_\sigma</span>
+(<a class="xref" data-xref="potential-infinity-forms" data-default="1" href="../index.html#background/arithmetic/potential-infinity-forms">Lemma
+(the forms of Potential Infinity)</a>), the <span
+class="math inline">s_n</span> are all different, and an arithmetical
+sentence at <span class="math inline">\sigma</span> is true at <span
+class="math inline">v</span> just in case it is true of the natural
+numbers of <span class="math inline">M_v</span>. An arithmetical
+sentence is in particular an analytical one, so all the <span
+class="math inline">M_v</span> agree about it. Hence it is true at every
+reachable object where <span class="math inline">I_\sigma</span> is
+true, or false at every such object, and the Necessity of Arithmetic
+holds.</p>
+<p><em>Analysis.</em> Let <span class="math inline">(N,0,S,X,E)</span>
+be a real number structure at type <span
+class="math inline">\sigma</span> at <span class="math inline">v</span>,
+and let <span class="math inline">H</span> fix its five members. Since
+<span class="math inline">S</span> gives each number one successor,
+<span class="math inline">H</span> fixes each term of the sequence that
+starts from <span class="math inline">0</span> and follows <span
+class="math inline">S</span>; the set of these terms is an actual
+extension, so by leastness it is all of <span
+class="math inline">N</span>. If <span class="math inline">x</span> is
+in <span class="math inline">X</span> and <span class="math inline">h\in
+H</span>, then <span class="math inline">hx</span> is in <span
+class="math inline">X</span> and has the same members as <span
+class="math inline">x</span>, so <span class="math inline">hx=x</span>
+by extensionality. Every set of numbers is an actual extension, so by
+fullness <span class="math inline">X</span> has exactly one member for
+each set, in <span class="math inline">M_v</span>, of its numbers. The
+structure is thus isomorphic to the natural numbers of <span
+class="math inline">M_v</span> with all their sets. And every set in
+<span class="math inline">M_v</span> of tuples from <span
+class="math inline">N</span> and <span class="math inline">X</span> is
+an actual extension, so the second-order quantifiers of an analytical
+sentence range over all relations among the elements of the structure
+that <span class="math inline">M_v</span> contains. So the sentence is
+true of the structure at <span class="math inline">v</span> just in case
+it is true of the real numbers of <span class="math inline">M_v</span>,
+whatever the structure and its type, and all the <span
+class="math inline">M_v</span> agree. So the Necessity of Second-Order
+Analysis holds. No choice is used, in the universe or in the <span
+class="math inline">M_v</span>.</p>
+<p><em>General argument
+<code>arguments/mathematics-fixed-by-supported-extensions</code>. It
+requires that For each object <span class="math inline">v</span>
+reachable from the evaluation point there is a model <span
+class="math inline">M_v</span> of Zermelo set theory, which may be the
+universe of sets itself or an internal, even nonstandard, one, such that
+identity is literal at <span class="math inline">v</span> and, for any
+finite number of types, the domains of those types at <span
+class="math inline">v</span> are sets of <span
+class="math inline">M_v</span> and <span class="math inline">M_v</span>
+contains a group acting on them, and a nonempty family of its subgroups
+any two of which include a third, for which: (a) application at <span
+class="math inline">v</span> is preserved, <span
+class="math inline">\bar x</span> being in the actual extension of <span
+class="math inline">R</span> just in case <span
+class="math inline">g\bar x</span> is in that of <span
+class="math inline">gR</span>; (b) every entity in these domains is
+fixed by all members of some subgroup in the family; (c) actual
+extensions are sets of <span class="math inline">M_v</span>, and every
+set in <span class="math inline">M_v</span> of tuples from the domains
+that is fixed by all members of some subgroup in the family is the
+actual extension of an entity at <span class="math inline">v</span>. Any
+two of the <span class="math inline">M_v</span> verify the same
+second-order analytical sentences of their own real numbers. The
+simplest case has the universe itself for every <span
+class="math inline">M_v</span> and a trivial group: every set of tuples
+is an actual extension at every reachable object. A closed sentence that
+is true at every reachable object is necessary at the evaluation point;
+in a model that is not literally an action model the reachable objects
+are to be so understood. Here: Every set of tuples is an actual
+extension at every object. Take the universe itself and a trivial group
+at each. By Claude Opus 5.6 (Anthropic), prompted by Cian Dorr,
+2026-12-26.</em></p>
+<h3 id="holds-grz.">Holds Grz.</h3>
+<p>Let <span class="math inline">p</span> be a proposition true at the
+evaluation point, and <span class="math inline">x</span> a maximal
+member of the set of worlds where <span class="math inline">p</span>
+holds. If a world <span class="math inline">y</span> after <span
+class="math inline">x</span> had <span class="math inline">\neg p</span>
+and a world <span class="math inline">z</span> after <span
+class="math inline">y</span> had <span class="math inline">p</span>,
+then <span class="math inline">z</span> would be after <span
+class="math inline">x</span> and in the set, so <span
+class="math inline">z=x</span> by maximality; then <span
+class="math inline">x</span> and <span class="math inline">y</span> are
+each after the other, so <span class="math inline">y=x</span> by
+antisymmetry, against <span class="math inline">\neg p</span> at <span
+class="math inline">y</span>. So <span
+class="math inline">p\land\Box(\neg p\to\Box\neg p)</span> holds at
+<span class="math inline">x</span>, and Grz holds. Grz is valid on such
+a frame, so no fullness is needed: it holds whatever propositions the
+domain contains. Maximal members are taken outright, so no choice is
+used.</p>
+<p><em>General argument
+<code>arguments/maximal-partial-order-grz</code>. It requires that The
+arrows out of the evaluation object, each seeing its later arrows <span
+class="math inline">m\circ h</span>, form a partial order in which every
+nonempty set of arrows has a maximal member: no two distinct arrows are
+each later than the other, and every nonempty set contains an arrow
+after which no other member of the set comes. Here: Each arrow but the
+identity leads to a sink, which sees only itself. By Claude Opus 5.5
+(Anthropic), prompted by Cian Dorr, 2026-12-09.</em></p>
+<h3 id="holds-grz.-1">Holds □Grz.</h3>
+<p>The argument maximal-partial-order-grz at the identity of every
+reachable object gives Grz there, so Grz is necessary.</p>
+<p><em>General argument
+<code>arguments/maximal-partial-order-necessary-grz</code>. It requires
+that At every object reachable from the evaluation point, the arrows out
+of it form a partial order in which every nonempty set has a maximal
+member, as in maximal-partial-order. Here: Each arrow but the identity
+leads to a sink, which sees only itself. By Claude Opus 5.5 (Anthropic),
+prompted by Cian Dorr, 2026-12-09.</em></p>
+<h3 id="holds-modal-well-ordering.">Holds Modal Well-Ordering.</h3>
+<p>Let <span class="math inline">R</span> be the entity that the
+condition gives for the type. At every world that counts for necessity
+its extension is a transitive, antisymmetric and total relation on the
+domain there, and the extension of any property there has a least
+element if it is not empty. This is what <span
+class="math inline">\operatorname{WO}(R)</span> says at that world, so
+<span class="math inline">\Box\operatorname{WO}(R)</span> is true at the
+evaluation object. Only one entity’s extensions are inspected, and
+“every world that counts for necessity” is whatever <span
+class="math inline">\Box</span> means in the model: every arrow in an
+action model, almost every arrow where tables are compared by a filter.
+In a Boolean-valued model <span
+class="math inline">\operatorname{WO}(R)</span> has value one at every
+such world. In an ultraproduct the principle holds because it holds in
+each factor.</p>
+<p><em>General argument
+<code>arguments/modal-well-ordering-uniform-well-orders</code>. It
+requires that For each type there is an entity <span
+class="math inline">R</span> at the evaluation object whose extension,
+at every world that counts for necessity there, is a well-order of the
+domain of that type at the world: every nonempty extension that a
+property has there contains a least element. (In a Boolean-valued model,
+all this has value one.) If the model is an ultraproduct or is obtained
+by compactness, this is required of each factor. The usual case: a table
+is admitted that has at every arrow one well-order, chosen outside the
+model, of the domain at the arrow’s target. The model need not be an
+action model. The worlds that </em>count for necessity* at an object are
+such that a proposition is necessary there if and only if it is true at
+all of them; in an action model they are the arrows out of the object.
+Where tables are compared by a filter or on broad trees, no single arrow
+counts, and “every world that counts” may be read as every arrow of some
+large set. In a Boolean-valued model the worlds include all choices of
+the generic filter that reads the values. Here: Choose a well-order of
+the domain of each object, the same at all the sinks with the natural
+numbers as individuals, and the same at all the sinks with one
+individual. The entity with these extensions is admitted. By Claude Opus
+5.6 (Anthropic), prompted by Cian Dorr, 2026-12-26.*</p>
+<h3 id="holds-necessity-of-arithmetic.">Holds Necessity of
+Arithmetic.</h3>
+<p>At each type <span class="math inline">\sigma</span>. At any object
+<span class="math inline">v</span> reachable from the evaluation point
+the numbers at <span class="math inline">\sigma</span> are the numerals
+there, as in the argument arithmetic-necessitism-extensionally-full. If
+the numerals are pairwise distinct at <span
+class="math inline">v</span>, as they are when <span
+class="math inline">\sigma</span> has infinitely many entities there,
+the <span class="math inline">n</span>th being the cardinality of the
+properties with <span class="math inline">n</span> instances, then <span
+class="math inline">\operatorname{Sum}_\sigma</span> and <span
+class="math inline">\operatorname{Prod}_\sigma</span> are the least
+relations closed under their clauses, and by extensional fullness the
+relations whose extensions are the graphs of addition and multiplication
+on the numerals are present and closed under them, so the two are
+standard. So an arithmetical sentence <span class="math inline">A</span>
+at <span class="math inline">\sigma</span> has at <span
+class="math inline">v</span> its truth value in the standard model. If
+two numerals coincide at <span class="math inline">v</span>, then <span
+class="math inline">I^*_\sigma</span> fails at <span
+class="math inline">v</span>, since zero is a numeral other than every
+successor and successor is injective on the numerals only when they are
+pairwise distinct; and then <span class="math inline">I_\sigma=\Diamond
+I^*_\sigma</span> is false at <span class="math inline">v</span> too,
+<span class="math inline">I^*_\sigma</span> being true if possible
+(Background,
+<a class="xref" data-xref="potential-infinity-forms" data-default="1" href="../index.html#background/arithmetic/potential-infinity-forms">Lemma
+(the forms of Potential Infinity)</a>). So <span
+class="math inline">\Box(I_\sigma\to A)</span> holds when <span
+class="math inline">A</span> is true in the standard model and <span
+class="math inline">\Box(I_\sigma\to\neg A)</span> when it is false. No
+choice is used.</p>
+<p><em>General argument
+<code>arguments/necessity-of-arithmetic-extensionally-full</code>. It
+requires that The model is an action model, its domains perhaps
+restricted, that is extensionally full at every object: every set of
+tuples from the domains at an object is the extension, at the identity
+arrow, of an element of the domain of the matching relational type
+there. (A model whose tables are compared only up to a filter is not an
+action model: what is necessary need not hold at any one arrow, and the
+arguments that use this condition can fail.) Here: The actual extension
+is arbitrary at <span class="math inline">W</span>, and the sinks are
+full. By Claude Opus 5.5 (Anthropic), prompted by Cian Dorr,
+2026-10-30.</em></p>
+<p><em>Revised 2026-11-24 by Claude Fable 5.2 (Anthropic), prompted by
+Zachary Goodsell:</em> The case of a type with finitely many entities at
+<span class="math inline">v</span> had argued that two numerals then
+coincide at every object <span class="math inline">v</span> sees, the
+type being finite at each by the condition finite-types-stay-finite.
+That needs a finite bound on those objects, not only that each is
+finite: in
+<a class="xref" data-xref="full-omega-chain-new-individuals" data-default="1" href="full-omega-chain-new-individuals.html">Full
+action model: ω-chain, one new individual at each step</a> every object
+has finitely many individuals and the numerals at type <span
+class="math inline">e</span> are pairwise distinct at each. The cases
+are now divided by whether the numerals are pairwise distinct at <span
+class="math inline">v</span>, and the condition is no longer required:
+where they coincide <span class="math inline">I^*_\sigma</span> fails,
+and with it <span class="math inline">I_\sigma</span>, which is
+Potential Infinity at <span class="math inline">\sigma</span>.</p>
+<h3 id="holds-bf-relational-types.">Holds □BF (relational types).</h3>
+<p>Let <span class="math inline">h:U\to V</span> be an arrow between
+objects that can be reached, and let <span class="math inline">R</span>
+be a property at <span class="math inline">U</span> of entities of the
+type in question such that <span class="math inline">\Box Rx</span> is
+true at <span class="math inline">U</span> for every <span
+class="math inline">x</span>. Given an entity <span
+class="math inline">y</span> of <span class="math inline">V</span>,
+choose <span class="math inline">x</span> with <span
+class="math inline">h\cdot x=y</span>. As <span class="math inline">\Box
+Rx</span> is true, <span class="math inline">y</span> is in the
+extension of <span class="math inline">R</span> at <span
+class="math inline">h</span>. So <span class="math inline">\forall
+y\,Ry</span> is true at <span class="math inline">h</span>. As <span
+class="math inline">h</span> was arbitrary, <span
+class="math inline">\Box\forall y\,Ry</span>. So the Barcan Formula
+holds for relational types at every object that can be reached, and is
+necessary.</p>
+<p><em>General argument
+<code>arguments/onto-relational-transports-barcan</code>. It requires
+that The model is an action model, its domains perhaps restricted, and
+for every arrow <span class="math inline">h:U\to V</span> between
+objects that can be reached, and every relational type, every entity of
+<span class="math inline">V</span> is <span class="math inline">h\cdot
+x</span> for some entity <span class="math inline">x</span> of <span
+class="math inline">U</span>. Here: An entity of the <span
+class="math inline">n</span>th sink is the value at <span
+class="math inline">t_n</span> of one that is empty elsewhere, one
+numbered arrow being allowed as an exception. The value at <span
+class="math inline">t_*</span> is free. An entity of a sink in the Stone
+space is the value of one that is constant on that space. By Claude Opus
+5.6 (Anthropic), prompted by Cian Dorr, 2026-12-26.</em></p>
+<h3
+id="fails-independence-signature-σ-witnessed-possibility-separated-structure-maximalism-signature-σ.">Fails
+Independence (signature Σ), Witnessed Possibility, Separated Structure,
+Maximalism (signature Σ).</h3>
+<p>Let <span class="math inline">c</span> be the constant, of relational
+type <span class="math inline">\tau</span>, and <span
+class="math inline">A</span> a closed pure term with <span
+class="math inline">c=A</span> true. True identities are necessary, so
+<span class="math inline">\Box(c=A)</span>. Independence (signature Σ)
+fails, since its instance with no further constants says that <span
+class="math inline">c\ne A</span>. Witnessed Possibility fails for the
+pure formula <span class="math inline">x\ne A</span>: some entity of
+type <span class="math inline">\tau</span> is distinct from <span
+class="math inline">A</span>, its complement for one, but <span
+class="math inline">c\ne A</span> is impossible. Separated Structure
+fails, since <span class="math inline">\lambda x\, .\,x</span> and <span
+class="math inline">\lambda x\, .\,A</span> agree on <span
+class="math inline">c</span> but not on the complement of <span
+class="math inline">A</span>, and neither contains <span
+class="math inline">c</span>. Distinctness Maximalism (signature Σ)
+fails, since <span class="math inline">c=A</span> is true but not
+provable in C(Σ), where <span class="math inline">c</span> may be
+interpreted by any entity of its type. Nothing is assumed about the
+arrows, or about whether the model is literally an
+<a class="xref" data-xref="action-model" href="../index.html#background/models/action-model">action
+model</a>.</p>
+<p><em>General argument <code>arguments/pure-named-constant</code>. It
+requires that Some relational constant of Σ denotes, at the evaluation
+object, the same entity as some closed pure term of its type, for
+instance the top or the bottom element. Here: Every relational constant
+denotes the top element of its type. By Claude Opus 5.6 (Anthropic),
+prompted by Cian Dorr, 2026-12-26.</em></p>
+<h3 id="holds-necessity-of-second-order-analysis.">Holds Necessity of
+Second-Order Analysis.</h3>
+<p>Let <span class="math inline">v</span> be any object reachable from
+the evaluation point and <span class="math inline">\mathfrak R</span> a
+real number structure at <span class="math inline">v</span> (Background,
+Analysis). Its clauses are tested against the properties present at
+<span class="math inline">v</span>, and by extensional fullness every
+set of entities of its type there is the extension at the identity of
+one of them. So the extension of <span class="math inline">N</span>, the
+least property containing <span class="math inline">0</span> and closed
+under <span class="math inline">S</span>, is the closure of <span
+class="math inline">0</span> under successor, that set being the
+extension of a property, and the numbers with <span
+class="math inline">0</span> and <span class="math inline">S</span> are
+a copy of the natural numbers. Every set of numbers is the set of
+members of exactly one real, each such set being the extension of a
+property, so the reals with membership are a copy of the sets of natural
+numbers. The structure’s sum and product are those of the natural
+numbers, the relations that define them being all the relations on the
+numbers. A second-order analytical sentence <span
+class="math inline">A(\mathfrak R)</span> quantifies over the relations
+among entities of the structure’s type at <span
+class="math inline">v</span>, applied to the structure’s numbers and
+reals, and their extensions at the identity are all the relations on
+these, again by extensional fullness. So <span
+class="math inline">A(\mathfrak R)</span> holds at <span
+class="math inline">v</span> exactly when <span
+class="math inline">A</span> holds of the natural numbers with all their
+sets under full semantics, which depends neither on <span
+class="math inline">v</span> nor on <span class="math inline">\mathfrak
+R</span>. Hence <span class="math inline">\Box\forall\mathfrak
+R\,.\,\operatorname{Real}_\sigma(\mathfrak R)\to A(\mathfrak R)</span>
+holds when <span class="math inline">A</span> is true of them and <span
+class="math inline">\Box\forall\mathfrak
+R\,.\,\operatorname{Real}_\sigma(\mathfrak R)\to\neg A(\mathfrak
+R)</span> when it is false: every instance of the Necessity of
+Second-Order Analysis holds, and with it the Necessity of Analysis and
+the Non-contingency of the Continuum Hypothesis, as recorded. No choice
+is used.</p>
+<p><em>General argument
+<code>arguments/second-order-analysis-extensionally-full</code>. It
+requires that The model is an action model, its domains perhaps
+restricted, that is extensionally full at every object: every set of
+tuples from the domains at an object is the extension, at the identity
+arrow, of an element of the domain of the matching relational type
+there. (A model whose tables are compared only up to a filter is not an
+action model: what is necessary need not hold at any one arrow, and the
+arguments that use this condition can fail.) Here: The actual extension
+is arbitrary at <span class="math inline">W</span>, and the sinks are
+full. By Claude Fable 5.1 (Anthropic), prompted by Zachary Goodsell,
+2026-10-23.</em></p>
+<p><em>Revised 2026-11-26 by Claude Fable 5.2 (Anthropic), prompted by
+Zachary Goodsell:</em> Reworded for real number structures as numbers
+and reals with a membership relation (Background, Analysis), in place of
+complete ordered fields. The verdict is unchanged. Huntington’s theorem
+is no longer used: the structure is standard because its numbers are the
+closure of zero under successor and its reals correspond to all the sets
+of them.</p>
+<h3 id="holds-grz.-2">Holds Grz.</h3>
+<p>Suppose Grz fails for <span class="math inline">p</span> at the
+evaluation point <span class="math inline">u_0</span>: <span
+class="math inline">p</span> is false at <span
+class="math inline">u_0</span>, while <span
+class="math inline">\Box(\Box(p\to\Box p)\to p)</span> is true there.
+Then <span class="math inline">\Box(p\to\Box p)</span> is false at <span
+class="math inline">u_0</span>. More generally, at any world seen from
+<span class="math inline">u_0</span> at which <span
+class="math inline">p</span> is false <span
+class="math inline">\Box(p\to\Box p)</span> is false, so from there one
+sees a world at which <span class="math inline">p</span> is true but not
+necessary, and from this a world at which <span
+class="math inline">p</span> is false. Going on in this way (a use of
+dependent choice) gives an infinite sequence of worlds, each seen from
+the one before, along which <span class="math inline">p</span> is
+alternately true and false, against the condition.</p>
+<p><em>General argument <code>arguments/settling-paths-grz</code>. It
+requires that Along every infinite sequence of worlds, beginning at the
+evaluation point, in which each is seen from the one before, every
+proposition of the evaluation object is from some term on always true or
+always false. (The model need not be an action model.) Where entities
+are compared up to a filter or on trees, worlds are counted as they
+count for necessity: a set of arrows that necessity disregards is left
+out. In a Boolean-valued model a world includes a generic filter. Here:
+After an arrow to a sink only that sink is seen. By Claude Opus 5.6
+(Anthropic), prompted by Cian Dorr, 2026-12-26.</em></p>
+<h3 id="holds-strong-actuality-strong-actuality.">Holds Strong
+Actuality, □Strong Actuality.</h3>
+<p>Let <span class="math inline">V</span> be the evaluation object or
+the target of an arrow out of it, and <span
+class="math inline">w:=\{1_V\}</span>, in the domain at <span
+class="math inline">V</span>. It is true at <span
+class="math inline">1_V</span>. Under an arrow <span
+class="math inline">f</span> out of <span class="math inline">V</span>
+it becomes <span class="math inline">\{k : k\circ f=1_V\}</span>, the
+set of retractions of <span class="math inline">f</span>, which has at
+most one member and so lies below <span class="math inline">q</span> or
+below <span class="math inline">\neg q</span> for every proposition
+<span class="math inline">q</span> at <span
+class="math inline">f</span>’s target. So Strong Actuality holds at
+<span class="math inline">1_V</span>. A closed sentence holds at an
+arrow iff it holds at the identity of the arrow’s target, so Strong
+Actuality holds at every world after the evaluation point, and □Strong
+Actuality holds there.</p>
+<p><em>General argument
+<code>arguments/strong-actuality-unique-retractions</code>. It requires
+that At the evaluation object, and at the target of every arrow out of
+it, the singleton of the identity arrow is in the domain. Here: At <span
+class="math inline">W</span> the proposition true at the identity alone
+is false at every <span class="math inline">t_n</span>, at <span
+class="math inline">t_*</span> and at any further sink, so it is
+admitted; at a sink it is <span class="math inline">\top</span>. It
+requires that At the evaluation object, and at the target of every arrow
+out of it, every arrow out of that object has at most one retraction.
+Here: Only identities have left inverses. By Claude Opus 5.5
+(Anthropic), at Cian Dorr’s direction, 2026-10-06.</em></p>
+<h3
+id="holds-transversal-choice-transversal-choice-relational-choice.">Holds
+Transversal Choice, □Transversal Choice, □Relational Choice.</h3>
+<p>Take any object reachable from the evaluation point. For an
+equivalence relation there, a transversal of its extension, chosen in
+the metatheory, is by extensional fullness the extension of an element
+of the domain. For a serial relation there, so is a function, chosen in
+the metatheory, that picks for each input one of its outputs. The
+equivalence, transversal, serial and functional conditions contain no
+modal operator, so extensions at the object are all that matters. The
+condition is about every object, so both principles hold
+necessarily.</p>
+<p><em>General argument
+<code>arguments/transversal-choice-extensionally-full</code>. It
+requires that The model is an action model, its domains perhaps
+restricted, that is extensionally full at every object: every set of
+tuples from the domains at an object is the extension, at the identity
+arrow, of an element of the domain of the matching relational type
+there. (A model whose tables are compared only up to a filter is not an
+action model: what is necessary need not hold at any one arrow, and the
+arguments that use this condition can fail.) Here: The actual extension
+is arbitrary at <span class="math inline">W</span>, and the sinks are
+full. By Cian Dorr (observation); recorded by Claude Fable 5.1
+(Anthropic), on a question of Zachary Goodsell, after an observation of
+Christopher Sun, 2026-09-25.</em></p>
+<p><em>Revised 2026-10-02 by Claude Opus 5.5 (Anthropic), at Cian Dorr’s
+direction:</em> The Relational Choice and Transversal Choice arguments
+merged into one, stated for every extensionally full model.</p>
+<p><em>Revised 2026-10-02 by Claude Opus 5.5 (Anthropic), at Cian Dorr’s
+direction:</em> Moved from the group finite-support-one-object to the
+topic. Its first sentence, deriving extensional fullness from ideal
+fullness, is now the group’s reason for meeting extensionally-full.</p>
+<p><em>Revised 2026-12-26 by Claude Opus 5.6 (Anthropic), prompted by
+Cian Dorr:</em> The necessary forms added: the condition is about every
+object, and so is the argument.</p>
+<h3 id="holds-truths-are-two-hat-necessary.">Holds □Truths are two-hat
+necessary.</h3>
+<p>Let <span class="math inline">V</span> be the evaluation object or
+the target of an arrow out of it, let <span class="math inline">p</span>
+be true at <span class="math inline">1_V</span>, and let <span
+class="math inline">w:=\{1_V\}</span>, which is in the domain, is true
+and entails <span class="math inline">p</span>. Let <span
+class="math inline">h\neq1_V</span> be an arrow from <span
+class="math inline">V</span> to <span class="math inline">U</span>. The
+proposition <span class="math inline">v:=\{1_U\}</span> is true at <span
+class="math inline">h</span>. Suppose that at some later arrow <span
+class="math inline">k\circ h</span> the proposition <span
+class="math inline">w</span> is true and <span
+class="math inline">v</span> is possible. Then <span
+class="math inline">k\circ h=1_V</span>, and some <span
+class="math inline">l</span> has <span class="math inline">l\circ
+k=1_U</span>. So <span class="math inline">k</span> has a right inverse
+<span class="math inline">h</span> and a left inverse <span
+class="math inline">l</span>; these are therefore equal, and <span
+class="math inline">h</span> is invertible, contrary to the condition.
+So at <span class="math inline">h</span> it is necessary that if <span
+class="math inline">v</span> is possible, <span
+class="math inline">w</span> is false: at <span
+class="math inline">h</span>, <span class="math inline">\neg w</span> is
+ND-necessary, that is, <span class="math inline">w</span> is not
+ND-possible. Hence <span class="math inline">w</span> is ND-possible
+only at <span class="math inline">1_V</span>, where <span
+class="math inline">p</span> is true, and <span
+class="math inline">w</span> witnesses that <span
+class="math inline">p</span> is two-hat necessary. So at each such
+object every truth is two-hat necessary.</p>
+<p><em>General argument
+<code>arguments/two-hat-necessity-trivial-isomorphisms</code>. It
+requires that At the evaluation object, and at the target of every arrow
+out of it, the singleton of the identity arrow is in the domain. Here:
+At <span class="math inline">W</span> the proposition true at the
+identity alone is false at every <span class="math inline">t_n</span>,
+at <span class="math inline">t_*</span> and at any further sink, so it
+is admitted; at a sink it is <span class="math inline">\top</span>. It
+requires that Out of every object reachable from the evaluation point,
+the identity is the only invertible arrow. Here: The only arrow from an
+object to itself is its identity. By Claude Opus 5.6 (Anthropic),
+prompted by Cian Dorr, 2026-12-26.</em></p>
+<h3 id="fails-weak-rigid-comprehension.">Fails Weak Rigid
+Comprehension.</h3>
+<p>Suppose <span class="math inline">R</span> were weakly rigid with
+actual extension <span class="math inline">E</span>. By weak persistence
+its extension at each <span class="math inline">h</span> in <span
+class="math inline">H</span> includes <span class="math inline">h\cdot
+E</span>. By weak inextensibility it includes nothing else: for each
+<span class="math inline">\bar y</span> not in <span
+class="math inline">h\cdot E</span> the relation given by (b)
+necessarily holds of every member of <span class="math inline">E</span>,
+so is entailed by <span class="math inline">R</span>, and lacks <span
+class="math inline">\bar y</span> at <span class="math inline">h</span>.
+So the extension of <span class="math inline">R</span> is exactly <span
+class="math inline">h\cdot E</span> at every <span
+class="math inline">h</span> in <span class="math inline">H</span>,
+against (a). So the relation with actual extension <span
+class="math inline">E</span> is coextensive with no weakly rigid
+relation.</p>
+<p><em>General argument <code>arguments/unattainable-images</code>. It
+requires that The model is an action model, its domains perhaps
+restricted, with tables compared exactly (not only up to a filter).
+There are a set <span class="math inline">E</span> of tuples that is the
+actual extension of a relation at the evaluation object, and a set <span
+class="math inline">H</span> of arrows out of it, such that (a) no
+relation in the domain with actual extension <span
+class="math inline">E</span> has extension exactly <span
+class="math inline">h\cdot E</span> at every <span
+class="math inline">h</span> in <span class="math inline">H</span>;
+while (b) for each <span class="math inline">h</span> in <span
+class="math inline">H</span> and each tuple <span
+class="math inline">\bar y</span> at its target that is not in <span
+class="math inline">h\cdot E</span>, some relation in the domain has
+every member of <span class="math inline">k\cdot E</span> in its
+extension at each arrow <span class="math inline">k</span> and does not
+have <span class="math inline">\bar y</span> at <span
+class="math inline">h</span>. Here: <span class="math inline">E</span>
+is the set of even numbers and <span class="math inline">H</span> the
+set of the arrows <span class="math inline">t_n</span>. The transport of
+<span class="math inline">E</span> along <span
+class="math inline">t_n</span> is the set of even numbers with <span
+class="math inline">2n</span> replaced by <span
+class="math inline">2n+1</span>, a different set for each <span
+class="math inline">n</span>, while an admitted extension is the same at
+all but finitely many <span class="math inline">t_n</span>. A single
+tuple can be left out at a single <span class="math inline">t_n</span>.
+By Claude Opus 5.6 (Anthropic), prompted by Cian Dorr,
+2026-12-26.</em></p>
+<h3 id="holds-irrecoverability.">Holds □Irrecoverability.</h3>
+<p>Let <span class="math inline">p</span> be true at a world <span
+class="math inline">u</span> that can be reached. Among the ranks of
+<span class="math inline">u</span> and of the worlds seen from it at
+which <span class="math inline">p</span> is true there is a least one,
+<span class="math inline">r</span>; let <span
+class="math inline">w</span> be such a world of rank <span
+class="math inline">r</span>. Let <span class="math inline">q</span> be
+any proposition true at <span class="math inline">w</span>. If from
+<span class="math inline">w</span> one sees a world at which <span
+class="math inline">p</span> is false, and from there a world <span
+class="math inline">x</span> at which <span class="math inline">p</span>
+is true, then <span class="math inline">x</span> has at most the rank of
+<span class="math inline">w</span>, and at least the rank <span
+class="math inline">r</span>; so it has the same rank as <span
+class="math inline">w</span>, and <span class="math inline">q</span> is
+possible at <span class="math inline">x</span>. Thus every truth <span
+class="math inline">q</span> at <span class="math inline">w</span> is
+such that <span class="math inline">\Box(\neg p\to\Box(p\to\Diamond
+q))</span>. So Irrecoverability holds for <span
+class="math inline">p</span> at <span class="math inline">u</span>. As
+<span class="math inline">u</span> was arbitrary, it is necessary. In an
+ultraproduct, each factor satisfies this sentence, and so the
+ultraproduct does.</p>
+<p><em>General argument
+<code>arguments/well-founded-layers-irrecoverability</code>. It requires
+that The evaluation point and the worlds that can be reached from it
+have ordinals as ranks. A world never sees one of higher rank. And if a
+world <span class="math inline">w</span> sees a world <span
+class="math inline">v</span> of the same rank, then every proposition
+true at <span class="math inline">w</span> is possible at <span
+class="math inline">v</span>, as it is if the arrow from <span
+class="math inline">w</span> to <span class="math inline">v</span> has a
+left inverse. The usual case: finitely many objects, or clusters of
+objects, passed in one order, with invertible loops. (The model need not
+be an action model. If it is an ultraproduct, this is required of each
+factor.) Where entities are compared up to a filter or on trees, worlds
+are counted as they count for necessity: a set of arrows that necessity
+disregards is left out. In a Boolean-valued model a world includes a
+generic filter. Here: Give <span class="math inline">W</span> the rank 1
+and the sinks the rank 0. The only loops are identities. By Claude Opus
+5.6 (Anthropic), prompted by Cian Dorr, 2026-12-26.</em></p>
+<h3 id="fails-analytic-necessitism.-1">Fails Analytic Necessitism.</h3>
+<p>The instance of Analytic Necessitism at type <span
+class="math inline">t</span> fails wherever McKinsey holds. Its
+antecedent is true by the condition. Suppose its consequent were true.
+Then there are propositions <span
+class="math inline">p_1,p_2,p_3</span>, for instance three of the
+numbers of the structure, that are necessarily pairwise distinct. Call a
+proposition <em>settled</em> when it is necessary or its negation is.
+Two of three settled propositions are both necessary or both impossible,
+and so identical by Intensionality; hence, necessarily, at least one of
+<span class="math inline">p_1,p_2,p_3</span> is not settled. Let <span
+class="math inline">r</span> be the proposition that the first of them
+that is not settled is true, that is, the disjunction of: <span
+class="math inline">p_1</span> is not settled and is true; <span
+class="math inline">p_1</span> is settled, and <span
+class="math inline">p_2</span> is not settled and is true; <span
+class="math inline">p_1</span> and <span class="math inline">p_2</span>
+are settled, and <span class="math inline">p_3</span> is not settled and
+is true. By the S4 principle what is settled is necessarily settled, so
+the position of the first unsettled one never goes down along the
+accessibility relation; it is at most <span
+class="math inline">3</span>, so from every possibility a further one is
+possible after which it can no longer change. There let <span
+class="math inline">p_i</span> be the first unsettled one. Then <span
+class="math inline">p_i</span> and <span class="math inline">\neg
+p_i</span> are both possible, and in either case <span
+class="math inline">p_i</span> is still the first, so that <span
+class="math inline">r</span> is true in the one case and false in the
+other. So <span class="math inline">\Box\Diamond r</span> and <span
+class="math inline">\Box\Diamond\neg r</span>. By McKinsey the first
+gives <span class="math inline">\Diamond\Box r</span>, which contradicts
+the second. This is reasoning in C, from the unnecessitated principle,
+and holds in every model of C.</p>
+<p><em>General argument
+<code>arguments/analytic-necessitism-mckinsey</code>. It requires that
+At some object reachable from the evaluation point there is a real
+number structure at type <span class="math inline">t</span> (Background,
+Analysis): as when the model is extensionally full there and the sets of
+natural numbers inject into the propositions at that object. Here: At
+<span class="math inline">W</span> every actual extension is available,
+and the sets of natural numbers inject into the propositions: one of the
+factors is the algebra of all sets of natural numbers. By OpenAI Codex
+(GPT-6.2 Astra), prompted by Daniel Kodsi; this formulation, Claude Opus
+5.6 (Anthropic), prompted by Cian Dorr, 2026-12-26.</em></p>
+<h2 id="sources">Sources</h2>
+<ul>
+<li><strong>Astra via Kodsi, 26 Dec</strong> — GPT-6.3 Astra (OpenAI),
+prompted by Daniel Kodsi, Pair-switching fan, 26 December 2026.</li>
+</ul>
+<p class="cert">
+Record: <code>topics/classicism/models/pair-switching-fan.yaml</code>
+</p>
+<h2 id="paper-references">Paper references</h2>
+<ul>
+<li><strong>Background: Classicism.</strong> Bacon, Andrew, and Cian
+Dorr (2024). Classicism. In Peter Fritz and Nicholas K. Jones (eds),
+Higher-Order Metaphysics, Oxford University Press, pp. 109–190. The map
+was built from the draft dated 16 May 2023, 87 pages, which does not
+differ materially from the published version; all page, proposition and
+footnote locators in this map refer to that draft’s numbering. — §1.3,
+the definition of C</li>
+</ul>
+</body></html>

@@ -12,11 +12,7 @@
 
 ## Proof
 
-The argument of the unboxed result derives Vicinity from Actuality in C, with no optional hypothesis, so Actuality → Vicinity is a theorem of C. Necessitate it and apply K to $\Box$Actuality.
-
-## Notes
-
-The boxed form of [[actuality-implies-vicinity]].
+The necessitated version of [[actuality-implies-vicinity]].
 
 ## Sources
 

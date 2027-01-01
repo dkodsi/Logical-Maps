@@ -1,0 +1,33 @@
+id: recovering-returns-choice
+requires:
+- recovering-returns
+choice: uses
+holds:
+- functional-choice-r
+- gallin-extensional-comprehension-r
+by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi; this formulation, Claude Opus 5.6 (Anthropic), prompted by
+  Cian Dorr
+date: '2026-12-26'
+text: >-
+  Write $Jb$ for what $b$ returns to; where returns lead to an ultrapower, $x$ stands also for its
+  image there.
+
+
+  *Functional Choice.* Let $U$ be a relation at the root which each $x$ bears to something, and
+  choose for each $x$ one such $Y_x$ (of relational type). Define an operation $f$ by giving, at
+  each world, the tuples $(b,\bar z)$ of which it holds: at the root, those for which $\bar z$ is
+  in the extension of $Y_b$; at a world of a site, those for which $\bar z$ is in the extension
+  there of the image of $Y_{Jb}$ (none, if $Jb$ is not the image of anything at the root). By (3)
+  this respects the symmetries of the sites, so by (4) $f$ exists. For any given $x$, almost every
+  entrance takes $x$ to some $b$ with $Jb=x$, and by (3) the same is true after further moves at
+  the site; so there $fx$ has the extension of $Y_x$. It also has the extension of $Y_x$ at the
+  root. After a return, $f$ and $x$ are what they were. So $fx=Y_x$, and $x$ bears $U$ to $fx$.
+
+
+  *Gallin's comprehension principle.* Given a relation $X$ at the root, let $Y$ have the same
+  extension as $X$ at the root, and at a world of a site let it hold of just those $b$ such that
+  $X$ holds of $Jb$. By (3) and (4) there is such a $Y$. If $Y$ holds of $x$ at the root, it holds
+  of the image of $x$ after almost every entrance; if it holds of $b$ at a site, it holds of what
+  $b$ becomes at every world of the site, and of $Jb$ after the return. So $Y$ is persistent. The
+  same is true with 'does not hold' in place of 'holds', so its negation is persistent too, and
+  $Y$ is coextensive with $X$.

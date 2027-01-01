@@ -1,0 +1,318 @@
+id: finite-entrances-and-returns
+name: Finite approximations at the entrance
+group: reduced-power-retractions
+settings:
+  construction: individuals
+  ground:
+    text: >-
+      Work in the universe of sets.
+  stages:
+    text: >-
+      There is a root $R$ and, in place of a single site, a family of sites $S_i$, so that the site
+      changes with the index of the entrance. An [[roots-and-entrances|entrance]] $H_i$ leads from $R$ to
+      $S_i$ and a [[loops-and-returns|return]] $J$ from $S_i$ to $R$.
+  bound:
+    text: >-
+      The indices, and the ultrafilter by which sequences are compared, are given with the version.
+  coordinates:
+    text: >-
+      At each relational type an entity $x$ of the root is a pair $(X,[Y])$: any extension $X$ at $R$, and
+      the [[reduced-returns|germ]] of a sequence whose $i$-th term $Y_i$ is an extension at $S_i$.
+  loops:
+    text: >-
+      The root has arrows to itself other than the identity in one version only.
+  return:
+    text: >-
+      An entity of $S_i$ is a pair $(Z,x)$ of an extension $Z$ at $S_i$ and an entity $x$ of the root, on
+      which some versions place a restriction. The return $J$ sends $(Z,x)$ to $x$.
+  entrances:
+    text: >-
+      The entrance $H_i$ sends $(X,[Y])$ to $(Y_i,(X,[Y]))$. Since $Y_i$ depends on the representative
+      chosen, a single $H_i$ is not a map on entities. Only statements about almost all $i$ are well
+      defined, so this is a [[large-set-model|large-set model]], not literally an [[action-model|action model]]: necessity at $R$ is truth at $R$
+      and at $S_i$ for almost all $i$, and C is verified directly in the write-up.
+  excursion: none
+  terminals: none
+  individuals:
+    text: >-
+      The individuals are given with the version.
+  names:
+    text: >-
+      Individual constants denote zero, or the single individual, and relational constants denote top.
+parameters:
+  construction:
+    text: The particular action and its interpretation.
+    generate: true
+    values:
+      individuals:
+        label: finite individuals
+        text: >-
+          The individuals at the root are the natural numbers, and those at $S_i$, for $i\geq1$, are the
+          numbers less than $i$. The return is the inclusion; the entrance $H_i$ fixes the numbers less
+          than $i$ and sends the others to zero. Extensions at the sites are arbitrary, as are the root
+          values attached to them, and germs are taken modulo a fixed free ultrafilter on the positive
+          integers. Thus each site has finitely many individuals, although the root has infinitely many,
+          and $JH_i$ fixes any given individual for all large $i$.
+      labels:
+        label: finite labels
+        text: >-
+          There is one individual. Fix a countably infinite set $A$ of labels, acted on by all its permutations.
+          The sites are indexed by the nonempty finite sets $F\subset A$. An entity of the root is an
+          extension together with an extension $Y_{a,F}$ at $S_F$ for each label $a$ and each finite $F$
+          containing $a$. The whole is required to have finite [[pins-and-supports|support]] under permutation
+          of the labels. Two such arrays are identified when, for each $a$, they agree for almost all
+          $F$ containing $a$; by finite support this depends only on the size of $F$, and a free ultrafilter
+          on sizes decides it. At $S_F$ the root value must be fixed by every permutation fixing each
+          member of $F$.
+      translations:
+        label: translations
+        text: >-
+          There is one individual. The group of infinite binary sequences under coordinatewise addition
+          acts at the root. An entity of the root is a table giving an extension $X(g)$ for each binary
+          sequence $g$, together with an extension $Y(g,F)$ for each $g$ and each finite initial segment
+          $F$ of the coordinates; both must depend on only finitely many coordinates of $g$. The second
+          is taken modulo a free ultrafilter on the length of $F$. There is a site for each $F$. An entity
+          there is any extension with a root value that is unchanged by translations vanishing on $F$.
+          Extensions at the root are read at the zero sequence.
+      constant-tail:
+        label: labels with a constant tail
+        text: >-
+          There is one individual, and there is a site $S_n$ for each positive integer $n$. The labels are the natural numbers, and an entity
+          of the root is any extension there together with an extension $Y_{a,n}$ at $S_n$ for each label $a<n$. For some $k$, which may depend on the
+          entity but not on $n$, the extensions $Y_{a,n}$ for $k\le a<n$ must all be the same. Two such arrays are identified when, for each $a$, they agree for
+          almost all $n$ according to a free ultrafilter; so there is an entrance to $S_n$ for each $a<n$, and it is for each label separately that necessity
+          is tested at almost all $n$. An entity of $S_n$ is any extension there with a root entity
+          for which some $k\le n$ will serve.
+certificate:
+  source_id: misc
+  produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  recorded_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  checked_by: []
+  date: '2026-12-26'
+sources:
+  - >-
+    GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Finite entrances and returns, Possibility+ with
+    restricted rigidity and comprehension, and Rigidity under returns, 26 December 2026.
+  - GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Finite scalar entrances with unrestricted extensions, 26 December 2026.
+source_names:
+  - New R-to-T via Kodsi, 26 Dec
+  - Astra via Kodsi, 26 Dec
+references:
+  - paper: bacon-dorr-classicism
+    role: background
+    locator: §1.3, the definition of C
+sigma_scope: any Σ
+purpose: >-
+  A variant of [[ultrafilter-retraction]] in which the domain at the site changes with the index of the
+  entrance. Any fixed entity of the root comes back unchanged from almost every site, so what is possible
+  at the root is also possible after an entrance; but each site has only finitely many entities of one
+  chosen type, so the Axiom of Infinity holds at the root and is not necessary. With finite sets of individuals
+  the root also has Functional Choice; with finite sets of labels the failure moves to type $t$; with
+  translations the root is moreover atomless. With labels whose tail is constant Mathematical Possibilism holds
+  as well, and Plenitude fails.
+definition: >-
+  {{construction}}
+meets:
+  one-individual:
+    when:
+      construction:
+        - labels
+        - translations
+        - constant-tail
+    text: >-
+      There is one individual at every stage.
+  boundedly-many-propositions:
+    when:
+      construction: individuals
+    text: >-
+      A proposition at the root is a truth value there and one at almost all sites, so there are four.
+      A proposition at a site is a truth value there and a proposition of the root, so there are eight.
+      Take $n=8$.
+  finitely-many-propositions-everywhere:
+    when:
+      construction: individuals
+    text: There are four propositions at the root and eight at each site.
+  actual-world-regained-at-a-loss-everywhere:
+    when:
+      construction:
+        - individuals
+        - constant-tail
+    text: >-
+      At the root let $a$ be true there and empty at every site. At a site let $v$ be true in every part
+      that belongs to the site and empty in the part that is an entity of the root. The return is the
+      only way in which $a$ becomes true again, and there $v$ has become empty. At a site take the proposition
+      true there and empty in the part that is an entity of the root; once false, it stays false.
+  undivided-actual-world-everywhere:
+    when:
+      construction:
+        - individuals
+        - constant-tail
+    text: >-
+      At the root let $a$ be true there and empty at every site. After an entrance it is true again only
+      after a return, and every return gives back the same root entity, so no proposition is true after
+      one and false after another. At a site take the proposition true there and empty in the part that
+      is an entity of the root; after any move it is false for good.
+  full-actual-extensions-everywhere:
+    when:
+      construction:
+        - individuals
+        - translations
+        - constant-tail
+    text: >-
+      The extensions at the root and at the sites are arbitrary sets of tuples. (In the version with translations,
+      let the extension not depend on the binary sequence.)
+  uniform-well-orders:
+    when:
+      construction:
+        - individuals
+        - translations
+        - constant-tail
+    text: >-
+      For each type, the constant table: at every arrow, one fixed well-order of the domain at the arrow's
+      target. It is the same after every translation.
+      (With constant tails, the same at every label.)
+  omission-with-returns-here:
+    when:
+      construction: individuals
+    text: >-
+      The entrances $H_i$ are compared modulo the filter, and $J$ is the return. $X$ omits $b_i$ in the
+      extension $Y_i$, and $T$ is $(\top,x')$ with $x'$ omitting $x$ at the root alone.
+  recovering-returns:
+    when:
+      construction: individuals
+    text: In this version any root value may accompany any extension at a site, and $J$ reads it.
+  loops-and-one-return:
+    when:
+      construction: individuals
+    text: >-
+      *Finite extensions.* Let $F$ be weakly rigid at the root, and suppose distinct tuples $\bar x_1,\bar
+      x_2,\dots$ were in its actual extension. Write $H_i$ for the entrances. For each $k$, at almost
+      every index $i$ the transports of $\bar x_1,\dots,\bar x_k$ along $H_i$ are in the extension of
+      $F$ and are taken back to $\bar x_1,\dots,\bar x_k$ by the return. Let $k(i)$ be the largest $k\le
+      i$ of which this is so; it exceeds any given number at almost every $i$. Let $X$ hold of everything,
+      except that at the $i$th site (at every loop) it lacks the transport of $\bar x_{k(i)}$. Any given
+      $\bar x$ is taken back to itself at almost every $i$, and is $\bar x_{k(i)}$ at almost none; so
+      $X$ necessarily holds of it. But $F$ does not entail $X$, since at almost every site it holds of
+      the transport of $\bar x_{k(i)}$. *Sites.* An entity is an arbitrary extension at each loop with
+      an arbitrary root entity, which is what the return reads and which the loops leave alone. The group
+      of loops is trivial. Transport along the return is not one-to-one or onto in general, and need not
+      be.
+  pure-named-constant: Every relational constant denotes the top element of its type.
+  pure-names:
+    when:
+      construction: constant-tail
+    text: Every relational constant denotes the top element of its type, and there is one individual.
+  infinitely-many-propositions:
+    when:
+      construction: constant-tail
+    text: For each label $a$, the proposition true after just the entrances with label $a$.
+  finite-extension-properties-at-evaluation:
+    when:
+      construction: constant-tail
+    text: Every set of tuples is an actual extension, and identity is literal.
+  finite-propositions-boolean:
+    when:
+      construction: individuals
+    text: >-
+      There are four propositions at the root (true or false there, and true or false at almost all sites)
+      and eight at each site.
+  powerset-coordinates-atomic-everywhere:
+    when:
+      construction: individuals
+    text: >-
+      A relational entity at the root is an arbitrary extension with a germ, modulo an ultrafilter, of
+      extensions at the sites: a powerset times an ultraproduct of powersets. At a site there is in addition
+      an arbitrary extension.
+  supported-extensions-in-agreeing-universes: >-
+    Take the universe at the root and at the sites, and an ultrapower of it, which has the same analytical
+    truths, at the ultrapowers to which entrances lead. An entity of a site has any extension there, so
+    the group is trivial at the sites. At the root it is trivial also with finite individuals, with translations and with a constant tail,
+    where every set of tuples is an actual extension (with translations the table may have it at every sequence).
+    In the setting `labels` it is, at the root, the group of permutations of $A$, with the subgroups
+    fixing finitely many labels: a set with such a support is an actual extension.
+  nested-futures-everywhere: >-
+    From the root every world seen can return. From a site one sees the site itself and, by the return,
+    the root and what lies beyond it, where any two worlds see each other's futures by returning.
+  infinite-rigid-relation-somewhere: >-
+    At a site fix an entity $x$ of the root of a type at which the site has infinitely many extensions.
+    The relation holds there, and after any loop, of the entities of the site with root value $x$; at
+    the root and beyond, of the images of $x$ alone. Extensions at the site are arbitrary.
+arguments:
+  - id: constant-tail
+    when:
+      construction: constant-tail
+    by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+    date: '2026-12-26'
+    choice: uses
+    holds:
+      - distinctness-necessary-r
+      - forcing-possibilism
+      - gallin-extensional-comprehension-r
+      - necessary-atomicity-r
+    fails:
+      - necessary-axiom-of-infinity-t
+    writeup: finite-label-rows
+    text: >-
+      The return restores every root entity, so distinct ones remain distinct. *Gallin's comprehension principle*: given an extension $X$ at
+      the root, let a relation hold at each site of the tuples whose return belongs to $X$; the array is the same for all
+      labels. *Mathematical Possibilism*: with one individual, and with every set of tuples an actual extension at the root, every small
+      complete Boolean algebra is finite. One with $d$ atoms is represented by the propositions false except after entrances
+      with the first $d$ labels. *Atomicity*: entailment at the root is inclusion at the root and, for
+      each label, at almost all sites; so an entity with one tuple, either at the root or at almost all sites for one label, is an atom, and
+      every other entity has one of these below it. At a site there is one more extension. *The Axiom of Infinity at $t$* is false at $S_n$: a proposition
+      there is a truth value with a proposition of the root for which $n$ will serve, and that is given by $n+2$ truth values.
+  - id: individuals
+    when:
+      construction: individuals
+    by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+    date: '2026-12-26'
+    choice: uses
+    holds:
+      - distinctness-necessary-r
+      - gallin-extensional-comprehension-r
+      - functional-choice-r
+      - plenitude-r
+      - signature-b-r
+      - axiom-of-infinity-e
+    fails:
+      - necessary-axiom-of-infinity-e
+    writeup: finite-entrances-and-returns
+    text: >-
+      Each fixed individual returns correctly eventually. Chosen output sections therefore agree on almost
+      all indices. The site has just i individuals.
+  - id: labels
+    when:
+      construction: labels
+    by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+    date: '2026-12-26'
+    choice: uses
+    holds:
+      - distinctness-necessary-r
+      - gallin-extensional-comprehension-r
+      - plenitude-r
+      - signature-b-r
+      - axiom-of-infinity-t
+    fails:
+      - necessary-axiom-of-infinity-t
+    writeup: finite-entrances-and-returns
+    text: >-
+      Each site has finitely many scalar labels. Orbit representatives for a functional graph can be corrected
+      to respect their stabilizers, which gives Plenitude at the root.
+  - id: translations
+    when:
+      construction: translations
+    by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+    date: '2026-12-26'
+    choice: uses
+    holds:
+      - distinctness-necessary-r
+      - atomlessness
+      - signature-b-r
+    fails:
+      - necessary-axiom-of-infinity-t
+    writeup: finite-entrances-and-returns
+    text: >-
+      Below any nonzero proposition of the root there is a smaller one: require in addition a value at
+      a coordinate on which it does not depend. At the site for a finite initial segment $F$ a root value
+      depends only on the coordinates in $F$, so there are only finitely many propositions, and entering
+      a site and returning leaves any given entity unchanged at almost all sites.

@@ -1,0 +1,114 @@
+id: split-entrance-to-a-limit-fan
+name: Split entrance to a limit fan
+group: atomic-partial-injection-and-multiset-returns
+settings:
+  stages: limit-fan
+  coefficients:
+    text: >-
+      No additional coefficient parameter is used.
+  returns: one
+  case:
+    text: >-
+      There is one individual at every object.
+  point: root
+certificate:
+  source_id: misc
+  produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  recorded_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  checked_by: []
+  date: '2026-12-26'
+sources:
+  - >-
+    GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Finite entrances and returns, Possibility+ with
+    restricted rigidity and comprehension, and Rigidity under returns, 26 December 2026.
+source_names:
+  - New R-to-T via Kodsi, 26 Dec
+references:
+  - paper: bacon-dorr-classicism
+    role: background
+    locator: §1.3, the definition of C
+sigma_scope: any Σ
+purpose: >-
+  Puts a base object, with one arrow to and one arrow back from each object, under a category containing
+  infinitely many parallel arrows with a limit; compare [[limit-fan]]. The returns give Functional Choice,
+  Gallin Extensional Comprehension and Boolean Completeness at the base, and □Inextensible Comprehension
+  holds, while □Tame Rigidity fails: a weakly rigid relation at $W$ need not stay weakly rigid at $V$.
+definition: >-
+  We write $R$ for the root $r$ and $g_X$ for the return $j_X$ from a stage $X$. Since the arrows from $R$
+  to $T$ are all one arrow, the transport to $W$ of an entity of $R$ automatically meets the condition on
+  intensions at $W$. Relational constants denote the intension that is true everywhere.
+meets:
+  one-individual: By construction.
+  finitely-many-individuals-everywhere: Every object has one individual.
+  codomain-intensions: >-
+    The only condition on intensions, at $W$, compares extensions at arrows with the same target $T$,
+    so an intension whose extension at an arrow depends only on the arrow's target satisfies it.
+  finite-extension-properties-everywhere: >-
+    The only condition on intensions, at $W$, compares extensions at arrows with the same target $T$,
+    so an intension whose extension at an arrow depends only on the arrow's target satisfies it.
+  extensionally-full: The only condition on intensions does not concern the extension at an identity.
+  identity-singletons: The only condition on intensions, at $W$, does not concern the extension at an
+    identity.
+  retractions: $g_X\circ h_X=1_R$, and the $h_X$ are the arrows out of $R$ other than $1_R$.
+  unique-retractions-everywhere: >-
+    $h_X$ is undone only by $g_X$, the one arrow from $X$ to $R$. An arrow among $W$, $V$ and $T$ other
+    than an identity has no left inverse, since what follows it is never an identity; and neither has
+    $g_X$ or an arrow through $R$, since $h_Y\circ g_X$ is not an identity.
+  nonidentity-arrow: $h_W$.
+  returning-arrow: $h_W$, since $g_W\circ h_W=1_R$.
+  directed-arrows: >-
+    Each object has exactly one arrow to $R$, so any two arrows out of one object, followed by the arrows
+    from their targets to $R$, give the same arrow.
+  comparable-arrows: >-
+    There is one arrow from $R$ to each object, and each is reached from every other by going through
+    $R$.
+  finitely-many-propositions: There are four arrows out of $R$, and so sixteen propositions.
+  finitely-many-propositions-somewhere: There are four arrows out of $R$, and so sixteen propositions.
+  no-real-number-structure-of-propositions: There are only sixteen propositions at $R$.
+  finitely-many-propositions-after-an-arrow: 'The identity $1_R$: there are only sixteen propositions
+    at $R$.'
+  infinitely-many-propositions-eventually-everywhere: >-
+    $V$ can be reached from every object, its domains are full, and it has infinitely many arrows $t_n$.
+  real-number-structure-of-propositions-possible: >-
+    The domains at $V$ are full, and it has infinitely many arrows $t_n$, so the sets of natural numbers
+    inject into the propositions there.
+  recurrent-proposition: '$\{1_R\}$: go to any other object and return.'
+  split-proposition: '$\{1_R\}$: after any arrow one can return to $1_R$, and then go to another object.'
+  split-proposition-somewhere: $\{1_R\}$ at $R$.
+  crossing-persistent-propositions-somewhere: >-
+    At $V$, the arrows that follow $t_1$ and those that follow $t_2$. Besides $t_1$ and $t_2$ themselves,
+    these are arrows through $R$.
+  trivial-isomorphisms-everywhere: >-
+    $g_X\circ h_X=1_R$, but $h_X\circ g_X\neq1_X$, and nothing leads back from $T$ to $V$ or from $V$
+    to $W$ except through $R$.
+  pure-named-constant: >-
+    Every relational constant denotes the universal relation of its type, which is the top element.
+  arrows-back-fixing-names: From each other object $X$ there is an arrow $g_X$ back to $R$ with $g_X\circ
+    h_X=1_R$.
+  countable-family-without-join-somewhere: >-
+    At $W$ let $p_n$ be true only at the composite to $T$ through $t_{2n}$. An admitted entity has the
+    same extension through $t_i$ as through $t_\infty$ for all large $i$, so a proposition entailed by
+    every $p_n$ is true through $t_{2m+1}$ for some $m$; let $r$ be true there only. Actual extensions
+    at $W$ are unrestricted.
+  finitely-many-actual-individuals: There is one individual.
+  infinitely-many-propositions-somewhere: At $V$, where the domains are full, there are infinitely many
+    arrows $t_n$.
+  finitely-many-actual-propositions: There are four arrows out of $R$, and so sixteen propositions.
+arguments:
+  - id: split
+    by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+    date: '2026-12-26'
+    choice: uses
+    holds:
+      - gallin-extensional-comprehension-r
+      - necessary-inextensible-comprehension-r
+      - functional-choice-r
+      - plenitude-r
+      - boolean-completeness-r
+      - weak-rigid-comprehension-r
+    fails:
+      - necessary-tame-rigidity-r
+    writeup: rigidity-under-returns
+    text: >-
+      The split returns supply operations, arbitrary joins and Gallin copies at the root. Direct images
+      stay exact, but the limit is independently testable at the middle site.

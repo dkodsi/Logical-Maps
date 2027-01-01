@@ -1,0 +1,46 @@
+id: necessary-boolean-completeness-and-rigid-power-imply-necessity-of-second-order-analysis
+premises:
+- necessary-boolean-completeness-r
+- rigid-power-r
+conclusion: necessity-of-second-order-analysis
+status: proved
+certificate:
+  source_id: misc
+  produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026
+  recorded_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026
+  checked_by:
+  - GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
+  date: '2026-12-24'
+sources:
+- GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, paired Boolean joins and the necessity of second-order analysis, 24 December 2026.
+- GPT-6.3 Astra (OpenAI), prompted by Andrew Bacon, Rigid Power and the necessity of second-order analysis, 18 December 2026, §§1–4.
+- Cian Dorr, 30 October 2026, the argument with an infinity premise, using Neil Barton and Zachary Goodsell, Continuum Contingency, §§5.6–5.9.
+- Andrew Bacon, Could the truths of mathematics have been different?, draft of 9 October 2025, Appendix C.2.
+source_names:
+- Astra via Kodsi, 24 Dec
+- Astra via Bacon, 18 Dec
+- Dorr 30 Oct
+- Bacon, Appendix C.2
+references:
+- paper: bacon-mathematical-contingency
+  role: background
+  locator: Appendix C.2, Theorem C.2, Lemmas C.3–C.7
+  note: Restricting the points where distinctness must persist.
+- paper: barton-goodsell-continuum-contingency
+  role: background
+  locator: §§5.6–5.9, Theorems 3–7
+  note: The representation of reals by rigid properties and the induction on analytical formulas.
+proof: >-
+  Put $H=\Diamond\operatorname{AxInf}_\sigma$, and represent the number $n$ by $L_n=\lambda F\, .\,H\land
+  nF$, adding one further entity $\bot$. These are the instances of a rigid property. Necessarily, given
+  $H$, each property of the $L_n$ is represented by a rigid one, constructed from two least upper bounds,
+  and by Rigid Power the representatives are themselves the instances of a rigid property. They serve as the
+  reals. The same step again represents relations among numbers and reals. The formula induction is that of
+  [[necessary-rigid-comprehension-and-rigid-power-imply-necessity-of-second-order-analysis]]. See the
+  write-up.
+notes: ''
+changes:
+- date: '2026-12-25'
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  summary: >-
+    Restated the proof in the object language, with no substantive change to the argument.

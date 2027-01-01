@@ -12,7 +12,7 @@
 
 ## Proof
 
-The type $t$ instance of the schema, under the box.
+The necessitated version of [[atoms-are-self-atoms-r-implies-atoms-are-self-atoms-t]].
 
 ## Sources
 

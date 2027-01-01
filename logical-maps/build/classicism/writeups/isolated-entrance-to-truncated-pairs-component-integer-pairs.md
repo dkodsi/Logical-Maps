@@ -13,6 +13,13 @@
 - **□Truths are 5-necessary.** Necessarily, every truth is 5-necessary: necessary under every S5 operator. In C this is the identity $\Box_5=\lambda p\, .\,p$.
 - **□Axiom of Infinity (type e).** Necessarily, there are not finitely many individuals.
 - **□Countable Boolean Completeness.** Necessarily, every countable property of entities of a relational type has a least upper bound in that type, with countability relative to a type $\sigma$ as in Countable Boolean Completeness; one instance for each $\sigma$.
+- **Transversal Choice.** Every equivalence relation, at any type including e, has a transversal, that is, a property with exactly one instance in each of its cells.
+- **Relational Choice.** Every serial binary relation has a functional subrelation.
+- **Vanishing Actuality.** There is an actual-world proposition that is, necessarily, impossible if false: a true proposition that entails every true proposition and that is true at every world from which it is possible.
+- **Persistent Comprehension.** Every relation, including a proposition, is coextensive with a persistent one.
+- **Transversal.** There is a property of properties that picks out exactly one property from each coextension class, that is, exactly one property coextensive with any given property.
+- **Possible Infinity (type t).** Possibly there are not finitely many propositions: the Axiom of Infinity at this type, under a diamond.
+- **Potential Infinity (type t).** For every natural number, there could be at least that many propositions: each number counted at type $t$ possibly holds of some property of propositions.
 - **¬ Grz.** The Grzegorczyk axiom: every truth could be true and necessarily impossible if false.
 - **¬ Possibly Witnessed Possibility.** For pure formulas P with free variables among a finite tuple x and distinct matching constants c, a possible witness to P entails that P at those constants is possible. Equivalently, P necessary at the constants is necessary universally.
 - **¬ □Actuality.** Necessarily, there is a true proposition that entails every true proposition.
@@ -24,8 +31,16 @@
 - **¬ □.3.** Necessarily, of any two propositions, necessarily the first is false unless settled true, or necessarily the second is.
 - **¬ .2.** The Geach axiom, or .2: whatever is possibly necessary is necessarily possible.
 - **¬ □.2.** Necessarily, whatever is possibly necessary is necessarily possible.
+- **¬ ND (type t).** Distinct propositions are necessarily distinct.
+- **¬ Plenitude.** Every total single-valued binary relation is represented by an operation. Its output type is relational, as required by the type system.
 - **¬ McKinsey.** The McKinsey axiom: whatever is necessarily possible is possibly necessary.
 - **¬ □McKinsey.** Necessarily, whatever is necessarily possible is possibly necessary.
+- **¬ □Intensional Choice.** Necessarily, if a property is necessarily instantiated, then some property entailing it is necessarily uniquely instantiated.
+- **¬ □Modalized Relational Choice.** Necessarily, every necessarily serial relation is entailed by a necessarily functional relation.
+- **¬ □Relational Choice.** Necessarily, every serial binary relation has a functional subrelation.
+- **¬ □Transversal Choice.** Necessarily, every equivalence relation, at any type including e, has a transversal, that is, a property with exactly one instance in each of its cells.
+- **¬ □Well-Ordering.** Necessarily, every type, including e, is well-ordered by some relation.
+- **¬ Modal Well-Ordering.** Every type, including e, has a relation that is necessarily a well-order of it.
 
 ## Definition
 
@@ -79,6 +94,12 @@ A countable union of old countable pins is still a pin, so every externally coun
 
 *Write-up: [scalar-joins-before-symmetric-paired-stages](scalar-joins-before-symmetric-paired-stages.html). From the group *Coalesced sums*, shared argument `coalesced-sums#integer-pairs-all-countable-joins-and-a-missing-scalar-join`. By OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi, 2026-11-27.*
 
+### Holds Transversal Choice, Relational Choice, Well-Ordering.
+
+Let $M$ be the universe of the condition; it satisfies Choice, and the domains at the evaluation object are sets in it. Transversal Choice: the extension of an equivalence relation on a type is a set in $M$, so $M$ has a set with exactly one member in each class. That set is the extension of some property, and this property is a transversal. Relational Choice: the extension of a serial relation is a set in $M$ in which every input has an output, so $M$ has a subset of it that is a function defined on every input, and this is the extension of some relation. Well-Ordering: $M$ has a well-order of the domain of the type, and this is the extension of some relation $R$; the extension of any property is a set in $M$, so it has an $R$-least member if it is not empty. None of the three principles contains a modal operator, so extensions at the evaluation object are all that matters. The identity in the definition of a functional relation is genuine identity there: singletons are extensions, so distinct entities at the evaluation object differ in some property. In a Boolean-valued universe these are theorems of set theory about the sets of that universe, so they have value one. In an ultraproduct the principles hold because they hold in each factor.
+
+*General argument `arguments/choice-full-actual-extensions`. It requires that At the evaluation object every set of tuples from the domains there is the extension of some entity there. More generally, the sets may be taken in a universe $M$ that satisfies Zermelo set theory with Choice (the universe of sets, a set model of the theory, or a forcing extension read through names or Boolean values): the domains are then sets of $M$, and the extensions of the relational entities are exactly the sets of tuples in $M$. If the model is an ultraproduct or is obtained by compactness, this is required of each factor. (Unlike extensionally-full, the model need not be an action model.) Here: The actual extension of an entity at the root is an arbitrary set of tuples, whatever its transport along the entrance. By Claude Opus 5.6 (Anthropic), prompted by Cian Dorr, 2026-12-26.*
+
 ### Fails .3.
 
 Let $h\in p\setminus q$ and $h^{\prime}\in q\setminus p$. Since $p$ is persistent, every world after $h$ is in $p$, so $\Box p\land\neg q$ holds at $h$; symmetrically $\Box q\land\neg p$ holds at $h^{\prime}$. So $\Diamond(\Box p\land\neg q)\land\Diamond(\Box q\land\neg p)$ holds at the evaluation point, against .3. This is incomparable-dot-three without fullness: in a full model the sets of worlds after two incomparable arrows are such propositions, and in a restricted model it is enough that some persistent propositions cross, such as the sets of arrows identifying two given points.
@@ -103,6 +124,26 @@ The argument disjoint-persistent-dot-two at the identity of that object refutes 
 
 *General argument `arguments/disjoint-persistent-necessary-dot-two`. It requires that At some object reachable from the evaluation point, two nonempty disjoint persistent propositions, as in disjoint-persistent-propositions. Here: At the root, as in disjoint-persistent-propositions. By Claude Opus 5.5 (Anthropic), prompted by Cian Dorr, 2026-12-11.*
 
+### Fails ND (type t), Plenitude.
+
+Let $h$ be an arrow other than the identity, and $p$ the proposition true at the identity only. Then $p\ne\bot$, but $h$ carries both to $\bot$. So Distinctness is Necessary (type t) fails. Plenitude fails for the relation $U$, of type $ttt$, whose actual extension relates $p$ to $\top$ and every other proposition to $\bot$; the condition provides it, and it is functional. An operation $X$ of type $tt$ with $Xp=\top$ and $X\bot=\bot$ would give, applying its transport along $h$ to $\bot$, both $\top$ and $\bot$, which are distinct at the target of $h$.
+
+*General argument `arguments/isolated-free-root-nonidentity`. It requires that The model is an action model, its domains perhaps restricted. No arrow out of the evaluation object, other than its identity, can be followed by an arrow that makes the composite the identity. For every relational type and every set $E$ of tuples from the domains there, the domain contains the entity $E^\circ$ whose actual extension is $E$ and whose extension at every other arrow is empty. Here: No arrow leads back to the root, whose only loop is its identity. The actual extension of an entity at the root is an arbitrary function of the arguments, and its transport along the entrance may be the bottom element. It requires that Some arrow out of the evaluation object is not its identity. Here: The entrance is such an arrow. By Claude Opus 5.6 (Anthropic), prompted by Cian Dorr, 2026-12-26.*
+
+### Holds Strong Actuality, Vanishing Actuality, Truths are ND-necessary, Inextensible Comprehension, Persistent Comprehension, Transversal.
+
+By the first part of the condition, the transport of $E^\circ$ along any arrow $h$ other than the identity has an empty extension at every arrow, so it is the bottom element; for the extension of $h\cdot E^\circ$ at $k$ is that of $E^\circ$ at $k\circ h$, which is not the identity. Let $p$ be the proposition true at the identity only.
+
+*Strong Actuality, Vanishing Actuality.* $p$ is true, and it entails every truth. After any other arrow it is bottom, so there it entails everything, and $\Diamond p\to p$ holds. So necessarily $p$ entails every proposition or its negation, and necessarily it is true if possible.
+
+*Truths are ND-necessary.* If $q$ is true, then $\Box(\Diamond p\to q)$, since $\Diamond p$ is true at the identity only; and $p$ is true.
+
+*Inextensible and Persistent Comprehension.* Let $X$ have actual extension $E$. $E^\circ$ is coextensive with $X$. It is inextensible: if $Y$ is necessarily true of each member of $E$, then $E^\circ\le Y$, since the extension of $E^\circ$ is empty except at the identity; and after any other arrow $E^\circ$ is bottom. The complement of $D^\circ$, where $D$ is the complement of $E$, is also coextensive with $X$; it is true of everything after every other arrow, so it is persistent.
+
+*Transversal.* Let $\mathcal F$ be the set of all $E^\circ$ for $E$ a set of entities of type $\sigma$. By the condition some property, $\mathcal F^\circ$, has $\mathcal F$ as its actual extension. Any property with actual extension $E$ is coextensive with $E^\circ$ and with no other member of $\mathcal F$.
+
+*General argument `arguments/isolated-free-root`. It requires that The model is an action model, its domains perhaps restricted. No arrow out of the evaluation object, other than its identity, can be followed by an arrow that makes the composite the identity. For every relational type and every set $E$ of tuples from the domains there, the domain contains the entity $E^\circ$ whose actual extension is $E$ and whose extension at every other arrow is empty. Here: No arrow leads back to the root, whose only loop is its identity. The actual extension of an entity at the root is an arbitrary function of the arguments, and its transport along the entrance may be the bottom element. By Claude Opus 5.6 (Anthropic), prompted by Cian Dorr, 2026-12-26.*
+
 ### Fails McKinsey.
 
 Every world sees a $p$-world and a $\neg p$-world, so $\Box\Diamond p\land\Box\Diamond\neg p$ holds, against McKinsey. This is split-by-a-point-mckinsey for a split proposition of any kind.
@@ -114,6 +155,12 @@ Every world sees a $p$-world and a $\neg p$-world, so $\Box\Diamond p\land\Box\D
 The argument split-proposition-mckinsey at the identity of that object refutes McKinsey there; an arrow into it is a world at which McKinsey fails.
 
 *General argument `arguments/split-proposition-necessary-mckinsey`. It requires that At some object reachable from the evaluation point, some proposition is split, as in split-proposition. Here: At the root, as in split-proposition. By Claude Opus 5.5 (Anthropic), prompted by Cian Dorr, 2026-12-11.*
+
+### Holds Possible Infinity (type t), Potential Infinity (type t). Fails □Intensional Choice, □Modalized Relational Choice, □Relational Choice, □Transversal Choice, □Well-Ordering, Modal Well-Ordering.
+
+[[symmetric-integer-paired-stages]] is seen from this model: The single entrance leads to the designated point of the component, which is [[symmetric-integer-paired-stages]]. So every pure sentence necessary here is true there. Not necessary here, since they or their necessitations fail there: [[intensional-choice-r]], [[modalized-relational-choice-r]], [[relational-choice-r]], [[transversal-choice-r]], [[well-ordering-r]]. These hold there, and pass from the one model to the other: [[possible-infinity-t]], [[potential-infinity-t]]. These fail there, and so fail here: [[modal-well-ordering-r]].
+
+*Address: `isolated-entrance-to-truncated-pairs-component-integer-pairs#sees-symmetric-integer-paired-stages`. By Claude Opus 5.6 (Anthropic), prompted by Cian Dorr, 2026-12-26.*
 
 
 ## Sources

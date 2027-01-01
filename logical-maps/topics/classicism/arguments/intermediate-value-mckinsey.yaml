@@ -1,0 +1,15 @@
+id: intermediate-value-mckinsey
+requires:
+- intermediate-value-at-every-world
+choice: free
+fails:
+- mckinsey
+by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi; this formulation, Claude Opus 5.6 (Anthropic), prompted
+  by Cian Dorr
+date: '2026-12-26'
+text: >-
+  Let $p$ have the value $b$ at every world, with $b$ neither zero nor one. At every world $\neg
+  p$ does not have value one throughout any admissible set of worlds, so $\Box\neg p$ has value
+  zero and $\Diamond p$ value one; hence $\Box\Diamond p$ has value one. Likewise $\Box p$ has
+  value zero at every world, so $\Diamond\Box p$ has value zero. So the instance of McKinsey for
+  $p$ has value zero.

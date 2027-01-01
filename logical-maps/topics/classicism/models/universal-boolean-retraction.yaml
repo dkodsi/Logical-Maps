@@ -21,6 +21,8 @@ references:
 group: reduced-power-retractions
 settings:
   ground: universe
+  stages: two
+  coordinates: sets
   bound:
     text: >-
       Fix a strong-limit $\mu>2^{2^{\aleph_0}}$ and form the product $L$ of all nontrivial complete Boolean algebras of size below $\mu$ up to isomorphism. Represent $L=\mathcal P(A)/K$ by Sikorski's theorem. The entrance indices are $A\sqcup B$ with $B$ disjoint and countably infinite, and $J=K\oplus\mathrm{Fin}(B)$.
@@ -97,3 +99,10 @@ arguments:
     A pair of well-orders on the two base carriers supplies a necessary
     internal well-order by Łoś. There are more root propositions than closed
     pure terms, so the designated one-proposition signature can be independent.
+meets:
+  omission-with-returns-here: >-
+    Use the indices in the countable set $B$, compared modulo the finite sets. The return undoes
+    each entrance. $X$ omits $b_n$ at the sites with index in $B$ and is full at the others.
+  recovering-returns: >-
+    Any extension is admitted at the root and any family of extensions at the sites. The return
+    reads the root value, and nothing else leads from a site.

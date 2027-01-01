@@ -1,0 +1,18 @@
+id: rigid-lifts
+requires:
+- rigid-lifts
+choice: free
+holds:
+- rigid-rigidity-r
+by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+date: '2026-12-26'
+text: >-
+  Let $R$ be the property of being rigid, at a given relational type. It is persistent, since
+  [[rigid-necessary|rigidity, if true, is necessary]]. To show that it is inextensible, let $h$ be
+  any arrow out of the evaluation object, and let $Z$ be a property at its target that necessarily
+  holds of every rigid relation there. Let $k$ be an arrow out of that target and $G$ a rigid
+  relation at the target of $k$. By the condition, applied to the arrow $k\circ h$, $G=(k\circ
+  h)\cdot X$ for some rigid $X$ at the evaluation object. The transport $h\cdot X$ is rigid, so
+  $Z$ necessarily holds of it, and therefore holds at $k$ of $k\cdot(h\cdot X)=G$. So being rigid
+  entails $Z$. Hence Rigid Rigidity holds. Only lifts to the evaluation object are used, and Rigid
+  Rigidity implies its own necessitation.

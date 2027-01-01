@@ -1,0 +1,22 @@
+id: axiom-of-infinity-infinitely-many-actual-propositions
+requires:
+- finite-extension-properties-at-evaluation
+- infinitely-many-propositions
+choice: free
+holds:
+- axiom-of-infinity-t
+- infinity-t
+by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+date: '2026-12-26'
+text: >-
+  The Infinity schema at type $t$ holds, since for each $n$ there are $n$ different propositions
+  at the evaluation object and identity is literal there. For the Axiom, let $\Phi$ be the entity
+  of type $(tt)t$ whose actual extension is the set of properties with finite actual extension.
+  The domains contain what closed terms with parameters define, so there is an entity $W:=\lambda
+  Y\, .\,\forall X\, .\,YX\to\Phi X$, true of exactly the properties of properties that hold only
+  of properties with finite actual extension. $W$ holds of $\mathbf 0_t$. If $W$ holds of $Y$ and
+  $\operatorname{Suc}_tY$ holds of $X$, then for some $y$ that has $X$ the property $\lambda u\,
+  .\,Xu\land u\ne y$ has $Y$, so its actual extension is finite; identity being literal, that of
+  $X$ has just one member more; so $W$ holds of $\operatorname{Suc}_tY$. Hence $W$ holds of every
+  finite cardinality, and none holds of $\lambda u\, .\,\top$, whose actual extension is infinite.
+  Only the evaluation object is considered, so it does not matter how necessity is evaluated.

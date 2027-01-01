@@ -38,7 +38,7 @@ group: symmetric-ideally-full
 # migration (3 October): recorded at the group's defaults, Σ top and the base as the individuals; the individuals were the base already.
 settings:
   frame: finite-pins
-  construction: >-
+  category: >-
     Appendix D, p. 79, the final construction, the paper’s precursor of the symmetric ideally-full
     models of Dorr’s draft (Definitions 15–18, p. 8): the base has two objects $W_0$ and $W_1$, both
     copies of $\mathbb N$, all permutations of $\mathbb N$ as the arrows between any pair of
@@ -115,6 +115,10 @@ meets:
     up analytic-necessitism-instance-by-instance, Lemma 6), and only the members of $F$ are, so there is
     no real number structure of individuals there either. With one individual, every object has finitely
     many.
+  movable-outputs: >-
+    Let the finite set $N$ pin $S$ down and exchange two points $a,b$ outside it. This moves the
+    proposition that the arrow goes to $W_1$ and sends $a$ to $0$ to the same proposition about
+    $b$; no symmetry acts at $W_1$, so these are in the domain.
 arguments:
 - id: transversal-at-both-objects
   holds: [necessary-transversal-r]
@@ -303,3 +307,17 @@ lean:
     infinitely-many-individuals-everywhere: Classicism.Meta.Intensional.R5SymMeets.Contrast.infinitelyManyIndividualsEverywhere
     infinitely-many-propositions-everywhere: Classicism.Meta.Intensional.R5SymMeets.Contrast.infinitelyManyPropositionsEverywhere
     finite-extension-properties-everywhere: Classicism.Meta.Intensional.R5SymMeets.Contrast.finiteExtensionPropertiesEverywhere
+sees:
+- model: symmetric-qualitative-contrast-at-w1
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  text: >-
+    The two records evaluate the same model at different objects, and there are arrows from this
+    one to the other.
+- model: symmetric-qualitative-contrast-at-w1-individuals-singleton
+  when: {individuals: singleton}
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  text: >-
+    The two records evaluate the same model at different objects, and there are arrows from this
+    one to the other.

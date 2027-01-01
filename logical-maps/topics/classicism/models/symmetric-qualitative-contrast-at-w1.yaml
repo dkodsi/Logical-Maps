@@ -29,7 +29,7 @@ purpose: >-
 group: symmetric-ideally-full
 settings:
   frame: finite-pins
-  construction: >-
+  category: >-
     The construction of [[symmetric-qualitative-contrast]] (Bacon and Dorr, Appendix D, p. 79):
     two objects $W_0$ and $W_1$, both copies of $\mathbb N$, all permutations of $\mathbb N$ as
     the arrows between any pair of objects, the ideal of finite sets at each, and the symmetry
@@ -180,3 +180,17 @@ lean:
     infinitely-many-individuals-everywhere: Classicism.Meta.Intensional.R5SymMeets.Contrast.infinitelyManyIndividualsEverywhere_W₁
     infinitely-many-propositions-everywhere: Classicism.Meta.Intensional.R5SymMeets.Contrast.infinitelyManyPropositionsEverywhere_W₁
     finite-extension-properties-everywhere: Classicism.Meta.Intensional.R5SymMeets.Contrast.finiteExtensionPropertiesEverywhere_W₁
+sees:
+- model: symmetric-qualitative-contrast
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  text: >-
+    The two records evaluate the same model at different objects, and there are arrows from this
+    one to the other.
+- model: symmetric-qualitative-contrast-individuals-singleton
+  when: {individuals: singleton}
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  text: >-
+    The two records evaluate the same model at different objects, and there are arrows from this
+    one to the other.

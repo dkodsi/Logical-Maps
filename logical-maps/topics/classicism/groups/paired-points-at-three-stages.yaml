@@ -1,0 +1,32 @@
+id: paired-points-at-three-stages
+name: Paired points at three stages
+about: >-
+  Three *stages*, each a set of two-point blocks with up to two single points, are connected by arrows
+  in all directions. With finitely many exceptions, an arrow sends the two-point blocks one-to-one
+  onto two-point blocks. Entities at a stage depend on countably many points, and on them only up to
+  the symmetries of the stage. This modifies [[symmetric-integer-paired-stages]], by having only three
+  stages and by allowing the finitely many irregularities. In every version some 5-necessity of the
+  middle stage is not two-hat necessary there.
+
+
+  The members differ in what is attached to the stages. In [[paired-terminal]] they all lead to a
+  common end, a sink or a last cluster of objects, which gives [[necessary-modal-dot-two]]; two of its
+  versions also place a [[roots-and-entrances|root]] in front of the stages, and are evaluated there.
+  [[supported-predecessor-of-finite-defect-stages]] has no common end. It places in front of the
+  stages a root whose entities are [[pinning|pinned down]] by countable sets, either a set for each
+  entity or one set for all of them, or else it grows an infinite tree above each stage, with
+  [[loops-and-returns|returns]]. The version with trees is a [[large-set-model|large-set model]]; all the others are [[action-model|action models]].
+definition: >-
+  There are three *stages*, $-1$, $0$ and $1$. Each is a set of points in two parts, part $0$ and part
+  $1$, and each part contains $\aleph_1$ doublets (blocks with two points). Part $0$ also has a
+  one-point block at stages $0$ and $1$, and part $1$ has one at stage $1$ only. The arrows, from each
+  stage to itself and to both the others, are the functions that keep each point in its part, send
+  each block into a block, and, with finitely many exceptions, send doublets one-to-one onto doublets,
+  different ones to different ones. An entity at a stage assigns extensions to these arrows. They must
+  be [[pinning|pinned down]] by countably many points, and [[symmetry-constraint|symmetric]] under the
+  permutations of a stage that preserve its blocks and parts. The points are not individuals.
+parameters: {}
+order:
+  - paired-terminal
+  - supported-predecessor-of-finite-defect-stages
+arguments: []

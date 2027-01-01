@@ -305,27 +305,34 @@ upper-section limits</h2>
 <span class="math inline">v=\mathbb E V</span>. Null exceptional values
 can first be replaced using Stochastic Equivalence. Define upward finite
 quantizations</p>
-<p><span class="math display">Q_n=\frac{\lceil nV\rceil}{n},\qquad
-v_n=\mathbb E Q_n.</span></p>
+<p><span class="math display">
+Q_n=\frac{\lceil nV\rceil}{n},\qquad v_n=\mathbb E Q_n.
+</span></p>
 <p>They obey <span class="math inline">0\le Q_n-V\le1/n</span> almost
 surely and <span class="math inline">v\le v_n\le v+1/n</span>. Each
 <span class="math inline">Q_n</span> has a finite range. Simple EU gives
 <span class="math inline">Q_n\sim v_n</span>, and Stochastic Dominance
 gives <span class="math inline">Q_n\succeq V</span>. Comparison of sure
 outcomes therefore yields</p>
-<p><span class="math display">Q_n\succeq v,\qquad v_n\succeq V.
-\tag{1}</span></p>
+<p><span class="math display">
+Q_n\succeq v,\qquad v_n\succeq V.
+\tag{1}
+</span></p>
 <p>In the first comparison the left side converges in actual <span
 class="math inline">L^1</span> distance to <span
 class="math inline">V</span>. In the second, the left side is a sequence
 of sure outcomes converging to the sure <span
 class="math inline">v</span>. Applying the recorded upper-section
 continuity clause to each sequence gives</p>
-<p><span class="math display">V\succeq v,\qquad v\succeq V.</span></p>
+<p><span class="math display">
+V\succeq v,\qquad v\succeq V.
+</span></p>
 <p>Consequently</p>
-<p><span class="math display">V\sim\mathbb E V
+<p><span class="math display">
+V\sim\mathbb E V
 \quad\text{for every bounded-law gamble }V.
-\tag{2}</span></p>
+\tag{2}
+</span></p>
 <p>Together with the standing order on sure outcomes, (2) ranks any two
 bounded-law gambles exactly by their expectations, including strict
 comparisons. Both limits used upper sections; no closure of lower
@@ -334,10 +341,11 @@ Independence once Simple EU is available.</p>
 <p><strong>Observation about weaker continuity.</strong> On real-valued
 gambles, this bounded lemma already follows from the weaker-looking
 closure clause</p>
-<p><span class="math display">\bigl(\forall\varepsilon&gt;0,\
-V+\varepsilon\succeq W\bigr)
+<p><span class="math display">
+\bigl(\forall\varepsilon&gt;0,\ V+\varepsilon\succeq W\bigr)
 \ \Longrightarrow\ V\succeq W.
-\tag{3}</span></p>
+\tag{3}
+</span></p>
 <p>For each <span class="math inline">\varepsilon&gt;0</span>, take
 <span class="math inline">n</span> with <span
 class="math inline">1/n&lt;\varepsilon</span>. Dominance and (1) give
@@ -351,30 +359,35 @@ assume Shift Invariance of preferences.</p>
 <h2 id="integrable-differences-with-nonnegative-mean">Integrable
 differences with nonnegative mean</h2>
 <p>Suppose</p>
-<p><span class="math display">D=X-Y\in L^1,\qquad m=\mathbb E
-D\ge0.</span></p>
+<p><span class="math display">
+D=X-Y\in L^1,\qquad m=\mathbb E D\ge0.
+</span></p>
 <p>There is no assumption that <span class="math inline">X</span> or
 <span class="math inline">Y</span> separately has an expectation.
 Set</p>
-<p><span class="math display">E_n=\{|X|\le n,\ |Y|\le n\},\qquad
-p_n=\Pr(E_n).</span></p>
+<p><span class="math display">
+E_n=\{|X|\le n,\ |Y|\le n\},\qquad p_n=\Pr(E_n).
+</span></p>
 <p>The events increase to the whole sample space, so <span
 class="math inline">p_n\to1</span>. Discard initial indices with <span
 class="math inline">p_n=0</span>. On <span
 class="math inline">E_n</span>, quantize <span
 class="math inline">X</span> upward to</p>
-<p><span class="math display">q_n=\frac{\lceil nX\rceil}{n}.</span></p>
+<p><span class="math display">
+q_n=\frac{\lceil nX\rceil}{n}.
+</span></p>
 <p>Only finitely many values occur on <span
 class="math inline">E_n</span>, and <span class="math inline">0\le
 q_n-X\le1/n</span> there. Define</p>
-<p><span class="math display">c_n=\frac{\mathbb
-E[(q_n-Y)\mathbf1_{E_n}]-m}{p_n},
+<p><span class="math display">
+c_n=\frac{\mathbb E[(q_n-Y)\mathbf1_{E_n}]-m}{p_n},
 \qquad
 Z_n=\begin{cases}
 q_n-c_n&amp;\text{on }E_n,\\
 Y&amp;\text{off }E_n.
 \end{cases}
-\tag{4}</span></p>
+\tag{4}
+</span></p>
 <p>The expectation in <span class="math inline">c_n</span> is finite
 because both variables in it are bounded on <span
 class="math inline">E_n</span>. The new branch <span
@@ -384,9 +397,10 @@ outcomes supplied by Rich Outcomes. For the expectation notation, extend
 class="math inline">E_n</span>; this has no effect on (4).</p>
 <p>The two conditional laws on <span class="math inline">E_n</span> are
 bounded and satisfy</p>
-<p><span class="math display">\mathbb E[Z_n\mid E_n]-\mathbb E[Y\mid
-E_n]=\frac{m}{p_n}\ge0.
-\tag{5}</span></p>
+<p><span class="math display">
+\mathbb E[Z_n\mid E_n]-\mathbb E[Y\mid E_n]=\frac{m}{p_n}\ge0.
+\tag{5}
+</span></p>
 <p>Realize these conditional laws on the standing atomless space. By
 bounded EU they compare in the direction displayed in (5). If <span
 class="math inline">p_n&lt;1</span>, both full laws have these as their
@@ -394,8 +408,10 @@ class="math inline">p_n&lt;1</span>, both full laws have these as their
 law of <span class="math inline">Y</span> on <span
 class="math inline">E_n^c</span> as their other branch. Mixture
 Independence and Stochastic Equivalence give</p>
-<p><span class="math display">Z_n\succeq Y.
-\tag{6}</span></p>
+<p><span class="math display">
+Z_n\succeq Y.
+\tag{6}
+</span></p>
 <p>If <span class="math inline">p_n=1</span>, both full laws are bounded
 and their means differ by <span class="math inline">m</span>; bounded EU
 gives (6) directly. Values on a null complement can be replaced using
@@ -403,42 +419,52 @@ Stochastic Equivalence. There is no application of Independence with a
 forbidden weight of one.</p>
 <p>For convergence, use <span class="math inline">\mathbb E D=m</span>
 to obtain</p>
-<p><span class="math display">\begin{aligned}
+<p><span class="math display">
+\begin{aligned}
 p_n|c_n|
 &amp;=\left|\mathbb E[(q_n-Y)\mathbf1_{E_n}]-m\right|\\
 &amp;\le \frac{p_n}{n}+\mathbb E[|D|\mathbf1_{E_n^c}].
-\end{aligned}</span></p>
+\end{aligned}
+</span></p>
 <p>Consequently the actual coupling in (4) satisfies</p>
-<p><span class="math display">\begin{aligned}
+<p><span class="math display">
+\begin{aligned}
 \mathbb E|Z_n-X|
 &amp;\le \frac{p_n}{n}+p_n|c_n|
        +\mathbb E[|D|\mathbf1_{E_n^c}]\\
 &amp;\le \frac{2}{n}+2\mathbb E[|D|\mathbf1_{E_n^c}]
 \longrightarrow0.
 \end{aligned}
-\tag{7}</span></p>
+\tag{7}
+</span></p>
 <p>Integrability of <span class="math inline">D</span> and dominated
 convergence justify the last limit. Apply upper-section <span
 class="math inline">L^{1}</span> Continuity to (6), with fixed right
 side <span class="math inline">Y</span>:</p>
-<p><span class="math display">X\succeq Y
+<p><span class="math display">
+X\succeq Y
 \quad\text{whenever }X-Y\in L^1
 \text{ and }\mathbb E(X-Y)\ge0.
-\tag{8}</span></p>
+\tag{8}
+</span></p>
 <h2 id="strictness-and-the-full-biconditional">Strictness and the full
 biconditional</h2>
 <p>Suppose <span class="math inline">m&gt;0</span>. Choose <span
 class="math inline">K\ge1</span> so <span class="math inline">F=\{|Y|\le
 K\}</span> has positive probability. Atomlessness permits a measurable
 <span class="math inline">G\subseteq F</span> with</p>
-<p><span class="math display">0&lt;\Pr(G)&lt;\frac{m}{2K+1}.</span></p>
+<p><span class="math display">
+0&lt;\Pr(G)&lt;\frac{m}{2K+1}.
+</span></p>
 <p>Replace <span class="math inline">Y</span> on <span
 class="math inline">G</span> by the sure outcome <span
 class="math inline">K+1</span>, leaving it unchanged elsewhere; call the
 result <span class="math inline">Y&#39;</span>. The replacement has an
 integrable positive difference and</p>
-<p><span class="math display">0&lt;\delta:=\mathbb E(Y&#39;-Y)
-\le(2K+1)\Pr(G)&lt;m.</span></p>
+<p><span class="math display">
+0&lt;\delta:=\mathbb E(Y&#39;-Y)
+\le(2K+1)\Pr(G)&lt;m.
+</span></p>
 <p>It weakly increases every upper tail and strictly increases the tail
 at threshold <span class="math inline">K</span> by <span
 class="math inline">\Pr(G)</span>. Stochastic Dominance therefore gives
@@ -454,9 +480,11 @@ class="math inline">X\sim Y</span>. If <span
 class="math inline">m&lt;0</span>, the positive-mean argument with the
 variables interchanged gives <span class="math inline">Y\succ X</span>.
 These three cases establish precisely</p>
-<p><span class="math display">X-Y\in L^1
+<p><span class="math display">
+X-Y\in L^1
 \quad\Longrightarrow\quad
-\bigl(X\succeq Y\iff\mathbb E(X-Y)\ge0\bigr).</span></p>
+\bigl(X\succeq Y\iff\mathbb E(X-Y)\ge0\bigr).
+</span></p>
 <p>This is Relative Expectation. All additional variables in this main
 proof use finite-valued replacements on measurable events. No Shift
 Invariance or comparison of every arbitrary pair of gambles enters the

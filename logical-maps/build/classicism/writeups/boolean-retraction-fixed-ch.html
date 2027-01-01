@@ -721,6 +721,113 @@ href="reduced-power-retraction.html">reduced-power-retraction</a>. From
 the group </em>Reduced-power retractions<em>, shared argument
 <code>reduced-power-retractions#site-current-truths</code>. By Claude
 Opus 5.5 (Anthropic), prompted by Cian Dorr, 2026-12-12.</em></p>
+<h3 id="holds-finite-inextensibility-finite-weak-rigidity.-1">Holds
+Finite Inextensibility, Finite Weak Rigidity.</h3>
+<p>Let <span class="math inline">F</span> be a relation at the
+evaluation object <span class="math inline">V</span> that is weakly
+rigid or inextensible, and suppose it has distinct instances <span
+class="math inline">x_0,x_1,\dots</span>.</p>
+<p>First, for each <span class="math inline">m</span>, for almost all
+<span class="math inline">i</span> something that has <span
+class="math inline">F</span> after <span class="math inline">h_i</span>
+returns to <span class="math inline">x_m</span>. If <span
+class="math inline">F</span> is weakly rigid it is persistent
+(<a class="xref" data-xref="weakly-rigid-persistent" data-default="1" href="../index.html#background/rigidity/weakly-rigid-persistent">Lemma
+(weakly rigid relations are persistent)</a>), so for almost all <span
+class="math inline">i</span> it holds of the image of <span
+class="math inline">x_m</span>, which returns to <span
+class="math inline">x_m</span>. If <span class="math inline">F</span> is
+inextensible, then for almost all <span class="math inline">i</span> it
+is weakly inextensible after <span class="math inline">h_i</span>.
+Suppose nothing that has it there returns to <span
+class="math inline">x_m</span>. By (3) some <span
+class="math inline">T</span> necessarily holds of everything that has
+<span class="math inline">F</span> there, so there <span
+class="math inline">F\le T</span>; hence whatever has <span
+class="math inline">F</span> after the return has <span
+class="math inline">T</span>. But after the return <span
+class="math inline">F</span> holds of <span
+class="math inline">x_m</span> again, and <span
+class="math inline">T</span> does not.</p>
+<p>Let <span class="math inline">B_m</span> be a set in the filter,
+included in <span class="math inline">D_m</span>, for whose members
+<span class="math inline">i</span> this is so for all of <span
+class="math inline">x_0,\dots,x_m</span>; we may take <span
+class="math inline">B_0\supseteq B_1\supseteq\cdots</span>. For <span
+class="math inline">i\in B_0</span> let <span
+class="math inline">k(i)</span> be the greatest <span
+class="math inline">m</span> with <span class="math inline">i\in
+B_m</span>, which exists since the <span class="math inline">D_m</span>
+have empty intersection, and let <span class="math inline">b_i</span>
+have <span class="math inline">F</span> after <span
+class="math inline">h_i</span> and return to <span
+class="math inline">x_{k(i)}</span>. Each <span
+class="math inline">x_m</span> is returned to only at indices outside
+<span class="math inline">B_{m+1}</span>, which are negligible, and
+nothing else is returned to. So (2) gives an <span
+class="math inline">X</span> that necessarily holds of every tuple of
+<span class="math inline">V</span>, and so of every present instance of
+<span class="math inline">F</span>, while for every <span
+class="math inline">i\in B_0</span> the tuple <span
+class="math inline">b_i</span> has <span class="math inline">F</span>
+and lacks <span class="math inline">X</span> after <span
+class="math inline">h_i</span>. By (1) it is not necessary that whatever
+has <span class="math inline">F</span> has <span
+class="math inline">X</span>. So <span class="math inline">F</span> is
+not weakly inextensible, although weakly rigid relations and
+inextensible relations are. So <span class="math inline">F</span> has
+only finitely many instances, and is
+<a class="xref" data-xref="finite-relations" href="../index.html#background/arithmetic/finite-relations">finite</a>.</p>
+<p><em>General argument
+<code>arguments/finite-extensions-by-omission-with-returns-here</code>.
+It requires that At the evaluation object <span
+class="math inline">V</span>, either every weakly inextensible relation
+has finitely many instances, or there are entrances <span
+class="math inline">h_i</span> from <span class="math inline">V</span>,
+compared modulo a proper filter on the indices <span
+class="math inline">i</span> that contains sets <span
+class="math inline">D_0\supseteq D_1\supseteq\cdots</span> with empty
+intersection (for instance the filter of cofinite sets of natural
+numbers, or any larger one), such that: (1) what is necessary at <span
+class="math inline">V</span> is true after <span
+class="math inline">h_i</span> for almost all <span
+class="math inline">i</span>; and after <span
+class="math inline">h_i</span> there is a return such that for each
+entity <span class="math inline">x</span> of <span
+class="math inline">V</span>, for almost all <span
+class="math inline">i</span>, the return takes the image of <span
+class="math inline">x</span> after <span class="math inline">h_i</span>
+back to <span class="math inline">x</span>, and what is necessary after
+<span class="math inline">h_i</span> is true after the return; (2) if
+<span class="math inline">A</span> is in the filter, and <span
+class="math inline">b_i</span> is a tuple available after <span
+class="math inline">h_i</span> for each <span class="math inline">i\in
+A</span>, and each tuple of <span class="math inline">V</span> is what
+<span class="math inline">b_i</span> returns to for only negligibly many
+<span class="math inline">i</span>, then some <span
+class="math inline">X</span> at <span class="math inline">V</span>
+necessarily holds of every tuple of <span class="math inline">V</span>
+but for no <span class="math inline">i\in A</span> holds of <span
+class="math inline">b_i</span> after <span
+class="math inline">h_i</span> (one takes <span
+class="math inline">X</span> to fail, after <span
+class="math inline">h_i</span>, only of tuples that return to the same
+thing as <span class="math inline">b_i</span>); (3) for each tuple <span
+class="math inline">x</span> of <span class="math inline">V</span> and
+almost all <span class="math inline">i</span>, some entity <span
+class="math inline">T</span> available after <span
+class="math inline">h_i</span> necessarily holds of every tuple there
+that does not return to <span class="math inline">x</span>, but after
+the return does not hold of <span class="math inline">x</span>. Where
+the entities at an object are those of a model of set theory, ‘finite’,
+‘infinite’ and ‘sequence’ are understood in that model. Here: Use the
+indices in the countable set <span class="math inline">B</span>,
+compared modulo the finite sets. The return undoes each entrance. <span
+class="math inline">X</span> omits <span class="math inline">b_n</span>
+at the sites with index in <span class="math inline">B</span> and is
+full at the others. Both testers are top at the terminals. By GPT-6.3
+Astra (OpenAI), prompted by Daniel Kodsi; this formulation, Claude Opus
+5.6 (Anthropic), prompted by Cian Dorr, 2026-12-26.</em></p>
 <h2 id="sources">Sources</h2>
 <ul>
 <li><strong>Boolean retraction</strong> — The universal Boolean

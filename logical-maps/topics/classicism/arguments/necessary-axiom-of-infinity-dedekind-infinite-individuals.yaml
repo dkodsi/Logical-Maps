@@ -1,0 +1,20 @@
+id: necessary-axiom-of-infinity-dedekind-infinite-individuals
+requires:
+- dedekind-infinite-individuals-everywhere
+choice: free
+holds:
+- necessary-axiom-of-infinity-e
+by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+date: '2026-12-26'
+text: >-
+  At a reachable object let $R$ be the relation given by the condition, a one-to-one function from
+  a set of individuals into that set less its member $a$. The properties $F:=\lambda x\,
+  .\,\exists y\, .\,Rxy$ and $F':=\lambda y\, .\,\exists x\, .\,Rxy$ are in the domain, $F'$ is a
+  subproperty of $F$ that $a$ lacks, and $R$ is a bijection between them. No finite property is in
+  bijection with a subproperty that omits one of its instances, and every subproperty of a finite
+  property is finite, both by theorems of C ([[finite-subrelations-and-minimal-instances]], parts
+  2 and 1). So $F$ is not finite in the sense of the object language, and therefore neither is the
+  property of being an individual: the Axiom of Infinity at type $e$ is true at this object. As
+  this holds at every reachable object, the Axiom is necessary. The argument uses only what the
+  model itself says about finiteness, so it covers models whose numbers are nonstandard, where a
+  property with infinitely many instances may be finite in the model's sense.

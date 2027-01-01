@@ -1,0 +1,92 @@
+id: profile-towers-with-a-continuum-collapse-entrance
+name: Profile towers with a continuum-collapse entrance
+group: a-ground-and-its-forcing-extension
+settings: {}
+certificate:
+  source_id: misc
+  produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  recorded_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  checked_by:
+    - >-
+      GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 25 December 2026
+  date: '2026-12-25'
+sources:
+  - >-
+    GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Finiteness, atomlessness and the contingency of
+    CH, 25 December 2026.
+source_names:
+  - Astra via Kodsi, 25 Dec
+references:
+  - paper: bacon-dorr-classicism
+    role: background
+    locator: §1.3, the definition of C
+purpose: >-
+  Like [[cohen-only-retraction]], it goes from a ground world to a forcing extension and back, but with
+  a forcing that adds no reals and changes CH. Above each world is a tower in which an omission can be
+  moved about, so every weakly rigid relation is finite, necessarily. Gallin Extensional Comprehension
+  holds at the base because what is true at the base can be read off at every later world.
+sigma_scope: any Σ
+definition: >-
+  Let $M$ satisfy $\neg$CH, and let $M[G]$ add a surjection from $\omega_1$ to the continuum by countable
+  conditions. There are levels $R_0,R_1,\ldots$ over $M$ and $F_0,F_1,\ldots$ over each $M[G]$. A *profile*
+  assigns an extension to each finite sequence of natural numbers; two are identified if they agree on
+  a subtree containing the empty sequence and, with each node, all but finitely many of its immediate
+  successors. The extension at the empty sequence is the profile's actual extension.
+
+
+  A relation at $R_n$ has one profile for each level up to $n$, with a name for a profile at $F_0$; its
+  extension is that of the last profile. A relation at $F_n$ is a relation at $R_0$ with one profile for
+  each level up to $n$. There is one individual. Three sorts of arrow generate the rest: from any level
+  to an earlier one of the same kind, and from the $F$ levels to $R_0$, by forgetting; from $R_0$ to $F_0$,
+  by evaluating the name at $G$; and upwards, by moving along a finite sequence, which adds a profile
+  for each nonempty initial segment. A single sequence does not act on the classes, so upward arrows lead
+  into ultrapowers, where the number of levels may be nonstandard. Relational constants denote the top
+  element of their types. Evaluation point: $R_0$.
+meets:
+  one-individual: There is one individual at every level.
+  full-actual-extensions-everywhere: >-
+    The extension of a relation is that of its last profile. It may be any set of tuples in $M$ at the
+    levels $R_n$, any set of tuples in $M[G]$ at the levels $F_n$, and after an upward move any set of
+    tuples in the ultrapower reached.
+  uniform-well-orders: >-
+    Choose in $M$ one well-order of the domain at each level $R_n$, and in $M[G]$ one at each level $F_n$.
+    Take the profiles whose value at a sequence of length $k$ is the well-order chosen for the level $k$
+    steps up; for the levels $F_n$, a name for such a profile. Upward moves add profiles of the same kind,
+    and forgetting leaves such profiles.
+  pure-named-constant: Every relational constant denotes the top element of its type.
+arguments:
+  - id: construction
+    choice: uses
+    holds:
+      - gallin-extensional-comprehension-r
+      - necessary-finite-weak-rigidity-r
+    fails:
+      - non-contingency-of-ch
+    writeup: profile-towers-with-a-continuum-collapse-entrance
+    text: >-
+      Moving omissions at every level bound weakly rigid extensions by internal finiteness, while the
+      retained base tags give both necessary distinctness of base entities and Gallin coextensions.
+  - id: universes-at-each-level
+    choice: uses
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    holds:
+      - necessary-axiom-of-infinity-t
+      - necessary-well-ordering-r
+      - necessity-of-arithmetic
+      - necessity-of-analysis
+    fails:
+      - arithmetic-necessitism
+    text: >-
+      Every level belongs to a set universe, which is $M$, or $M[G]$, or an iterated ultrapower of one
+      of these, and at that level the actual extensions are just the sets of tuples in that universe.
+      So a set well-ordering the domain of any type is an extension, and so is the set of properties with
+      finite extension; and there are always infinitely many propositions, given by profiles that differ
+      at sequences of different lengths. The numbers at a level, where they do not run out, are those
+      of its universe, and a real number structure at a level is isomorphic to the numbers and sets of
+      numbers of its universe. Now $M$ and $M[G]$ have the same numbers and the same sets of numbers,
+      and an ultrapower satisfies the same sentences as the universe it comes from. So arithmetical sentences,
+      and first-order analytical ones, have the same truth value at every level. As the Axiom of Infinity
+      (type $t$) is necessary, the numbers of type $t$ necessarily do not run out. If Arithmetic Necessitism
+      held the property of being such a number would then be rigid, although it has infinitely many instances;
+      but here every weakly rigid relation is finite.

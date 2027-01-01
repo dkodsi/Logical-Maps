@@ -1,0 +1,183 @@
+id: trace-cover
+name: Observations of a settling component
+group: sequence-covers
+settings:
+  base:
+    text: >-
+      The old model has two objects, $S$ and $K$. The object $K$ has the natural numbers under addition as
+      loops, and an entity of relational type there is any sequence of extensions that is eventually constant.
+      Let $M$ be the union of a Cantor space and one isolated point $*$. The object $S$ has an arrow to $K$
+      for each point of $M$, which absorbs the loops of $K$; so an entity at $S$ is an arbitrary actual
+      extension together with an extension $f(d)$ at $K$ for each $d\in M$, constant in time, and we require
+      $f$ to be locally constant. Take $u=S$, and $K$ as the one target. Fix a sequence $d_0,d_1,\dots$
+      meeting every nonempty open subset of $M$ infinitely often; the old arrow to be copied by the $n$th new
+      entrance is the one for $d_n$.
+  individuals:
+    text: >-
+      Every object has the same set of individuals, of the cardinality of the continuum, fixed by every arrow.
+      One of them is designated.
+  observations: dense
+parameters:
+  observations:
+    text: Whether a further object is added.
+    generate: true
+    values:
+      dense:
+        label: no further object
+        text: There are no other objects.
+      gap:
+        label: a further object
+        text: >-
+          There is one more object $A$, with one arrow to $K$ whose composites with the loops are distinct,
+          at which every actual extension and every whole value at $K$ is admitted. The root has an arrow
+          to $A$ and further arrows $z_n:R\to K$ ($n\in\mathbb N$). The whole value at $K$ by way of $A$
+          of an entity at $R$ must be a constant sequence, and all but finitely many of its whole values
+          along the $z_n$ must be equal to it.
+certificate:
+  source_id: misc
+  produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026
+  recorded_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026
+  checked_by:
+    - GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
+  date: '2026-12-24'
+sources:
+  - GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026.
+source_names:
+  - Astra via Kodsi, 24 Dec
+references:
+  - paper: bacon-dorr-classicism
+    role: background
+    locator: §1.3, the definition of C
+sigma_scope: any Σ
+purpose: >-
+  A relative of [[sequence-cover-of-both-levels-of-the-merged-fork]], in which the arrow being copied
+  varies over a Cantor space. Strong Atomicity and Arithmetic and Second-Order Analytic Necessitism hold
+  at the root, while □Atomicity (type t) and □Atoms are self-atoms (type t) fail at the object $S$. In
+  the first version BF holds at the root and □BF (type t) fails; the second adds an object whose value
+  at $K$ is unrestricted there but must be constant for entities of the root, so that BF (type t) fails
+  at the root itself.
+definition: >-
+  Write $R$ for the root and $y_n:R\to K$ for the entrances $b^v_n$. So the whole values of an entity
+  along the $y_n$ are, with finitely many exceptions, the constant sequences $f(d_n)$. {{observations}}
+meets:
+  actual-world-isolated-everywhere: >-
+    At every object the proposition true at the identity alone is admitted, since the actual extension
+    is unrestricted and independent of the others, and no arrow but an identity has a left inverse.
+  forced-limit-member:
+    when:
+      observations: gap
+    text: >-
+      Here $l$ is the arrow from $A$ to $K$ and $q$ the arrow from the root to $A$. $E$ consists of $\bot$
+      and the propositions $p_n$ true just at $z_n$ and the arrows $m\circ z_n$ after it. $F$ has $\top$
+      and $\bot$ at $m\circ z_n$ for every $m$ and $n$ and at $m\circ l\circ q$, and $\bot$ alone at every
+      other arrow but the identity. The transport of $p_n$ is $\top$ along $m\circ z_n$, and $\bot$ along
+      every other arrow but the identity. (b) A relation holding of $\top$ at $m\circ z_n$ for every $n$
+      holds of it at $m\circ l\circ q$. (c) Take $g=q$, $k=l$, $\bar y=\top$: at $q$ the relation $F$
+      holds just of $\bot$, and at $A$ the relation holding of everything at the identity and just of
+      $\bot$ afterwards is admitted.
+  pure-named-constant: Every relational constant denotes the top element of its type.
+  countable-family-without-join: >-
+    Let $p_n$ be true at time $0$ along the observation $y_n$ only. All but finitely many of the whole
+    values of an admitted entity along the $y_n$ are constant in time, so a proposition $z$ entailed by
+    every $p_n$ is true at time $1$ along some $y_m$. Let $r$ be true there only. Any set of tuples may
+    be the actual extension of an admitted entity here, so the property and the pairing with numerals
+    are in the domain.
+  extensionally-full: >-
+    At $R$, $S$ and $A$ the actual extension is unrestricted. At $K$ it is the first term of an eventually
+    constant sequence, which can be any set.
+  codomain-intensions: >-
+    If an entity has the same extension $E$ at every arrow to $K$, its value there is a constant sequence,
+    the same along every arrow. So the family at $S$ is constant, the sequences along the $y_n$ and the
+    $z_n$ are the required ones, and the entity is admitted.
+  infinitely-many-propositions: >-
+    At $K$, the propositions true at one loop only. At $S$, those whose family on $M$ is true just on
+    a clopen set, of which there are infinitely many. At $R$, those true at one $y_n$ only, not after
+    any further loop: a single exception. At $A$, those true at the arrow to $K$ followed by one loop
+    only.
+  infinitely-many-propositions-everywhere: >-
+    At $K$, the propositions true at one loop only. At $S$, those whose family on $M$ is true just on
+    a clopen set, of which there are infinitely many. At $R$, those true at one $y_n$ only, not after
+    any further loop: a single exception. At $A$, those true at the arrow to $K$ followed by one loop
+    only.
+  infinitely-many-individuals: The individuals are the same continuum-sized set at every object.
+  infinitely-many-individuals-everywhere: The individuals are the same continuum-sized set at every object.
+  finite-extension-properties-everywhere: >-
+    By extensional fullness at every object: the property of having a finite extension there is the actual
+    extension of an entity, and the singleton of an entity is available, so identity is literal.
+  isolated-occurrences: >-
+    A relation at $R$ other than $\bot$ holds of some tuple at the identity, or at the arrow to $S$ or to $A$,
+    or at some $y_n$ or $z_n$ followed by a loop. (If it holds of a tuple by way of $S$ at $d\in M$, it does
+    so on a neighbourhood of $d$, and hence at infinitely many $d_n$, and at all but finitely many of these
+    the value along $y_n$ is the same; similarly for $A$ and the $z_n$.) The relation that holds of just that
+    tuple at just that arrow is admitted, as a single exception. After any arrow at most one leads on to
+    that one, the entrances being independent and the loops of $K$ being the natural numbers under addition.
+arguments:
+  - id: shared-construction
+    by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026
+    date: '2026-12-24'
+    choice: uses
+    writeup: trace-cover
+    holds:
+      - necessary-grz
+      - modal-well-ordering-r
+      - necessary-axiom-of-infinity-t
+      - necessity-of-second-order-analysis
+      - necessary-axiom-of-infinity-e
+      - second-order-analytic-necessitism
+      - arithmetic-necessitism
+      - necessary-inextensible-comprehension-r
+    fails:
+      - necessary-atoms-are-self-atoms-t
+      - necessary-atomicity-t
+      - necessary-barcan-t
+      - countable-boolean-completeness-t
+      - modal-dot-two
+    text: >-
+      At $S$ the proposition true just on the Cantor space has no atom below it, since every nonempty clopen
+      subset splits; and the proposition true just at $*$ is an atom, but at the arrow for $*$ it has
+      become true at every loop of $K$, which is not an atom. So □Atomicity and □Atoms are self-atoms
+      fail. □Grz: there are at most two changes of object before $K$, and at $K$ a proposition is eventually
+      constant, so none can be lost and regained indefinitely. Modal Well-Ordering: take a well-order
+      of the domain at each object, the same at every arrow to it. □Inextensible Comprehension: the relation
+      with a given extension at the identity, and empty at every other arrow, is admitted and inextensible.
+      The numbers at each object are the standard ones, and all types are infinite. .2 fails, since a
+      proposition may be true at every loop after $y_0$ and at none after $y_1$. Countable Boolean Completeness
+      fails for the propositions each true at $y_0$ followed by one even number: an upper bound is true
+      from some point on, so it can be made false at a further odd number and is not least. For □BF: at
+      $S$, take the property that holds of every proposition at the identity, and at every arrow to $K$
+      holds of just the constant propositions. Every proposition at $S$ necessarily has it, since its
+      values at $K$ are constant in time, but at $K$ not every proposition has it. The arguments for Arithmetic
+      and Second-Order Analytic Necessitism are in the write-up.
+  - id: case-dense
+    when:
+      observations: dense
+    by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026
+    date: '2026-12-24'
+    choice: uses
+    writeup: trace-cover
+    holds:
+      - barcan-r
+    text: >-
+      Suppose a property at $R$ necessarily holds of every entity there; we show that it holds of everything
+      at every arrow. Every entity at $S$ is the transport of one at $R$. Every entity at $K$ is the transport
+      of one at $R$ along $y_n$ followed by any given loop, since a single $y_n$ may be an exception.
+      That leaves the arrows to $K$ by way of $S$. At the arrow for $d\in M$ the extension of the property
+      is the same as at all $d'$ in a neighbourhood of $d$, and infinitely many of the $d_n$ are in it.
+      At all but finitely many of these the property has the same extension at $y_n$, where it holds of
+      everything. Several arguments are treated in the same way.
+  - id: case-gap
+    when:
+      observations: gap
+    by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026
+    date: '2026-12-24'
+    choice: uses
+    writeup: trace-cover
+    fails:
+      - barcan-t
+    text: >-
+      Take the property of propositions that holds of everything at every arrow, except that at the arrow
+      to $A$ it holds of just the propositions of $A$ whose value at $K$ is a constant sequence. It is
+      admitted, since the extension at the arrow to $A$ is unrestricted, and the value at $K$ by way of
+      $A$ is still constant. Every proposition at $R$ necessarily has it, since its own value at $K$ by
+      way of $A$ must be constant. But at $A$ there are propositions whose value at $K$ is not constant,
+      and they lack it.

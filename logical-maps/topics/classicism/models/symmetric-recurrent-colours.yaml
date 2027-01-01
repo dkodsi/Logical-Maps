@@ -25,16 +25,53 @@ references:
 purpose: >-
   Separates □BF, □Rigid Power, □Boolean Completeness and Tame Rigidity from Weakly Rigid Power
   and □Tame Rigidity, strengthening [[symmetric-finite-compression-entrance]].
+  Evaluated at the object with infinitely many coloured points, the model shows Inextensible Comprehension
+  failing where □Rigid Power, □Boolean Completeness and □BF hold.
 group: symmetric-ideally-full
 settings:
   frame: finite-pins
-  construction: 'A symmetric ideally-full model with an object $W_m$ for each positive integer $m$ and an
+  category: 'A symmetric ideally-full model with an object $W_m$ for each positive integer $m$ and an
     object $W_\infty$, each with base a copy of $\mathbb N$ in which a set $E_V$ of coloured points is
     fixed: $m$ of them at $W_m$, an infinite coinfinite set at $W_\infty$. The arrows $V\to W$, for every
     pair of objects, are the surjections $f$ of the bases with $f[E_V]\subseteq E_W$. The symmetry group at
     $V$ consists of the permutations preserving $E_V$ setwise. Every object carries the ideal of finite
-    sets. Evaluation point: $1_{W_1}$.'
+    sets.'
   sigma: top
+  evaluation: one-colour
+parameters:
+  evaluation:
+    text: The object at which the model is evaluated.
+    generate: true
+    values:
+      one-colour:
+        label: one coloured point
+        text: 'The evaluation point is the identity arrow of $W_1$.'
+      infinite-colours:
+        label: evaluated at the object with infinitely many coloured points
+        text: 'The evaluation point is the identity arrow of $W_\infty$.'
+definition: >-
+  {{evaluation}}
+sees:
+- model: symmetric-recurrent-colours-evaluation-infinite-colours
+  when: {evaluation: one-colour}
+  text: Arrows lead from $W_1$ to $W_\infty$, in the same model.
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-27'
+- model: symmetric-recurrent-colours
+  when: {evaluation: infinite-colours}
+  text: Arrows lead from $W_\infty$ to $W_1$, in the same model.
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-27'
+- model: symmetric-recurrent-colours-individuals-singleton-evaluation-infinite-colours
+  when: {evaluation: one-colour, individuals: singleton}
+  text: Arrows lead from $W_1$ to $W_\infty$, in the same model.
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-27'
+- model: symmetric-recurrent-colours-individuals-singleton
+  when: {evaluation: infinite-colours, individuals: singleton}
+  text: Arrows lead from $W_\infty$ to $W_1$, in the same model.
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-27'
 meets:
   # Claude Opus 5.5 (Anthropic), prompted by Cian Dorr, 3 December 2026, checking a survey's proposal:
   # with it the group derives full-continuum-everywhere, and the general argument
@@ -45,14 +82,16 @@ meets:
       Every object's individuals are a copy of $\mathbb N$. Identity is literal (finite-extension-properties-everywhere), so a finite union of haecceities has exactly its $n$ entities as its extension at the object's identity, for every $n$; a symmetry preserves the size of that extension, so these properties lie in infinitely many orbits.
   # Claude Opus 5.5 (Anthropic), prompted by Cian Dorr, 2 December 2026: the pair for the Σ-interpretation
   # independent-pair.
-  independent-pair: >-
-    For four uncoloured points $a,b,c,d$ of $W_1$: $p:=\{h:ha=hb=hc\ne hd\}$ and $q:=\{h:ha=hc=hd\ne
-    hb\}$, among the arrows out of the evaluation object, are symmetric (a symmetry is injective),
-    pinned down by $\{a,b,c,d\}$, and disjoint. With $k:=l:=1$, $k':=\sigma$ exchanging $a,b$ and
-    $l':=\tau$ exchanging $c,d$: $j\circ\sigma\in p$ iff $j\in p$, so $\sigma\cdot p=p$, while
-    $h\circ\sigma\notin q$ for $h\in q$, so $\sigma\cdot q\ne q$; likewise $\tau\cdot q=q$ and
-    $\tau\cdot p\ne p$. $\sigma,\tau$ fix the coloured point, so are arrows $W_1\to W_1$, and
-    surjections fixing it with either pattern exist.
+  independent-pair:
+    when: {evaluation: one-colour}
+    text: >-
+      For four uncoloured points $a,b,c,d$ of $W_1$: $p:=\{h:ha=hb=hc\ne hd\}$ and $q:=\{h:ha=hc=hd\ne
+      hb\}$, among the arrows out of the evaluation object, are symmetric (a symmetry is injective),
+      pinned down by $\{a,b,c,d\}$, and disjoint. With $k:=l:=1$, $k':=\sigma$ exchanging $a,b$ and
+      $l':=\tau$ exchanging $c,d$: $j\circ\sigma\in p$ iff $j\in p$, so $\sigma\cdot p=p$, while
+      $h\circ\sigma\notin q$ for $h\in q$, so $\sigma\cdot q\ne q$; likewise $\tau\cdot q=q$ and
+      $\tau\cdot p\ne p$. $\sigma,\tau$ fix the coloured point, so are arrows $W_1\to W_1$, and
+      surjections fixing it with either pattern exist.
   infinitely-many-individuals-everywhere:
     when: {individuals: base}
     text: >-
@@ -65,17 +104,31 @@ meets:
     with $h$ on $S$ that collapse and that separate two uncoloured points outside $S$.
   finite-pinning: Every object carries the ideal of finite sets.
   surjective-arrows: Every arrow is a surjection of the bases.
-  infinite-base: The base at $W_1$ is $\mathbb N$.
+  infinite-base: The base at each object is $\mathbb N$.
   transposable: For finite $N$, the property of being uncoloured and outside $N$ (at an arrow $h$, the
     points outside $h[N]$ and the target's colour set) is pinned down by $N$ and symmetric, its extension is
     infinite, and the transposition of any member with another fixes $N$ pointwise, preserves the colour
     set and fixes the property.
   separable-collapses: Pairs of uncoloured points; for any two disjoint such pairs some surjection fixing
     the colour set collapses the one and not the other.
-  hull-conditions: 'With $M_0=E_{W_1}$: (B1) prescriptions agreeing with $h^{\prime}$ on $P$ and with $h$
-    on $Q$ agree on $P\cap Q\subseteq M$ and send coloured points to coloured ones, so they extend to an
-    arrow, the uncoloured complement being infinite; (B2) a permutation fixing $N\supseteq E_{W_1}$
-    pointwise can move the finitely many uncoloured points of $P$ outside $N$ off $Q$.'
+  hull-conditions:
+    when: {evaluation: one-colour}
+    text: 'With $M_0=E_{W_1}$: (B1) prescriptions agreeing with $h^{\prime}$ on $P$ and with $h$
+      on $Q$ agree on $P\cap Q\subseteq M$ and send coloured points to coloured ones, so they extend to an
+      arrow, the uncoloured complement being infinite; (B2) a permutation fixing $N\supseteq E_{W_1}$
+      pointwise can move the finitely many uncoloured points of $P$ outside $N$ off $Q$.'
+  moved-instances: >-
+    Fix a point $a$. At an arrow $h$ let $F$ hold of the propositions that $h(a)$ and $y$ have
+    the same image, for $y\ne h(a)$. Given $N$, let $h$ be an arrow into $W_1$ that sends all of
+    $N$, the point $a$ and every coloured point to the one coloured point $p$. The symmetries fix $p$ and move
+    every other point.
+  arrows-back-fixing-names:
+    when: {sigma: top}
+    text: >-
+      There are arrows between every two objects; every constant is relational and denotes
+      top, and top is carried to top by every arrow.
+  pure-truths-recur: >-
+    There are arrows between every two objects.
 arguments:
 - id: necessary-barcan
   holds: [necessary-barcan-r]
@@ -87,7 +140,7 @@ arguments:
     an arrow $h$, pinned down by $M$, is the transport along $h$ of the entity at the source built from a
     finite section of $h$ over $M$.
 - id: tame-rigidity
-  when: {individuals: base}
+  when: {individuals: base, evaluation: one-colour}
   holds: [tame-rigidity-r]
   choice: free
   writeup: symmetric-recurrent-colours
@@ -99,7 +152,7 @@ arguments:
     $h^{\prime}\cdot a=h\cdot(u\cdot a)$. A weakly rigid $F$ pinned down by $S$ has such an extension by weak
     persistence, so it is that exact image.
 - id: tame-rigidity-fails-at-infinite-colour
-  when: {individuals: base}
+  when: {individuals: base, evaluation: one-colour}
   fails: [necessary-tame-rigidity-r, weakly-rigid-power-r]
   choice: free
   writeup: symmetric-recurrent-colours
@@ -114,7 +167,7 @@ arguments:
     the universal one, whose actual instances are rigid by Tame Rigidity, does not entail the property of
     being rigid, $U$ being a counterexample along an arrow to $W_\infty$: Weakly Rigid Power fails.
 - id: rigid-power
-  when: {individuals: base}
+  when: {individuals: base, evaluation: one-colour}
   holds: [necessary-rigid-power-r]
   choice: free
   writeup: symmetric-recurrent-colours
@@ -144,7 +197,7 @@ arguments:
     outside $S$, arrows agreeing with $h$ on $S$ that collapse and that separate $a$ and $b$ both lie in $p$,
     so the proposition that $a$ and $b$ are collapsed splits $p$.
 - id: weak-rigid-comprehension
-  when: {individuals: base}
+  when: {individuals: base, evaluation: one-colour}
   fails: [weak-rigid-comprehension-r]
   choice: free
   writeup: symmetric-recurrent-colours
@@ -173,6 +226,7 @@ arguments:
     There are arrows between every pair of objects, so a closed pure sentence true anywhere is
     possible everywhere (the pure half of the argument signature-b).
 - id: two-hat-not-nd
+  when: {evaluation: one-colour}
   fails: [two-hat-implies-nd-necessity]
   choice: free
   by: Claude Opus 5.5 (Anthropic), prompted by Cian Dorr, in a trawl for cheaply settled verdicts; checked by Claude Opus 5.5 (Anthropic), prompted by Cian Dorr
@@ -186,6 +240,44 @@ arguments:
     object with two coloured points $c_1\ne c_2$, the arrows not collapsing them form a truth that is
     impossible at every arrow into $W_1$, so $\neg p$ is ND-necessary there and $\Diamond_{\ne}p$ fails
     outside $p$.
+- id: pin-bound-after-a-return
+  when: {evaluation: one-colour}
+  by: OpenAI API researchers, prompted by Daniel Kodsi
+  date: '2026-12-24'
+  choice: free
+  fails: [necessary-inextensible-comprehension-r]
+  writeup: symmetric-recurrent-colours
+  text: >-
+    At $W_\infty$ collect the propositions testing injectivity on finite sets of coloured points.
+    A proposed inextensible spelling has a finite pin. A trip through $W_m$ restoring that pin
+    forces all the original propositions to have pins of size at most $m$, by applying
+    inextensibility first at $W_\infty$ and then at $W_m$. Testing injectivity on $m+1$ coloured
+    points contradicts this.
+- id: evaluation-at-the-infinite-object
+  when: {evaluation: infinite-colours}
+  by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  date: '2026-12-26'
+  choice: free
+  fails: [inextensible-comprehension-r]
+  writeup: symmetric-recurrent-colours
+  text: >-
+    At $W_\infty$ let $X$ hold of the propositions $P_D$, for the finite sets $D$ of at least two coloured
+    points, where $P_D$ says that the arrow is one-to-one on $D$. Suppose that $Y$ is inextensible and
+    coextensive with $X$, and let the finite set $S$ pin it down. For large enough $m$ there are arrows to
+    $W_m$ and back whose composite fixes $S$. On arriving at $W_m$ every $P_D$ has been carried to a
+    proposition pinned down by at most $m$ points, so $Y$ holds there only of such propositions; and, $Y$ being still
+    inextensible, the same is true after going back. But there $Y$ has the extension it began with, which
+    contains $P_D$ for a set $D$ of $m+1$ coloured points, and this is pinned down by no fewer than $m+1$.
+- id: tame-rigidity-at-the-infinite-object
+  when: {individuals: base, evaluation: infinite-colours}
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-27'
+  choice: free
+  fails: [tame-rigidity-r]
+  writeup: symmetric-recurrent-colours
+  text: >-
+    The relation $U$ of the argument tame-rigidity-fails-at-infinite-colour, being a coloured point, is
+    weakly rigid at $W_\infty$ and not rigid.
 notes: >-
   Separates □BF, □Rigid Power, □Boolean Completeness and Tame Rigidity from Weakly Rigid Power and □Tame
   Rigidity, strengthening symmetric-finite-compression-entrance: there a one-way collapse of labels ends the

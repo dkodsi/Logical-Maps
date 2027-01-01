@@ -1,0 +1,16 @@
+id: settling-paths-necessary-grz
+requires:
+- truth-settles-on-paths-everywhere
+choice: uses
+holds:
+- necessary-grz
+by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+date: '2026-12-26'
+text: >-
+  Suppose Grz fails for $p$ at a world $u_0$ that can be reached: $p$ is false at $u_0$, while
+  $\Box(\Box(p\to\Box p)\to p)$ is true there. Then $\Box(p\to\Box p)$ is false at $u_0$. More
+  generally, at any world seen from $u_0$ at which $p$ is false $\Box(p\to\Box p)$ is false, so
+  from there one sees a world at which $p$ is true but not necessary, and from this a world at
+  which $p$ is false. Going on in this way (a use of dependent choice) gives an infinite sequence
+  of worlds, each seen from the one before, along which $p$ is alternately true and false, against
+  the condition.

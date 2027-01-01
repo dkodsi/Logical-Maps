@@ -1,0 +1,110 @@
+id: cofinite-priority-growth
+name: Growing domains with cofinite priority loops
+group: growing-domains-along-elementary-extensions
+settings:
+  objects: growing
+certificate:
+  source_id: misc
+  produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  recorded_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  checked_by:
+    - GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
+  date: '2026-12-24'
+sources:
+  - >-
+    GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Growing domains with cofinite priority rows, 24 December 2026.
+source_names:
+  - OpenAI via Kodsi, 24 Dec
+references:
+  - paper: bacon-dorr-classicism
+    role: background
+    locator: §1.3, the definition of C
+purpose: >-
+  The version of [[growing-ordered-stages]] whose loops are ordered by countable priorities and whose
+  germs are taken modulo finite sets. At each priority the columns can be split in two, so no atom is
+  true at such a loop. A different member of an infinite relation can be omitted at each size, so weakly
+  inextensible relations are finite. The domains of individuals grow for ever, starting with one, which
+  gives necessary Potential Infinity at type $e$ without Possible Infinity.
+sigma_scope: any Σ
+definition: >-
+  Start at size one in the universe $V_{\omega_1+\omega+\omega}$. Here a set of sizes is large if it is
+  cofinite. For each set of positive integers that is infinite in the current universe, there is a child
+  stage in an elementary extension, whose size belongs to that set and is larger than every old integer.
+  Such extensions exist by compactness. Repeating this gives a tree of stages, indexed by the finite
+  sequences of choices. The individuals at size $y$ are the integers from $0$ to $y-1$.
+
+
+  Besides the identity, each loop has a *priority*, a countable ordinal, and a *column*, a positive
+  integer. In a composite the lower priority wins, and the earlier loop wins ties. A table assigns an
+  extension to each loop, and above some countable priority every entry is the extension at the identity.
+  Tables are compared exactly at the identity, and up to finitely many columns at each priority. The loop
+  of priority $i$ and column $n$ thus copies its entry to the identity and to all entries of priority at
+  least $i$, leaving the lower ones; it is used only up to finitely many $n$. The single germ is left
+  unchanged. Loops fix the individuals, and an arrow to a later stage acts on them by inclusion; when
+  parameters are evaluated at a size too small to contain an individual, zero is used instead. Individual
+  constants denote zero and relational constants top.
+meets:
+  split-proposition: >-
+    Take a proposition whose germ is that of the function true at even sizes and false at odd ones. The
+    even sizes and the odd sizes are infinite sets, so every stage has a later stage of even size and
+    one of odd size. The proposition is true at the first and false at the second, and it keeps its germ.
+  full-actual-extensions-everywhere: >-
+    An extension at a stage is any set of tuples from the domains there, in the sense of the universe
+    reached.
+  uniform-well-orders: >-
+    At every loop, one well-order of the domain at the present size; in the germs, a function giving a
+    well-order of the domain for each size.
+  omission-after-fresh-moves: >-
+    Lower priority, with $X$ omitting $b_n$ after the $n$th move of a single priority above all the bounds
+    involved, at the present size, and with a germ that is top. The argument is carried out in the universe
+    of the stage.
+  pure-named-constant: Every relational constant denotes the top element of its type.
+  countable-family-without-join: >-
+    Divide the numbers $n$ of the loops of priority $0$ into infinitely many infinite sets $D_0,D_1,\dots$,
+    and let $p_k$ be true immediately after those numbered by members of $D_k$ and false elsewhere. A
+    proposition $z$ entailed by every $p_k$ is true after all but finitely many of those in each $D_k$;
+    choose the least such $d_k$ in each $D_k$ and let $r$ be true immediately after those numbered $d_0,d_1,\dots$.
+    Then $r$ is compatible with $z$, and is incompatible with $p_k$, since they overlap at one number
+    only and tables that agree at all but finitely many numbers are identified. The size of the stage
+    is one at the start; the germs are bottom. Any set of tuples may be the actual extension of an admitted
+    entity here, so the property and the pairing with numerals are in the domain.
+  supported-extensions-in-agreeing-universes: >-
+    At each stage $M_v$ is the universe of that stage, an elementary extension of $V_{\omega_1+\omega+\omega}$.
+    A table with the same entry at every loop is admitted, so every set of tuples in $M_v$ is an actual
+    extension, and the group is trivial. Elementary extensions verify the same analytical sentences.
+  real-number-structure-with-finite-rigidity: >-
+    The type is $t$. For each set $A$ of natural numbers there is the proposition false at the identity
+    and true at the letters of just the priorities in $A$, among the first infinitely many; it is constant
+    above a bound, as required. At the first stage, where the universe is the standard one, every set
+    of tuples is an actual extension. Finite Rigidity follows from [[necessary-finite-weak-inextensibility-r]],
+    which is proved separately for this model.
+  pure-truth-lost-for-good: There is exactly one individual; at every later stage there are more.
+  compatible-futures-everywhere: >-
+    Every world sees later stages, where the value of a proposition depends only on its germ, which no
+    arrow changes: if the germ is true on an infinite set of sizes the proposition is possible everywhere,
+    and otherwise its negation is.
+  crossing-persistent-propositions: >-
+    Let $p$ be true at every later stage and, at the first stage, at the loops of priority 0 with an even
+    column; let $q$ be likewise with odd columns.
+  truth-regained-after-losses: >-
+    Take $p$ to say that the size is odd. Moving to a stage of even size makes it false and makes the
+    truth that the stage had not been left impossible; a further stage of odd size makes it true again.
+arguments:
+  - id: construction
+    choice: uses
+    holds:
+      - necessary-finite-weak-inextensibility-r
+      - necessary-atomlessness
+    fails:
+      - infinity-e
+    writeup: cofinite-priority-growth
+    text: >-
+      A nonzero relation has instances at infinitely many columns of some priority or at infinitely many
+      sizes; if it has instances at present, it has them at every column of every sufficiently high priority.
+      An infinite set of columns or sizes can be divided in two, so no relation is an atom. Next, take
+      a relation with infinitely many instances at a stage, and choose different instances, one for each
+      column. At a single priority above those on which these instances and the relation depend, leave
+      out in each column the instance chosen for it. A loop of a priority in between forgets the column
+      of the higher loop and leaves the chosen instances unchanged, so after it each given instance is
+      left out at one column at most. This shows that the relation is not weakly inextensible. The first
+      stage has just one individual.

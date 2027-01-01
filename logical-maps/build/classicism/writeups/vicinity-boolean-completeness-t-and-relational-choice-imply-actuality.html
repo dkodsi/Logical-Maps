@@ -428,18 +428,23 @@ contradiction.</p>
 <h2 id="partitions-by-relational-choice">2. Partitions, by Relational
 Choice</h2>
 <p>Let</p>
-<p><span class="math display">R(p,q):=\bigl[\bot&lt;p\le
+<p><span class="math display">
+R(p,q):=\bigl[\bot&lt;p\le
 h\land\bot&lt;q&lt;p\bigr]\lor\bigl[\neg(\bot&lt;p\le h)\land
-q=\bot\bigr].</span></p>
+q=\bot\bigr].
+</span></p>
 <p><span class="math inline">R</span> is serial and settled. Relational
 Choice gives a functional <span class="math inline">K</span> with <span
 class="math inline">K\subseteq R</span>. Following Astra, put</p>
-<p><span class="math display">c_p(q):=K(p,q)\land R(p,q)\land\forall z\,
-.\,(K(p,z)\land R(p,z))\to z=q,\qquad
-d_p:=\exists q\, .\,c_p(q),</span></p>
-<p><span class="math display">a:=h\land\forall p\, .\,d_p,\qquad
-u_0(p,q):=p\land c_p(q)\land q,\qquad u_1(p,q):=p\land c_p(q)\land\neg q
-.</span></p>
+<p><span class="math display">
+c_p(q):=K(p,q)\land R(p,q)\land\forall z\, .\,(K(p,z)\land R(p,z))\to
+z=q,\qquad
+d_p:=\exists q\, .\,c_p(q),
+</span></p>
+<p><span class="math display">
+a:=h\land\forall p\, .\,d_p,\qquad u_0(p,q):=p\land c_p(q)\land q,\qquad
+u_1(p,q):=p\land c_p(q)\land\neg q .
+</span></p>
 <p>Each <span class="math inline">d_p</span> is true, since the <span
 class="math inline">K</span>-value of <span class="math inline">p</span>
 makes some <span class="math inline">c_p(q)</span> true. So <span
@@ -472,9 +477,10 @@ w)</span> for every <span class="math inline">q</span>. So, by Lemma 2,
 <span class="math inline">p=s\land p\le w</span>.</li>
 </ul>
 <p>Let</p>
-<p><span class="math display">\operatorname{Child}(p,r):=\bot&lt;p\le
-a\land r\ne\bot\land\exists q\, .\,(r=u_0(p,q)\lor
-r=u_1(p,q)),</span></p>
+<p><span class="math display">
+\operatorname{Child}(p,r):=\bot&lt;p\le a\land r\ne\bot\land\exists q\,
+.\,(r=u_0(p,q)\lor r=u_1(p,q)),
+</span></p>
 <p>which is settled by Lemma 3. For <span
 class="math inline">\bot&lt;p\le a</span>, the <span
 class="math inline">r</span> with <span
@@ -493,9 +499,10 @@ at most one by disjointness.</p>
 <p>On <span class="math inline">X:=\lambda p\, .\,p\le a</span>, ordered
 by <span class="math inline">\ge</span> (so that suprema are glbs),
 let</p>
-<p><span class="math display">F(p,r):=\bigl[\neg p\land
-r=p\bigr]\lor\bigl[p\land\operatorname{Child}(p,r)\land
-r\bigr].</span></p>
+<p><span class="math display">
+F(p,r):=\bigl[\neg p\land
+r=p\bigr]\lor\bigl[p\land\operatorname{Child}(p,r)\land r\bigr].
+</span></p>
 <p><span class="math inline">F</span> is a functional relation on <span
 class="math inline">X</span> with <span class="math inline">F(p)\le
 p</span>, strictly when <span class="math inline">p</span> is true.
@@ -540,8 +547,10 @@ class="math inline">M</span></strong>, by clause (b).</li>
 <h2 id="the-discarded-parts-coded-by-a-second-choice">4. The discarded
 parts, coded by a second choice</h2>
 <p>Let</p>
-<p><span class="math display">\Delta(d):=\exists p\,r\, .\,Mp\land
-p\land F(p,r)\land\operatorname{Child}(p,d)\land d\ne r,</span></p>
+<p><span class="math display">
+\Delta(d):=\exists p\,r\, .\,Mp\land p\land
+F(p,r)\land\operatorname{Child}(p,d)\land d\ne r,
+</span></p>
 <p>so that the members of <span class="math inline">\Delta</span> are
 the false children of true members of <span
 class="math inline">M</span>.</p>
@@ -569,15 +578,18 @@ is a child of <span class="math inline">d</span>. By Boolean
 Completeness, let <span class="math inline">b</span> be the join of the
 <span class="math inline">r_d</span>. For every <span
 class="math inline">d\in\Delta</span>,</p>
-<p><span class="math display">b\land d=r_d .</span></p>
+<p><span class="math display">
+b\land d=r_d .
+</span></p>
 <p>For <span class="math inline">r_d\le b\land d</span>, and <span
 class="math inline">\neg d\lor r_d</span> bounds every <span
 class="math inline">r_e</span>, since <span class="math inline">r_e\le
 e\le\neg d</span> for <span class="math inline">e\ne d</span>. Let</p>
-<p><span class="math display">\operatorname{Mixed}(x):=x\land
-b\ne\bot\land x\land\neg b\ne\bot,\qquad
+<p><span class="math display">
+\operatorname{Mixed}(x):=x\land b\ne\bot\land x\land\neg b\ne\bot,\qquad
 H(c):=\exists e\,
-.\,\operatorname{Child}(c,e)\land\operatorname{Mixed}(e),</span></p>
+.\,\operatorname{Child}(c,e)\land\operatorname{Mixed}(e),
+</span></p>
 <p>both settled by Lemma 3.</p>
 <ul>
 <li><strong><span class="math inline">H</span> fails at every <span
@@ -604,8 +616,10 @@ class="math inline">M</span>, while the other children are in <span
 class="math inline">\Delta</span>.</p>
 <h2 id="the-decoded-step">5. The decoded step</h2>
 <p>Let</p>
-<p><span class="math display">g:=\lambda p\, .\,p\land\exists c\,
-.\,(\operatorname{Child}(p,c)\land H(c)\land c),</span></p>
+<p><span class="math display">
+g:=\lambda p\, .\,p\land\exists c\, .\,(\operatorname{Child}(p,c)\land
+H(c)\land c),
+</span></p>
 <p>a term of type <span class="math inline">tt</span>. Let <span
 class="math inline">p</span> be a true member of <span
 class="math inline">M</span>. The property <span
@@ -613,7 +627,9 @@ class="math inline">\lambda c\, .\,\operatorname{Child}(p,c)\land
 H(c)</span> is settled, and <span class="math inline">F(p)</span> is its
 only instance. So, by Lemma 4 and <span class="math inline">F(p)\le p\le
 s</span>,</p>
-<p><span class="math display">g(p)=F(p).</span></p>
+<p><span class="math display">
+g(p)=F(p).
+</span></p>
 <p>This is an identity, not merely an agreement in truth value.</p>
 <h2 id="the-settled-chain-and-the-contradiction">6. The settled chain,
 and the contradiction</h2>

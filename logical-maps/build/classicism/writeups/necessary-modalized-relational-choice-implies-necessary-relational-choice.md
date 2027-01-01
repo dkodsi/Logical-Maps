@@ -12,7 +12,7 @@
 
 ## Proof
 
-The argument of [[modalized-relational-choice-implies-relational-choice]], necessitated, with K.
+The necessitated version of [[modalized-relational-choice-implies-relational-choice]].
 
 ## Sources
 

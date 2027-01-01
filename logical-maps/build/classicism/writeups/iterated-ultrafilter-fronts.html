@@ -332,6 +332,18 @@ class="math inline">\Box I^*_e</span> holds and the property <span
 class="math inline">\mathbb N_e</span> is not weakly inextensible at the
 designated point. Consequently Logical Necessity does not imply
 Arithmetic Necessitism.</p>
+<p><strong>Scope of the front argument.</strong> The construction
+through the numerical counterexample also gives the <a
+href="ultrapower-fronts-with-unrestricted-residual-trees.html">branching-only
+model</a>. There one drops the deterministic letters, takes a single
+individual and counts at <span class="math inline">t</span>. The proofs
+of separation, abstraction and Łoś also cover <a
+href="#path-equations-and-labelled-branching">restricted profiles and
+labelled branching</a>. The numerical argument uses just an infinite
+counting domain with all current subsets available, and the one-step
+branching front. The signature argument for Logical Necessity below uses
+the extra letters. The branching-only application is due to GPT-6.3
+Astra (OpenAI), prompted by Daniel Kodsi, 25 December 2026.</p>
 <h2 id="worlds-and-ultrafilters">Worlds and ultrafilters</h2>
 <p>Fix a nonprincipal ultrafilter <span class="math inline">U</span> on
 <span class="math inline">\mathbb N</span> and an infinite set <span
@@ -370,9 +382,10 @@ class="math inline">T</span> and then give an infinite path in a single
 <span class="math inline">S_u</span>. Composition is repeated
 substitution, with addresses concatenated, and the identity substitutes
 <span class="math inline">o</span> everywhere. These objects and arrows
-form sets. The defining recursion gives <span class="math display">B\in
-U_{T[S_u]}\quad\Longleftrightarrow\quad
-\{u:\{v:uv\in B\}\in U_{S_u}\}\in U_T.</span></p>
+form sets. The defining recursion gives <span class="math display">
+B\in U_{T[S_u]}\quad\Longleftrightarrow\quad
+\{u:\{v:uv\in B\}\in U_{S_u}\}\in U_T.
+</span></p>
 <h2 id="the-local-types-and-their-action">The local types and their
 action</h2>
 <p>Set <span class="math inline">E_e=A</span>. Along a path <span
@@ -389,12 +402,13 @@ class="math inline">s</span>. Its section <span
 class="math inline">X^s</span> is given by <span
 class="math inline">(X^s)_v=X_{sv}</span>. Form <span
 class="math inline">E_\tau</span> by quotienting raw profiles by <span
-class="math display">X\sim Y \quad\Longleftrightarrow\quad
+class="math display">
+X\sim Y \quad\Longleftrightarrow\quad
   \text{for every tree }T,\quad
-      \{u\in L(T):X_u=Y_u\}\in U_T.</span> In particular equivalent
-profiles have the same extension at the empty string. The extension
-there supplies present application; equality of entities is equality of
-their entire equivalence classes.</p>
+      \{u\in L(T):X_u=Y_u\}\in U_T.
+</span> In particular equivalent profiles have the same extension at the
+empty string. The extension there supplies present application; equality
+of entities is equality of their entire equivalence classes.</p>
 <p><strong>Separation by refinement.</strong> If <span
 class="math inline">X\sim Y</span>, then for every <span
 class="math inline">T</span>, <span class="math inline">X^u\sim
@@ -488,18 +502,72 @@ class="math inline">U_T</span>. The section rule just proved shows that
 this commutes with transport to every <span
 class="math inline">T[S_u]</span>. Ordinary Łoś induction gives, for
 every formula <span class="math inline">\phi</span> and tuple of
-parameter families, <span class="math display">T\models\phi([\bar
-a(u)])\quad\Longleftrightarrow\quad
-\{u:E\models\phi(\bar a(u))\}\in U_T .</span> For quantifiers, witnesses
-at the good leaves assemble to an admitted ultrapower object of that
-sort. For lambda, the constructed extension at the empty string has
-exactly the indicated application values. At every further front the
-computation agrees by transport, so the admitted profile is the required
-action-semantics denotation at all arrows. Propositional equality and
-the defined box agree with the action reading by separation. This proves
-term closure, including modal formulas, and hence gives a C action
-model. In particular every object has the same complete pure theory as
-<span class="math inline">o</span>.</p>
+parameter families, <span class="math display">
+T\models\phi([\bar a(u)])\quad\Longleftrightarrow\quad
+\{u:E\models\phi(\bar a(u))\}\in U_T .
+</span> For quantifiers, witnesses at the good leaves assemble to an
+admitted ultrapower object of that sort. For lambda, the constructed
+extension at the empty string has exactly the indicated application
+values. At every further front the computation agrees by transport, so
+the admitted profile is the required action-semantics denotation at all
+arrows. Propositional equality and the defined box agree with the action
+reading by separation. This proves term closure, including modal
+formulas, and hence gives a C action model. In particular every object
+has the same complete pure theory as <span
+class="math inline">o</span>.</p>
+<h2 id="path-equations-and-labelled-branching">Path equations and
+labelled branching</h2>
+<p>The front proof extends to profiles required to respect a monoid
+congruence on paths compatible with the individual action. Prefixing
+respects the equations, so sections are admitted. Equivalent paths
+remain equivalent after appending any common suffix, so the residual
+parameter tables are identical and the current rules agree even on all
+fresh bound tuples. Front refinements remain unrestricted, allowing a
+different separating test at each offending leaf.</p>
+<p>Two applications use one individual and deterministic markers <span
+class="math inline">a</span>. Write <span class="math inline">z_i</span>
+for branching edges. The <a
+href="ultrafilter-trees-with-grafting.html#reset-columns">column
+rules</a> choose either <span class="math inline">z_i z_j=z_i,\ z_i
+a=a</span> or <span class="math inline">z_i z_j=z_j,\ z_i a=z_i</span>.
+Comparison on all fronts is exactly equality on marker words <span
+class="math inline">w</span> and equality for <span
+class="math inline">U</span>-almost all <span
+class="math inline">i</span> at <span class="math inline">w z_i</span>,
+separately per <span class="math inline">w</span>. One direction uses
+deterministic paths followed by zero or one branching step. Conversely
+this comparison implies equality of current rows, is preserved by every
+marker, and passes to the residuals on a large set of immediate
+branching edges by the column calculation. Induction on any well-founded
+front gives agreement at almost all leaves. In either case the normal
+forms prefixed by a fixed marker form a free copy of all normal forms,
+disjoint for distinct initial markers. Thus the signature proof below
+applies. The later argument for lifting arbitrary relations by grafting
+requires unrestricted profiles.</p>
+<p>Alternatively allow each branching node to choose a letter <span
+class="math inline">a</span>, with edges <span
+class="math inline">(a,i)</span>, and omit deterministic steps. A front
+records this choice at every nonleaf. All proofs above are unchanged. In
+this case the <a
+href="ultrapower-branches-with-signature-gluing.html">address
+construction</a> identifies fronts modulo almost-everywhere agreement of
+their subfronts. A nontrivial front with first letter <span
+class="math inline">a</span> and child addresses <span
+class="math inline">w_i</span> has address <span
+class="math inline">a[w_i]</span>. Every address is obtained in this way
+by induction on rank. For profiles, agreement on all fronts implies
+equal root rows and, for each <span class="math inline">a</span>,
+agreement of child profiles at almost all <span
+class="math inline">i</span> by separation by refinement. Conversely any
+equivalence with these properties gives agreement on every front by
+well-founded induction. Hence the profile quotient is exactly the tree
+quotient used there. Along a branch labelled <span
+class="math inline">a</span> the leaf ultrafilter is the <span
+class="math inline">U</span>-sum of the child filters, giving the same
+coordinate projections. The additional address argument establishes the
+lifting of rigid relations.</p>
+<p>These extensions of the front argument are by GPT-6.3 Astra (OpenAI),
+prompted by Daniel Kodsi.</p>
 <h2 id="the-numerical-counterexample">The numerical counterexample</h2>
 <p>The root admits any specified current subset of any baseline sort:
 assign it to the empty-string extension of a raw profile. For <span
@@ -544,30 +612,45 @@ numeral}]</span> is a number by Łoś. At this front <span
 class="math inline">X</span> fails of <span class="math inline">b</span>
 at every leaf, hence at the object. This witnesses failure of weak
 inextensibility at <span class="math inline">o</span>.</p>
+<p>For singleton-individual versions count at <span
+class="math inline">t</span> instead. The proposition domain is infinite
+by using different word lengths in the unrestricted models and distinct
+marker words in the column models. Use the same omission at a first
+branching edge <span class="math inline">i</span> (choose one letter
+when branching is labelled), with the omission at all paths reducing to
+that edge when there are path equations. For fixed <span
+class="math inline">m</span>, discard edge <span
+class="math inline">m</span> at every branching node. This keeps almost
+all leaves by induction on the front, and a path avoiding <span
+class="math inline">m</span> cannot reduce to <span
+class="math inline">z_m</span>. Thus the same argument works in every
+case.</p>
 <h2 id="logical-necessity">Logical Necessity</h2>
-<p>At <span class="math inline">o</span> assign distinct individuals to
-the individual names. For each signature sentence realized at <span
-class="math inline">o</span> under some assignment select a witnessing
-assignment. Choose a distinct deterministic letter <span
-class="math inline">j</span> whose mark sends the finitely many
-individual names’ initially assigned values to their required values.
-Distinct letters exist by the multiplicities in the construction. For
-each relational constant, on the entire subtree of strings beginning
-with <span class="math inline">j</span> put a raw representative of its
-required value, with <span class="math inline">j</span> removed from the
-address. Use empty extensions for unused pieces. The assignment defines
-a single admitted root profile for each constant. At the one-edge
-deterministic front for <span class="math inline">j</span> these
-constants take the required values exactly, since its ultrafilter is
-principal. Thus any realizable named pure matrix is possible.
-Conversely, if a transported tuple at any front satisfies a pure matrix,
-pure Łoś gives a local witness at <span class="math inline">o</span> for
-its existential closure. This is the dual of the Logical Necessity
-schema for every list of distinct matching constants. Interpreting the
-constants globally over the rooted category amounts to assigning their
-transported values at each object.</p>
+<p>In the labelled version at <span class="math inline">o</span> assign
+distinct individuals to the individual names. For each signature
+sentence realized at <span class="math inline">o</span> under some
+assignment select a witnessing assignment. Choose a distinct
+deterministic letter <span class="math inline">j</span> whose mark sends
+the finitely many individual names’ initially assigned values to their
+required values. Distinct letters exist by the multiplicities in the
+construction. For each relational constant, on the entire subtree of
+strings beginning with <span class="math inline">j</span> put a raw
+representative of its required value, with <span
+class="math inline">j</span> removed from the address. Use empty
+extensions for unused pieces. The assignment defines a single admitted
+root profile for each constant. At the one-edge deterministic front for
+<span class="math inline">j</span> these constants take the required
+values exactly, since its ultrafilter is principal. Thus any realizable
+named pure matrix is possible. Conversely, if a transported tuple at any
+front satisfies a pure matrix, pure Łoś gives a local witness at <span
+class="math inline">o</span> for its existential closure. This is the
+dual of the Logical Necessity schema for every list of distinct matching
+constants. Interpreting the constants globally over the rooted category
+amounts to assigning their transported values at each object.</p>
 <h2 id="further-consequences-in-this-model">Further consequences in this
 model</h2>
+<p>Return to the unrestricted labelled construction. In the column
+variants the path equations can obstruct arbitrary lifts.</p>
 <p>Every specified front transports onto each relational type. A target
 family assigns one raw representative to every leaf. Put that profile on
 the entire subtree below its leaf; distinct leaves are incomparable, so
@@ -666,10 +749,10 @@ numerals are admitted actual extensions. Thus this is countable in the
 map’s internal relational formulation.</p>
 <p>Let <span class="math inline">J</span> be an upper bound and choose a
 raw representative. At each <span class="math inline">T_n</span> its
-truth is large. Hence <span class="math display">D_n=\{i:\{v:iv\in J,\
-|v|=n-1,\ v\text{ consists of branching
-labels}\}\text{ is large in }U_{T_{n-1}}\}\in U,</span> where <span
-class="math inline">T_0=o</span>. At each <span
+truth is large. Hence <span class="math display">
+D_n=\{i:\{v:iv\in J,\ |v|=n-1,\ v\text{ consists of branching
+labels}\}\text{ is large in }U_{T_{n-1}}\}\in U,
+</span> where <span class="math inline">T_0=o</span>. At each <span
 class="math inline">i</span> take the largest <span
 class="math inline">k\le i</span> such that <span
 class="math inline">i\in D_1\cap\cdots\cap D_k</span>, defaulting to
@@ -791,11 +874,12 @@ E_\nu</span> are well-defined on classes because these one-edge fronts
 have principal ultrafilters. Arbitrary values at <span
 class="math inline">j,k</span> can be simultaneously prescribed on raw
 profiles by prefixing representatives in their two disjoint subtrees.
-Define <span class="math display">D=\{x\in E_\nu:\pi_k x=\beta(\pi_j
-x)\}.</span> Let <span class="math inline">F</span> have actual
-extension <span class="math inline">D</span> and full extension at every
-nonempty address. It is rigid. Indeed <span class="math inline">D</span>
-maps onto the entire cardinality sort at every proper front. At a front
+Define <span class="math display">
+D=\{x\in E_\nu:\pi_k x=\beta(\pi_j x)\}.
+</span> Let <span class="math inline">F</span> have actual extension
+<span class="math inline">D</span> and full extension at every nonempty
+address. It is rigid. Indeed <span class="math inline">D</span> maps
+onto the entire cardinality sort at every proper front. At a front
 starting with <span class="math inline">j</span>, lift a given target
 along the residual front in the <span
 class="math inline">j</span>-subtree, then prescribe its <span
@@ -816,10 +900,10 @@ class="math inline">\pi_j F=\top</span>. It cannot be the <span
 class="math inline">j</span>-transport of a weakly rigid <span
 class="math inline">Y\le F</span> at the root. For if <span
 class="math inline">D_Y</span> is its current extension, exact images
-would give <span class="math display">D_Y\subseteq D,\qquad
-\pi_j[D_Y]=C,\qquad
-\pi_k[D_Y]=\beta(\pi_j[D_Y])=V.</span> The <span
-class="math inline">k</span>-transport of <span
+would give <span class="math display">
+D_Y\subseteq D,\qquad \pi_j[D_Y]=C,\qquad
+\pi_k[D_Y]=\beta(\pi_j[D_Y])=V.
+</span> The <span class="math inline">k</span>-transport of <span
 class="math inline">Y</span> would then be rigid with actual extension
 <span class="math inline">V</span>, contradicting part 1. The property
 of being a rigid subrelation of <span class="math inline">F</span> is

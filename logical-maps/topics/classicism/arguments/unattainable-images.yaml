@@ -1,0 +1,15 @@
+id: unattainable-images
+requires:
+- unattainable-images
+choice: free
+fails:
+- weak-rigid-comprehension-r
+by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+date: '2026-12-26'
+text: >-
+  Suppose $R$ were weakly rigid with actual extension $E$. By weak persistence its extension at
+  each $h$ in $H$ includes $h\cdot E$. By weak inextensibility it includes nothing else: for each
+  $\bar y$ not in $h\cdot E$ the relation given by (b) necessarily holds of every member of $E$,
+  so is entailed by $R$, and lacks $\bar y$ at $h$. So the extension of $R$ is exactly $h\cdot E$
+  at every $h$ in $H$, against (a). So the relation with actual extension $E$ is coextensive with
+  no weakly rigid relation.

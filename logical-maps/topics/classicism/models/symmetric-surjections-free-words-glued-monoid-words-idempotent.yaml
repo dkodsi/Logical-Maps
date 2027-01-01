@@ -23,7 +23,7 @@ source_names:
 group: symmetric-ideally-full
 settings:
   frame: surjection-product
-  construction: >-
+  category: >-
     $K$ is $W\times\{1,d\}$, with $W$ the free monoid of finite words on an alphabet of size $\kappa$ and
     $d^2=d\ne1$, so that $K$ is not right cancellative; and $G=\operatorname{Sym}(U)$.
   individuals: singleton
@@ -61,6 +61,14 @@ meets:
   moving-individuals:
     when: {individuals: base}
     text: The individuals are the members of $U$, moved by the surjections.
+  later-witnesses-glued:
+    when: {sigma: own}
+    text: >-
+      There is one object, so what is true of some entities at a reachable object is true of
+      some at the evaluation object. Each case has a last letter of its own, with a surjection
+      sending the individuals denoted by constants to their prescribed values; the relational
+      values are lifted along it and glued, and the result is symmetric with a small enough
+      pin.
 arguments:
 - id: visible-words
   fails: [mckinsey, modal-dot-two]

@@ -1,0 +1,586 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Reversible markers and cancellable entrances</title><link rel="icon" type="image/png" href="../favicon.png">
+<style>/* Fixed forest palette, adapted from the supplied style example.
+   Semantic and source hues retain their meaning in both modes. */
+:root {
+  --bg: #f3f1e8;
+  --panel: #f8f7f0;
+  --panel-2: #e9ecdf;
+  --line: #d4d9c9;
+  --line-strong: #a2ae97;
+  --ink: #283c28;
+  --ink-2: #4f604b;
+  --ink-3: #5f6d58;
+  --accent: #356044;
+  --link-hover: #914b30;
+  --human: #3e7052;
+  --assisted: #746044;
+  --ai: #a35b36;
+  --derived: #7b8271;
+  --indep: #a0483a;
+  --open: #e2e5d9;
+  --open-ink: #65705f;
+  --conj: #896b27;
+  --star-new: #b07a12;
+  --star-lit: #3b67a0;
+  --node-fill: #f8f7f0;
+  --node-stroke: #98a68b;
+  --junction: #52634b;
+  --hl: #e0e7cd;
+  --focus: #914b30;
+  --badge-ink: #ffffff;
+  --warning-bg: #f4e6dc;
+  --source-forest: #3e7052;
+  --source-rust: #a25336;
+  --source-ochre: #896b27;
+  --source-slate: #4c7279;
+  --source-berry: #80556d;
+  --source-olive: #69753c;
+  --source-misc: #696d61;
+  --shadow: 0 4px 24px rgb(40 60 40 / 12%);
+  --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  --serif: var(--sans);
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --bg: #0e1912;
+  --panel: #142018;
+  --panel-2: #1d2b20;
+  --line: #304332;
+  --line-strong: #596e51;
+  --ink: #d7dfca;
+  --ink-2: #b3c1a7;
+  --ink-3: #96aa8d;
+  --accent: #a6c699;
+  --link-hover: #dfab89;
+  --human: #94bc95;
+  --assisted: #c1ad8d;
+  --ai: #dca17b;
+  --derived: #83937c;
+  --indep: #e09b86;
+  --open: #243327;
+  --open-ink: #a2b398;
+  --conj: #d0b36b;
+  --star-new: #e0b24e;
+  --star-lit: #93b6e2;
+  --node-fill: #19261c;
+  --node-stroke: #627957;
+  --junction: #b3c1a7;
+  --hl: #30422a;
+  --focus: #dfab89;
+  --badge-ink: #0e1912;
+  --warning-bg: #32251f;
+  --source-forest: #94bc95;
+  --source-rust: #dca17b;
+  --source-ochre: #d0b36b;
+  --source-slate: #95bcc1;
+  --source-berry: #c5a0b7;
+  --source-olive: #b6c383;
+  --source-misc: #a9b09c;
+  --shadow: 0 4px 24px rgb(0 0 0 / 25%);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); scrollbar-color: var(--line-strong) var(--bg); }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.6 var(--sans); }
+button, input, select { font: inherit; color: inherit; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { color: var(--link-hover); text-decoration: underline; text-underline-offset: 3px; }
+input[type="checkbox"] { accent-color: var(--accent); }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+::selection { background: var(--hl); color: var(--ink); }
+.theme-toggle { border: 0; padding: 6px 0; background: transparent; color: var(--ink-2); cursor: pointer; font: 13px var(--sans); white-space: nowrap; }
+.theme-toggle:hover { color: var(--link-hover); }
+.display-toggles { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 16px; }
+.theme-toggle[aria-pressed="true"] { color: var(--accent); }
+
+/* A prismatic name: one rainbow wheel around a point in the word, spinning;
+   --prism-x and --prism-y move that point off the middle.
+   Pure spectral stops, turned by a registered angle rather than a hue
+   filter, which would muddy them. */
+@property --prism { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+.prismatic { font-weight: 600; color: transparent; background: conic-gradient(from var(--prism) at var(--prism-x, 50%) var(--prism-y, 50%), #ff1a1a, #ff8a00, #ffd000, #22c33a, #00a8f0, #3d4bff, #b026ff, #ff1a1a); -webkit-background-clip: text; background-clip: text; animation: prism-spin 6s linear infinite; }
+/* As a link it keeps the gradient on hover, under an accent underline. */
+a.prismatic, a.prismatic:hover { color: transparent; }
+a.prismatic:hover { text-decoration-color: var(--accent); }
+@keyframes prism-spin { to { --prism: 360deg; } }
+@media (prefers-reduced-motion: reduce) { .prismatic { animation: none; } }
+
+/* Standalone write-ups use the same quiet, ruled typography as the map. */
+html:has(body.writeup-page) { background: var(--bg); }
+body.writeup-page { max-width: 82ch; margin: 3em auto; padding: 0 1.5em 3em; font: 16px/1.7 var(--sans); overflow-wrap: anywhere; }
+.writeup-nav { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 16px; border-bottom: 1px solid var(--line); padding-bottom: 12px; margin-bottom: 24px; font-size: 13px; }
+.writeup-page h1 { font-size: 1.4em; line-height: 1.4; margin: 0 0 20px; color: var(--ink); }
+.writeup-page h2 { font-size: 1.15em; line-height: 1.4; margin: 1.8em 0 .5em; padding-top: 14px; border-top: 1px solid var(--line); }
+.writeup-page h3 { font-size: 1em; }
+.writeup-page p { margin: 0 0 12px; }
+.writeup-page .cert { color: var(--ink-2); font-size: .85em; }
+.writeup-page code, .writeup-page pre { font: .85em/1.6 var(--mono); color: var(--ink); }
+.writeup-page pre { padding: 14px; background: var(--panel-2); overflow-x: auto; }
+.writeup-page blockquote { color: var(--ink-2); border-left: 2px solid var(--line-strong); margin-left: 0; padding-left: 20px; }
+.writeup-page math[display="block"] { display: block; overflow-x: auto; padding: 8px 0; }
+.writeup-page table { display: block; overflow-x: auto; border-collapse: collapse; }
+.writeup-page th, .writeup-page td { border-bottom: 1px solid var(--line); padding: 8px 12px; }
+@media (max-width: 600px) {
+  body.writeup-page { margin: 1.5em auto; padding: 0 1em 2em; }
+}
+@media print {
+  :root, :root[data-theme="dark"] { --bg: white; --ink: #283c28; --ink-2: #4f604b; --accent: #356044; --line: #d4d9c9; color-scheme: light; }
+  .writeup-nav { display: none; }
+  body.writeup-page { max-width: none; margin: 0; padding: 0; }
+}
+
+/* Teal-grey, muted rust, deep teal and warm stone. Screen-only overrides
+   preserve print styling. */
+@media screen {
+  :root {
+    --bg: #ebf1f1;
+    --panel: #e1eae9;
+    --panel-2: #d0dfde;
+    --line: #c0cecd;
+    --line-strong: #849997;
+    --ink: #303b3a;
+    --ink-2: #4a5a59;
+    --ink-3: #526160;
+    --accent: #884932;
+    --link-hover: #6f3827;
+    --derived: #6f8180;
+    --open: #d6e2e1;
+    --open-ink: #526160;
+    --node-fill: #f1f6f6;
+    --node-stroke: #7f9391;
+    --junction: #596b6a;
+    --human: #2f6b66;
+    --source-forest: #2f6b66;
+    --hl: #e6ddd0;
+    --focus: #884932;
+    --shadow: 0 4px 24px rgb(48 59 58 / 10%);
+  }
+
+  :root[data-theme="dark"] {
+    --bg: #171e1d;
+    --panel: #202a29;
+    --panel-2: #2b3736;
+    --line: #3d4b4a;
+    --line-strong: #6b817f;
+    --ink: #dbe8e7;
+    --ink-2: #b9cbca;
+    --ink-3: #a6bdbb;
+    --accent: #e2ad92;
+    --link-hover: #f0c3aa;
+    --derived: #87a09e;
+    --open: #303d3c;
+    --open-ink: #aec6c4;
+    --node-fill: #263130;
+    --node-stroke: #738d8b;
+    --junction: #b3cbc9;
+    --human: #86c0b6;
+    --source-forest: #86c0b6;
+    --hl: #463f37;
+    --focus: #e2ad92;
+    --badge-ink: #171e1a;
+    --shadow: 0 4px 24px rgb(0 0 0 / 24%);
+  }
+}
+
+/* Shared Okabe–Ito palette: https://jfly.uni-koeln.de/color/#pallet
+   Loaded after topic themes. Sky blue and orange distinguish positive and
+   negative relations; darker inks keep small labels readable in light mode.
+   Neutral surfaces are identical across maps. Print uses the shared theme. */
+@media screen {
+  :root[data-palette="colourblind"] {
+    --bg: #f4f5f6;
+    --panel: #ffffff;
+    --panel-2: #e9edf0;
+    --line: #d0d6da;
+    --line-strong: #87949d;
+    --ink: #202930;
+    --ink-2: #45535d;
+    --ink-3: #586670;
+    --accent: #0072b2;
+    --link-hover: #925f00;
+    --human: #0072b2;
+    --assisted: #80506a;
+    --ai: #a44500;
+    --derived: #687780;
+    --indep: #925f00;
+    --open: #e9edf0;
+    --open-ink: #586670;
+    --conj: #80506a;
+    --node-fill: #ffffff;
+    --node-stroke: #7a8b96;
+    --junction: #45535d;
+    --hl: #dce4ea;
+    --focus: #0072b2;
+    --badge-ink: #ffffff;
+    --warning-bg: #fff0ce;
+    --source-forest: #56b4e9;
+    --source-rust: #e69f00;
+    --source-ochre: #d55e00;
+    --source-slate: #0072b2;
+    --source-berry: #cc79a7;
+    --source-olive: #009e73;
+    --source-misc: #687780;
+    --rel-positive: #56b4e9;
+    --rel-negative: #e69f00;
+    --shadow: 0 4px 24px rgb(32 41 48 / 12%);
+  }
+  :root[data-palette="colourblind"][data-theme="dark"] {
+    --bg: #111820;
+    --panel: #18222b;
+    --panel-2: #23303b;
+    --line: #354550;
+    --line-strong: #718492;
+    --ink: #edf2f5;
+    --ink-2: #c1ced7;
+    --ink-3: #a5b5c1;
+    --accent: #56b4e9;
+    --link-hover: #e69f00;
+    --human: #56b4e9;
+    --assisted: #cc79a7;
+    --ai: #e69f00;
+    --derived: #91a1ad;
+    --indep: #e69f00;
+    --open: #23303b;
+    --open-ink: #a5b5c1;
+    --conj: #cc79a7;
+    --node-fill: #1c2933;
+    --node-stroke: #8094a3;
+    --junction: #c1ced7;
+    --hl: #354654;
+    --focus: #56b4e9;
+    --badge-ink: #111820;
+    --warning-bg: #352b18;
+    --source-misc: #91a1ad;
+    --shadow: 0 4px 24px rgb(0 0 0 / 25%);
+  }
+  /* Source swatches use the unmodified palette; outlined badges allow their
+     text to keep the normal contrast on both light and dark surfaces. */
+  :root[data-palette="colourblind"] .badge.source {
+    background: var(--panel);
+    color: var(--ink);
+    border: 1px solid var(--source-color);
+    border-left-width: 4px;
+  }
+}
+</style>
+<script>/* Apply before paint; share the preference between every map and write-up. */
+(() => {
+  const key = 'pmap-theme';
+  const paletteKey = 'pmap-palette';
+  const system = window.matchMedia?.('(prefers-color-scheme: dark)');
+  let preference;
+  let palette;
+  try { preference = localStorage.getItem(key); } catch (_) {}
+  try { palette = localStorage.getItem(paletteKey); } catch (_) {}
+  if (!['light', 'dark'].includes(preference)) preference = null;
+  if (palette !== 'colourblind') palette = 'default';
+  function apply(theme) {
+    document.documentElement.dataset.theme = theme;
+    document.querySelectorAll('[data-theme-toggle]').forEach(button => {
+      button.textContent = theme === 'dark' ? '[Light mode]' : '[Dark mode]';
+      button.setAttribute('aria-label', `Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`);
+    });
+  }
+  function applyPalette() {
+    document.documentElement.dataset.palette = palette;
+    document.querySelectorAll('[data-colourblind-toggle]').forEach(button => {
+      button.setAttribute('aria-pressed', String(palette === 'colourblind'));
+      button.textContent = `[Colourblind mode: ${palette === 'colourblind' ? 'on' : 'off'}]`;
+    });
+  }
+  const initial = () => preference || (system?.matches ? 'dark' : 'light');
+  apply(initial());
+  applyPalette();
+  document.addEventListener('DOMContentLoaded', () => {
+    apply(initial());
+    applyPalette();
+    document.querySelectorAll('[data-theme-toggle]').forEach(button => {
+      button.addEventListener('click', () => {
+        preference = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+        apply(preference);
+        try { localStorage.setItem(key, preference); } catch (_) {}
+      });
+    });
+    document.querySelectorAll('[data-colourblind-toggle]').forEach(button => {
+      button.addEventListener('click', () => {
+        palette = palette === 'colourblind' ? 'default' : 'colourblind';
+        applyPalette();
+        try { localStorage.setItem(paletteKey, palette); } catch (_) {}
+      });
+    });
+  });
+  system?.addEventListener('change', () => { if (!preference) apply(initial()); });
+  window.addEventListener('storage', event => {
+    if (event.key === key || event.key === null) {
+      preference = ['light', 'dark'].includes(event.newValue) ? event.newValue : null;
+      apply(initial());
+    }
+    if (event.key === paletteKey || event.key === null) {
+      palette = event.newValue === 'colourblind' ? 'colourblind' : 'default';
+      applyPalette();
+    }
+  });
+})();
+</script>
+<link rel="stylesheet" href="../math/katex.min.css">
+<script defer src="../math/katex.min.js"></script>
+<script defer src="../math/contrib/auto-render.min.js"></script>
+<script defer src="../math/math.js"></script></head><body class="writeup-page"><nav class="writeup-nav" aria-label="Write-up navigation"><a href="../index.html">← Back to map</a><div class="display-toggles"><button type="button" class="theme-toggle" data-theme-toggle>[Dark mode]</button><button type="button" class="theme-toggle" data-colourblind-toggle aria-label="Colourblind mode" aria-pressed="false">[Colourblind mode: off]</button></div></nav><header id="title-block-header"><h1>Reversible markers and cancellable entrances</h1></header><p>There is a single-site model of C with Logical Necessity, necessary
+Finite Weak Rigidity and necessary Vicinity, but without Transversal.
+The construction works for every permitted set-sized signature.</p>
+<p>The distinction between two groups is important. A large group
+supplies reversible moves, whereas its subgroup supplies symmetries of
+current evaluation. Supports for the large group constrain the possible
+representatives of a current extension.</p>
+<h2 id="moves-and-tables">1. Moves and tables</h2>
+<p>Take an uncountable set <span class="math inline">I</span> and an
+uncountable abelian group <span class="math inline">K</span>, for
+example the additive group of the reals. Put <span
+class="math inline">D=I\times K</span>, and let <span
+class="math inline">G</span> consist of the permutations</p>
+<p><span class="math display">(b,k)\longmapsto(\pi b,k+z_b)</span></p>
+<p>with <span class="math inline">\pi</span> a permutation of <span
+class="math inline">I</span> and <span class="math inline">z_b\in
+K</span>. Let <span class="math inline">A=D^{\mathbb N}</span>, with the
+coordinatewise action of <span class="math inline">G</span>, and put
+<span class="math inline">W=\operatorname{Sym}(A)</span>. Regard <span
+class="math inline">G</span> as a subgroup of <span
+class="math inline">W</span>.</p>
+<p>Use the following letters:</p>
+<ul>
+<li>every permutation in <span class="math inline">W</span>;</li>
+<li>entrances <span class="math inline">H_n</span> for <span
+class="math inline">n\in\mathbb N</span> and a return <span
+class="math inline">R</span>;</li>
+<li>a reset <span class="math inline">J_B</span> for each closed
+sentence <span class="math inline">B</span> of the signature.</li>
+</ul>
+<p>Words are written in execution order. Impose the group laws for
+permutation letters, commutation of permutations with entrances and
+returns, and</p>
+<p><span class="math display">H_nR=1.</span></p>
+<p>There are no equations across resets. In particular a segment without
+resets has a permutation component and a stack component, the latter
+reduced by deleting adjacent entrance-return pairs. Its unique reduced
+stack word consists of some unmatched returns followed by some
+entrances.</p>
+<p>A broad tree of unreduced words is prefix closed, contains the empty
+word, and retains at each node all permutation, return and reset
+children and cofinitely many entrance children. Finite intersections and
+continuations of broad trees are broad.</p>
+<p>Construct the domains by type. Outputs are auxiliary bits at <span
+class="math inline">e</span>, truth bits at <span
+class="math inline">t</span>, and sets of tuples of already constructed
+argument classes at positive relational arities. A raw table <span
+class="math inline">P</span> assigns outputs to words, respecting the
+word equations. Write <span class="math inline">P_u(v)=P(uv)</span>.
+Require at every word <span class="math inline">u</span>:</p>
+<ol type="1">
+<li><span class="math inline">P(ug)=gP(u)</span> for <span
+class="math inline">g\in G</span>, acting on output tuples by the
+already constructed actions and trivially on bits.</li>
+<li>There is a countable <span class="math inline">E_u\subseteq A</span>
+such that <span class="math inline">P_{uw}=P_u</span> whenever <span
+class="math inline">w\in W</span> fixes <span
+class="math inline">E_u</span> pointwise.</li>
+</ol>
+<p>Identify tables agreeing in whole outputs throughout a broad tree.
+Restarting at any word preserves admission. At retained nodes of a
+comparison tree the restarted classes agree by continuation. In
+particular mandatory letters induce maps on classes, and the permutation
+letters give a genuine left action of <span class="math inline">W</span>
+by prefix shifts. This explains the actions used recursively in clause
+1. An individual entrance need not induce a map on classes.</p>
+<p>Every class has a countable <span
+class="math inline">W</span>-support. Consequently it has a countable
+support in <span class="math inline">D</span> for the action of <span
+class="math inline">G</span>, obtained by collecting entries of the
+supporting markers.</p>
+<h2 id="current-evaluation-and-c">2. Current evaluation and C</h2>
+<p>Every current extension <span class="math inline">U</span> supported
+by countably many points of <span class="math inline">D</span> under
+<span class="math inline">G</span> is available. Choose a marker listing
+those points, or use the empty support if none are needed, and denote
+the resulting set of markers by <span class="math inline">E</span>.
+Before a reset, at permutation component <span
+class="math inline">w</span>, display <span
+class="math inline">gU</span> if <span
+class="math inline">w|E=g|E</span> for some <span
+class="math inline">g\in G</span>, and the empty extension otherwise.
+After a reset display the empty extension permanently. The rule is well
+defined by support, satisfies clause 1, and before a reset has suffix
+support <span class="math inline">wE</span>. Invariant extensions also
+have constant tables.</p>
+<p>Use the current interpretation of the logical operations, including
+literal class equality and quantification over the whole appropriate
+domain. For each term use its current evaluation at the shifted raw
+parameters as its row at a word. Application slices the operator’s
+current extension at the argument class; abstraction takes the extension
+of the body over all bound values.</p>
+<p>Here are the closure checks. Current evaluation is <span
+class="math inline">G</span>-equivariant by induction, using the
+bijections of whole domains for binders. Thus the resulting tables
+satisfy clause 1. The union of the finitely many parameter supports at a
+word suffices for clause 2, since a permutation fixing that union
+preserves the entire suffix tables of the parameters. The word equations
+hold for the same reason. Changing parameter representatives gives
+agreement on one common broad tree: at each retained word the parameter
+classes agree, which suffices for the entire extension of an
+abstraction, not merely each of its instances separately.</p>
+<p>Restarting term evaluation therefore agrees with evaluation on
+restarted parameters. This gives substitution, including under binders,
+and beta and eta conversion rowwise. Singleton predicates exist by the
+supported-extension construction and separate distinct classes. As in
+the term-model argument of <strong>public ordinal-resets</strong>, these
+facts validate H; an H-equivalence holds at every shifted assignment and
+every bound tuple, giving equality of the abstract tables and hence
+Logical Equivalence and C. The auxiliary individual bits are not used as
+logical truth tests.</p>
+<p>A box requires truth on a broad tree, and relational inclusion
+requires inclusion of whole rows on such a tree. Pure closed sentences
+have constant tables. Frege finiteness is ordinary current finiteness:
+the standard numerals count finite extensions by deletion and successor,
+and their invariant field is admitted, inductive and contained in every
+inductive predicate.</p>
+<h2 id="vicinity">3. Vicinity</h2>
+<p>Let <span class="math inline">p</span> be true precisely before any
+reset and when the reduced stack word contains no unmatched returns.
+This is an admitted bit table with empty permutation support.</p>
+<p>At every word where <span class="math inline">p</span> holds, a
+string of compulsory returns cancels all remaining entrances. Following
+this by the inverse permutation restores the empty word by the
+equations. Thus every initially true proposition is possible there,
+using a mandatory continuation. In particular <span
+class="math inline">p</span> is true and <span
+class="math inline">p\le\Diamond q</span> for every true <span
+class="math inline">q</span>. The existential sentence is pure, so
+Vicinity is necessary.</p>
+<h2 id="finite-weak-rigidity">4. Finite Weak Rigidity</h2>
+<p>Apply the <a href="finite-matchings.html#finiteness">cancellable
+entrance test</a>. If a weakly rigid <span class="math inline">F</span>
+has infinitely many current members, weak persistence gives distinct
+entrances <span class="math inline">H_{n_i}</span> and tuples <span
+class="math inline">c_i</span> in the corresponding entrance rows whose
+returns <span class="math inline">b_i</span> are distinct original
+members.</p>
+<p>Choose a countable set <span class="math inline">E</span> of markers
+supporting all the <span class="math inline">c_i</span> under <span
+class="math inline">W</span>. Construct a tester <span
+class="math inline">T</span> displaying the full extension except in the
+following circumstances. Before any reset, with reduced stack word
+exactly <span class="math inline">H_{n_i}</span> and permutation
+component <span class="math inline">w</span> agreeing on <span
+class="math inline">E</span> with some <span class="math inline">g\in
+G</span>, omit just <span class="math inline">gc_i</span>.</p>
+<p>Agreement on <span class="math inline">E</span> makes the omitted
+tuple unambiguous. The rule satisfies current equivariance, and <span
+class="math inline">wE</span> supports the entire suffix before a reset;
+afterwards the table is constantly full. Thus this is an admitted
+relation.</p>
+<p>Fix any raw tuple <span class="math inline">a</span>. If it
+encounters an omission, the word equations and the permutation action
+give</p>
+<p><span class="math display">w[a_{H_{n_i}}]=gc_i.</span></p>
+<p>Since <span class="math inline">g^{-1}w</span> fixes <span
+class="math inline">E</span>, this implies <span
+class="math inline">[a_{H_{n_i}}]=c_i</span>. Applying the compulsory
+return gives <span class="math inline">[a]=b_i</span>. Hence rejection
+requires precisely the return image specified by the test. The resulting
+contradiction to weak inextensibility proves the finite bound.</p>
+<p>The argument applies at every positive arity; propositions already
+have finite extensions. The schemas are pure, giving necessary Finite
+Weak Rigidity and hence also local Finite Weak Rigidity and Finite
+Rigidity.</p>
+<h2 id="failure-of-transversal">5. Failure of Transversal</h2>
+<p>For <span class="math inline">a\in A</span> let <span
+class="math inline">q_a</span> test, before any reset, whether the
+permutation component sends <span class="math inline">a</span> to a
+constant sequence. After a reset it is false. These tables satisfy both
+laws, and <span class="math inline">gq_a=q_{ga}</span>. Distinct markers
+give distinct classes, since a mandatory permutation can send one to a
+constant sequence and the other to a nonconstant sequence.</p>
+<p>Write <span class="math inline">a_{b,k}</span> for the constant
+marker with value <span class="math inline">(b,k)</span>. The current
+extension</p>
+<p><span class="math display">U_b=\{q_{a_{b,k}}:k\in K\}</span></p>
+<p>is supported under <span class="math inline">G</span> by the single
+point <span class="math inline">(b,0)</span>, so has a name.</p>
+<p>We use an elementary support fact for <span
+class="math inline">W</span>: the intersection of two countable supports
+is a support. Indeed, the pointwise stabilizers of <span
+class="math inline">E</span> and <span class="math inline">E&#39;</span>
+generate the stabilizer of their intersection. For a permutation fixing
+the intersection, first postcompose by a permutation fixing <span
+class="math inline">E</span> to move the images of <span
+class="math inline">E\setminus E&#39;</span> outside <span
+class="math inline">E&#39;</span>. The resulting restriction to <span
+class="math inline">E</span> extends to a permutation fixing <span
+class="math inline">E&#39;</span>, leaving a factor fixing <span
+class="math inline">E</span>. These extensions exist because the sets
+being prescribed are countable and <span class="math inline">A</span> is
+uncountable.</p>
+<p>No name <span class="math inline">Z</span> of <span
+class="math inline">U_b</span> can be fixed by all translations on block
+<span class="math inline">b</span>. Otherwise take a countable <span
+class="math inline">W</span>-support <span class="math inline">E</span>
+of <span class="math inline">Z</span>. Choose a translation <span
+class="math inline">g</span> on that block such that <span
+class="math inline">E\cap gE</span> contains no marker mentioning <span
+class="math inline">b</span>: each pair of markers involving that block
+excludes at most one translation, and <span class="math inline">K</span>
+is uncountable. Both <span class="math inline">E</span> and <span
+class="math inline">gE</span> support <span
+class="math inline">Z</span>. Their intersection therefore supports it.
+A swap of <span class="math inline">b</span> with a fresh block fixes
+this intersection but changes <span class="math inline">U_b</span>,
+contradicting current equivariance.</p>
+<p>A transversal at argument type <span class="math inline">t</span>
+would have countable <span class="math inline">G</span>-support in <span
+class="math inline">D</span>. Choose a block <span
+class="math inline">b</span> outside that support. All its translations
+preserve the transversal and <span class="math inline">U_b</span>, so
+uniqueness forces the selected name of <span
+class="math inline">U_b</span> to be fixed by them all. This is
+impossible. Thus Transversal fails, as does its necessary version.</p>
+<h2 id="simultaneous-interpretation-of-the-signature">6. Simultaneous
+interpretation of the signature</h2>
+<p>Finally interpret the names using the sentence resets. There are only
+countably many pure patterns obtained from closed sentences by replacing
+distinct names with typed slots in first-occurrence order. Choose a
+witnessing tuple of raw tables for each realizable pattern. Let <span
+class="math inline">E</span> be a common countable <span
+class="math inline">W</span>-support of their initial raw tables. Use
+constant zero bits and empty extensions as defaults.</p>
+<p>Before the first reset each name displays its default output. On the
+first <span class="math inline">J_B</span>, if the preceding permutation
+component agrees on <span class="math inline">E</span> with some <span
+class="math inline">g\in G</span>, enter the chosen raw table for that
+name’s slot of <span class="math inline">B</span>, prefixed by <span
+class="math inline">g</span>. Use defaults for missing slots, unrealized
+patterns or failed agreement. Thereafter follow the entered table.</p>
+<p>The choice of <span class="math inline">g</span> is immaterial by raw
+support. Before a reset the suffix support is <span
+class="math inline">wE</span>, and current outputs are invariant; after
+a reset both laws follow from the entered system. No equations cross a
+reset. These are therefore simultaneous legitimate interpretations of
+all names.</p>
+<p>The mandatory direct <span class="math inline">J_B</span> realizes
+the entire chosen assignment whenever the pattern of <span
+class="math inline">B</span> is realizable. Conversely, possibility of a
+named sentence implies truth at some word, whose shifted denotations
+supply actual witnesses at this same site. Applying this observation
+also to negated matrices gives Logical Necessity with the distinct
+matching constants and free-variable restrictions of Witnessed
+Possibility. All earlier conclusions are pure and remain unchanged.</p>
+<h2 id="paper-references">Paper references</h2>
+<ul>
+<li><strong>Background: Classicism.</strong> Bacon, Andrew, and Cian
+Dorr (2024). Classicism. In Peter Fritz and Nicholas K. Jones (eds),
+Higher-Order Metaphysics, Oxford University Press, pp. 109–190. The map
+was built from the draft dated 16 May 2023, 87 pages, which does not
+differ materially from the published version; all page, proposition and
+footnote locators in this map refer to that draft’s numbering. — §1.3,
+the definition of C</li>
+</ul>
+</body></html>

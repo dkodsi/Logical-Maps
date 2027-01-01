@@ -13,11 +13,7 @@
 
 ## Proof
 
-□ND at type $t$ alone suffices. It gives □ND at every type by [[necessary-distinctness-necessary-t-implies-necessary-distinctness-necessary-r]], hence □5 by [[necessary-distinctness-necessary-r-implies-necessary-modal-five]]; then apply [[necessary-modal-five-implies-necessary-self-atoms-are-strong-atoms-r]].
-
-## Notes
-
-Alternatively, as for [[distinctness-necessary-t-and-strong-actuality-imply-self-atoms-are-strong-atoms-r]], under □: that proof is a derivation in C, so necessitation and K give the boxed form.
+The necessitated version of [[distinctness-necessary-t-and-strong-actuality-imply-self-atoms-are-strong-atoms-r]].
 
 ## Sources
 

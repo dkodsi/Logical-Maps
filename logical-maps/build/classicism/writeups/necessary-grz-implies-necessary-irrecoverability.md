@@ -12,7 +12,7 @@
 
 ## Proof
 
-The argument of [[grz-implies-irrecoverability]] uses nothing beyond C. So for each closed instance, C proves the conditional from the premise instances to the conclusion instance. Necessitate that theorem and apply K with the boxed premise instances.
+The necessitated version of [[grz-implies-irrecoverability]].
 
 ## Sources
 

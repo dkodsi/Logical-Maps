@@ -335,10 +335,6 @@ zero-residue selector and the represented analytical powers..
 </p>
 <h2 id="package">Package</h2>
 <ul>
-<li><strong>□Grz.</strong> Necessarily, every truth could be true and
-necessarily impossible if false.</li>
-<li><strong>□McKinsey.</strong> Necessarily, whatever is necessarily
-possible is possibly necessary.</li>
 <li><strong>□Atoms are strong atoms.</strong> Necessarily, at each
 relational type, every atom is a strong atom: it necessarily entails
 every entity of the type or its negation.</li>
@@ -389,6 +385,10 @@ where the numbers are the finite cardinalities of properties of a type
 <span class="math inline">\sigma</span>. One sentence for each type
 <span class="math inline">\sigma</span> and each arithmetical sentence
 at <span class="math inline">\sigma</span>.</li>
+<li><strong>□Grz.</strong> Necessarily, every truth could be true and
+necessarily impossible if false.</li>
+<li><strong>□McKinsey.</strong> Necessarily, whatever is necessarily
+possible is possibly necessary.</li>
 <li><strong>.3.</strong> The axiom .3: of any two propositions,
 necessarily the first is false unless settled true, or necessarily the
 second is.</li>
@@ -421,6 +421,20 @@ carrier type, every complete Boolean algebra whose carrier contains no
 power-closed subcollection strictly larger than the inexact ordinal
 benchmark over individuals is relationally order-isomorphic to the
 propositions entailing some proposition.</li>
+<li><strong>¬ Independence (signature Σ).</strong> No constant of Sigma
+is a pure operation applied to other constants: for a closed pure term A
+and distinct constants c, d_1,…,d_n with n ≥ 0, c differs from A applied
+to the d’s. With n = 0, no constant denotes a pure entity.</li>
+<li><strong>¬ Witnessed Possibility.</strong> For pure-formulas P with
+free variables among a finite tuple x, and distinct matching nonlogical
+constants c, a witness to P entails that P at those constants is
+possible.</li>
+<li><strong>¬ Separated Structure.</strong> For each typed nonlogical
+constant c and closed same-typed terms F,G not containing c, equality
+after application to c implies equality of F and G.</li>
+<li><strong>¬ Maximalism (signature Σ).</strong> The Maximalism schema
+for the fixed nonlogical signature Σ: every closed identity of its
+language not provable in C(Σ) is false.</li>
 </ul>
 <h2 id="definition">Definition</h2>
 <p>There are two objects <span class="math inline">r</span> and <span
@@ -436,10 +450,9 @@ domain <span class="math inline">\{*\}\sqcup\bigsqcup_{n\ge2}\mathbb
 Z/n\mathbb Z</span>, the integers rotating each cycle and fixing <span
 class="math inline">*</span>; the entrance is the identity on
 individuals. At <span class="math inline">s</span> take the full
-classical hierarchy on its individuals, the integers acting on sets and
-relations by direct image. A relation of type <span
-class="math inline">\bar\sigma t</span> at <span
-class="math inline">r</span> is a pair <span
+hierarchy on its individuals, the integers acting on sets and relations
+by direct image. A relation of type <span class="math inline">\bar\sigma
+t</span> at <span class="math inline">r</span> is a pair <span
 class="math inline">(R,Y)</span> of a
 <a class="xref" data-xref="tagged-tuples" href="../index.html#background/models/tagged-tuples">actual
 extension</a> <span class="math inline">R\subseteq
@@ -456,28 +469,6 @@ relations. Evaluate at <span class="math inline">r</span>.</p>
 this definition with the record’s settings, and the arguments marked as
 shared.</em></p>
 <h2 id="arguments">Arguments</h2>
-<h3 id="holds-grz-mckinsey.">Holds □Grz, □McKinsey.</h3>
-<p>A proposition at <span class="math inline">r</span> is a pair <span
-class="math inline">(R,Y)</span> of truth values, which translation
-leaves alone, so it is constant on each of the two clusters of worlds:
-the loops <span class="math inline">n</span>, which see each other and
-the entrances <span class="math inline">n\circ h</span>, and those
-entrances, which see only each other. At <span
-class="math inline">s</span> there is one cluster and so only the two
-trivial propositions. Given <span class="math inline">p</span> true at
-<span class="math inline">r</span>, the entrance <span
-class="math inline">h</span> witnesses Grz if <span
-class="math inline">p</span> holds at the entrances; otherwise the
-identity does, since every <span class="math inline">\neg p</span>-world
-is then an entrance, after which only entrances come. At <span
-class="math inline">h</span>, <span class="math inline">\Box p</span> or
-<span class="math inline">\Box\neg p</span> holds, so McKinsey holds.
-Both hold trivially at <span class="math inline">s</span>, so both are
-necessary.</p>
-<p><em>Address:
-<code>periodic-entrance-over-finite-cycles#two-clusters-grz-mckinsey</code>.
-By Claude Opus 5.5 (Anthropic), prompted by Cian Dorr,
-2026-12-11.</em></p>
 <h3
 id="holds-atoms-are-strong-atoms-self-atoms-are-strong-atoms-strong-atomicity-type-t-strong-actuality-truths-are-nd-necessary-boolean-completeness-rigid-comprehension-tame-rigidity-bf-type-t-transversal.-fails-self-atomicity-atomicity-rigid-power-weakly-rigid-power-rigid-rigidity-weakly-rigid-weak-rigidity-bf-relational-types-transversal-choice-relational-choice.">Holds
 □Atoms are strong atoms, □Self-atoms are strong atoms, □Strong Atomicity
@@ -516,6 +507,28 @@ href="periodic-integer-entrance.html">periodic-integer-entrance</a>.
 Address: <code>periodic-entrance-over-finite-cycles#fixed-labels</code>.
 By OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi,
 2026-11-27.</em></p>
+<h3 id="holds-grz-mckinsey.">Holds □Grz, □McKinsey.</h3>
+<p>A proposition at <span class="math inline">r</span> is a pair <span
+class="math inline">(R,Y)</span> of truth values, which translation
+leaves alone, so it is constant on each of the two clusters of worlds:
+the loops <span class="math inline">n</span>, which see each other and
+the entrances <span class="math inline">n\circ h</span>, and those
+entrances, which see only each other. At <span
+class="math inline">s</span> there is one cluster and so only the two
+trivial propositions. Given <span class="math inline">p</span> true at
+<span class="math inline">r</span>, the entrance <span
+class="math inline">h</span> witnesses Grz if <span
+class="math inline">p</span> holds at the entrances; otherwise the
+identity does, since every <span class="math inline">\neg p</span>-world
+is then an entrance, after which only entrances come. At <span
+class="math inline">h</span>, <span class="math inline">\Box p</span> or
+<span class="math inline">\Box\neg p</span> holds, so McKinsey holds.
+Both hold trivially at <span class="math inline">s</span>, so both are
+necessary.</p>
+<p><em>From the group </em>Periodic integer entrances<em>, shared
+argument
+<code>periodic-integer-entrances#two-clusters-grz-mckinsey</code>. By
+Claude Opus 5.5 (Anthropic), prompted by Cian Dorr, 2026-12-11.</em></p>
 <h3 id="holds-.3.">Holds .3.</h3>
 <p>Suppose <span class="math inline">\Box p\land\neg q</span> holds at
 an arrow <span class="math inline">h</span> and <span
@@ -552,6 +565,38 @@ of it are comparable, one a left multiple of the other. Here: Out of
 <span class="math inline">r</span> as in comparable-arrows; out of <span
 class="math inline">s</span> the arrows are the loops, a group. By
 Claude Opus 5.5 (Anthropic), prompted by Cian Dorr, 2026-12-11.</em></p>
+<h3
+id="fails-independence-signature-σ-witnessed-possibility-separated-structure-maximalism-signature-σ.">Fails
+Independence (signature Σ), Witnessed Possibility, Separated Structure,
+Maximalism (signature Σ).</h3>
+<p>Let <span class="math inline">c</span> be the constant, of relational
+type <span class="math inline">\tau</span>, and <span
+class="math inline">A</span> a closed pure term with <span
+class="math inline">c=A</span> true. True identities are necessary, so
+<span class="math inline">\Box(c=A)</span>. Independence (signature Σ)
+fails, since its instance with no further constants says that <span
+class="math inline">c\ne A</span>. Witnessed Possibility fails for the
+pure formula <span class="math inline">x\ne A</span>: some entity of
+type <span class="math inline">\tau</span> is distinct from <span
+class="math inline">A</span>, its complement for one, but <span
+class="math inline">c\ne A</span> is impossible. Separated Structure
+fails, since <span class="math inline">\lambda x\, .\,x</span> and <span
+class="math inline">\lambda x\, .\,A</span> agree on <span
+class="math inline">c</span> but not on the complement of <span
+class="math inline">A</span>, and neither contains <span
+class="math inline">c</span>. Distinctness Maximalism (signature Σ)
+fails, since <span class="math inline">c=A</span> is true but not
+provable in C(Σ), where <span class="math inline">c</span> may be
+interpreted by any entity of its type. Nothing is assumed about the
+arrows, or about whether the model is literally an
+<a class="xref" data-xref="action-model" href="../index.html#background/models/action-model">action
+model</a>.</p>
+<p><em>General argument <code>arguments/pure-named-constant</code>. It
+requires that Some relational constant of Σ denotes, at the evaluation
+object, the same entity as some closed pure term of its type, for
+instance the top or the bottom element. Here: Every relational constant
+denotes the top element of its type. By Claude Opus 5.6 (Anthropic),
+prompted by Cian Dorr, 2026-12-26.</em></p>
 <h2 id="sources">Sources</h2>
 <ul>
 <li><strong>Codex via Kodsi, 27 Nov</strong> — OpenAI Codex (GPT-6.2

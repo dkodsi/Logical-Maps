@@ -1,0 +1,56 @@
+id: loops-and-one-return
+requires:
+- loops-and-one-return
+choice: uses
+holds:
+- necessary-tame-rigidity-r
+- necessary-rigid-power-r
+- necessary-weakly-rigid-power-r
+by: OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi, for trivial loops (write-up of [[reduced-power-retraction]]);
+  this formulation, Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+date: '2026-12-26'
+text: >-
+  *Roots.* Let $F$ be weakly rigid at a root, with the finite actual extension $E$. The
+  disjunction of the [[haecceities-rigid|haecceities]] of the members of $E$ is rigid and
+  coextensive with $F$, so it is $F$ ([[coextensive-weakly-rigid-identical]]). So Tame Rigidity
+  holds at a root, and since $E$ is finite both powers of $F$ are rigid
+  ([[internally-finite-rigid-power]]).
+
+
+  *Weakly rigid relations at a site.* For a set $S$ of tuples at a site with $J\cdot S$ finite,
+  let $F_S$ have extension $g\cdot S$ at each loop $g$, and transport along $J$ the disjunction of
+  the haecceities of the members of $J\cdot S$. These are exactly the weakly rigid relations at
+  the site. First, let $F$ be weakly rigid with extension $S$. By persistence its extension at a
+  loop $g$ includes $g\cdot S$. If it had a further member, the relation that lacks just that
+  tuple at $g$, and otherwise holds of everything, would necessarily hold of the members of $S$
+  without being entailed by $F$. So the extension at $g$ is $g\cdot S$. The transport $J\cdot F$
+  necessarily holds of the members of $J\cdot S$; and if a relation $X$ at the root necessarily
+  holds of these, then the relation that holds of everything at the loops and has transport $X$
+  along $J$ necessarily holds of the members of $S$, so is entailed by $F$, and $J\cdot F$ entails
+  $X$. Taking for $X$ the relation that lacks just one tuple at the root itself, we see that
+  $J\cdot F$ has actual extension $J\cdot S$. So $J\cdot F$ is weakly rigid; its extension is
+  finite, and it is the disjunction described. Conversely $F_S$ is weakly rigid. It is persistent,
+  and if $X$ necessarily holds of the members of $S$, it has $g\cdot S$ at each loop $g$, and its
+  transport along $J$ necessarily holds of the members of $J\cdot S$, so is entailed by $J\cdot
+  F_S$.
+
+
+  *Tame Rigidity at a site.* The transport of $F_S$ along a loop $g$ is $F_{g\cdot S}$, since
+  $J\circ g=J$, and its transport along $J$ is rigid. So $F_S$ is rigid.
+
+
+  *The powers at a site.* Now rigidity and weak rigidity coincide, so the two powers are the same.
+  The rigid relations that entail $F_S$ are the $F_{S'}$ with $S'\subseteq S$: entailment gives
+  the inclusion, and the converse is clear. Let $P$ be the property of being one of these. Its
+  extension at a loop $g$ consists of the $F_{T}$ with $T\subseteq g\cdot S$; since $g$ is
+  invertible each such $T$ is $g\cdot S'$ with $S'\subseteq S$, and $F_T=g\cdot F_{S'}$. So this
+  extension is the set of transports along $g$ of the actual extension of $P$. The transport of
+  $P$ along $J$ is the property of being a rigid relation that entails $J\cdot F_S$, which is
+  rigid by the first paragraph. Its actual extension consists of the disjunctions of the
+  haecceities of the members of a set $D\subseteq J\cdot S$. This is finite, and each of its
+  members is $J\cdot F_{S'}$ with $S':=\{\bar s\in S:J\cdot\bar s\in D\}$. So $P$ is a relation of
+  the form $F_{\mathcal S}$, with $\mathcal S$ its actual extension, and is rigid.
+
+
+  So Tame Rigidity, Rigid Power and Weakly Rigid Power hold at every root and every site, and are
+  necessary.

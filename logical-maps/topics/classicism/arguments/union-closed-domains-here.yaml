@@ -1,0 +1,24 @@
+id: union-closed-domains-here
+requires:
+- union-closed-domains-here
+choice: free
+holds:
+- boolean-completeness-r
+- atomicity-r
+by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+date: '2026-12-26'
+text: >-
+  Under this description entailment is inclusion, and the domain of a relational type $\tau$ is
+  closed under complements, so by the condition under arbitrary intersections as well.
+
+
+  *Boolean Completeness.* The intersection of the members of the actual extension of a property
+  $X$ is in the domain; an entity entails it just when it entails every member. So it is the
+  greatest lower bound of $X$.
+
+
+  *Atomicity.* Let $x$ be an entity of type $\tau$ that is not bottom, and $s$ a member of the
+  corresponding set. Let $y$ be the intersection of all the sets in the domain that contain $s$.
+  It is in the domain, contains $s$ and is included in $x$. If $z$ in the domain is included in
+  $y$, then either $z$ contains $s$, and $y$ is included in $z$, or the complement of $z$ contains
+  $s$, and $y$ is included in it, so that $z$ is empty. So $y$ is an atom.

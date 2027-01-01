@@ -22,7 +22,7 @@ references:
   locator: Definitions 15–18 and Proposition 20
   note: Symmetric pinned profiles and their semantics.
 group: partial-class-isomorphisms-with-maximalist-exits
-settings: {core: class-isomorphisms, exits: terminals}
+settings: {points: classes, profiles: classes, core: class-isomorphisms, exits: terminals}
 definition: >-
   Its two-pin obstruction to a transversal is that of [[bounded-partial-injections]], and its guard for
   ND-necessity adapts Dorr's argument for [[symmetric-class-reflecting-surjections]].
@@ -59,17 +59,12 @@ arguments:
     preimage.
 - id: selection-and-atoms
   holds: [necessary-atoms-are-strong-atoms-r]
-  fails: [transversal-r, relational-choice-r, actuality]
   choice: free
   writeup: partial-class-isomorphisms-with-terminals
   text: >-
-    The liveness codes for a fresh class would have a canonical
-    representative carrying two almost disjoint pins outside a selector
-    pin. Preserve one and erase the other on a surjective partial map;
-    swapping classes then contradicts equivariance. Fresh transpositions
-    prevent selecting a classmate. Every occupied ordinary extension splits on
-    a fresh liveness bit, so all atoms are terminal tuple singletons and
-    no scalar atom is true at the source.
+    Every occupied ordinary extension splits on a fresh liveness bit.
+    So all atoms are terminal tuple singletons, which transport only
+    to singletons or bottom.
 - id: finite-intervals
   holds: [forcing-possibilism]
   choice: uses
@@ -81,3 +76,22 @@ arguments:
     an infinite carrier from smallness are present. The independent
     terminal scalar bits have intervals of every finite Boolean-algebra
     size.
+meets:
+  exchangeable-classes: >-
+    $E$ consists of the propositions that $a$ survives, for $a$ in a class $K$ disjoint from
+    $P$. $g$ moves the members of $S$ outside $P$ out of $S$ within their classes; $f$ is the
+    identity on $S$ and loses the members of $g[S]$ outside $P$; $g'$ exchanges $K$ with another
+    class disjoint from $P$. These arrows carry the empty word, or none.
+  moved-instances: >-
+    $F$ holds, at every arrow, of the propositions that $a$ survives, for the points $a$ at its
+    target, and at every arrow out of the core of everything. Given a pinning set $N$, let $h$
+    be a loop that loses all of $N$. The class automorphisms move every point.
+  supported-extensions-in-agreeing-universes: >-
+    Take the universe itself at each object. At the sinks every set of tuples is an actual
+    extension. At the core object the group is that of the class automorphisms, which are loops,
+    with the subgroups fixing at most $\kappa$ index points. A set $E$ fixed by those that fix
+    each member of $N$ is the actual extension of the relation whose extension is $gE$ at a loop
+    defined on $N$ and agreeing there with a class automorphism $g$, and is empty elsewhere.
+  finite-types-somewhere: >-
+    There is an arrow to an extensionalist sink with one individual and full domains, where
+    every type is finite.

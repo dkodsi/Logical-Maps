@@ -1,0 +1,110 @@
+id: ascending-tables-with-cofinite-returns
+name: Ascending tables with cofinite returns
+group: principal-entrances
+settings:
+  stages:
+    text: >-
+      There is one individual, and a level for each natural number $n$. Each level is the root for the
+      level above it, which is its *ordinary site*, and the ascent from one to the other is the principal
+      [[roots-and-entrances|entrance]]. At a relational type let $P_n$ be the set of all extensions at
+      level $n$ and $D_n$ the domain there. An entity of level $n$ is a sequence of extensions, one in
+      $P_{n+j}$ for each $j\geq0$, together with, if $n>0$, a last part, its bottom return coordinate: the
+      class of a sequence of entities of level $n-1$ up to finitely many terms. The extension of the
+      entity is the first extension in its sequence.
+  return:
+    text: >-
+      There is a return from level $n+1$ to level $n$ for each free ultrafilter on the natural numbers,
+      evaluating the last part [[reduced-returns|modulo that ultrafilter]]; it lands in the corresponding
+      ultrapower.
+  setting:
+    text: >-
+      Thus the ascent from level $n$ to level $n+1$ drops the first extension, and its new last part is
+      the class of the constant sequence whose terms are the original entity; ascending and then returning
+      leads to the diagonal image of that entity.  The constants may be interpreted in any way.
+  ground:
+    text: >-
+      Work in the universe of sets, iterate along finite histories, and evaluate at level zero.
+certificate:
+  source_id: misc
+  produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  recorded_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  checked_by:
+    - >-
+      GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 25 December 2026
+  date: '2026-12-25'
+sources:
+  - >-
+    GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Atomicity, finite inextensibility and changes of
+    stage, 25 December 2026.
+source_names:
+  - Astra via Kodsi, 25 Dec
+references:
+  - paper: bacon-dorr-classicism
+    role: background
+    locator: §1.3, the definition of C
+purpose: >-
+  Replaces the single site of [[principal-entrances]] by an ascending sequence of levels, each of which
+  can also return to the levels below. Level zero is atomic and has the weakly rigid coextensions needed
+  there. The returns, compared up to finite sets, produce an interval without atoms at the next level,
+  and they force every inextensible relation to have a finite extension at every level.
+sigma_scope: any Σ
+meets:
+  one-individual: There is one individual at every level.
+  split-proposition: >-
+    Take the proposition of level zero that is true at the even levels as one ascends and false at the
+    odd ones. After any ascents and returns its image is, at almost all indices, that of this proposition
+    after some number of ascents, since ascending and then returning restores it. So a further ascent
+    changes its truth value, and one can always ascend.
+  actual-world-regained-at-a-loss-everywhere: >-
+    At level $n$ let $a$ have as its first extension the true one and as its other extensions, and its
+    last part if any, the empty ones. It entails every truth. Going below level $n$, or above level $n$
+    and then below it, reads an empty last part, and $a$ is then false for good. At a level $m>n$ let
+    $v$ have all its extensions true and its last part empty. To make $a$ true again the moves must return
+    to level $n$ and so must at some point go below $m$; at that point the last part of $v$ is read, and
+    $v$ is false for good.
+  every-move-undone: >-
+    At an ordinary level $n$ reached from level zero, $n$ returns lead to the diagonal image, in an ultrapower,
+    of what one started from: each return undoes an ascent, and returns made on the way have only taken
+    diagonal images. At a world given by a family of levels modulo an ultrafilter the same is done in
+    each coordinate, by a path of returns whose length may vary with the coordinate; the write-up provides
+    for such paths.
+  full-actual-extensions-everywhere: >-
+    The first extension in the sequence is an arbitrary set of tuples at its level; after a return the
+    domains and extensions are those of an ultrapower.
+  uniform-well-orders: >-
+    For each type, the constant table: at every arrow, one fixed well-order of the domain at the arrow's
+    target.
+  real-number-structure-with-finite-rigidity: >-
+    The type is $t$. The truth values of a proposition at the successive ascents from level zero are any
+    sequence, so there is one for each set of natural numbers. Every set of tuples is an actual extension.
+    Finite Rigidity follows from [[necessary-finite-inextensibility-r]], which is proved separately for
+    this model.
+  nested-futures: >-
+    Ascending and then returning leads back to the original entity, so every world seen from level zero
+    sees what level zero sees.
+  disjoint-persistent-propositions-somewhere: >-
+    The propositions $\Box p$ and $\Box\neg p$, for the following proposition $p$. At level 1, the proposition
+    whose last part is the class of the sequence $\top,\bot,\top,\bot,\dots$: returns by two ultrafilters
+    containing the even and the odd numbers lead to $\top$ and to $\bot$.
+  recoverable-or-settled: >-
+    Ascending and then returning leads to the original entity, so by returns every world seen sees level
+    zero again, with everything as it was.
+  pure-truths-recur: >-
+    Every world seen can return to level zero, in an ultrapower in which the same pure sentences are true.
+arguments:
+  - id: construction
+    choice: uses
+    holds:
+      - atomicity-r
+      - weak-rigid-comprehension-r
+      - necessary-finite-inextensibility-r
+    fails:
+      - necessary-atomicity-r
+    writeup: ascending-tables-with-cofinite-returns
+    text: >-
+      At level zero an entity is just a sequence of independent extensions, one for each level, so the
+      algebras there are atomic and every set is the extension of a weakly rigid relation. At every level,
+      comparing the returns up to finitely many terms makes it possible to leave out a different member
+      of an infinite relation at each index after an ascent, so every inextensible relation is finite.
+      At level one the sequences of propositions of level zero, compared up to finitely many terms, contain
+      no atoms, so Atomicity fails there.

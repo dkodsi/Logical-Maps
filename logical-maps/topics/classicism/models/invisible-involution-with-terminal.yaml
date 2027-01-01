@@ -1,0 +1,335 @@
+id: invisible-involution-with-terminal
+name: An involution fixing the entrance
+group: full-action-models
+settings:
+  construction: >-
+    There are two objects, $R$ and $S$, with arrows $f:R\to S$ and $g:S\to S$ such that $g\circ
+    g=1_S$ and $g\circ f=f$. The rest of the category is described at the end. Evaluation is at
+    $1_R$.
+  individuals: singleton
+  sigma:
+    text: >-
+      Every relational constant denotes the top element of its type, and every individual
+      constant the one individual.
+    sigma_scope: any Σ
+  category: no-return
+parameters:
+  category:
+    text: What else the category contains, a way back from $S$ to $R$, a sink, or both.
+    generate: true
+    values:
+      no-return:
+        text: >-
+          No arrow leads from $S$ to $R$. There is a [[terminals|sink]], with exactly one
+          arrow to it from each object.
+        label: sink, no arrow back
+        meets:
+          finitely-many-arrows-everywhere: >-
+            The objects are finitely many, and the equations leave finitely many arrows between any two
+            of them.
+          unique-retractions-everywhere: >-
+            The only arrows with left inverses are the identities and $g$, and each is its own only left
+            inverse.
+          finitely-many-propositions: >-
+            There are finitely many arrows in all, and a proposition at an object is a set of arrows out
+            of it.
+          finitely-many-propositions-everywhere: >-
+            There are finitely many arrows in all, and a proposition at an object is a set of arrows out
+            of it.
+          boundedly-many-propositions: >-
+            There are finitely many arrows in all, and a proposition at an object is a set of arrows out
+            of it.
+          nonidentity-arrow: $f$.
+          unretracted-arrow: '$f$: no arrow leads back to $R$.'
+          dead-end-arrow: The arrow to the sink, whose only arrow is its identity.
+          directed-arrows: Every arrow can be followed by the arrow to the sink.
+          fewer-propositions-after: $R$ has three arrows out of it, and so eight propositions, and the
+            sink has two.
+          fixed-arrow: $g\circ f=f$, and $g\ne1_S$.
+          nonepic-arrow: $g\circ f=1_S\circ f$, and $g\ne1_S$.
+          comparable-arrows: From $R$ there are $1_R$, then $f$, then the arrow to the sink.
+          comparable-arrows-everywhere: >-
+            From $R$ there are $1_R$, then $f$, then the arrow to the sink. From $S$ there are $1_S$ and
+            $g$, each leading to the other, and both to the arrow to the sink.
+          comparable-free-arrows: Any two arrows out of $R$ are comparable.
+          comparable-free-arrows-everywhere: At every object any two arrows out of it are comparable.
+          uniquely-factored-free-arrows: >-
+            The arrows out of $R$ fixed only by an identity are $1_R$ and the arrow to the sink. The first
+            factors only as $1_R\circ1_R$, and there is only one arrow to the sink from each object.
+          uniquely-factored-free-arrows-everywhere: >-
+            The arrows fixed only by an identity are the identities, $g$ and the arrows to the sink. There
+            is just one arrow from each object to the sink; $1_S$ and $g$ factor only through $1_S$ and
+            $g$, which are invertible; and $1_R$ factors only through itself.
+          retracted-arrows-invertible-everywhere: The only arrows with left inverses are the identities
+            and $g$, and $g\circ g=1_S$.
+          maximal-partial-order: The arrows out of $R$ form a chain of three.
+      free:
+        text: >-
+          There is an arrow $j:S\to R$, on which no equation is imposed: $j\circ g\ne j$,
+          and $j\circ f$ and its powers are distinct arrows from $R$ to itself.
+        label: free arrow back
+        meets:
+          nonidentity-arrow: $f$.
+          unretracted-arrow: >-
+            $f$: composing arrows adds their numbers of letters $f$ and $j$, so no composite containing
+            $f$ is an identity.
+          fixed-arrow: $g\circ f=f$, and $g\ne1_S$.
+          nonepic-arrow: $g\circ f=1_S\circ f$, and $g\ne1_S$.
+          free-nonepic-composite: >-
+            $j\circ f=(j\circ g)\circ f$ with $j\ne j\circ g$; and $m\circ j\circ f=j\circ f$ only for
+            $m=1_R$, since any other arrow from $R$ to itself adds letters.
+          comparable-arrows: >-
+            The arrows out of $R$ form the chain $1_R$, $f$, $j\circ f$, $f\circ j\circ f$, and so on,
+            since $g$ disappears after $f$.
+          comparable-free-arrows: Any two arrows out of $R$ are comparable.
+          directed-arrows: The arrows out of $R$ form a chain.
+          undirected-arrows-somewhere: >-
+            At $S$, $j$ and $j\circ g$: an arrow that follows $j$ has $j$ as the first letter applied,
+            and one that follows $j\circ g$ has $g$ as the first and $j$ as the second.
+          incomparable-arrows-somewhere: >-
+            At $S$, $j$ and $j\circ g$: neither follows the other, since they have equally many letters
+            $f$ and $j$ and are different, and the only arrow from $R$ with none of these letters is $1_R$.
+          retracted-arrows-invertible-everywhere: >-
+            Composing arrows adds their numbers of letters $f$ and $j$, so only the identities and $g$
+            have left inverses.
+          unique-retractions-everywhere: >-
+            Composing arrows adds their numbers of letters $f$ and $j$, so only the identities and $g$
+            have left inverses, and each is its own only left inverse.
+          infinitely-many-propositions: There are infinitely many arrows out of $R$, and every set of
+            them is a proposition.
+          infinitely-many-propositions-everywhere: >-
+            There are infinitely many arrows out of each object, and every set of them is a proposition.
+          countably-many-arrows: There is exactly one arrow out of $R$ with $k$ letters, for each $k$.
+          recurrent-proposition: >-
+            The arrows out of $R$ with an even number of letters: each further $f$ or $j$ changes the
+            parity.
+          split-proposition: >-
+            The arrows out of $R$ with an even number of letters: each further $f$ or $j$ changes the
+            parity.
+          split-proposition-somewhere: At $R$, the arrows with an even number of letters.
+          recurrent-arrow-colouring: >-
+            Give the arrow out of $R$ with $k$ letters the colour $\nu_2(k+1)$, the exponent of $2$ in
+            $k+1$. After any arrow there are arrows with every greater number of letters, and so of every
+            colour. The model is full, so the entities carried by the colouring are in the domains.
+          individuals-settled-for-analysis: 'Case (a): there is one individual at every object.'
+      split:
+        text: >-
+          There is an arrow $j:S\to R$, with $j\circ f=1_R$ and $j\circ g=j$. There is also
+          a [[terminals|sink]], with exactly one arrow to it from each object.
+        label: left inverse and a sink
+        meets:
+          finitely-many-arrows-everywhere: >-
+            The objects are finitely many, and the equations leave finitely many arrows between any two
+            of them.
+          unique-retractions-everywhere: >-
+            The only arrows with left inverses are the identities, $g$ and $f$; the left inverse of $f$
+            is $j$, the only arrow from $S$ to $R$.
+          finitely-many-propositions: >-
+            There are finitely many arrows in all, and a proposition at an object is a set of arrows out
+            of it.
+          finitely-many-propositions-everywhere: >-
+            There are finitely many arrows in all, and a proposition at an object is a set of arrows out
+            of it.
+          boundedly-many-propositions: >-
+            There are finitely many arrows in all, and a proposition at an object is a set of arrows out
+            of it.
+          nonidentity-arrow: $f$.
+          returning-arrow: $f$, since $j\circ f=1_R$.
+          noninvertible-retracted-arrow: $f$, since $j\circ f=1_R$ but $f\circ j\ne1_S$.
+          unretracted-arrow: The arrow to the sink, from which nothing leads back.
+          dead-end-arrow: The arrow to the sink, whose only arrow is its identity.
+          directed-arrows: Every arrow can be followed by the arrow to the sink.
+          fewer-propositions-after: $R$ has three arrows out of it, and so eight propositions, and the
+            sink has two.
+          fixed-arrow: $g\circ f=f$, and $g\ne1_S$.
+          nonepic-arrow: $g\circ f=1_S\circ f$, and $g\ne1_S$.
+          comparable-arrows: >-
+            From $R$ there are $1_R$ and $f$, each leading to the other, and both to the arrow to the
+            sink.
+          comparable-arrows-everywhere: >-
+            From $R$ there are $1_R$ and $f$, each leading to the other. From $S$ there are $1_S$ and
+            $g$, each leading to the other, and then $j$ and $f\circ j$, each leading to the other. The
+            arrow to the sink comes after all of them.
+          comparable-free-arrows: Any two arrows out of $R$ are comparable.
+          comparable-free-arrows-everywhere: At every object any two arrows out of it are comparable.
+          uniquely-factored-free-arrows: >-
+            The arrows out of $R$ fixed only by an identity are $1_R$ and the arrow to the sink. $1_R=m\circ
+            f$ only for $m=j$, the only arrow from $S$ to $R$, and there is only one arrow to the sink
+            from each object.
+          uniquely-factored-free-arrows-everywhere: >-
+            The arrows fixed only by an identity are the identities, $g$, $j$ and the arrows to the sink.
+            There is just one arrow from $S$ to $R$ and one from each object to the sink, and $1_S$ and
+            $g$ factor only through $1_S$ and $g$, which are invertible. So none of them factors in two
+            ways through one arrow.
+          recurrent-proposition: '$\{1_R\}$: go along $f$ and return by $j$.'
+certificate:
+  source_id: misc
+  produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  recorded_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  checked_by:
+    - >-
+      Original construction (An invisible involution with a terminal). GPT-6.3 Astra (OpenAI), prompted
+      by Daniel Kodsi, independent mathematical review, 24 December 2026
+    - >-
+      Original construction (An invisible involution with a terminal). GPT-6.3 Astra (OpenAI), prompted
+      by Daniel Kodsi, independent mathematical review, 25 December 2026
+    - >-
+      Original construction (An invisible involution with return). GPT-6.3 Astra (OpenAI), prompted by
+      Daniel Kodsi, independent mathematical review, 24 December 2026
+    - >-
+      Original construction (An involutive retraction with a terminal exit). GPT-6.3 Astra (OpenAI), prompted
+      by Daniel Kodsi, independent mathematical review, 25 December 2026
+    - >-
+      Original construction (Universal exits from an involutive retraction). GPT-6.3 Astra (OpenAI), prompted
+      by Daniel Kodsi, independent mathematical review, 25 December 2026
+  date: '2026-12-24'
+sources:
+  - >-
+    GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Automorphisms invisible at an earlier point, 24
+    December 2026.
+  - >-
+    GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Witnessing, sections and involutions in Classicism,
+    25 December 2026.
+source_names:
+  - Astra via Kodsi, 24 Dec
+  - Astra via Kodsi, 25 Dec
+references:
+  - paper: bacon-dorr-classicism
+    role: background
+    locator: §1.3, the definition of C
+purpose: >-
+  Adds a sink to [[full-folded-involution]]: an entrance is fixed by a nontrivial symmetry of the
+  object it leads to, so that at that object some truth is not 5-necessary. The basic model has
+  □McKinsey, Irrecoverability and Vanishing Actuality without □Truths are 5-necessary. The variants
+  add a way back: when it undoes the entrance, two-hat necessities need not be ND-necessary.
+definition: '{{category}}'
+meets:
+  pure-named-constant: >-
+    Every relational constant denotes the universal relation of its type, which is the top
+    element.
+  arrows-back-fixing-names:
+    when: {category: free}
+    text: >-
+      The arrow $j$ leads from $S$ back to $R$. There is one individual, relational constants
+      denote top, and top is carried to top by every arrow.
+  well-founded-layers:
+    when: {category: no-return}
+    text: >-
+      Give $R$ rank 2, $S$ rank 1 and the sink rank 0. The arrows from each to itself are
+      invertible.
+  dead-end-arrows-everywhere:
+    when: {category: [no-return, split]}
+    text: >-
+      Every object has an arrow to the sink, which sees only itself.
+  directed-arrows-everywhere:
+    when: {category: [no-return, split]}
+    text: >-
+      Two arrows out of one object, followed by the arrows to the sink, give the same arrow.
+arguments:
+  - id: full-tables
+    by: GPT-6.3 Astra (OpenAI) in separate sessions, prompted by Daniel Kodsi
+    date: '2026-12-25'
+    choice: uses
+    writeup: finite-fork-over-unique-return
+    text: >-
+      Every intension is admitted. Choose for each object $X$ a well-ordering of the domain of the type
+      at $X$. The relation whose extension at every arrow into $X$ is that well-ordering is admitted,
+      and at every world it well-orders the type; so Modal Well-Ordering holds. A proposition at an object
+      is a set of arrows out of it, any set of arrows is one, and entailment is inclusion; so the union
+      of the instances of a property of propositions is its least upper bound, at every object, and □Boolean
+      Completeness (type t) holds.
+    holds:
+      - modal-well-ordering-r
+      - necessary-boolean-completeness-t
+  - id: involution
+    by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+    date: '2026-12-25'
+    choice: uses
+    writeup: sections-and-involutions
+    text: >-
+      At $S$ consider the operator $M$ that holds, at any arrow into $S$, of the propositions true at
+      both $1_S$ and $g$; at any other arrow it holds of the propositions that are true there.  It is admitted, since its extension depends
+      only on the target of the arrow. Since $\{1_S,g\}$ is a group, $M$ necessarily obeys N, K and B,
+      so it is an S5 operator in the sense of [[varieties|Varieties of necessity]]. The proposition $\{1_S\}$
+      is true at $S$, but false at $g$, so $M$ does not hold
+      of it. So at $S$ some truth is not 5-necessary. As $f$ leads from $R$ to $S$, □Truths are 5-necessary
+      fails.
+    fails:
+      - necessary-truth-implies-five-necessity
+  - id: settled
+    when:
+      category:
+        - no-return
+        - split
+    by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+    date: '2026-12-25'
+    choice: uses
+    writeup: sections-and-involutions
+    text: >-
+      Let $p$ be true at $R$. If $p$ is true at the arrow to the sink, that arrow is the world required:
+      the sink sees only itself, so $p$ is never given up there. Otherwise $1_R$ is the world required.
+      For suppose that $p$ is given up and then regained. From $R$ one can only stay, go to $S$ or go
+      to the sink. $p$ is false at the sink, from which nothing leads anywhere else. So $p$ was given
+      up at $f$, and it cannot be regained within $S$, since $g\circ f=f$. It is therefore regained on
+      returning to $R$ (which is possible only if there is an arrow $j$), and since $j\circ f=1_R$ everything
+      that was true is then true again. So Irrecoverability holds.
+    holds:
+      - irrecoverability
+  - id: vanishing
+    when:
+      category: no-return
+    by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+    date: '2026-12-25'
+    choice: uses
+    writeup: stopping-histories-with-involution
+    text: >-
+      The proposition $\{1_R\}$ is true, entails every truth, and is impossible after any other arrow,
+      since nothing leads back to $R$; so Vanishing Actuality holds. For Grz, let $p$ be true at $R$.
+      If $p$ is true at the arrow to the sink, then at the sink it cannot be given up. Otherwise, at $R$,
+      once $p$ is false it stays false: if it is false at $f$, it is false at $g\circ f=f$ and at the
+      arrow to the sink, which are all the arrows that follow. Either way $p$ is possibly true and such
+      that, necessarily, once false it remains false.
+    holds:
+      - grz
+      - vanishing-actuality
+  - id: length
+    when:
+      category: free
+    by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+    date: '2026-12-25'
+    choice: uses
+    writeup: stopping-histories-with-involution
+    text: >-
+      Composing arrows adds their numbers of letters $f$ and $j$. Let $p$ be a proposition at $R$, true
+      at the arrow $k:R\to X$, and at $X$ let $q$ be true at just the arrows with no letter $f$ or $j$:
+      $1_X$, and also $g$ if $X=S$. Then $q$ is true at $X$. If $q$ is possible after an arrow $m$ out
+      of $X$, then $m$ has no letter $f$ or $j$, so $m\circ k=k$, since $g\circ f=f$; so $p$ is true at
+      $m\circ k$. So $p$ is ND-necessary at $k$. As $k$ was any arrow at which $p$ is true, $p$ entails
+      that it is ND-necessary. For B for sentences of Σ: the constants denote entities fixed by every
+      arrow, so a sentence of Σ true at $R$ is true at every arrow into $R$, and there is an arrow to
+      $R$ from every object.
+    holds:
+      - everything-entails-its-nd-necessity
+      - signature-b-r
+  - id: section
+    when:
+      category: split
+    by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+    date: '2026-12-25'
+    choice: uses
+    writeup: sections-and-involutions
+    text: >-
+      Let $w$ be the proposition $\{1_R\}$. After any arrow
+      it is true at one arrow at most: after $f$ it is $\{j\}$, and it is $\bot$ after an arrow from which
+      nothing leads back. So after every arrow it entails each proposition or its negation, and since
+      it is true Strong Actuality holds. It is not ND-necessary: every truth at $R$ is still possible
+      after $f$, by $j$, while $w$ is false there. But it is [[varieties|two-hat necessary]]. For this
+      it is enough that, wherever $w$ is false, $\neg w$ is ND-necessary; for then $w$ itself is the truth
+      that the definition requires. After $f$ the truth $\{1_S\}$ shows this: the only way to $w$ is by
+      $j$, after which $\{1_S\}$ is impossible, since $f\circ j\ne1_S$ and $f$ is the only arrow from
+      $R$ to $S$. After an arrow to the sink, $w$ is impossible. So a two-hat necessity
+      need not be ND-necessary.
+    holds:
+      - strong-actuality
+    fails:
+      - two-hat-implies-nd-necessity

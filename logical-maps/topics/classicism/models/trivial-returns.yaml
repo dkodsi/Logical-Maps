@@ -1,0 +1,331 @@
+id: trivial-returns
+name: Finite sites of growing size with returns
+group: returns-to-a-distinguished-site
+settings:
+  construction: identity
+parameters:
+  construction:
+    text: The sites, their loops, and the individuals.
+    generate: true
+    values:
+      identity:
+        label: identity loops
+        text: >-
+          Use one site $V_n$ for each positive integer $n$ and a free ultrafilter on the positive integers.
+          The individuals at $V_n$ are the numbers less than $n$, and the root's individual is sent to
+          zero. The only loop at $V_n$ is the identity, so an entity there is one extension and a root
+          entity.
+      cyclic:
+        label: cyclic loops
+        text: >-
+          Use one site $V_n$ for each positive integer $n$ and a free ultrafilter on the positive integers.
+          The individuals at $V_n$ are the numbers less than $n$, and the root's individual is sent to
+          zero. The loops at $V_n$ form the cyclic group of order $n$, fixing the individuals. An entity
+          there assigns an arbitrary extension to each loop, together with a root entity; an entrance
+          gives every loop the same extension.
+      priority:
+        label: ordinal priorities
+        text: >-
+          Use one site $V_n$ for each positive integer $n$ and a free ultrafilter on the positive integers.
+          The individuals at $V_n$ are the numbers less than $n$, and the root's individual is sent to
+          zero. Each loop at $V_n$ is labelled by a countable ordinal, its priority, and a natural number,
+          its column; in a composite the lower priority wins, and the earlier loop wins ties. An entity
+          gives an extension for each loop; above some countable priority all are the extension at the
+          identity, and at each priority, sequences of columns are compared modulo the ultrafilter. An
+          entrance gives every loop the same extension.
+      cyclic-naturals:
+        label: cyclic loops, all natural numbers
+        text: >-
+          The individuals at the root $W$ and at every site are the natural numbers. For each positive integer
+          $k$ there is one site $V(k)$, whose loops form the cyclic group of order $k$. An entity there
+          assigns an arbitrary extension to each loop, together with a root entity; an entrance gives
+          every loop the same extension. Sequences are compared modulo a free ultrafilter $U$ on the positive
+          integers. Here the entrance is taken at an index that belongs to every large set, so that it
+          acts exactly: it leads to $V(k)$ for a new size $k$, which lies in an elementary extension of
+          the universe of sets and belongs to every set of positive integers of the earlier universe that
+          is large in $U$, and it evaluates the [[reduced-returns|germ]] of the sequence at $k$. After
+          a return one is at the root as constructed in the enlarged universe, and can go on to a still
+          larger size. The individuals are the natural numbers of the universe reached, and arrows act
+          on them by inclusion. Individual constants denote zero. The model is evaluated at the root in
+          the first universe.
+certificate:
+  source_id: misc
+  produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  recorded_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  checked_by:
+    - GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
+  date: '2026-12-24'
+sources:
+  - >-
+    GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Unbounded finite individual domains, including returns, 24
+    December 2026.
+  - GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, A return from growing stages, 24 December 2026.
+source_names:
+  - OpenAI via Kodsi, 24 Dec
+  - OpenAI via Kodsi, 24 Dec
+references:
+  - paper: bacon-dorr-classicism
+    role: background
+    locator: §1.3, the definition of C
+purpose: >-
+  The basic model of its group: a root enters finite sites of unbounded size, each of which returns to it.
+  The return gives Functional Choice, although the numbers of entities later are unbounded. In three
+  versions the root has one individual and the $n$th site has $n$; these differ only in the loops at the
+  sites. With the identity alone, each site has the same small finite number of propositions; with cyclic
+  loops the number is finite but unbounded; with ordinal priorities Vicinity also fails. The fourth version
+  has cyclic loops and all the natural numbers as individuals at every object. There Potential Infinity of
+  propositions is necessary although no object has infinitely many propositions.
+sigma_scope: any Σ
+definition: >-
+  {{construction}}
+meets:
+  free-return: >-
+    One free ultrafilter on the positive integers is used to compare the extensions at the sites.
+  actual-world-regained-at-a-loss-everywhere:
+    when:
+      construction: identity
+    text: >-
+      At the root let $a$ be true there and empty at every site. At a site let $v$ be true in every part
+      that belongs to the site and empty in the part that is an entity of the root. The return is the only
+      way in which $a$ becomes true again, and there $v$ has become empty. At a site take the proposition
+      true there and empty in the part that is an entity of the root; once false, it stays false.
+  actual-world-regained-at-a-loss:
+    when:
+      construction:
+        - cyclic
+        - cyclic-naturals
+    text: >-
+      At the root let $a$ be true there and empty at every site. At a site let $v$ be true at every loop
+      and empty in the part that is an entity of the root. The return is the only way in which $a$ becomes
+      true again, and there $v$ has become empty.
+  undivided-actual-world-everywhere:
+    when:
+      construction:
+        - identity
+        - cyclic
+        - cyclic-naturals
+    text: >-
+      At the root let $a$ be true there and empty at every site. After an entrance it is true again only
+      after a return, and every return gives back the same root entity, so no proposition is true after one
+      and false after another. At $V_n$ take the proposition true at the identity alone and empty in the
+      part that is an entity of the root. After a loop, if there are any, it is true again only at the
+      inverse loop, and after a return never.
+  isomorphism-changes-a-truth-somewhere:
+    when:
+      construction:
+        - cyclic
+        - cyclic-naturals
+    text: >-
+      For $n\ge2$ the loops at $V_n$ form a cyclic group, and an entity there assigns an arbitrary
+      extension to each. The operator holds, at every loop, of the propositions true at every loop, and as
+      an entity of the root it holds at every world of the true propositions.
+  every-move-undone:
+    when:
+      construction:
+        - identity
+        - cyclic
+        - cyclic-naturals
+    text: >-
+      From any site the return gives back the root entity one started from, or, in the version with all the
+      natural numbers, its diagonal image in an ultrapower.
+  omission-with-returns-here: >-
+    The entrances lead to the sites $V_n$, compared modulo a free ultrafilter, and the return reads the
+    root value. $X$ omits, at every loop of $V_n$, all tuples with the same root value as $b_n$; $T$ omits
+    $x$ in its root value. In the version with all the natural numbers $X$ is given by a function of the
+    size, and by Łoś's theorem the conclusion for almost all sizes of the original universe carries over to
+    the sizes that are used.
+  recovering-returns: >-
+    Every extension is admitted at the root and at every loop of each site, and the return reads the root
+    value, which the loops leave unchanged.
+  loops-and-one-return:
+    when:
+      construction:
+        - identity
+        - cyclic
+        - cyclic-naturals
+    text: >-
+      *Finite extensions.* Let $F$ be weakly rigid at the root, and suppose distinct tuples $\bar x_1,\bar
+      x_2,\dots$ were in its actual extension. Write $H_i$ for the entrances. For each $k$, at almost every
+      index $i$ the transports of $\bar x_1,\dots,\bar x_k$ along $H_i$ are in the extension of $F$ and are
+      taken back to $\bar x_1,\dots,\bar x_k$ by the return. Let $k(i)$ be the largest $k\le i$ of which
+      this is so; it exceeds any given number at almost every $i$. Let $X$ hold of everything, except that
+      at the $i$th site (at every loop) it lacks the transport of $\bar x_{k(i)}$. Any given $\bar x$ is
+      taken back to itself at almost every $i$, and is $\bar x_{k(i)}$ at almost none; so $X$ necessarily
+      holds of it. But $F$ does not entail $X$, since at almost every site it holds of the transport of
+      $\bar x_{k(i)}$. *Sites.* An entity is an arbitrary extension at each loop with an arbitrary root
+      entity, which is what the return reads and which the loops leave alone. (In the setting with only an
+      identity loop, the group is trivial.) In the version with all the natural numbers the return goes to
+      a root of the same kind in the enlarged universe, where the original individuals and entities are
+      included; at later roots and sites everything holds in the sense of their own universe, by
+      elementarity.
+  pure-named-constant: >-
+    Every relational constant denotes the top element of its type.
+  finite-propositions-boolean:
+    when:
+      construction:
+        - identity
+        - cyclic
+        - cyclic-naturals
+    text: >-
+      With one loop or finitely many at each site, there are finitely many propositions at every site and,
+      modulo the ultrafilter, at the root. In the version with all the natural numbers those of a site are
+      finite in number in the universe of that site, and extensions there are sets of that universe.
+  powerset-coordinates-atomic:
+    when:
+      construction: priority
+    text: >-
+      A relational entity at the root is an arbitrary extension with a germ, modulo an ultrafilter, of
+      extensions at the sites: a powerset times an ultraproduct of powersets.
+  powerset-coordinates-atomic-everywhere:
+    when:
+      construction: cyclic-naturals
+    text: >-
+      A relational entity at the root is an arbitrary extension with a germ, modulo an ultrafilter, of
+      extensions at the sites: a powerset times an ultraproduct of powersets. At a site it is an arbitrary
+      extension in the universe of that site, with a germ and an entity of the root.
+  supported-extensions-in-agreeing-universes: >-
+    At the root the actual extension of an entity is arbitrary, and at a site so is its extension at each
+    loop (with priorities, take the same set at every loop). The group is trivial. The entrances lead, by
+    the ultrafilter, to an ultrapower of the sites, where every set of tuples in the ultrapower of the
+    universe is an actual extension; this has the same analytical truths. In the version with all the
+    natural numbers the universes at the successive objects are elementary extensions, one of another, and
+    so have the same analytical truths.
+  finitely-many-actual-individuals:
+    when:
+      construction:
+        - identity
+        - cyclic
+        - priority
+    text: >-
+      The root has a single individual.
+  nested-futures-everywhere:
+    when:
+      construction: priority
+    text: >-
+      From the root every world seen can return. At a site one sees the loops of lower priority and, by the
+      return, the root and what lies beyond it. Of two loops the later in priority sees the other; both see
+      the root; and beyond the root any two worlds see each other's futures by returning.
+  infinite-rigid-relation-somewhere:
+    when:
+      construction:
+        - cyclic
+        - cyclic-naturals
+    text: >-
+      At a site fix an entity $x$ of the root of a type at which the site has infinitely many extensions.
+      The relation holds there, and after any loop, of the entities of the site with root value $x$; at the
+      root and beyond, of the images of $x$ alone. Extensions at the site are arbitrary.
+arguments:
+  - id: common
+    when:
+      construction:
+        - identity
+        - cyclic
+        - priority
+    choice: uses
+    writeup: growth-with-cyclic-and-priority-returns
+    text: >-
+      The return recovers each original input. It therefore lifts current choices to whole operations.
+      The same coordinate carries the root well-order, and the unbounded stage sizes realize every standard
+      individual count.
+    holds:
+      - modal-well-ordering-r
+      - necessary-potential-infinity-e
+    fails:
+      - possible-infinity-e
+      - infinity-e
+      - infinity-t
+  - id: identity
+    when:
+      construction: identity
+    choice: uses
+    holds:
+      - necessary-boolean-completeness-t
+      - necessary-modal-dot-three
+      - necessary-atomicity-r
+    fails:
+      - potential-infinity-t
+    writeup: growth-with-cyclic-and-priority-returns
+    text: >-
+      With identity loops there are four propositions at the root and eight at a site. Every extension
+      at a site is allowed, which gives atoms. No nontop proposition becomes necessary on an ordinary
+      loop.
+  - id: cyclic
+    when:
+      construction: cyclic
+    choice: uses
+    holds:
+      - necessary-potential-infinity-t
+      - necessary-boolean-completeness-t
+      - necessary-modal-dot-three
+      - necessary-atomicity-r
+    fails:
+      - possible-infinity-t
+    writeup: growth-with-cyclic-and-priority-returns
+    text: >-
+      There are finitely many propositions at each site, but unboundedly many as the size grows. A single
+      tuple at a single loop gives an atom, and invertibility prevents a nontop proposition becoming necessary
+      on an ordinary loop.
+  - id: priority
+    when:
+      construction: priority
+    choice: uses
+    holds:
+      - necessary-potential-infinity-t
+    fails:
+      - necessary-vicinity
+      - necessary-weakly-inextensible-comprehension-r
+    writeup: growth-with-cyclic-and-priority-returns
+    text: >-
+      The root identity supports a strongest truth deciding all propositions at every point. With priorities,
+      properties of propositions have unboundedly many instances, and the splitting and omission tests
+      apply at a stage.
+  - id: cyclic-naturals
+    when:
+      construction: cyclic-naturals
+    choice: uses
+    holds:
+      - necessary-potential-infinity-t
+      - necessary-axiom-of-infinity-e
+      - functional-choice-r
+      - necessary-boolean-completeness-t
+      - modal-well-ordering-r
+      - necessary-modal-dot-three
+    fails:
+      - infinity-t
+      - possible-infinity-t
+    writeup: growing-return
+    text: >-
+      For Functional Choice, choose for each entity $a$ of $W$ one entity $b$ to which the given relation
+      relates it. Let the operation give $a$ the extension of $b$, and at size $k$ give any argument whose
+      return is $a$ the extension that $b$ has at $k$. Since the return recovers $a$, applying the operation
+      to $a$ gives exactly $b$. For Modal Well-Ordering, choose a well-order at $W$ and one at $V(k)$
+      for each $k$, and use the second family for the germ. There are four propositions at $W$ and $4\cdot
+      2^k$ at $V(k)$. The property of being a proposition is therefore always finite, in the sense of
+      the universe of the object, and at $W$ there are not five propositions. But each number of an earlier
+      universe counts some property of propositions at a later $V(k)$, so Potential Infinity is necessary.
+      The finite algebras of propositions have least upper bounds for all properties of propositions.
+      The individuals are always all the natural numbers. Of any two arrows from an object one is followed
+      by the other up to a further arrow, which gives .3.
+  - id: omissions-at-stages
+    when:
+      construction: priority
+    by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+    date: '2026-12-25'
+    choice: uses
+    holds:
+      - necessary-finite-inextensibility-r
+      - necessary-finite-weak-rigidity-r
+    writeup: paired-returns
+    text: >-
+      These two versions make the same argument available at the sites. At a site, for an infinite weakly
+      inextensible relation, there are loops or cuts indexed by the natural numbers and compared modulo
+      the ultrafilter, and a different member can be left out after each. In the version with priorities
+      the column of a loop is forgotten after a loop of lower priority, and in the version with cuts after
+      a lower cut. Taking the omissions below such a second arrow, each given member is left out at one
+      index at most, and so necessarily has the resulting relation, although the infinite relation does
+      not entail it. So every weakly inextensible relation at a site is finite. At the root, weakly rigid
+      relations are finite by the preceding argument. An inextensible relation there, with extension $E$,
+      is weakly inextensible after almost every entrance, so has a finite extension there; and $E$ is
+      included in the set of returns of the members of that extension, since each of these necessarily
+      has the relation that holds of everything at the site and, after the return, of just those returns.
+      So $E$ is finite too, and both finiteness principles are necessary.

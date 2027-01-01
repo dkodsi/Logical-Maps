@@ -22,7 +22,7 @@ references:
   role: background
   locator: Appendix D, intensional action models.
 group: reduced-power-retractions
-settings: {ground: not-ch, bound: continuum, loops: none, entrances: generic, return: deterministic, excursion: collapse, terminals: none, individuals: internal-naturals, names: zero-top}
+settings: {ground: not-ch, stages: two, coordinates: sets, bound: continuum, loops: none, entrances: generic, return: deterministic, excursion: collapse, terminals: none, individuals: internal-naturals, names: zero-top}
 purpose: >-
   Adds to [[countable-ideal-retraction]] at the continuum bound a second excursion, a countably
   closed collapse that changes CH without adding reals: Functional Choice and Analytic Necessitism
@@ -64,3 +64,11 @@ arguments:
     root sectors are atomless, leaving only current singletons as
     possible self-atoms and atoms at the root. Site atoms supported
     on a return coordinate inherit the strength of that coordinate.
+meets:
+  actual-world-regained-at-a-loss-everywhere: >-
+    At a root let $a$ be true there and empty at every entrance. After an entrance let $v$ be
+    true at the site and empty in the return coordinate. The return is the only way in which $a$
+    becomes true again, and there $v$ has become empty. At a site of either kind take the
+    proposition true there and empty in the return coordinate; once false, it stays false.
+  pure-named-constant: >-
+    Every relational constant denotes the top element of its type.

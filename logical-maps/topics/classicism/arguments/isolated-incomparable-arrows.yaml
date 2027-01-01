@@ -1,0 +1,16 @@
+id: isolated-incomparable-arrows
+requires:
+- isolated-incomparable-arrows
+choice: free
+fails:
+- self-atoms-are-atoms-t
+- self-atoms-are-strong-atoms-t
+by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi; this formulation, Claude Opus 5.6 (Anthropic), prompted by
+  Cian Dorr
+date: '2026-12-26'
+text: >-
+  Let $p$ be true at exactly $k$ and $k'$. It is a possible proposition. At $k$ it becomes the
+  proposition true at the arrows $m$ with $m\circ k\in\{k,k'\}$, that is, at the identity alone;
+  this is an atom there. Likewise at $k'$. So wherever $p$ is true it is an atom, and $p$ is a
+  self-atom. But $\{k\}$ entails $p$, is not the bottom proposition and is not entailed by $p$. So
+  $p$ is not an atom, and so not a strong atom, since it entails neither $\{k\}$ nor its negation.

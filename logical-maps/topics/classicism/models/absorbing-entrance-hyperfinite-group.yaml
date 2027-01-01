@@ -34,7 +34,7 @@ references:
 #   $1_r$. Every individual constant denotes the sole individual and every relational constant denotes top.
 group: ultraproducts-and-hyperfinite-models
 settings:
-  factors:
+  factor-models:
     text: >-
       For each positive integer $j$, the factor $M_j$ is the one-object full action model on the cyclic group
       $G_j$ of order $j$, with one individual. $U$ is a nonprincipal ultrafilter on the positive integers.
@@ -145,3 +145,6 @@ notes: >-
   Boolean Completeness at type $t$ leaves the converse false. Countable Boolean Completeness at all
   relational types implies the converse by making $\mathbb N_t$ weakly inextensible
   ([[countable-boolean-completeness-and-potential-infinity-t-imply-possible-infinity-t]]).
+meets:
+  pure-named-constant: >-
+    Every relational constant denotes the top element of its type.

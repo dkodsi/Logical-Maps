@@ -1,0 +1,271 @@
+id: paired-returns
+name: Paired sites returning to a common root
+group: returns-to-a-distinguished-site
+settings:
+  construction: symmetric
+parameters:
+  construction:
+    text: The construction and its parameters at the designated point.
+    generate: true
+    values:
+      symmetric:
+        label: symmetric pairs
+        text: >-
+          There is one index, with two sites $W$ and $V$, each with one individual. Auxiliary points are
+          attached to the sites: countably many pairs at $W$, and the same pairs with one more point at
+          $V$. The arrows among $W$ and $V$ are the maps of points that send each pair, or the extra point,
+          into a pair or the extra point. At a site an entity gives an extension for each such arrow.
+          These must depend on the arrow's values at only finitely many points, and be [[symmetry-constraint|equivariant]]
+          under permutations of pairs at the target. The extensions in a root entity must be invariant
+          under these permutations.
+        sigma_scope: Any signature Σ, with all applicable types and relational arities including zero.
+      columns:
+        label: paired cuts
+        meets:
+          free-return: >-
+            The extensions at $W$ and $V$ are compared together modulo a free ultrafilter on the natural
+            numbers.
+        text: >-
+          For each index there are two sites $W$ and $V$, each with one individual. Take these sites and
+          the arrows among them from [[paired-cuts-with-hidden-real-coordinates]], omitting the arrows to other models,
+          using two truth values and no symmetries. In that construction an arrow, a *cut*, fixes the
+          pairs below some countable ordinal and sends all other points to one place; certain families
+          of cuts are indexed by natural numbers and compared modulo a free ultrafilter. The same ultrafilter
+          is used for the indices of the entrances.
+        sigma_scope: Any signature Σ, with all applicable types and relational arities including zero.
+      cofinite:
+        label: cofinite comparison
+        meets:
+          free-return: >-
+            The extensions at $W$ and $V$ are compared together, and identified when they agree at all
+            but finitely many indices.
+        sigma_scope: any Σ
+        text: >-
+          The sites, arrows and entities of the sites are those of the version with symmetric pairs, but
+          there is an index for each natural number, and sequences of extensions are identified when they
+          agree at all but finitely many indices.
+certificate:
+  source_id: misc
+  produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  recorded_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  checked_by:
+    - >-
+      GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent check of the two-hat separation and the two
+      return constructions, 25 December 2026
+    - >-
+      Original construction (Colliding pair maps with a cofinite entrance). GPT-6.3 Astra (OpenAI), prompted
+      by Daniel Kodsi, independent mathematical review, 24 December 2026
+    - >-
+      Original construction (Paired cuts with observation trees). GPT-6.3 Astra (OpenAI), prompted by
+      Daniel Kodsi, independent mathematical review, 24 December 2026
+  date: '2026-12-25'
+sources:
+  - >-
+    GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Two hats and finite inextensibility, 25 December 2026.
+  - >-
+    GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Functional Choice and the two-hat test with colliding
+    block maps, 24 December 2026.
+  - >-
+    GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Gallin comprehension and finite weak rigidity on
+    observation trees, 24 December 2026.
+source_names:
+  - Astra via Kodsi, 25 Dec
+  - Astra via Kodsi, 24 Dec
+  - Astra via Kodsi, 24 Dec
+references:
+  - paper: bacon-dorr-classicism
+    role: background
+    locator: §1.3, the definition of C
+  - paper: bounds-of-possibility
+    role: background
+    locator: Appendix D, comparison with ND-necessity and the Barcan theorem for 5-necessity
+purpose: >-
+  Places a root with returns, as in [[trivial-returns]], before a pair of sites $W$ and $V$ at which some
+  proposition is necessary in the sense of $\Box_5$ without being so in the two-hat sense. The returns
+  give Functional Choice at the root, whatever happens at the sites. With one index nothing is lost in
+  the comparison, and Inextensible Comprehension is necessary; comparing infinitely many indices modulo
+  finite sets keeps atoms strong but refutes Intensional Choice; paired cuts make every weakly rigid relation
+  finite throughout.
+definition: >-
+  {{construction}}
+
+
+  Every site has a single individual. An index has two sites, $W$ and $V$, and an entity of the root gives
+  an extension for each of them at each index. The entrance at an index assigns to every arrow between or
+  within the sites the root entity's extension for the site at which that arrow ends.
+meets:
+  one-individual: There is one individual at every stage.
+  finite-extension-properties-everywhere: >-
+    At the root every set of tuples is the actual extension of some entity. At $W$ and $V$ every set that
+    has a support of the kind required there is, and the symmetries fix the set of the properties with
+    finite extension. Identity is literal.
+  infinitely-many-propositions-eventually-everywhere:
+    when:
+      construction:
+        - symmetric
+        - columns
+    text: >-
+      From every stage one can go to $W$, by way of the root if necessary. The propositions of $W$ that
+      say of a given pair that its members have not been brought together, for the different pairs, are
+      all different.
+  infinitely-many-propositions-everywhere:
+    when:
+      construction: cofinite
+    text: >-
+      At $W$ and $V$ the propositions that say of a given pair that its members have not been brought
+      together are all different. At the root, sequences of truth values are identified only when they
+      agree at all but finitely many indices, and there are infinitely many such classes.
+  actual-world-regained-at-a-loss:
+    when:
+      construction:
+        - symmetric
+        - cofinite
+    text: >-
+      At the root let $a$ be true there and empty at every site. At a site let $v$ be true at every arrow
+      between or within the sites and empty in the part that is an entity of the root. It meets the conditions
+      on pins and symmetry. The return is the only way in which $a$ becomes true again, and there $v$
+      has become empty.
+  full-actual-extensions-everywhere:
+    when:
+      construction: columns
+    text: >-
+      The extensions at the root and at the sites are arbitrary sets of tuples: there are no symmetries,
+      and any set of tuples is the extension at all arrows to a site of an entity that depends on nothing
+      else.
+  uniform-well-orders:
+    when:
+      construction: columns
+    text: >-
+      For each type, the constant table: at every arrow, one fixed well-order of the domain at the arrow's
+      target.
+  omission-with-returns-here:
+    when:
+      construction:
+        - columns
+        - cofinite
+    text: >-
+      The entrances are compared modulo the filter on the indices, and the return reads the root value.
+      $X$ omits at the $n$th site every tuple with the same root value as $b_n$; $T$ omits $x$ in its
+      root value.
+  recovering-returns: >-
+    The return reads the root value, which the ordinary arrows at a site leave unchanged. The extensions
+    at a site need only respect its symmetries.
+  pure-named-constant: Every relational constant denotes the top element of its type.
+  powerset-coordinates-atomic:
+    when:
+      construction:
+        - symmetric
+        - columns
+    text: >-
+      A relational entity at the root is an arbitrary extension with a germ, modulo an ultrafilter, of
+      extensions at the sites: a powerset times an ultraproduct of powersets. In the version with symmetric
+      tables the extensions at the sites are invariant, and the least invariant set containing a tuple
+      is the set of its images.
+  supported-extensions-in-agreeing-universes:
+    when:
+      construction:
+        - columns
+        - cofinite
+    text: >-
+      At the root the actual extension of an entity may be any set of tuples. At $W$ and $V$, in the setting
+      with cuts, no symmetry is imposed and a table with the same entry at every arrow to its own site
+      is admitted, so the group is trivial; in the setting with pairs the group is that of the permutations
+      preserving pairs, with the subgroups fixing finitely many points, and a set $E$ fixed by those that
+      fix each member of $N$ is the actual extension of the table with entry $gE$ at an arrow to the same
+      site agreeing on $N$ with a permutation $g$ of the group, and empty entries elsewhere. Take the
+      universe itself, or its ultrapower at the ultrapowers of the sites to which the entrances lead;
+      it has the same analytical truths.
+  finitely-many-actual-individuals: The root and every site have a single individual.
+  finitely-many-actual-propositions:
+    when:
+      construction:
+        - symmetric
+        - columns
+    text: >-
+      A proposition at the root is given by a truth value there and one at each of the sites $W$ and $V$,
+      either for a single index or for almost all indices according to an ultrafilter, so there are eight.
+  crossing-persistent-propositions-somewhere:
+    when:
+      construction:
+        - symmetric
+        - cofinite
+    text: >-
+      At $W$ take two pairs $a,b$. Let $p$ be true where $a$ has been collapsed, or after a return to
+      the root; $q$ likewise with $b$.
+arguments:
+  - id: extra-singleton
+    choice: uses
+    fails:
+      - necessary-five-implies-two-hat-necessity
+    writeup: paired-returns
+    text: >-
+      At W every original scalar admits a guard excluding a dependence on the extra singleton. The universal
+      test is 5-necessary by Barcan for 5-necessity. It fails at the inclusion, where two successive ordinary
+      moves restore any proposed truth and keep a second truth possible.
+  - id: symmetric-extensions
+    when:
+      construction: symmetric
+    choice: uses
+    holds:
+      - necessary-inextensible-comprehension-r
+      - necessary-boolean-completeness-r
+    writeup: paired-returns
+    text: >-
+      Fresh pairs let ordinary profiles amalgamate pins for both intersections and inextensible representatives.
+      The independent return coordinate takes a meet for the first argument and bottom for the second.
+  - id: cofinite
+    when:
+      construction: cofinite
+    by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+    date: '2026-12-25'
+    choice: uses
+    writeup: colliding-pair-maps-with-cofinite-entrance
+    text: >-
+      Both the entrance factor and the ordinary factors are atomless. A surviving atom therefore lies
+      in a single recoverable root coordinate. An invariant singleton cannot select a proposition moved
+      by symmetries.
+    holds:
+      - necessary-atoms-are-strong-atoms-r
+    fails:
+      - intensional-choice-r
+  - id: eight-propositions-at-the-root
+    when:
+      construction:
+        - symmetric
+        - columns
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    choice: free
+    holds:
+      - possible-infinity-t
+    fails:
+      - infinity-t
+    text: >-
+      A proposition at the root is a truth value there, one for $W$ and one for $V$, sequences being compared,
+      if at all, by an ultrafilter. So there are eight, and it is false that there are at least nine.
+      At $W$ there are infinitely many. The set of the properties of propositions with finite extension
+      is the extension of some entity there, so no finite property has every proposition as an instance,
+      and the Axiom of Infinity for propositions is true at $W$.
+  - id: omissions-at-stages
+    when:
+      construction: columns
+    by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+    date: '2026-12-25'
+    choice: uses
+    holds:
+      - necessary-finite-inextensibility-r
+      - necessary-finite-weak-rigidity-r
+    writeup: paired-returns
+    text: >-
+      These two versions make the same argument available at the sites. At a site, for an infinite weakly
+      inextensible relation, there are loops or cuts indexed by the natural numbers and compared modulo
+      the ultrafilter, and a different member can be left out after each. In the version with priorities
+      the column of a loop is forgotten after a loop of lower priority, and in the version with cuts after
+      a lower cut. Taking the omissions below such a second arrow, each given member is left out at one
+      index at most, and so necessarily has the resulting relation, although the infinite relation does
+      not entail it. So every weakly inextensible relation at a site is finite. At the root, weakly rigid
+      relations are finite by the preceding argument. An inextensible relation there, with extension $E$,
+      is weakly inextensible after almost every entrance, so has a finite extension there; and $E$ is
+      included in the set of returns of the members of that extension, since each of these necessarily
+      has the relation that holds of everything at the site and, after the return, of just those returns.
+      So $E$ is finite too, and both finiteness principles are necessary.

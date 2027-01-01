@@ -53,6 +53,15 @@ meets:
     The root of $A$, reached by the distinguished arrow, has three individuals.
   finitely-many-propositions-somewhere: >-
     The root of $A$, reached by the distinguished arrow, has $32$ propositions.
+  full-actual-extensions: >-
+    The actual extension of an entity at the root is an arbitrary set of tuples, whatever its
+    components.
+  isolated-free-root: >-
+    No arrow leads back to the root, whose only loop is its identity. The actual extension of an
+    entity at the root is an arbitrary function of the arguments, and its components may be
+    chosen separately, for instance all bottom.
+  nonidentity-arrow: >-
+    The entrances to the components are such arrows.
 arguments:
 - id: mckinsey-through-a-component
   holds: [mckinsey]
@@ -169,3 +178,16 @@ lean:
     fullest-domains: Classicism.Meta.Coalesced.R5AllMapsS5.data_fullest
     free-root-component: Classicism.Meta.Coalesced.R5AllMapsS5.data_free
     actual-world-isolated: Classicism.Meta.Coalesced.R5AllMapsS5.data_isolated
+sees:
+- model: symmetry-constrained-full-all-maps
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  text: >-
+    A distinguished arrow leads to the evaluation point of the component $A$, which is
+    [[symmetry-constrained-full-all-maps]].
+- model: full-infinite-s5
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  text: >-
+    A distinguished arrow leads to the evaluation point of the component $B$, which is
+    [[full-infinite-s5]] with $W=\mathbb N$.

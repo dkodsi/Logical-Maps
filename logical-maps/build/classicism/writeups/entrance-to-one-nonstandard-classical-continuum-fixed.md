@@ -53,7 +53,7 @@ The single-entrance counterpart of Dorr's two-component model [[coalesced-two-ex
 
 Projection and every group translation are onto. For a weakly rigid root bound, a tester may omit a single tuple at a single old address, so each later extension is exactly the image of the extension at the root. If a represented rigid subrelation is requested there, translate it back to the generating entrance and restrict the extension at the root to its inverse image. This lifts the whole subrelation. Giving an actual extension empty old coordinates gives an inextensible coextension.
 
-*Write-up: [one-nonstandard-arithmetic-terminal](one-nonstandard-arithmetic-terminal.html). From the group *Roots over hierarchies built inside countable set models*, shared argument `roots-over-internal-hierarchies#exact-images`. By OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi, 2026-11-27.*
+*Write-up: [one-nonstandard-arithmetic-terminal](one-nonstandard-arithmetic-terminal.html). From the group *Roots over hierarchies built inside countable set models*, shared argument `roots-over-internal-hierarchies#exact-images`. It requires that There is a single component, built inside one countable model M of Zermelo set theory with Choice. Here: There is one component, built inside M. By OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi, 2026-11-27.*
 
 ### Holds Modal Well-Ordering, □Strong Atomicity, □Atoms are strong atoms, □Self-atoms are strong atoms, □Strong Actuality, Truths are ND-necessary, Independence (signature Σ). Fails Weak Rigid Comprehension, Countable Boolean Completeness, Possibly Witnessed Possibility, B for pure sentences.
 
@@ -103,9 +103,9 @@ At a dead end $h$ the only world seen is $h$ itself, so for every proposition $p
 
 *General argument `arguments/dead-end-mckinsey`. It requires that Some arrow $h$ out of the evaluation object is a dead end, a world that sees only itself: $m\circ h=h$ for every arrow $m$ out of its target. Here: The entrance, the component having only its identity. By Claude Opus 5.5 (Anthropic), prompted by Cian Dorr, 2026-12-09.*
 
-### Holds □McKinsey.
+### Holds □McKinsey, McKinsey.
 
-The argument dead-end-mckinsey at the identity of every reachable object gives McKinsey there; a closed sentence holds at an arrow out of the evaluation object just when it holds at the identity of the arrow's target, so McKinsey is necessary.
+The argument dead-end-mckinsey at the identity of every reachable object gives McKinsey there; a closed sentence holds at an arrow out of the evaluation object just when it holds at the identity of the arrow's target, so McKinsey is necessary, and in particular true.
 
 *General argument `arguments/dead-end-necessary-mckinsey`. It requires that Out of every object reachable from the evaluation point there is a dead-end arrow $h$, with $m\circ h=h$ for every arrow $m$ out of its target. Here: The entrance out of the root, and the identity of the component. By Claude Opus 5.5 (Anthropic), prompted by Cian Dorr, 2026-12-09.*
 

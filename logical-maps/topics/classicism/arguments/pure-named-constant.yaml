@@ -1,0 +1,21 @@
+id: pure-named-constant
+requires:
+- pure-named-constant
+choice: free
+fails:
+- independence-signature-r
+- witnessed-possibility-r
+- separated-structure-r
+- distinctness-signature-r
+by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+date: '2026-12-26'
+text: >-
+  Let $c$ be the constant, of relational type $\tau$, and $A$ a closed pure term with $c=A$ true.
+  True identities are necessary, so $\Box(c=A)$. Independence (signature Σ) fails, since its
+  instance with no further constants says that $c\ne A$. Witnessed Possibility fails for the pure
+  formula $x\ne A$: some entity of type $\tau$ is distinct from $A$, its complement for one, but
+  $c\ne A$ is impossible. Separated Structure fails, since $\lambda x\, .\,x$ and $\lambda x\,
+  .\,A$ agree on $c$ but not on the complement of $A$, and neither contains $c$. Distinctness
+  Maximalism (signature Σ) fails, since $c=A$ is true but not provable in C(Σ), where $c$ may be
+  interpreted by any entity of its type. Nothing is assumed about the arrows, or about whether the
+  model is literally an [[action-model|action model]].

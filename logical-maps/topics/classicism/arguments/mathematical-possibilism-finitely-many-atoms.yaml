@@ -1,0 +1,28 @@
+id: mathematical-possibilism-finitely-many-atoms
+requires:
+- finitely-many-propositional-atoms
+choice: free
+fails:
+- forcing-possibilism
+by: OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi; this formulation, Claude Opus 5.6 (Anthropic),
+  prompted by Cian Dorr
+date: '2026-12-26'
+text: >-
+  Suppose there are $m$ propositional atoms at the evaluation object, and let $k=m+1$. First,
+  there are $k$ closed terms of one type that denote different entities there: start from $\bot$
+  and $\top$, and pass from a list $c_1,\dots,c_j$ of a type $\tau$ to the $2^j$ terms $\lambda
+  x^\tau\, .\,x=c_{i_1}\lor\dots\lor x=c_{i_l}$, whose actual extensions are all different; repeat
+  until there are at least $k$. One step more gives a list $B$ of $2^k$ terms of one type with
+  exactly the subsets of a set of $k$ entities as their actual extensions. The property of being
+  one of these $2^k$ entities, ordered by inclusion of actual extensions, is a complete Boolean
+  algebra with $k$ atoms: every subfamily is finite, and its union is on the list. It is small in
+  the sense of the principle, since a power-closed subcollection strictly larger than the ordinal
+  benchmark would be nonempty and finite, and a nonempty finite collection $Y$ is not
+  power-closed: a part of $Y$ with one member fewer has at least as many subcollections as $Y$ has
+  members, too many for a proper part of $Y$ to code. Mathematical Possibilism then gives a
+  proposition $p$ such that the propositions entailing $p$, ordered by entailment, are isomorphic
+  to this algebra. So there are $k$ atoms among the propositions entailing $p$. Each is an atom
+  outright, since whatever entails it entails $p$. That makes more than $m$ propositional atoms, a
+  contradiction. The number $m$ is a number of the metatheory and all the terms are closed, so
+  nothing is assumed about the domains.
+writeup: finite-scalar-atoms-exclude-mathematical-possibilism

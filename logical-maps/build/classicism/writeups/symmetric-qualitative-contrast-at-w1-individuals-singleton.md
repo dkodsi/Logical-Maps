@@ -13,6 +13,8 @@
 - **Axiom of Infinity (type t).** There are not finitely many propositions. No finite cardinality holds of the universal property, so the domain of the type cannot be exhausted by finitely many steps from the empty property.
 - **Arithmetic Necessitism.** Given that necessarily zero is not a successor and successor is injective on numbers, the numbers at $\sigma$ form a rigid property. One sentence for each type $\sigma$.
 - **□Axiom of Infinity (type t).** Necessarily, there are not finitely many propositions.
+- **Analytic Necessitism.** If there could be a real number structure, there is a rigid one that is necessarily a real number structure: rigid numbers and reals, necessarily distinct, with rigid successor and membership. One sentence for each type $\sigma$.
+- **Second-Order Analytic Necessitism.** If there could be a real number structure, there is a rigid one, necessarily a real number structure, together with represented powers of every arity up to $n$: rigid properties of rigid relations among the structure's numbers and reals that necessarily represent every relation on them. One sentence for each type $\sigma$ and each $n\ge1$.
 - **¬ Actuality.** There is a true proposition that entails every true proposition.
 - **¬ Atomicity (type t).** Every non-bottom proposition has an atom below it.
 - **¬ Boolean Completeness (type t).** Every property of propositions has a greatest lower bound.
@@ -27,6 +29,12 @@
 - **¬ Separated Structure.** For each typed nonlogical constant c and closed same-typed terms F,G not containing c, equality after application to c implies equality of F and G.
 - **¬ Independence (signature Σ).** No constant of Sigma is a pure operation applied to other constants: for a closed pure term A and distinct constants c, d_1,…,d_n with n ≥ 0, c differs from A applied to the d’s. With n = 0, no constant denotes a pure entity.
 - **¬ Maximalism (signature Σ).** The Maximalism schema for the fixed nonlogical signature Σ: every closed identity of its language not provable in C(Σ) is false.
+- **¬ □Modalized Relational Choice.** Necessarily, every necessarily serial relation is entailed by a necessarily functional relation.
+- **¬ □Relational Choice.** Necessarily, every serial binary relation has a functional subrelation.
+- **¬ □Transversal Choice.** Necessarily, every equivalence relation, at any type including e, has a transversal, that is, a property with exactly one instance in each of its cells.
+- **¬ □Well-Ordering.** Necessarily, every type, including e, is well-ordered by some relation.
+- **¬ Modal Well-Ordering.** Every type, including e, has a relation that is necessarily a well-order of it.
+- **¬ No Pure Contingency.** Each closed sentence of the pure language, if true, is necessary. This is a sentence schema, not a quantifier over propositions.
 
 ## Definition
 
@@ -117,6 +125,18 @@ Let $c\in\Sigma$ have relational type $\tau$, so $c=\top_\tau$ necessarily. Witn
 *General argument `arguments/sigma-top`. It requires that Every constant of Σ is relational, and each denotes the top element of its type. Here: This is the interpretation. By Claude Fable 5.1 (Anthropic), at Cian Dorr’s request, 2026-09-22.*
 
 *Revised 2026-10-02 by Claude Opus 5.5 (Anthropic), at Cian Dorr's direction:* Moved from the group finite-support-one-object to the topic; it uses nothing about the model.
+
+### Fails □Modalized Relational Choice, □Relational Choice, □Transversal Choice, □Well-Ordering, Modal Well-Ordering, No Pure Contingency.
+
+[[symmetric-qualitative-contrast-individuals-singleton]] is seen from this model: The two records evaluate the same model at different objects, and there are arrows from this one to the other. So every pure sentence necessary here is true there. Not necessary here, since they or their necessitations fail there: [[modalized-relational-choice-r]], [[relational-choice-r]], [[transversal-choice-r]], [[well-ordering-r]]. These fail there, and so fail here: [[modal-well-ordering-r]], [[no-pure-contingency-r]].
+
+*Address: `symmetric-qualitative-contrast-at-w1-individuals-singleton#sees-symmetric-qualitative-contrast-individuals-singleton`. By Claude Opus 5.6 (Anthropic), prompted by Cian Dorr, 2026-12-26.*
+
+### Holds Analytic Necessitism, Second-Order Analytic Necessitism.
+
+This model is seen from [[symmetric-qualitative-contrast-individuals-singleton]]: The two records evaluate the same model at different objects, and there are arrows from this one to the other. So every pure sentence necessary there is true here. These hold there, and pass from the one model to the other: [[analytic-necessitism]], [[second-order-analytic-necessitism]].
+
+*Address: `symmetric-qualitative-contrast-at-w1-individuals-singleton#seen-from-symmetric-qualitative-contrast-individuals-singleton`. By Claude Opus 5.6 (Anthropic), prompted by Cian Dorr, 2026-12-26.*
 
 
 ## Notes

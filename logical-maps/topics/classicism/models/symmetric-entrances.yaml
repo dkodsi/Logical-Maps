@@ -1,0 +1,146 @@
+id: symmetric-entrances
+name: Injective entrances with root permutations
+group: individuals-that-earlier-arrows-miss
+settings:
+  frame: finite-pins-as-given
+  category: >-
+    The objects are $R$, $E$ and $O$. Each has countably many points, those of $O$ being those of $E$ and
+    one new one, $*$. The arrows from $R$ to itself are all permutations; from $R$ to $E$ and to $O$, all
+    injections, including those that have $*$ as a value. The arrows from $E$ and from $O$ into $E$ are
+    all injections; into $O$ they are the injections that do not have $*$ as a value, and, from $O$, the
+    permutations that fix $*$. No arrow leads back to $R$. The symmetries at $R$ and $E$ are all
+    permutations and, at $O$, those that fix $*$. Evaluate at $R$.
+  individuals: base
+  sigma:
+    text: >-
+      Relational constants denote the top elements, and individual constants any individuals of $R$.
+certificate:
+  source_id: misc
+  produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  recorded_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  checked_by:
+    - GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
+  date: '2026-12-24'
+sources:
+  - >-
+    GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Injective entrances with root permutations, 24 December 2026.
+source_names:
+  - OpenAI via Kodsi, 24 Dec
+references:
+  - paper: bacon-dorr-classicism
+    role: background
+    locator: §1.3, the definition of C
+purpose: >-
+  Changes [[injective-entrances-to-old-and-new-individuals]] by letting all permutations of the initial
+  object be arrows, which entities there must respect. This makes Boolean Completeness necessary, and
+  Strong Atomicity and Barcan still hold at the initial object at every relational type. Inextensible
+  Comprehension still fails at a later object, because of the new individual, as in [[one-new-individual-upper-point]].
+sigma_scope: any Σ
+meets:
+  pin-amalgamation: >-
+    Identify common images before extending the merged injection. Include the marked point in pins at
+    O to distinguish permutations from old-range arrows.
+  infinitely-many-individuals-everywhere: By definition, at each of the three objects.
+  infinitely-many-propositions: >-
+    At $R$ the propositions that the target is $O$ and $a$ goes to $*$, one for each individual $a$.
+  finitely-many-propositions-somewhere: >-
+    At $E$ a proposition is a truth value for the arrows to $E$ and one for the arrows to $O$, since two
+    arrows from $E$ with the same target agree on any finite set up to a symmetry of the target. So there
+    are four.
+  boundedly-many-propositions-somewhere: >-
+    At $E$ there are four propositions, and at $O$, the only other object that $E$ sees, eight: a truth
+    value for the arrows to $E$, one for the permutations of $O$, and one for the other arrows from $O$
+    to $O$. Arrows of one of these kinds agree on any finite set up to a symmetry of the target.
+  fewer-propositions-after: >-
+    $R$ has infinitely many propositions; $E$ has four, and $O$, the only other object that $E$ sees,
+    has eight.
+  directed-arrows-everywhere: >-
+    Every object has arrows to $E$, so it is enough to take two injections $h$ and $h'$ from an object
+    $X$ into $E$. Choose an injection $n$ of $X$ into $E$ that misses infinitely many individuals. Let
+    $m$ send $h(x)$ to $n(x)$ and $m'$ send $h'(x)$ to $n(x)$, and let both send the other individuals
+    one-to-one to individuals that $n$ misses. Then $m\circ h=m'\circ h'$.
+  crossing-persistent-propositions: >-
+    For an individual $y$ of $R$ let $p_y$ be the proposition that the target is not $R$ and $y$ does
+    not go to $*$. It is pinned down by $y$ and symmetric. No arrow from $E$ has $*$ as a value, and an
+    arrow from $O$ has $*$ as a value only if it is a permutation that fixes $*$; and no arrow returns
+    to $R$. So $p_y$ stays true once true. For $x\ne y$ an arrow from $R$ to $O$ that sends $y$ to $*$
+    is in $p_x$ and not in $p_y$.
+  recurrent-proposition: >-
+    The proposition that the target is $R$ or $E$. It is true at the identity, and from $R$ or $E$ an
+    arrow leads to $O$, and from there one to $E$.
+  split-proposition: >-
+    The proposition that the target is $E$. From every object there are arrows to $E$ and arrows to $O$.
+  actual-world-isolated: >-
+    The proposition that the target is $R$, that is, that the arrow is a permutation of $R$. A true proposition
+    is true at every permutation, being symmetric; and no arrow leads back to $R$.
+  full-continuum-everywhere: >-
+    For a set $S$ of natural numbers let $p_S$ be the property of properties of individuals that holds,
+    at every arrow to an object with infinitely many individuals, of those with exactly $n$ instances
+    for some $n$ in $S$, and at other arrows of nothing. Every finite set of individuals is the extension
+    of an admitted property, so at each object the $p_S$ are continuum many. Each depends only on the
+    target and is fixed by the symmetries, so every set of $k$-tuples of them is the extension of an admitted
+    relation.
+  movable-outputs: Let the finite set $N$ pin $S$ down and exchange two individuals of $R$ outside it.
+  spare-points: >-
+    $\kappa=\aleph_0$. Arrows with the same target are injections or permutations, so on a finite $N$
+    they agree up to a symmetry, once it is settled whether a member of $N$ goes to the marked individual
+    and which one. Let $N'$ be $N$ with $\lambda+1$ further individuals: at least $\lambda$ of them go
+    to unmarked individuals outside $f(N)$, and those can be exchanged for the unmarked members of $Q$
+    outside $f(N)$. The marked individual is fixed by all symmetries of its object (as is every individual
+    of an object with a trivial group).
+  missed-entity-somewhere: >-
+    $V=E$, $W=O$ and $b$ is the new individual $*$. Given a finite set $N$, take for $i$ an injection
+    whose values are old individuals and for $m$ one that undoes $i$ on $N$. The first property is that
+    of not being $*$: every individual of $E$ necessarily has it, since no arrow takes an old individual
+    to $*$. The second is that of not being the image of $*$, which at $m$ fails of $m(*)$.
+  pure-named-constant: Every relational constant denotes the top element of its type.
+  homogeneous-refinements: >-
+    Pins are finite, and at $O$ contain $*$. Given an injection $f$ and finite $N$ and $Q$, choose $f'$
+    agreeing with $f$ on $N$ that takes some individual to each member of $Q$ that an arrow of this kind
+    can reach, and let $N'$ consist of $N$ and the individuals taken to $Q$ or to a marked individual.
+    Two such injections that agree on $N'$ then send no other individual into $Q$, so on any finite set
+    they differ by a permutation of the target that fixes $Q$ and the marked individuals.
+  finite-extension-properties-at-evaluation: >-
+    Identity is literal, and the actual extensions at the evaluation object are the sets of tuples with
+    a support of the kind described; the symmetries preserve finiteness, so the set of properties with
+    finite actual extension is one of them.
+  real-number-structures-come-and-go: >-
+    The type is $tt$. At $E$, arrows to $E$ agree on any finite set up to a permutation, and so do the
+    arrows to $O$, none of which has $*$ as a value. So there are four propositions at $E$ and, the symmetries
+    acting trivially on propositions, finitely many properties of propositions, and no real number structure
+    at type $tt$. At $R$ there are propositions whose least pin has just $n$ members, for each positive
+    $n$: that $*$ is the value of one of $n$ given individuals. For each set $A$ of positive numbers the
+    set of propositions whose least pin has a number of members in $A$ is fixed by every permutation,
+    so it is the actual extension of a property that is empty at later objects and is fixed by every permutation.
+    These properties are as many as the sets of positive numbers, and every set of tuples of them is an
+    actual extension, so there is a real number structure at type $tt$ at $R$.
+arguments:
+  - id: construction
+    choice: uses
+    holds:
+      - strong-atomicity-r
+      - barcan-r
+    fails:
+      - necessary-inextensible-comprehension-r
+      - necessary-atoms-are-self-atoms-t
+    writeup: symmetric-entrances
+    text: >-
+      Permutations of the original individuals and the pin on an entrance allow different extensions at
+      the two targets. Check the singleton observations at the root separately.
+  - id: truths-two-hat-necessary
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    choice: free
+    holds:
+      - necessary-truth-implies-two-hat-necessity
+    text: >-
+      A true proposition $p$ is two-hat necessary if there is a truth $q$ such that $p$ is true wherever
+      $q$ is ND-possible; and $q$ is ND-possible at a world just in case, for every $r$ true there, some
+      later world has $q$ true and $r$ possible. At $R$ let $q$ be true at the permutations of $R$. No
+      arrow returns to $R$, and every truth is true at all permutations of $R$. At $O$ let $q$ be true
+      at the permutations of $O$. No arrow from $O$ that is not a permutation has a permutation of $O$
+      as a later composite, and every truth is true at all the permutations, since they are symmetries.
+      At $E$ let $q$ be true at the arrows to $E$. A truth $p$ of $E$ is true at all of them, since they
+      agree with permutations on finite sets. At an arrow to $O$ let $r$ be the proposition that the arrow
+      is a permutation of $O$. It is true there, and it is impossible after any arrow back to $E$, that
+      is, wherever $q$ is true. So $q$ is not ND-possible at any arrow to $O$.

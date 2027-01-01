@@ -620,6 +620,56 @@ class="math inline">x</span> to <span class="math inline">a</span> fixes
 <span class="math inline">G</span>, so weak persistence gives <span
 class="math inline">a</span> in <span class="math inline">G</span>’s
 extension, which is false.</p>
+<h2 id="failure-of-necessary-inextensible-comprehension">Failure of
+necessary Inextensible Comprehension</h2>
+<p>GPT-6.3 Astra (OpenAI) via the API, prompted by Daniel Kodsi, 24
+December 2026.</p>
+<p>Work at <span class="math inline">A=W_\infty</span>, reachable from
+<span class="math inline">W_1</span>. For each finite <span
+class="math inline">D\subseteq E_A</span> of size at least two let <span
+class="math inline">P_D</span> be the proposition that the arrow is
+injective on <span class="math inline">D</span>. It is symmetric and
+pinned by <span class="math inline">D</span>. At type <span
+class="math inline">tt</span> let <span class="math inline">X</span>
+list all these propositions at arrows to <span
+class="math inline">A</span>, and none elsewhere. Its rows are invariant
+and it has empty pin. Suppose <span class="math inline">Y</span> is
+inextensible with this current extension. Take a finite pin <span
+class="math inline">S</span> of <span class="math inline">Y</span> and a
+positive <span class="math inline">m\ge |S\cap E_A|</span>. There are
+arrows <span class="math inline">h:A\to W_m</span> and <span
+class="math inline">k:W_m\to A</span> with <span
+class="math inline">kh</span> fixing <span class="math inline">S</span>.
+Map the pinned points injectively to points of the same colour status
+and prescribe the inverse there. Unused uncoloured points suffice for
+surjectivity.</p>
+<p>Use the <a
+href="one-new-individual-upper-point.html#missing-marker-lemma">missing-marker
+lemma</a> with <span class="math inline">h,k</span> and the identity
+symmetry. Here the omitted propositions are detected by pin size. Let
+<span class="math inline">B_m(V)</span> consist of propositions pinned
+by at most <span class="math inline">m</span> points at <span
+class="math inline">V</span>. The first tester requires <span
+class="math inline">B_m(W_m)</span> at arrows to <span
+class="math inline">W_m</span> and is full elsewhere. It accepts each
+<span class="math inline">P_D</span>, since a map into <span
+class="math inline">W_m</span> either identifies two points of <span
+class="math inline">D</span> or sends it to at most <span
+class="math inline">m</span> points. The second tester at <span
+class="math inline">W_m</span> requires <span
+class="math inline">B_m(V)</span> at every arrow to <span
+class="math inline">V</span>. Both tests are symmetric and empty-pinned.
+Transport sends a pin to a pin of at most the same size. Thus <span
+class="math inline">Y(kh)\subseteq B_m(A)</span>. Yet <span
+class="math inline">Y(kh)=Y(1_A)</span> contains <span
+class="math inline">P_D</span> for <span
+class="math inline">|D|=m+1</span>. Any proposed pin of size at most
+<span class="math inline">m</span> misses a point of <span
+class="math inline">D</span>. Collapse it onto another point of <span
+class="math inline">D</span> while fixing the pin, extending to a
+surjection as above. This changes the test, a contradiction. The
+argument is independent of the individuals and the interpretation of the
+constants.</p>
 <h2 id="paper-references">Paper references</h2>
 <ul>
 <li><strong>Background: Boolean Completeness does not imply Rigid

@@ -1,0 +1,22 @@
+id: pure-names-no-pure-contingency
+requires:
+- pure-names
+given:
+- no-pure-contingency-r
+choice: free
+holds:
+- no-contingency-signature-r
+- signature-b-r
+by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+date: '2026-12-26'
+text: >-
+  Let $P$ be a true closed sentence of the language of Σ. Replace each relational constant by a
+  closed pure term denoting the same entity, and each individual constant by a variable $x$, to
+  get a pure formula $P'$. The identities used are true, hence necessary, so at every world $P$
+  has the truth value of $P'$ with $x$ denoting the sole individual. If there are no individual
+  constants, $P'$ is a closed pure sentence, and is necessary by No Pure Contingency, so $\Box P$.
+  Otherwise there is just one individual, $a$, so the closed pure sentence $\exists x\,
+  .\,(\forall y\, .\,y=x)\land P'$ is true, and by No Pure Contingency it is necessary. That there
+  is exactly one individual is therefore necessary too, and that individual is always $a$, which
+  exists at every world; so $P'$ is necessarily true of $a$, that is, $\Box P$. B for sentences of
+  Σ follows, since $P\to\Box P$ for every closed $P$ gives $P\to\Box\Diamond P$.

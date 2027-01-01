@@ -1,0 +1,34 @@
+id: atomicity-r-and-countable-boolean-completeness-r-imply-necessity-of-analysis
+premises:
+- atomicity-r
+- countable-boolean-completeness-r
+conclusion: necessity-of-analysis
+status: proved
+certificate:
+  source_id: misc
+  produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  recorded_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  checked_by:
+  - GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
+  date: '2026-12-24'
+sources:
+- GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Moving analysis through one propositional atom, 24 December
+  2026.
+source_names:
+- Astra via Kodsi, 24 Dec
+references:
+- paper: bacon-mathematical-contingency
+  role: background
+  note: The comparison with Atomicity and necessary Rigid Comprehension. The present argument uses local
+    assumptions.
+proof: >-
+  Let the atom $p$ entail that there is a real number structure. Represent a property of numbers by the
+  least upper bound of the haecceities of its instances. By induction on formulas, an analytical formula is
+  true of given numbers and properties just in case $p$ entails it of them and their representatives. An
+  atom of higher type turns a witness that $p$ entails to exist into one that exists, and the weak
+  inextensibility of the numbers does the rest. See the write-up.
+changes:
+- date: '2026-12-25'
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  summary: >-
+    Restated the proof in the object language, with no substantive change to the argument.

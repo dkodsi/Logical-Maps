@@ -1,0 +1,17 @@
+id: infinite-rigid-relation
+requires:
+- infinite-rigid-relation-somewhere
+choice: free
+fails:
+- necessary-finite-rigidity-r
+by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+date: '2026-12-26'
+text: >-
+  Let $R$ be the entity, of type $\sigma t$, at $V$. It is rigid there: if every member $x$ it has
+  is necessarily $S$, then at any arrow $h$ out of $V$ every member of $R$ is the image of such an
+  $x$, and so is $S$; hence $R$ entails $S$. The converse is clear, since the images of the
+  members it has remain members. The same holds after any further arrow, by the assumption about
+  all arrows out of $V$, so $R$ is rigid. But $R$ is not finite at $V$: the property of being an
+  entity with a finite extension, mentioned in the condition, holds of the empty entity and is
+  closed under adding one member, and it does not hold of $R$. So at $V$ some rigid property is
+  not finite, and Finite Rigidity is false there. Hence it is not necessary.

@@ -13,7 +13,7 @@
 
 ## Proof
 
-As for [[self-atomicity-r-and-strong-atomicity-t-imply-strong-atomicity-r]], under □: its proof derives the conclusion from the premises in C, so by necessitation and K the boxed premises give the boxed conclusion.
+The necessitated version of [[self-atomicity-r-and-strong-atomicity-t-imply-strong-atomicity-r]].
 
 ## Sources
 

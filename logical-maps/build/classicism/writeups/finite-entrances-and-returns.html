@@ -1,0 +1,666 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Finite entrances and returns</title><link rel="icon" type="image/png" href="../favicon.png">
+<style>/* Fixed forest palette, adapted from the supplied style example.
+   Semantic and source hues retain their meaning in both modes. */
+:root {
+  --bg: #f3f1e8;
+  --panel: #f8f7f0;
+  --panel-2: #e9ecdf;
+  --line: #d4d9c9;
+  --line-strong: #a2ae97;
+  --ink: #283c28;
+  --ink-2: #4f604b;
+  --ink-3: #5f6d58;
+  --accent: #356044;
+  --link-hover: #914b30;
+  --human: #3e7052;
+  --assisted: #746044;
+  --ai: #a35b36;
+  --derived: #7b8271;
+  --indep: #a0483a;
+  --open: #e2e5d9;
+  --open-ink: #65705f;
+  --conj: #896b27;
+  --star-new: #b07a12;
+  --star-lit: #3b67a0;
+  --node-fill: #f8f7f0;
+  --node-stroke: #98a68b;
+  --junction: #52634b;
+  --hl: #e0e7cd;
+  --focus: #914b30;
+  --badge-ink: #ffffff;
+  --warning-bg: #f4e6dc;
+  --source-forest: #3e7052;
+  --source-rust: #a25336;
+  --source-ochre: #896b27;
+  --source-slate: #4c7279;
+  --source-berry: #80556d;
+  --source-olive: #69753c;
+  --source-misc: #696d61;
+  --shadow: 0 4px 24px rgb(40 60 40 / 12%);
+  --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  --serif: var(--sans);
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --bg: #0e1912;
+  --panel: #142018;
+  --panel-2: #1d2b20;
+  --line: #304332;
+  --line-strong: #596e51;
+  --ink: #d7dfca;
+  --ink-2: #b3c1a7;
+  --ink-3: #96aa8d;
+  --accent: #a6c699;
+  --link-hover: #dfab89;
+  --human: #94bc95;
+  --assisted: #c1ad8d;
+  --ai: #dca17b;
+  --derived: #83937c;
+  --indep: #e09b86;
+  --open: #243327;
+  --open-ink: #a2b398;
+  --conj: #d0b36b;
+  --star-new: #e0b24e;
+  --star-lit: #93b6e2;
+  --node-fill: #19261c;
+  --node-stroke: #627957;
+  --junction: #b3c1a7;
+  --hl: #30422a;
+  --focus: #dfab89;
+  --badge-ink: #0e1912;
+  --warning-bg: #32251f;
+  --source-forest: #94bc95;
+  --source-rust: #dca17b;
+  --source-ochre: #d0b36b;
+  --source-slate: #95bcc1;
+  --source-berry: #c5a0b7;
+  --source-olive: #b6c383;
+  --source-misc: #a9b09c;
+  --shadow: 0 4px 24px rgb(0 0 0 / 25%);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); scrollbar-color: var(--line-strong) var(--bg); }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.6 var(--sans); }
+button, input, select { font: inherit; color: inherit; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { color: var(--link-hover); text-decoration: underline; text-underline-offset: 3px; }
+input[type="checkbox"] { accent-color: var(--accent); }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+::selection { background: var(--hl); color: var(--ink); }
+.theme-toggle { border: 0; padding: 6px 0; background: transparent; color: var(--ink-2); cursor: pointer; font: 13px var(--sans); white-space: nowrap; }
+.theme-toggle:hover { color: var(--link-hover); }
+.display-toggles { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 16px; }
+.theme-toggle[aria-pressed="true"] { color: var(--accent); }
+
+/* A prismatic name: one rainbow wheel around a point in the word, spinning;
+   --prism-x and --prism-y move that point off the middle.
+   Pure spectral stops, turned by a registered angle rather than a hue
+   filter, which would muddy them. */
+@property --prism { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+.prismatic { font-weight: 600; color: transparent; background: conic-gradient(from var(--prism) at var(--prism-x, 50%) var(--prism-y, 50%), #ff1a1a, #ff8a00, #ffd000, #22c33a, #00a8f0, #3d4bff, #b026ff, #ff1a1a); -webkit-background-clip: text; background-clip: text; animation: prism-spin 6s linear infinite; }
+/* As a link it keeps the gradient on hover, under an accent underline. */
+a.prismatic, a.prismatic:hover { color: transparent; }
+a.prismatic:hover { text-decoration-color: var(--accent); }
+@keyframes prism-spin { to { --prism: 360deg; } }
+@media (prefers-reduced-motion: reduce) { .prismatic { animation: none; } }
+
+/* Standalone write-ups use the same quiet, ruled typography as the map. */
+html:has(body.writeup-page) { background: var(--bg); }
+body.writeup-page { max-width: 82ch; margin: 3em auto; padding: 0 1.5em 3em; font: 16px/1.7 var(--sans); overflow-wrap: anywhere; }
+.writeup-nav { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 16px; border-bottom: 1px solid var(--line); padding-bottom: 12px; margin-bottom: 24px; font-size: 13px; }
+.writeup-page h1 { font-size: 1.4em; line-height: 1.4; margin: 0 0 20px; color: var(--ink); }
+.writeup-page h2 { font-size: 1.15em; line-height: 1.4; margin: 1.8em 0 .5em; padding-top: 14px; border-top: 1px solid var(--line); }
+.writeup-page h3 { font-size: 1em; }
+.writeup-page p { margin: 0 0 12px; }
+.writeup-page .cert { color: var(--ink-2); font-size: .85em; }
+.writeup-page code, .writeup-page pre { font: .85em/1.6 var(--mono); color: var(--ink); }
+.writeup-page pre { padding: 14px; background: var(--panel-2); overflow-x: auto; }
+.writeup-page blockquote { color: var(--ink-2); border-left: 2px solid var(--line-strong); margin-left: 0; padding-left: 20px; }
+.writeup-page math[display="block"] { display: block; overflow-x: auto; padding: 8px 0; }
+.writeup-page table { display: block; overflow-x: auto; border-collapse: collapse; }
+.writeup-page th, .writeup-page td { border-bottom: 1px solid var(--line); padding: 8px 12px; }
+@media (max-width: 600px) {
+  body.writeup-page { margin: 1.5em auto; padding: 0 1em 2em; }
+}
+@media print {
+  :root, :root[data-theme="dark"] { --bg: white; --ink: #283c28; --ink-2: #4f604b; --accent: #356044; --line: #d4d9c9; color-scheme: light; }
+  .writeup-nav { display: none; }
+  body.writeup-page { max-width: none; margin: 0; padding: 0; }
+}
+
+/* Teal-grey, muted rust, deep teal and warm stone. Screen-only overrides
+   preserve print styling. */
+@media screen {
+  :root {
+    --bg: #ebf1f1;
+    --panel: #e1eae9;
+    --panel-2: #d0dfde;
+    --line: #c0cecd;
+    --line-strong: #849997;
+    --ink: #303b3a;
+    --ink-2: #4a5a59;
+    --ink-3: #526160;
+    --accent: #884932;
+    --link-hover: #6f3827;
+    --derived: #6f8180;
+    --open: #d6e2e1;
+    --open-ink: #526160;
+    --node-fill: #f1f6f6;
+    --node-stroke: #7f9391;
+    --junction: #596b6a;
+    --human: #2f6b66;
+    --source-forest: #2f6b66;
+    --hl: #e6ddd0;
+    --focus: #884932;
+    --shadow: 0 4px 24px rgb(48 59 58 / 10%);
+  }
+
+  :root[data-theme="dark"] {
+    --bg: #171e1d;
+    --panel: #202a29;
+    --panel-2: #2b3736;
+    --line: #3d4b4a;
+    --line-strong: #6b817f;
+    --ink: #dbe8e7;
+    --ink-2: #b9cbca;
+    --ink-3: #a6bdbb;
+    --accent: #e2ad92;
+    --link-hover: #f0c3aa;
+    --derived: #87a09e;
+    --open: #303d3c;
+    --open-ink: #aec6c4;
+    --node-fill: #263130;
+    --node-stroke: #738d8b;
+    --junction: #b3cbc9;
+    --human: #86c0b6;
+    --source-forest: #86c0b6;
+    --hl: #463f37;
+    --focus: #e2ad92;
+    --badge-ink: #171e1a;
+    --shadow: 0 4px 24px rgb(0 0 0 / 24%);
+  }
+}
+
+/* Shared Okabe–Ito palette: https://jfly.uni-koeln.de/color/#pallet
+   Loaded after topic themes. Sky blue and orange distinguish positive and
+   negative relations; darker inks keep small labels readable in light mode.
+   Neutral surfaces are identical across maps. Print uses the shared theme. */
+@media screen {
+  :root[data-palette="colourblind"] {
+    --bg: #f4f5f6;
+    --panel: #ffffff;
+    --panel-2: #e9edf0;
+    --line: #d0d6da;
+    --line-strong: #87949d;
+    --ink: #202930;
+    --ink-2: #45535d;
+    --ink-3: #586670;
+    --accent: #0072b2;
+    --link-hover: #925f00;
+    --human: #0072b2;
+    --assisted: #80506a;
+    --ai: #a44500;
+    --derived: #687780;
+    --indep: #925f00;
+    --open: #e9edf0;
+    --open-ink: #586670;
+    --conj: #80506a;
+    --node-fill: #ffffff;
+    --node-stroke: #7a8b96;
+    --junction: #45535d;
+    --hl: #dce4ea;
+    --focus: #0072b2;
+    --badge-ink: #ffffff;
+    --warning-bg: #fff0ce;
+    --source-forest: #56b4e9;
+    --source-rust: #e69f00;
+    --source-ochre: #d55e00;
+    --source-slate: #0072b2;
+    --source-berry: #cc79a7;
+    --source-olive: #009e73;
+    --source-misc: #687780;
+    --rel-positive: #56b4e9;
+    --rel-negative: #e69f00;
+    --shadow: 0 4px 24px rgb(32 41 48 / 12%);
+  }
+  :root[data-palette="colourblind"][data-theme="dark"] {
+    --bg: #111820;
+    --panel: #18222b;
+    --panel-2: #23303b;
+    --line: #354550;
+    --line-strong: #718492;
+    --ink: #edf2f5;
+    --ink-2: #c1ced7;
+    --ink-3: #a5b5c1;
+    --accent: #56b4e9;
+    --link-hover: #e69f00;
+    --human: #56b4e9;
+    --assisted: #cc79a7;
+    --ai: #e69f00;
+    --derived: #91a1ad;
+    --indep: #e69f00;
+    --open: #23303b;
+    --open-ink: #a5b5c1;
+    --conj: #cc79a7;
+    --node-fill: #1c2933;
+    --node-stroke: #8094a3;
+    --junction: #c1ced7;
+    --hl: #354654;
+    --focus: #56b4e9;
+    --badge-ink: #111820;
+    --warning-bg: #352b18;
+    --source-misc: #91a1ad;
+    --shadow: 0 4px 24px rgb(0 0 0 / 25%);
+  }
+  /* Source swatches use the unmodified palette; outlined badges allow their
+     text to keep the normal contrast on both light and dark surfaces. */
+  :root[data-palette="colourblind"] .badge.source {
+    background: var(--panel);
+    color: var(--ink);
+    border: 1px solid var(--source-color);
+    border-left-width: 4px;
+  }
+}
+</style>
+<script>/* Apply before paint; share the preference between every map and write-up. */
+(() => {
+  const key = 'pmap-theme';
+  const paletteKey = 'pmap-palette';
+  const system = window.matchMedia?.('(prefers-color-scheme: dark)');
+  let preference;
+  let palette;
+  try { preference = localStorage.getItem(key); } catch (_) {}
+  try { palette = localStorage.getItem(paletteKey); } catch (_) {}
+  if (!['light', 'dark'].includes(preference)) preference = null;
+  if (palette !== 'colourblind') palette = 'default';
+  function apply(theme) {
+    document.documentElement.dataset.theme = theme;
+    document.querySelectorAll('[data-theme-toggle]').forEach(button => {
+      button.textContent = theme === 'dark' ? '[Light mode]' : '[Dark mode]';
+      button.setAttribute('aria-label', `Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`);
+    });
+  }
+  function applyPalette() {
+    document.documentElement.dataset.palette = palette;
+    document.querySelectorAll('[data-colourblind-toggle]').forEach(button => {
+      button.setAttribute('aria-pressed', String(palette === 'colourblind'));
+      button.textContent = `[Colourblind mode: ${palette === 'colourblind' ? 'on' : 'off'}]`;
+    });
+  }
+  const initial = () => preference || (system?.matches ? 'dark' : 'light');
+  apply(initial());
+  applyPalette();
+  document.addEventListener('DOMContentLoaded', () => {
+    apply(initial());
+    applyPalette();
+    document.querySelectorAll('[data-theme-toggle]').forEach(button => {
+      button.addEventListener('click', () => {
+        preference = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+        apply(preference);
+        try { localStorage.setItem(key, preference); } catch (_) {}
+      });
+    });
+    document.querySelectorAll('[data-colourblind-toggle]').forEach(button => {
+      button.addEventListener('click', () => {
+        palette = palette === 'colourblind' ? 'default' : 'colourblind';
+        applyPalette();
+        try { localStorage.setItem(paletteKey, palette); } catch (_) {}
+      });
+    });
+  });
+  system?.addEventListener('change', () => { if (!preference) apply(initial()); });
+  window.addEventListener('storage', event => {
+    if (event.key === key || event.key === null) {
+      preference = ['light', 'dark'].includes(event.newValue) ? event.newValue : null;
+      apply(initial());
+    }
+    if (event.key === paletteKey || event.key === null) {
+      palette = event.newValue === 'colourblind' ? 'colourblind' : 'default';
+      applyPalette();
+    }
+  });
+})();
+</script>
+<link rel="stylesheet" href="../math/katex.min.css">
+<script defer src="../math/katex.min.js"></script>
+<script defer src="../math/contrib/auto-render.min.js"></script>
+<script defer src="../math/math.js"></script></head><body class="writeup-page"><nav class="writeup-nav" aria-label="Write-up navigation"><a href="../index.html">← Back to map</a><div class="display-toggles"><button type="button" class="theme-toggle" data-theme-toggle>[Dark mode]</button><button type="button" class="theme-toggle" data-colourblind-toggle aria-label="Colourblind mode" aria-pressed="false">[Colourblind mode: off]</button></div></nav><header id="title-block-header"><h1>Finite entrances and returns</h1></header><p>Each of three models of C has ND and B for sentences of the
+signature. At the indicated type the Axiom of Infinity holds at the root
+and its necessitation fails.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Model</th>
+<th>Type</th>
+<th>Further principles at the root</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Finite individual domains</td>
+<td><span class="math inline">e</span></td>
+<td>Gallin Extensional Comprehension, Functional Choice and
+Plenitude</td>
+</tr>
+<tr>
+<td>Finite labels</td>
+<td><span class="math inline">t</span></td>
+<td>Gallin Extensional Comprehension and Plenitude</td>
+</tr>
+<tr>
+<td>Translations</td>
+<td><span class="math inline">t</span></td>
+<td>Atomlessness</td>
+</tr>
+</tbody>
+</table>
+<p>The constructions use ZFC and work for any signature. The idea is to
+make each particular root object recoverable on return from almost every
+entrance. The threshold may depend on the object. This allows the
+entrance domains to be finite at one type while every fixed pair of
+distinct root objects stays distinct.</p>
+<h2 id="the-data">The data</h2>
+<p>Use the two kinds of domain of the <a
+href="reduced-power-retraction.html">reduced-power retraction</a>, with
+a different site domain at each finite stage. We give the direct
+interpretation of C, as in the <a
+href="ultrafilter-stack.html">one-ultrafilter retraction</a>.</p>
+<p>Fix a free ultrafilter <span class="math inline">U</span> on the
+positive integers. At a relation type <span
+class="math inline">\tau=\sigma_1\ldots\sigma_d t</span>, write <span
+class="math inline">B</span> for the product of the lower argument
+domains at the root <span class="math inline">R</span>, and <span
+class="math inline">B_i</span> or <span class="math inline">B_F</span>
+for its analogue at a site. For <span class="math inline">d=0</span>
+take a singleton, so an extension is a bit. First form the root domain
+at <span class="math inline">\tau</span>, then the site domains at <span
+class="math inline">\tau</span>. The return <span
+class="math inline">J</span> of a site relation always reads its root
+coordinate. We use the same letters for maps on argument tuples, applied
+componentwise. All individual names denote zero or the unique individual
+and all relational names denote top.</p>
+<h3 id="finite-individual-domains">1. Finite individual domains</h3>
+<p>The root individuals are <span class="math inline">\mathbb N</span>.
+At <span class="math inline">S_i</span> take the numbers less than <span
+class="math inline">i</span>, with return by inclusion. Entrance <span
+class="math inline">H_i</span> fixes these numbers and sends all others
+to zero. For relations take <span class="math display">
+D_\tau(R)=\mathcal P(B)\times\left(\prod_i\mathcal P(B_i)/U\right),
+\qquad
+D_\tau(S_i)=\mathcal P(B_i)\times D_\tau(R).
+</span> Read the first entry as current extension. For <span
+class="math inline">x=(X,[Y])</span>, using any representative, put
+<span class="math inline">H_i x=(Y_i,x)</span>. One fixed <span
+class="math inline">i</span> need not give a map on classes. Different
+representatives agree on a large set of indices, with equality of the
+entire extensions there. For each fixed finite tuple <span
+class="math inline">\bar x</span> we have <span
+class="math inline">JH_i\bar x=\bar x</span> for all sufficiently large
+<span class="math inline">i</span>.</p>
+<h3 id="finite-labels">2. Finite labels</h3>
+<p>Here and below take a single individual everywhere. Let <span
+class="math inline">A</span> be a countably infinite set of labels acted
+on by all permutations. A finite support is a finite set whose pointwise
+stabilizer fixes the object in question.</p>
+<p>The sites are <span class="math inline">S_F</span> for nonempty
+finite <span class="math inline">F\subset A</span>. For a fixed label
+<span class="math inline">a</span>, test a finitely supported condition
+on sets <span class="math inline">F</span> containing <span
+class="math inline">a</span> as follows. Include <span
+class="math inline">a</span> in a support <span
+class="math inline">D</span> of the condition. For each size at least
+<span class="math inline">|D|</span>, all <span
+class="math inline">F</span> of that size containing <span
+class="math inline">D</span> give the same answer, since they are
+conjugate over <span class="math inline">D</span>. Say the condition
+holds for almost all <span class="math inline">F</span> if this answer
+is positive for <span class="math inline">U</span>-almost all sizes.
+Enlarging <span class="math inline">D</span> does not change the
+verdict. Taking common supports thus gives an ultrafilter on the
+supported conditions, and we can require <span
+class="math inline">F</span> to contain any prescribed finite set.</p>
+<p>A root relation is represented by a current extension <span
+class="math inline">X\subseteq B</span> and an array <span
+class="math display">
+Y_{a,F}\subseteq B_F \qquad(a\in F).
+</span> Require a finite support for the whole record, under
+simultaneous permutation of labels, sets and arguments. Identify records
+with the same current extension and with equal array rows for each <span
+class="math inline">a</span>, each on almost all <span
+class="math inline">F</span>. Permutations carry the tests into one
+another, so this defines their action on the quotient.</p>
+<p>At <span class="math inline">S_F</span> take any current extension on
+<span class="math inline">B_F</span> and any root return coordinate
+fixed over <span class="math inline">F</span>. The permutations carry
+domains to domains, and the pointwise stabilizer of <span
+class="math inline">F</span> fixes every object of <span
+class="math inline">S_F</span>, by induction on type. For a
+representative of <span class="math inline">x</span> supported inside
+<span class="math inline">F</span>, put <span
+class="math inline">H_{a,F}x=(Y_{a,F},x)</span>. Thus <span
+class="math inline">JH_{a,F}x=x</span> wherever defined. For each <span
+class="math inline">a</span> the definition applies simultaneously to
+any fixed finite tuple of representatives on almost all <span
+class="math inline">F</span>.</p>
+<h3 id="translations">3. Translations</h3>
+<p>Use the group <span class="math inline">G=2^{\mathbb N}</span> under
+bitwise addition. Let <span class="math inline">F</span> run through the
+nonempty finite initial segments of <span class="math inline">\mathbb
+N</span>, with <span class="math inline">U</span> applied to their
+lengths. A root relation has two tables <span class="math display">
+X(g)\subseteq B,\qquad Y(g,F)\subseteq B_F \qquad(g\in G).
+</span> Both depend on <span class="math inline">g</span> through one
+fixed finite initial segment, uniformly in <span
+class="math inline">F</span>. Identify records with the same <span
+class="math inline">X</span> and the same entire function <span
+class="math inline">Y(-,F)</span> for almost all <span
+class="math inline">F</span>. Read <span class="math inline">X(0)</span>
+at the root. Translation <span class="math inline">T_h</span> replaces
+<span class="math inline">g</span> by <span
+class="math inline">h+g</span> in both tables. This is an invertible
+motion of the root.</p>
+<p>At <span class="math inline">S_F</span> take any current extension on
+<span class="math inline">B_F</span> and any root return coordinate
+fixed under all translations vanishing on <span
+class="math inline">F</span>. For <span class="math inline">F</span>
+containing the dependence segment of the chosen representative of <span
+class="math inline">x</span>, put <span class="math display">
+H_{g,F}x=(Y(g,F),T_g x).
+</span> The return is admissible and <span
+class="math inline">JH_{g,F}x=T_g x</span>. This holds simultaneously
+for all <span class="math inline">g</span> once <span
+class="math inline">F</span> suffices for the given parameters.</p>
+<h2 id="interpretation-of-c">Interpretation of C</h2>
+<p>Current evaluation uses ordinary Boolean operations, equality of
+whole objects, and quantification over the full local domains. Current
+singleton tests exist at every type. In the labelled root a tuple
+supports its singleton in the sense that any common support of the
+entries suffices. In the translation model one may use a constant first
+table for any prescribed current subset.</p>
+<p>For an abstract <span class="math inline">\lambda\bar z.\phi(\bar
+z,\bar x)</span> use the following clauses, including the empty tuple
+for a proposition.</p>
+<ul>
+<li>At the root take the current extension. In model 3 take at <span
+class="math inline">g</span> the current extension on parameters <span
+class="math inline">T_g\bar x</span>.</li>
+<li>In each entrance row use the extension of <span
+class="math inline">\phi</span> at the site on the entrance images of
+<span class="math inline">\bar x</span>, ranging <span
+class="math inline">\bar z</span> over <strong>all</strong> site tuples.
+In models 2 and 3 use the empty row where <span
+class="math inline">F</span> is too small for the chosen
+representatives.</li>
+<li>At a site take the local extension and, as return, the root abstract
+evaluated on the returned parameters.</li>
+</ul>
+<p>At a given term compute the root case first. It uses only evaluations
+of proper subterms at the two kinds. Application takes sections at the
+corresponding arguments in each row. At a site its return is the
+returned operator applied to the returned argument.</p>
+<p>Here are the checks for these clauses. Changing representatives of
+finitely many parameters preserves their entrance images on a common
+large set, separately for each <span class="math inline">a</span> in
+model 2 and uniformly in <span class="math inline">g</span> in model 3.
+This yields equality of whole rows without any intersection over newly
+bound arguments. In model 2 evaluation is equivariant by induction,
+since permutations act by bijections of the domains and the tests on
+rows respect relabelling. Thus the root tables have the common parameter
+support and the root result on returned site parameters is fixed over
+<span class="math inline">F</span>. In model 3 the translated
+representatives and entrance images depend only on the common finite
+segment. Translation commutes with evaluation by addition of the
+indices, so the root result on returned parameters is invariant under
+translations vanishing on <span class="math inline">F</span>.</p>
+<p>Evaluation commutes exactly with <span class="math inline">J</span>.
+It commutes with entrance on the indicated large sets. Indeed the
+current site row of the computed abstract is correct by construction,
+and the return is correct by the recovery equations for <span
+class="math inline">\bar x</span>, using translation in model 3. For
+application the current row uses the section at the entrance argument
+and the return uses precisely its recovered value. In model 1 the
+eventual recovery of each fixed individual suffices. These induction
+clauses give substitution. Beta follows by taking the sections and eta
+by reconstructing the rows on all their arguments. H-equivalent bodies
+have identical extensions at every assignment at both kinds, hence equal
+abstracts including their return coordinates. This gives Logical
+Equivalence and verifies C.</p>
+<p>In particular, since necessity is equality to top, at the root it
+requires current truth and truth on almost all entrances in model 1.
+Model 2 uses current truth and, for each label, truth on almost all
+corresponding entrances. Model 3 requires truth at all translations and
+on almost all <span class="math inline">F</span> at all translated
+entrances. At a site it requires current truth and root necessity on the
+returned parameters.</p>
+<h2 id="the-modal-and-cardinal-verdicts">The modal and cardinal
+verdicts</h2>
+<p>ND holds at the root. A given distinction survives all the required
+entrances because the return recovers both objects, up to a common
+invertible translation in model 3. A true closed sentence of the
+signature is possible at every site by return, since the names return
+unchanged. It is true at every ordinary root translation as well. This
+proves B for signature sentences.</p>
+<p>In the counts below, the standard successor iterates of Frege zero
+count the ordinary finite sizes by the successor clause. Their set has a
+current predicate at every kind. At the labelled root it is invariant,
+and elsewhere every current subset is available. It is inductive, so
+these iterates exhaust the Frege numbers. Thus it suffices to check
+actual domain sizes.</p>
+<ul>
+<li>In model 1 the individuals are infinite at <span
+class="math inline">R</span> and finite at every <span
+class="math inline">S_i</span>.</li>
+<li>In model 2 a root proposition consists of a bit and a finitely
+supported subset of <span class="math inline">A</span>. For each <span
+class="math inline">a</span> the row gives one bit by the ultrafilter
+test. Conversely each supported subset gives such rows by testing <span
+class="math inline">a</span> alone. In particular all singleton labels
+occur. The subsets fixed over <span class="math inline">F</span> are
+determined by their intersection with <span class="math inline">F</span>
+and one bit outside <span class="math inline">F</span>. So the site
+propositions, each a local bit and one such fixed root proposition, form
+a finite set.</li>
+<li>In model 3 the array of a proposition gives one finite-coordinate
+bit function on <span class="math inline">G</span> modulo <span
+class="math inline">U</span>, since only finitely many functions use its
+prescribed segment. Thus a root proposition is a pair of independent
+finite-coordinate bit functions. The root algebra is infinite and
+atomless, since in any nonzero part one may split an occupied cylinder
+with one further bit. A root proposition invariant under all
+translations vanishing on <span class="math inline">F</span> uses only
+the bits in <span class="math inline">F</span>. There are only finitely
+many such pairs, so again the sites have finitely many
+propositions.</li>
+</ul>
+<p>In each case the indicated infinity sentence holds at <span
+class="math inline">R</span> and fails the entrance test for its
+necessity.</p>
+<h2 id="gallin-comprehension-and-operations">Gallin comprehension and
+operations</h2>
+<p>In models 1 and 2 let <span class="math inline">X</span> be a given
+current root extension. Keep <span class="math inline">X</span> and give
+it the entrance rows <span class="math inline">J^{-1}X</span>. In model
+2 these are jointly supported by any support of <span
+class="math inline">X</span>. For each fixed root tuple the bit persists
+on the required entrances by recovery. At a site every tuple, even a
+fresh one, has exactly the bit of its return, which in turn persists at
+the root. This works for both signs. Thus the predicate and its
+pointwise negation are persistent, giving Gallin Extensional
+Comprehension.</p>
+<p>For Functional Choice in model 1 apply the <a
+href="reduced-power-retraction.html#functional-choice">return
+calculation</a> with decoder <span class="math inline">J</span>. A fixed
+tuple returns correctly for all sufficiently large <span
+class="math inline">i</span>, and the rows are unrestricted. This also
+proves Plenitude.</p>
+<p>For Plenitude in model 2, a total single-valued current relation
+gives a function <span class="math inline">f</span> equivariant over
+some finite support <span class="math inline">P</span>. The same section
+construction, now at <span class="math inline">(a,F)</span>, works
+provided the representatives of <span class="math inline">f(x)</span>
+can be chosen equivariantly over <span class="math inline">P</span>. We
+finish by proving this.</p>
+<p>Choose one <span class="math inline">x</span> per orbit under the
+pointwise stabilizer of <span class="math inline">P</span>. Write <span
+class="math inline">H</span> for the stabilizer of this <span
+class="math inline">x</span> within that group. Then <span
+class="math inline">H</span> fixes <span
+class="math inline">f(x)</span>. Take a representative with array <span
+class="math inline">Y</span> for <span class="math inline">f(x)</span>
+and enlarge its finite support <span class="math inline">D</span> to
+contain <span class="math inline">P</span> and a support of <span
+class="math inline">x</span>. Retain the current extension, and replace
+its array by <span class="math display">
+Y&#39;_{a,F}=\bigcup_{\substack{h\in H\\ hD\subseteq F}}(hY)_{a,F}.
+</span> The result is <span class="math inline">H</span>-fixed and hence
+supported by <span class="math inline">D</span>.</p>
+<p>Fix <span class="math inline">a</span>. For <span
+class="math inline">F</span> containing <span
+class="math inline">D</span> and <span class="math inline">a</span>, the
+identity contributes. To see that all contributions agree with the
+original row on a common large set, group the restrictions <span
+class="math inline">h|_D</span> up to postcomposition by permutations
+fixing <span class="math inline">D</span> and <span
+class="math inline">a</span> pointwise. There are only finitely many
+patterns, determined by which entries land at which points of <span
+class="math inline">D\cup\{a\}</span>. For a representative <span
+class="math inline">g\in H</span> of each pattern, <span
+class="math inline">gY</span> agrees with <span
+class="math inline">Y</span> on almost all <span
+class="math inline">F</span> containing <span
+class="math inline">D,gD</span> and <span class="math inline">a</span>,
+since their classes agree. Intersect these finitely many sets of good
+sizes. If <span class="math inline">h</span> contributes at such a size,
+write <span class="math inline">h|_D=kg|_D</span> with <span
+class="math inline">k</span> fixing <span class="math inline">D</span>
+and <span class="math inline">a</span> pointwise. The set <span
+class="math inline">k^{-1}F</span> contains <span
+class="math inline">D,gD</span> and <span class="math inline">a</span>.
+Transport the equality there by <span class="math inline">k</span>,
+using <span class="math inline">kY=Y</span> and <span
+class="math inline">kgY=hY</span>. This proves the claimed simultaneous
+agreement.</p>
+<p>Consequently <span class="math inline">Y&#39;</span> still represents
+the required output. Translate the chosen representative along its
+orbit. The <span class="math inline">H</span>-invariance makes this
+unambiguous, so assembling over the orbits gives the required
+equivariant assignment. Its operation has support <span
+class="math inline">P</span> and represents the given relation.</p>
+<h2 id="paper-references">Paper references</h2>
+<ul>
+<li><strong>Background: Classicism.</strong> Bacon, Andrew, and Cian
+Dorr (2024). Classicism. In Peter Fritz and Nicholas K. Jones (eds),
+Higher-Order Metaphysics, Oxford University Press, pp. 109–190. The map
+was built from the draft dated 16 May 2023, 87 pages, which does not
+differ materially from the published version; all page, proposition and
+footnote locators in this map refer to that draft’s numbering. — §1.3,
+the definition of C</li>
+</ul>
+</body></html>

@@ -53,7 +53,11 @@ order:
 - symmetric-surjections-free-words-glued
 - symmetric-surjections-free-words-glued-monoid-words-idempotent
 - symmetric-infinite-classes-glued-constants
+- a-pointed-singleton-with-an-infinite-retracting-extension
+- a-zero-object-entrance-to-paired-sites
+- reflecting-surjections-with-words
 - fixed-traces-before-symmetric-surjections
+- shifted-ordinal-cuts
 
 # Revised 2 December 2026 (Claude Opus 5.5, prompted by Cian Dorr): the group for the method of Dorr's
 # draft, pinning plus symmetry. It absorbed symmetric-surjection-products (GPT-6 Astra's κ-pinned
@@ -75,29 +79,74 @@ order:
 # independent-pair; the general argument independent-pair gives Independence (signature Σ) and the
 # failures of Modal Freedom and No Contingency (signature Σ). Members without such a pair have no such
 # variant; arguments whose Σ-verdicts assumed Σ top were gated to it.
+# Revised 26 December 2026 (Claude Opus 5.6, prompted by Cian Dorr): the models of the kind in Daniel Kodsi's
+# submission of 24–25 December joined. The frame `finite-pins-as-given` is Dorr's construction again, for
+# records whose arguments have not been sorted by which of them need the individuals or Σ top: the values
+# `singleton` of `individuals` and `top` of `sigma` are generated only for records meeting
+# other-settings-considered. The slot `construction` was renamed `category`, since several members have a
+# parameter of their own called `construction`. What the group says of invariant intensions is said of the
+# members that are literally symmetric ideally-full action models.
+# Revised 27 December 2026 (Claude Opus 5.6, prompted by Cian Dorr): 21 members left for three groups of
+# their own, individuals-that-earlier-arrows-miss, maps-on-a-set-divided-into-classes and
+# points-with-labels-or-colours, none of them using a shared argument of this group; shifted-ordinal-cuts
+# joined from letters-undone-by-returns. The paragraphs on partial maps and on actual extensions follow
+# Daniel Kodsi's submission (GPT-6.3 Astra).
 about: >-
   The models of Dorr's draft *Boolean Completeness does not imply Rigid Comprehension* restrict the
-  domains of a full action model in two ways at once. Each object carries a group of arrows to itself,
-  its [[symmetry-constraint|symmetries]], and an entity must be symmetric, unchanged when a symmetry moves
-  a tuple together with the world it is tagged at; and it must be [[pinning|pinned down]] by a set in an
+  domains of a full action model in two ways at once. Each object carries a group of arrows to itself, its
+  [[symmetry-constraint|symmetries]], and an entity must be symmetric, unchanged when a symmetry moves a
+  tuple together with the world it is tagged at; and it must be [[pinning|pinned down]] by a set in an
   ideal of pinning sets, as in Classicism's ideally full models ([[finite-support-one-object]]). Symmetry
-  alone gives [[symmetry-constrained-full]]; pinning alone gives the ideally full models.
+  alone gives [[symmetry-constrained-full]]; pinning alone gives the ideally full models. The members vary
+  the category, the points the arrows act on, the groups and the size of the pinning sets. Usually the
+  individuals are the points; in some members there is a single individual and the points serve only for
+  pinning.
 
 
-  The members vary the category, the base of points the arrows act on, and the groups: one object or two,
-  surjections, collapses, partial maps or the maps of a qualitative structure, the full symmetric group or
-  the automorphisms of a partition. Most pin by finite sets, as in Dorr's Definitions 15–18; the products
-  of GPT-6 Astra pin by sets of at most $\kappa$ points of a base of size $\kappa^+$, with a free-word
+  *Which sets are actual extensions.* A set $E$ of tuples at an object is the actual extension of an
+  admitted entity just in case some pinning set $S$ is such that every symmetry that fixes each point of
+  $S$ carries $E$ to itself. If $E$ is the actual extension of an entity pinned down by $S$, such a
+  symmetry agrees with the identity on $S$, so $E$ is unchanged by it. Conversely, given $E$ and $S$, let an
+  entity have the extension $\pi E$ at each arrow from the object to itself that agrees on $S$ with a
+  symmetry $\pi$, and the empty extension at all other arrows; it does not matter which $\pi$ is chosen, and
+  the entity is symmetric and pinned down by $S$. This holds at every type, whether or not the points are
+  the individuals.
+
+
+  *Partial maps.* An arrow that loses some of the points can be treated as a map as well: add one point to
+  each object, fixed by every arrow, and send every lost point there. To agree on a pinning set is then to
+  agree also about which of its points are lost. In this way the models of [[erasures]] and
+  [[initial-segment-arrows-with-endpoint]] fall under the definition too.
+
+
+  *One object.* In the first members the arrows are surjections, collapses or the maps of a qualitative
+  structure, and the symmetries are all permutations or the automorphisms of a partition. The products of
+  GPT-6 Astra pin by sets of at most $\kappa$ points of a base of size $\kappa^+$, with a free-word
   coordinate along which the constants of Σ are [[gluing|glued]], and one model puts an isolated
-  [[roots-and-entrances|root]] in front of such a product. The individuals are the base, and the variant
-  with a single individual is generated, as is the one with Σ denoting the true atom where Actuality is
-  contingent.
+  [[roots-and-entrances|root]] in front of such a product.
+
+
+  *Several objects.* In some members the objects differ in their classes, their colours or the number of
+  their points, as in [[a-pointed-singleton-with-an-infinite-retracting-extension]] and
+  [[a-zero-object-entrance-to-paired-sites]]. In [[symmetric-old-new-individuals]],
+  [[one-new-individual-upper-point]] and [[injective-entrances-to-old-and-new-individuals]] an object has
+  marked individuals that arrows from an earlier object miss, which refutes Inextensible Comprehension.
+  [[shifted-ordinal-cuts]] has countable pinning sets and a root from which every departure can be undone;
+  its first version imposes no symmetry condition.
+
+
+  Three groups develop particular ideas. Those of [[individuals-that-earlier-arrows-miss]] vary the last
+  three models with marked individuals. In [[maps-on-a-set-divided-into-classes]] the points fall into
+  classes, as they do in [[symmetric-infinite-classes]], and in [[points-with-labels-or-colours]] they carry
+  numbers, distances or colours. One member goes beyond the definition: [[reflecting-surjections-with-words]]
+  is obtained by compactness from models of the kind. For many of the members of the present group there is also a variant with a
+  single individual, and, where Actuality is contingent, one with Σ denoting the true atom.
 
 definition: >-
   {{frame}}
 
 
-  {{construction}}
+  {{category}}
 
 
   {{individuals}}
@@ -124,6 +173,8 @@ parameters:
           symmetric-domains: >-
             The relational domains hold exactly the symmetric intensions pinned down by a finite set
             (Dorr, draft, Definitions 15–18).
+          ideally-full-action-model: This is the construction.
+          other-settings-considered: The record's arguments say to which settings they apply.
       # From symmetric-surjection-products (GPT-6 Astra, prompted by Daniel Kodsi, 22 October 2026;
       # recorded by Claude Opus 5.5, prompted by Cian Dorr, 28 October 2026): its definition, the
       # member's particulars (the monoid $K$, the group $G$) moving to the member's construction.
@@ -159,12 +210,31 @@ parameters:
             symmetric, since a permutation $\pi$ of $U$ preserves finiteness of extensions; the haecceity
             $j\mapsto\{j\cdot x\}$ of an entity is pinned down by the set pinning $x$ and symmetric, so
             identity is literal.
-  construction:
-    text: The objects, arrows and symmetry groups, and which intensions the domains hold, as the
-      member's source gives them.
+          ideally-full-action-model: This is the construction.
+          other-settings-considered: The record's arguments say to which settings they apply.
+      finite-pins-as-given:
+        text: >-
+          A [[symmetry-constraint|symmetric ideally-full]] model with finite pinning sets: each object carries
+          a group of arrows to itself, its symmetries, the arrows act on points, and the relational domains hold
+          exactly the symmetric entities [[pinning|pinned down]] by a finite set of points.
+        label: finite pins, individuals and Σ as given
+        brief: symmetric ideally-full, finite pinning sets; recorded only with the individuals and Σ given
+        meets:
+          ideally-full-action-model: This is the construction.
+          finite-pinning: This is the construction.
+          symmetric-domains: >-
+            The relational domains hold exactly the symmetric entities pinned down by a finite set of points.
+          finitely-pinned-domains: >-
+            The domains hold exactly the symmetric entities pinned down by a finite set of points; arrows
+            agreeing on such a set transport the entity alike, since they still agree on it after any further
+            arrow.
+  category:
+    text: The objects, the arrows, the points they act on and the symmetry groups, as the member's source gives
+      them.
   individuals:
     text: What the individuals are. Each member is recorded with the individuals its construction
-      gives; its variant with one individual is generated.
+      gives; the variant with one individual is generated for the members whose arguments have been sorted
+      by whether they need the individuals.
     generate: true
     default: base
     values:
@@ -186,13 +256,14 @@ parameters:
           arrows still act on the base as the construction says, and the base still supplies the
           pinning sets and the symmetry groups.
         label: one individual
+        requires: [other-settings-considered]
         brief: a single individual; the base still supplies the pinning sets and symmetries
         meets:
           one-individual: There is a single individual at every object.
           homogeneous-individuals: There is only one individual.
   sigma:
-    text: The interpretation of Σ. Each member is recorded with Σ top; its variant with the other
-      is generated.
+    text: The interpretation of Σ. Most members are recorded with Σ top, and their variants with the
+      others are generated where the conditions for them are met.
     generate: true
     values:
       # Revised 3 October 2026 (Claude Opus 5.5, at Cian Dorr's direction): Σ has no individual
@@ -206,6 +277,7 @@ parameters:
           denotes the top element of its type.
         label: Σ top
         brief: every constant of Σ denotes the top element of its type
+        requires: [other-settings-considered]
         meets:
           sigma-top: This is the interpretation.
       # Revised 2 December 2026 (Claude Opus 5.5, prompted by Cian Dorr): a second designated constant
@@ -239,17 +311,19 @@ parameters:
         meets:
           sigma-independent-pair: This is the interpretation.
 
-# Conditions of the topic that every member meets (4 October 2026, Claude Fable 5.1, at Cian Dorr's
+# Conditions of the topic that every member meets, or every member meeting some others (4 October 2026, Claude Fable 5.1, at Cian Dorr's
 # direction, when the collapse lemma for Intensional Choice became a general argument).
 meets:
   # Claude Opus 5.5 (Anthropic), prompted by Cian Dorr, 12 December 2026 (agent M6), for the general
   # argument finite-rigidity-invariant-proposition-classes.
-  invariant-codomain-intensions: >-
-    Every pinning ideal contains $\varnothing$, and an intension whose value at an arrow depends only on
-    the arrow's codomain is pinned down by $\varnothing$; if its value at each arrow into $U$ is closed
-    under transport by $G_U$ it is symmetric, so it is in the domain at every object. The haecceity
-    $j\mapsto\{j\cdot x\}$ of an entity of any type is symmetric and pinned down by the set pinning $x$,
-    and two entities are identical at an identity arrow only if equal, so identity is literal there.
+  invariant-codomain-intensions:
+    requires: [ideally-full-action-model]
+    text: >-
+      Every pinning ideal contains $\varnothing$, and an intension whose value at an arrow depends only on
+      the arrow's codomain is pinned down by $\varnothing$; if its value at each arrow into $U$ is closed
+      under transport by $G_U$ it is symmetric, so it is in the domain at every object. The haecceity
+      $j\mapsto\{j\cdot x\}$ of an entity of any type is symmetric and pinned down by the set pinning $x$,
+      and two entities are identical at an identity arrow only if equal, so identity is literal there.
   # Added 25 October 2026 (Claude Opus 5.5, prompted by Cian Dorr), for the general argument
   # second-order-analysis-full-continuum.
   full-continuum-everywhere:
@@ -296,6 +370,15 @@ lean:
   settings: {individuals: base, frame: finite-pins}
 
 conditions:
+- id: ideally-full-action-model
+  text: >-
+    The model is itself an action model in which, at every object, the relational domains hold exactly the
+    symmetric entities pinned down by a set in an ideal: not a limit or an ultraproduct of such models, nor
+    a model with arrows into models of another kind.
+- id: other-settings-considered
+  text: >-
+    The record is also considered with a single individual and with every constant of Σ denoting the top
+    element, and its arguments say at which of these settings they apply.
 - id: infinitely-many-orbits-everywhere
   text: >-
     At every object reachable from the evaluation point, the entities of some relational type there fall

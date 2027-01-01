@@ -12,26 +12,33 @@ references:
 
 about: >-
   A [[roots-and-entrances|root]] built in the ambient universe, in front of
-  [[roots-and-entrances|components]] whose type hierarchies are formed inside countable models of
-  Zermelo set theory with Choice. Such a model can believe its own theory inconsistent, so its natural
-  numbers, and hence the Frege numbers of a component built inside it, are nonstandard; or two models
-  can disagree about CH. A root entity has an arbitrary actual extension together with, for each entrance,
-  one whole entity of the component entered, as in a [[coalesced-sum|coalesced sum]]: the root looks
-  out on worlds whose arithmetic, or whose continuum, differs from its own. The method generalizes
-  Cian Dorr's coalesced sum of two disagreeing extensional arithmetics,
-  [[coalesced-two-extensional-arithmetics-root]].
+  [[roots-and-entrances|components]] whose type hierarchies are formed inside countable models of Zermelo
+  set theory with Choice. Such a model can believe its own theory inconsistent, so its natural numbers,
+  and hence the Frege numbers of a component built inside it, are nonstandard; or two models can disagree
+  about CH. A root entity has an arbitrary actual extension together with, for each entrance, one whole
+  entity of the component entered, as in a [[coalesced-sum|coalesced sum]]: the root looks out on worlds
+  whose arithmetic, or whose continuum, differs from its own. The method generalizes Cian Dorr's coalesced
+  sum of two disagreeing extensional arithmetics, [[coalesced-two-extensional-arithmetics-root]].
 
 
-  The members vary the components (one nonstandard component, as an extensional
-  [[terminals|terminal]], a full action of the model's integers, or of its Cantor group; or four
-  components, the standard hierarchy, a nonstandard one and two disagreeing about CH, as terminals or
-  as actions of their own additive monoids), the root's [[loops-and-returns|loops]] (none; the Cantor
-  group, absorbed by the entrance; or a free monoid of [[words-and-coefficients|words]], with an
-  independent entrance to each component at every word and the constants of Σ [[gluing|glued]] on
-  them), whether a single component's CH agrees with the ambient one (a generated variant), and the
-  individuals. Related constructions with disagreeing arithmetic elsewhere:
-  [[stone-words-disagreeing-arithmetic]], [[symmetric-cohen-classes-disagreeing-arithmetic]] and
-  [[recurrent-worlds-with-disagreeing-arithmetic]], whose two worlds see each other.
+  The members vary the components (one nonstandard component, as an extensional [[terminals|terminal]], a
+  full action of the model's integers, or of its Cantor group; or four components, the standard hierarchy,
+  a nonstandard one and two disagreeing about CH, as terminals or as actions of their own additive
+  monoids; or a world with finite sinks of its own), the root's [[loops-and-returns|loops]] (none; the
+  Cantor group, absorbed by the entrance; or a free monoid of [[words-and-coefficients|words]], with an
+  independent entrance to each component at every word and the constants of Σ [[gluing|glued]] on them),
+  whether a single component's CH agrees with the ambient one (a generated variant), and the individuals.
+  Related constructions with disagreeing arithmetic elsewhere: [[stone-words-disagreeing-arithmetic]],
+  [[symmetric-cohen-classes-disagreeing-arithmetic]] and [[recurrent-worlds-with-disagreeing-arithmetic]],
+  whose two worlds see each other.
+
+
+  In [[finite-exits-with-arithmetic-disagreement]], by GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi,
+  both the root and the component are built inside set models, one of which is an element of the other,
+  and the component goes on to [[terminals|sinks]] with one individual, one for each of its natural
+  numbers. Arithmetic, or in a second version only analysis and the continuum hypothesis, still differs
+  between the root and the component. But every world sees a sink, where every type is finite, so no type
+  is necessarily infinite, and Arithmetic Necessitism holds vacuously.
 
 # Formed 2 December 2026 (Claude Opus 5.5, prompted by Cian Dorr) by merging the groups
 # entrances-to-one-nonstandard-arithmetic and free-word-roots-over-arithmetic-components (both formed
@@ -54,6 +61,7 @@ order:
 - cantor-entrance-to-nonstandard-cantor-arithmetic
 - free-words-over-disagreeing-arithmetics
 - free-words-over-infinite-arithmetic-shifts
+- finite-exits-with-arithmetic-disagreement
 
 definition: >-
   Work in ZFC. {{components}} {{continuum}} {{root}} {{individuals}} Evaluation point: the root.
@@ -205,6 +213,7 @@ notes: >-
 arguments:
 - id: exact-images
   when: {root: none}
+  requires: [single-component]
   holds: [necessary-barcan-r, necessary-tame-rigidity-r, necessary-rigid-power-r, necessary-weakly-rigid-power-r, necessary-inextensible-comprehension-r]
   by: OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi
   date: '2026-11-27'

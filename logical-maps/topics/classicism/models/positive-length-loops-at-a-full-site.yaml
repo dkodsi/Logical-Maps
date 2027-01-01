@@ -1,0 +1,242 @@
+id: positive-length-loops-at-a-full-site
+name: Graded loops at the full site
+group: finite-support-one-object
+settings:
+  frame:
+    text: >-
+      There are two objects. The points at the root are the cosets of certain small groups of loops, and an
+      entity may depend on one of these; at the other object one point is enough to tell all the loops apart,
+      so nothing is excluded.
+  category:
+    text: >-
+      The objects are a root $R$ and a target $W$, with no arrows from $W$ to $R$. The loops at $R$ are the
+      finite-support sequences of $0$s and $1$s, composed by adding modulo 2; call this group $G$, and let
+      $U_j$ be the subgroup of sequences whose first $j$ terms are $0$.
+  individuals:
+    text: >-
+      The individuals are the same set, of the size of the continuum, at both objects, and are fixed by all
+      arrows.
+  sigma:
+    text: >-
+      Relational constants denote bottom.
+  grading: length
+parameters:
+  grading:
+    text: The loops at $W$, and how they act on the entrances from $R$.
+    generate: true
+    values:
+      length:
+        label: positive lengths
+        text: >-
+          The loops at $W$ are the identity and the pairs $(n,b)$ with $n\ge1$ and $b\in\{0,1\}$. Lengths
+          $n$ add, and a composite keeps the bit of the loop taken first. There is an entrance $R\to W$
+          for each element of $G$. A loop at $R$ taken first adds its sequence to the entrance, and the
+          loops at $W$ leave entrances unchanged.
+      collapse:
+        label: collapsing bit
+        text: >-
+          The loops at $W$ are triples $(n,g,b)$ with $n\in\mathbb N$, $g\in G$ and $b\in\{0,1\}$, composed
+          by adding each coordinate (the last two modulo 2), except that triples with the same $n\ge1$
+          and the same $g$ are identified. The entrances $R\to W$ are the pairs $(n,g)$. Loops at $W$
+          act on them by addition, ignoring $b$, and loops at $R$ by addition in the second coordinate.
+certificate:
+  source_id: misc
+  produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  recorded_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  checked_by:
+    - >-
+      GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
+  date: '2026-12-24'
+sources:
+  - >-
+    GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Strong atoms beyond atomless entrances, 24 December
+    2026.
+source_names:
+  - Astra via Kodsi, 24 Dec
+references:
+  - paper: bacon-dorr-classicism
+    role: background
+    locator: §1.3, the definition of C
+purpose: >-
+  Uses the kind of root found in [[stone-terminal-left-inverses]], whose entities ignore a small group
+  of loops, and places it above a full object whose loops have lengths. Both variants have [[atomlessness]]
+  at the root while [[necessary-atoms-are-strong-atoms-t]] fails at the target. In the first, a loop of
+  positive length cannot be cancelled, which gives [[necessary-atoms-are-self-atoms-t]]. The second makes
+  arrows comparable, giving [[necessary-modal-dot-three]] and [[second-order-analytic-necessitism]].
+sigma_scope: any Σ
+definition: >-
+  {{grading}}
+
+
+  An entity of relational type assigns to each outgoing arrow an extension over the domains at its target. At
+  $W$ every such assignment is admitted. At $R$ an entity must, for some $j$, have the same extension at any
+  two arrows that differ only by a loop in $U_j$ taken first. Evaluate at $R$.
+meets:
+  codomain-intensions: >-
+    Loops at $R$ do not change the target, so at $R$ such an assignment ignores them all; at $W$ everything
+    is admitted.
+  extensionally-full: >-
+    At $R$, take the given extension at every loop and the empty one at the entrances; at $W$ everything
+    is admitted.
+  finite-extension-properties-everywhere: >-
+    Identity is literal. The property of properties that holds, at each arrow, of exactly the ones with
+    finite extension at the target depends only on the target, so it is admitted.
+  fixed-infinite-individuals: >-
+    The individuals are the same set, of the size of the continuum, at both objects, fixed by all arrows.
+  infinitely-many-individuals: The individuals are continuum many.
+  infinitely-many-individuals-everywhere: The individuals are continuum many at both objects.
+  infinitely-many-propositions: At $R$, each coset of each $U_j$ gives a proposition, true at the loops
+    in it.
+  infinitely-many-propositions-everywhere: >-
+    At $R$, each coset of each $U_j$ gives a proposition, true at the loops in it. At $W$ every set of
+    the infinitely many loops is a proposition.
+  recurrent-proposition: >-
+    At $R$, let $p$ be true at the loops in $U_1$ and at no other arrow. The loops form a group, so every
+    loop in $U_1$ is followed by a loop outside $U_1$, and that by one in $U_1$.
+  dead-end-arrow:
+    when:
+      grading: length
+    text: 'Every entrance $R\to W$: the loops at $W$ leave it unchanged.'
+  disjoint-persistent-propositions:
+    when:
+      grading: length
+    text: >-
+      That the arrow is an entrance in $U_1$, and that it is an entrance outside $U_1$. The loops at $W$
+      leave entrances unchanged, and both propositions ignore the loops in $U_1$.
+  split-proposition-somewhere:
+    when:
+      grading: length
+    text: >-
+      At $W$, that the length is even, counting the identity as of length $0$: lengths add, and there
+      are loops of length $1$.
+  finitely-many-propositions-after-an-arrow:
+    when:
+      grading: length
+    text: >-
+      Since the loops at $W$ leave an entrance unchanged, a proposition at $R$ is sent by an entrance
+      to $\top$ or to $\bot$.
+  real-number-structure-of-propositions-possible: At $W$, where everything is admitted and there are infinitely
+    many loops.
+  comparable-arrows-everywhere:
+    when:
+      grading: collapse
+    text: >-
+      Of two loops at $W$, or two entrances, the one of greater $n$ is the other followed by a loop with
+      the differences for coordinates; when the $n$ are equal either follows the other. Every arrow out
+      of $R$ factors through every loop at $R$, since these have inverses.
+  split-proposition:
+    when:
+      grading: collapse
+    text: >-
+      That the arrow is an entrance $(n,g)$ with $n$ even. A loop at $R$ is followed by entrances of both
+      kinds, and an entrance by a loop with $n=1$ and by one with $n=2$.
+  recurrent-arrow-colouring:
+    when:
+      grading: collapse
+    text: >-
+      Let $f:\mathbb N\to\mathbb N$ take each value infinitely often; colour an entrance $(n,g)$ by $f(n)$
+      and the loops at $R$ by $0$. After any arrow there are arrows of every greater $n$. The colour ignores
+      the loops at $R$ taken first and depends only on $n$ at the entrances, and so does the transport
+      of $d_A$; so all the entities required are admitted.
+  individuals-settled-for-analysis:
+    when:
+      grading: collapse
+    text: >-
+      Case (b): the individuals are the same set, of the size of the continuum, at both objects, fixed
+      by every arrow, and every assignment that depends only on the target is admitted.
+  isomorphism-changes-a-truth: >-
+    The loops at $R$ form the group $G$. The proposition true at the loops in $U_1$ is admitted, and it
+    is false at a loop whose first term is $1$. The operator has the same extension at every arrow to
+    a given object, so it is admitted.
+  retractions-in-a-truth-everywhere: >-
+    At $R$ take the proposition true at every loop of it and at no other arrow. It is admitted, since
+    it depends only on the target, and every loop is invertible. At $W$ every assignment is admitted,
+    so the identity alone is a proposition.
+  pure-named-constant: >-
+    Every relational constant denotes the bottom element of its type, true of nothing at any world.
+  recoverable-or-settled:
+    when:
+      grading: length
+    text: >-
+      The loops at $R$ are invertible, and the loops at $W$ leave the entrances unchanged, so after an
+      entrance no proposition of $R$ ever changes its truth value.
+  truth-regained-after-losses-somewhere:
+    when:
+      grading: length
+    text: >-
+      At $W$, take the proposition that the length is even. A loop of length 1 makes it false and makes
+      the truth that the length was no more than it was impossible; another makes it true again.
+  truth-regained-after-losses:
+    when:
+      grading: collapse
+    text: >-
+      Take $p$ to be true at $R$ and at the entrances $(n,g)$ with $n$ even. An entrance or loop that
+      makes $n$ odd makes it false and makes the truth that one was still at $R$, or that $n$ was no more
+      than it was, impossible; one more step makes it true again.
+  untransported-proposition:
+    when:
+      grading: collapse
+    text: >-
+      After an entrance, the property of having the same truth value at the loop $(0,0,1)$ as at the identity.
+      The loops act on entrances without regard to $b$, so every transport has it; a proposition true
+      at just one of the two lacks it. The property holds of everything at the loops of $R$.
+arguments:
+  - id: common
+    choice: uses
+    writeup: positive-length-loops-at-a-full-site
+    text: >-
+      Free translation at the root splits any occupied row using a finer open subgroup. At the full target,
+      a singleton scalar row can acquire two distinct occurrences under transport.
+    holds:
+      - atomlessness
+    fails:
+      - necessary-atoms-are-strong-atoms-t
+  - id: length
+    when:
+      grading: length
+    choice: uses
+    holds:
+      - necessary-atoms-are-self-atoms-t
+      - self-atoms-are-strong-atoms-r
+    writeup: positive-length-loops-at-a-full-site
+    text: >-
+      Positive length excludes a nonidentity left stabilizer of a target row. Every occupied root row
+      splits, and the trivial left action on entrances prevents a root self-atom from first appearing
+      at the target.
+  - id: collapse
+    when:
+      grading: collapse
+    choice: uses
+    holds:
+      - necessary-modal-dot-three
+      - second-order-analytic-necessitism
+    writeup: positive-length-loops-at-a-full-site
+    text: >-
+      The target arrows have comparable continuation cones. Continuum many indices support the full real
+      structure and its power fields by exact images.
+  - id: no-join-of-first-ones
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    choice: free
+    fails:
+      - countable-boolean-completeness-t
+    text: >-
+      Let $q_n$ be true at the loops at $R$ whose first $1$ is the $n$th term and whose next term is $0$,
+      and at no entrance. It ignores the loops in $U_{n+2}$, so it is admitted. Every set of propositions
+      is an actual extension at $R$, so there is a property whose instances are the $q_n$, and it is countable.
+      Let $u$ be an upper bound, and let it ignore the loops in $U_j$. For large $n$ the loops in $q_n$
+      belong to $U_j$, so $u$ is true throughout $U_j$. For one such $n$, remove from $u$ the loops whose
+      first $1$ is the $n$th term and whose next term is $1$. The result is admitted, is still an upper
+      bound, and is strictly below $u$. So there is no least upper bound.
+  - id: loops-of-the-root
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    choice: free
+    fails:
+      - truth-implies-five-necessity
+    text: >-
+      At $R$ let $Xp$ say, at a loop, that $p$ is true after every loop at $R$, and at an entrance, that
+      $p$ is true. This depends only on the target, so $X$ is admitted. The loops at $R$ form a group,
+      so $X$ is an S5 operator, and at $W$ it is the identity operator, which is one too. The proposition
+      true at the loops in $U_1$ is true at the identity, but not after every loop, so it does not have
+      $X$, and is not 5-necessary.

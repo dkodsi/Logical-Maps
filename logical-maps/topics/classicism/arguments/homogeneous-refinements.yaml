@@ -1,0 +1,23 @@
+id: homogeneous-refinements
+requires:
+- homogeneous-refinements
+choice: free
+holds:
+- necessary-atomicity-r
+by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi; this formulation, Claude Opus 5.6 (Anthropic), prompted by
+  Cian Dorr
+date: '2026-12-26'
+text: >-
+  At a reachable object $W$ let $X$ be a relational entity other than the bottom one, with pin
+  $N$, and let the tuple $\bar y$ be in its extension at $f:W\to U$. Let $Q$ be a pin at $U$ such
+  that the symmetries of $U$ fixing $Q$ pointwise fix $\bar y$. Take $f'$ and $N'$ from the
+  condition. Let $A$ have in its extension at $f''$ exactly the tuples $h\bar y$ for symmetries
+  $h$ of $U$ such that $h\circ f'$ agrees with $f''$ on $N'$. It has pin $N'$ and respects the
+  symmetries, so it is in the domain. It entails $X$: $X$ has $\bar y$ at $f'$, which agrees with
+  $f$ on $N$; so it has $h\bar y$ at $h\circ f'$, and at any $f''$ that agrees with that on
+  $N'\supseteq N$. Now let $Z$ entail $A$ and not be bottom. By symmetry $Z$ has $\bar y$ at some
+  $f_2$ that agrees with $f'$ on $N'$. Let $f_3$ also agree with $f'$ on $N'$, and let $T$ be a
+  pin of $Z$. There are symmetries $g_2,g_3$ of $U$ fixing $Q$ pointwise such that $g_2\circ f'$
+  agrees with $f_2$, and $g_3\circ f'$ with $f_3$, on $T$. Then $g_3g_2^{-1}\circ f_2$ agrees with
+  $f_3$ on $T$, and $g_3g_2^{-1}$ fixes $\bar y$; so $Z$ has $\bar y$ at $f_3$. By symmetry again
+  $Z$ has $h\bar y$ wherever $A$ does. So $Z=A$, and $A$ is an atom.

@@ -44,6 +44,12 @@
    "additionalProperties": {"oneOf": [{"type": "string", "minLength": 1}, {"type": "object", "additionalProperties": false, "required": ["text"], "properties": {"text": {"type": "string", "minLength": 1}, "sigma_scope": {"type": "string", "minLength": 1, "description": "For prose of the record's own interpreting Σ: the signatures it covers (see sigma_scope), at the member's own settings only."}}}]},
    "description": "A group's member: a setting for each of the group's parameters. A parameter with named values takes one of them, or {text: ...} for prose of the record's own; a prose slot takes the prose."
   },
+  "parameters": {
+   "type": "object", "minProperties": 1,
+   "description": "A group's member: parameters of its own, for versions that no other member has, written as a group's are (group.schema.json). Its settings give each a value, its definition may have their slots, and each generated value gives a variant.",
+   "propertyNames": {"pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"},
+   "additionalProperties": {"type": "object", "additionalProperties": false, "required": ["text"], "properties": {"text": {"type": "string", "minLength": 1, "description": "What the parameter is."}, "generate": {"type": "boolean", "description": "Each member also gives a variant, a model of its own, for every other value whose requires it meets."}, "default": {"type": "string", "description": "A generated parameter's value for a member that sets none."}, "values": {"type": "object", "minProperties": 1, "propertyNames": {"pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"}, "additionalProperties": {"oneOf": [{"type": "string", "minLength": 1, "description": "The prose this value puts in the definition."}, {"type": "object", "additionalProperties": false, "required": ["text"], "properties": {"text": {"type": "string", "minLength": 1, "description": "The prose this value puts in the definition."}, "label": {"type": "string", "minLength": 1, "description": "A few words naming the value in a variant's name."}, "sigma_scope": {"type": "string", "minLength": 1, "description": "For a value fixing how Σ is interpreted: the signatures Σ it covers (see sigma_scope in model.schema.json). Every member and variant at this value inherits it unless the record gives its own."}, "brief": {"type": "string", "minLength": 1, "description": "One line saying what the value means, listed with its label on the group's page."}, "requires": {"type": "array", "items": {"type": "string"}, "uniqueItems": true, "description": "Conditions a member must meet to take this value."}, "choiceless": {"type": "boolean", "description": "The value reads the construction in a metatheory without the axiom of choice: a model or variant at it gets only the arguments marked choice: free, and no Lean certificates."}, "meets": {"type": "object", "additionalProperties": {"type": "string", "minLength": 1}, "description": "Conditions (the group's or the topic's) every model at this value meets, with the reason."}}}]}}}}
+  },
   "meets": {
    "type": "object",
    "additionalProperties": {"oneOf": [{"type": "string", "minLength": 1},
@@ -51,6 +57,44 @@
       "text": {"type": "string", "minLength": 1},
       "when": {"$ref": "#/$defs/argument/properties/when"}}}]},
    "description": "Each condition it meets, with the reason: a condition of its group's, or of the topic's (conditions.yaml), which brings the topic's general arguments that require it. A reason given as {text, when} holds only at the group settings its `when` names."
+  },
+  "sees": {
+    "type": "array",
+    "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "model",
+        "text",
+        "by",
+        "date"
+      ],
+      "properties": {
+        "model": {
+          "type": "string",
+          "minLength": 1
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "when": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "by": {
+          "type": "string",
+          "minLength": 1
+        },
+        "date": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        }
+      }
+    },
+    "description": "The models it sees: those at whose evaluation point every closed pure sentence necessary here is true, with why. Verdicts pass along such a link by the rules of the topic's visibility.yaml. `when` names the settings, other than its own, of the variant the link is for; `model` is the record or variant seen."
   },
   "construction": {
    "type": "object",
@@ -286,7 +330,7 @@
  },
  "else": {
   "required": ["satisfies", "violates"],
-  "properties": {"construction": false, "history": false, "group": false, "settings": false, "meets": false},
+  "properties": {"construction": false, "history": false, "group": false, "settings": false, "meets": false, "parameters": false},
   "if": {
    "properties": {
     "status": {

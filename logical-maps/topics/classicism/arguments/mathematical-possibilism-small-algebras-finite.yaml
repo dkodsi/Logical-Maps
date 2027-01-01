@@ -1,0 +1,51 @@
+id: mathematical-possibilism-small-algebras-finite
+requires:
+- one-individual
+- countable-parts-of-infinite-extensions
+- infinitely-many-propositional-atoms
+choice: uses
+holds:
+- forcing-possibilism
+by: OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi; this formulation, Claude Opus 5.6 (Anthropic),
+  prompted by Cian Dorr
+date: '2026-12-26'
+text: >-
+  It is shown that the algebras that are small in the sense of the principle are finite, and that
+  every finite one is represented.
+
+
+  *The benchmark.* The ordinal benchmark $H$ is the least property, at its type, that has the
+  ordinal zero and is closed under successor and under limits of rigid subcollections. Let
+  $z_0,z_1,z_2$ be the closed terms saying of a relation and a property of individuals that the
+  relation well-orders the property and that the property has at least $0$, at least $1$ and at
+  least $2$ instances. Necessarily there is just one individual, so $z_2$ is necessarily empty.
+  Then $z_0$ is the ordinal zero, the successor of $z_0$ is $z_1$, that of $z_1$ is $z_2$, and
+  that of $z_2$ is $z_2$, by Intensionality. Let $Y$ be a rigid property all of whose instances
+  are among $z_0,z_1,z_2$. By persistence and inextensibility $Y$ is necessarily coextensive with
+  the finite disjunction $\lambda z\, .\,z=z_i\lor\dots$ over those that are its instances.
+  Necessarily $z_0$ includes $z_1$, which includes $z_2$, so the limit of $Y$, which requires a
+  well-ordered property to satisfy every instance of $Y$, is necessarily coextensive with the last
+  $z_i$ on the list, or with $z_0$ if the list is empty. So being one of $z_0,z_1,z_2$ is a
+  property with zero and the closure conditions, and $H$ has at most three instances.
+
+
+  *Small algebras are finite.* Let $B$ carry a complete Boolean algebra and have an infinite
+  actual extension, and let $Y$ be the countably infinite part of it that the condition supplies;
+  choice is used only here, and in finding such a part. All relations among members of $Y$ are
+  actual extensions, and finitely many entities can always be paired off by a term with
+  parameters. So $H<Y$. If $A\subseteq Y$ has $A<Y$ then $A$ is finite, as an infinite subset of
+  $Y$ is in bijection with $Y$ by an actual extension. Its finitely many subcollections are coded
+  one to one by the members of a finite $C\subseteq Y$, and $C<Y$. So $Y$ is power-closed and
+  larger than $H$, and $B$ is not small.
+
+
+  *Finite algebras are represented.* A finite complete Boolean algebra is the algebra of subsets
+  of its $k$ atoms. Let $a_1,\dots,a_k$ be different propositional atoms and $p$ their
+  disjunction, or $\bot$ if $k=0$. A proposition $q$ that entails $p$ is the disjunction of the
+  $q\land a_i$, each of which is $\bot$ or $a_i$; and different sets of the $a_i$ have different
+  disjunctions, since $a_i\land a_j=\bot$ for $i\ne j$. So the propositions entailing $p$, ordered
+  by entailment, are isomorphic to the algebra. The isomorphism relates finitely many pairs, so a
+  term with parameters defines it. Hence Mathematical Possibilism holds. Necessity enters only
+  through theorems of C and the number of individuals, so the model need not be literally an
+  action model.
+writeup: mathematical-possibilism-in-full-action-models

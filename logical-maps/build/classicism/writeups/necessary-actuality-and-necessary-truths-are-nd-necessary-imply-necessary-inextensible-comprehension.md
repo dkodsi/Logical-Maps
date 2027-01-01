@@ -13,7 +13,7 @@
 
 ## Proof
 
-The boxed form of [[actuality-and-truths-are-nd-necessary-imply-inextensible-comprehension]]. Its proof derives each instance of the conclusion in C from finitely many instances of the premises; necessitate the conditional and apply K.
+The necessitated version of [[actuality-and-truths-are-nd-necessary-imply-inextensible-comprehension]].
 
 ## Revisions
 

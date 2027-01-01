@@ -1,0 +1,29 @@
+id: choice-full-actual-extensions-everywhere
+requires:
+- full-actual-extensions-everywhere
+choice: uses
+holds:
+- necessary-transversal-choice-r
+- necessary-relational-choice-r
+- necessary-well-ordering-r
+by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+date: '2026-12-26'
+text: >-
+  Take any world that counts for necessity at the evaluation object. Let $M$ be the universe of
+  the condition; it satisfies Choice, and the domains at the world are sets in it. Transversal
+  Choice: the extension of an equivalence relation on a type is a set in $M$, so $M$ has a set
+  with exactly one member in each class. That set is the extension of some property, and this
+  property is a transversal. Relational Choice: the extension of a serial relation is a set in $M$
+  in which every input has an output, so $M$ has a subset of it that is a function defined on
+  every input, and this is the extension of some relation. Well-Ordering: $M$ has a well-order of
+  the domain of the type, and this is the extension of some relation $R$; the extension of any
+  property is a set in $M$, so it has an $R$-least member if it is not empty. None of the three
+  principles contains a modal operator, so extensions at the world are all that matters. The
+  identity in the definition of a functional relation is genuine identity there: singletons are
+  extensions, so distinct entities at the world differ in some property. In a Boolean-valued
+  universe these are theorems of set theory about the sets of that universe, so they have value
+  one. In an ultraproduct the principles hold because they hold in each factor. Since this holds
+  at every world that counts for necessity, the principles hold necessarily. At different worlds
+  different transversals, subrelations and well-orders may be used, and nothing is said about
+  whether one relation serves at all of them; for that see
+  modal-well-ordering-uniform-well-orders.

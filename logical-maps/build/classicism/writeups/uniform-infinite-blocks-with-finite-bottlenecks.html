@@ -1,0 +1,615 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Equivariant block models for Boolean completeness and comprehension</title><link rel="icon" type="image/png" href="../favicon.png">
+<style>/* Fixed forest palette, adapted from the supplied style example.
+   Semantic and source hues retain their meaning in both modes. */
+:root {
+  --bg: #f3f1e8;
+  --panel: #f8f7f0;
+  --panel-2: #e9ecdf;
+  --line: #d4d9c9;
+  --line-strong: #a2ae97;
+  --ink: #283c28;
+  --ink-2: #4f604b;
+  --ink-3: #5f6d58;
+  --accent: #356044;
+  --link-hover: #914b30;
+  --human: #3e7052;
+  --assisted: #746044;
+  --ai: #a35b36;
+  --derived: #7b8271;
+  --indep: #a0483a;
+  --open: #e2e5d9;
+  --open-ink: #65705f;
+  --conj: #896b27;
+  --star-new: #b07a12;
+  --star-lit: #3b67a0;
+  --node-fill: #f8f7f0;
+  --node-stroke: #98a68b;
+  --junction: #52634b;
+  --hl: #e0e7cd;
+  --focus: #914b30;
+  --badge-ink: #ffffff;
+  --warning-bg: #f4e6dc;
+  --source-forest: #3e7052;
+  --source-rust: #a25336;
+  --source-ochre: #896b27;
+  --source-slate: #4c7279;
+  --source-berry: #80556d;
+  --source-olive: #69753c;
+  --source-misc: #696d61;
+  --shadow: 0 4px 24px rgb(40 60 40 / 12%);
+  --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  --serif: var(--sans);
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --bg: #0e1912;
+  --panel: #142018;
+  --panel-2: #1d2b20;
+  --line: #304332;
+  --line-strong: #596e51;
+  --ink: #d7dfca;
+  --ink-2: #b3c1a7;
+  --ink-3: #96aa8d;
+  --accent: #a6c699;
+  --link-hover: #dfab89;
+  --human: #94bc95;
+  --assisted: #c1ad8d;
+  --ai: #dca17b;
+  --derived: #83937c;
+  --indep: #e09b86;
+  --open: #243327;
+  --open-ink: #a2b398;
+  --conj: #d0b36b;
+  --star-new: #e0b24e;
+  --star-lit: #93b6e2;
+  --node-fill: #19261c;
+  --node-stroke: #627957;
+  --junction: #b3c1a7;
+  --hl: #30422a;
+  --focus: #dfab89;
+  --badge-ink: #0e1912;
+  --warning-bg: #32251f;
+  --source-forest: #94bc95;
+  --source-rust: #dca17b;
+  --source-ochre: #d0b36b;
+  --source-slate: #95bcc1;
+  --source-berry: #c5a0b7;
+  --source-olive: #b6c383;
+  --source-misc: #a9b09c;
+  --shadow: 0 4px 24px rgb(0 0 0 / 25%);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); scrollbar-color: var(--line-strong) var(--bg); }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.6 var(--sans); }
+button, input, select { font: inherit; color: inherit; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { color: var(--link-hover); text-decoration: underline; text-underline-offset: 3px; }
+input[type="checkbox"] { accent-color: var(--accent); }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+::selection { background: var(--hl); color: var(--ink); }
+.theme-toggle { border: 0; padding: 6px 0; background: transparent; color: var(--ink-2); cursor: pointer; font: 13px var(--sans); white-space: nowrap; }
+.theme-toggle:hover { color: var(--link-hover); }
+.display-toggles { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 16px; }
+.theme-toggle[aria-pressed="true"] { color: var(--accent); }
+
+/* A prismatic name: one rainbow wheel around a point in the word, spinning;
+   --prism-x and --prism-y move that point off the middle.
+   Pure spectral stops, turned by a registered angle rather than a hue
+   filter, which would muddy them. */
+@property --prism { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+.prismatic { font-weight: 600; color: transparent; background: conic-gradient(from var(--prism) at var(--prism-x, 50%) var(--prism-y, 50%), #ff1a1a, #ff8a00, #ffd000, #22c33a, #00a8f0, #3d4bff, #b026ff, #ff1a1a); -webkit-background-clip: text; background-clip: text; animation: prism-spin 6s linear infinite; }
+/* As a link it keeps the gradient on hover, under an accent underline. */
+a.prismatic, a.prismatic:hover { color: transparent; }
+a.prismatic:hover { text-decoration-color: var(--accent); }
+@keyframes prism-spin { to { --prism: 360deg; } }
+@media (prefers-reduced-motion: reduce) { .prismatic { animation: none; } }
+
+/* Standalone write-ups use the same quiet, ruled typography as the map. */
+html:has(body.writeup-page) { background: var(--bg); }
+body.writeup-page { max-width: 82ch; margin: 3em auto; padding: 0 1.5em 3em; font: 16px/1.7 var(--sans); overflow-wrap: anywhere; }
+.writeup-nav { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 16px; border-bottom: 1px solid var(--line); padding-bottom: 12px; margin-bottom: 24px; font-size: 13px; }
+.writeup-page h1 { font-size: 1.4em; line-height: 1.4; margin: 0 0 20px; color: var(--ink); }
+.writeup-page h2 { font-size: 1.15em; line-height: 1.4; margin: 1.8em 0 .5em; padding-top: 14px; border-top: 1px solid var(--line); }
+.writeup-page h3 { font-size: 1em; }
+.writeup-page p { margin: 0 0 12px; }
+.writeup-page .cert { color: var(--ink-2); font-size: .85em; }
+.writeup-page code, .writeup-page pre { font: .85em/1.6 var(--mono); color: var(--ink); }
+.writeup-page pre { padding: 14px; background: var(--panel-2); overflow-x: auto; }
+.writeup-page blockquote { color: var(--ink-2); border-left: 2px solid var(--line-strong); margin-left: 0; padding-left: 20px; }
+.writeup-page math[display="block"] { display: block; overflow-x: auto; padding: 8px 0; }
+.writeup-page table { display: block; overflow-x: auto; border-collapse: collapse; }
+.writeup-page th, .writeup-page td { border-bottom: 1px solid var(--line); padding: 8px 12px; }
+@media (max-width: 600px) {
+  body.writeup-page { margin: 1.5em auto; padding: 0 1em 2em; }
+}
+@media print {
+  :root, :root[data-theme="dark"] { --bg: white; --ink: #283c28; --ink-2: #4f604b; --accent: #356044; --line: #d4d9c9; color-scheme: light; }
+  .writeup-nav { display: none; }
+  body.writeup-page { max-width: none; margin: 0; padding: 0; }
+}
+
+/* Teal-grey, muted rust, deep teal and warm stone. Screen-only overrides
+   preserve print styling. */
+@media screen {
+  :root {
+    --bg: #ebf1f1;
+    --panel: #e1eae9;
+    --panel-2: #d0dfde;
+    --line: #c0cecd;
+    --line-strong: #849997;
+    --ink: #303b3a;
+    --ink-2: #4a5a59;
+    --ink-3: #526160;
+    --accent: #884932;
+    --link-hover: #6f3827;
+    --derived: #6f8180;
+    --open: #d6e2e1;
+    --open-ink: #526160;
+    --node-fill: #f1f6f6;
+    --node-stroke: #7f9391;
+    --junction: #596b6a;
+    --human: #2f6b66;
+    --source-forest: #2f6b66;
+    --hl: #e6ddd0;
+    --focus: #884932;
+    --shadow: 0 4px 24px rgb(48 59 58 / 10%);
+  }
+
+  :root[data-theme="dark"] {
+    --bg: #171e1d;
+    --panel: #202a29;
+    --panel-2: #2b3736;
+    --line: #3d4b4a;
+    --line-strong: #6b817f;
+    --ink: #dbe8e7;
+    --ink-2: #b9cbca;
+    --ink-3: #a6bdbb;
+    --accent: #e2ad92;
+    --link-hover: #f0c3aa;
+    --derived: #87a09e;
+    --open: #303d3c;
+    --open-ink: #aec6c4;
+    --node-fill: #263130;
+    --node-stroke: #738d8b;
+    --junction: #b3cbc9;
+    --human: #86c0b6;
+    --source-forest: #86c0b6;
+    --hl: #463f37;
+    --focus: #e2ad92;
+    --badge-ink: #171e1a;
+    --shadow: 0 4px 24px rgb(0 0 0 / 24%);
+  }
+}
+
+/* Shared Okabe–Ito palette: https://jfly.uni-koeln.de/color/#pallet
+   Loaded after topic themes. Sky blue and orange distinguish positive and
+   negative relations; darker inks keep small labels readable in light mode.
+   Neutral surfaces are identical across maps. Print uses the shared theme. */
+@media screen {
+  :root[data-palette="colourblind"] {
+    --bg: #f4f5f6;
+    --panel: #ffffff;
+    --panel-2: #e9edf0;
+    --line: #d0d6da;
+    --line-strong: #87949d;
+    --ink: #202930;
+    --ink-2: #45535d;
+    --ink-3: #586670;
+    --accent: #0072b2;
+    --link-hover: #925f00;
+    --human: #0072b2;
+    --assisted: #80506a;
+    --ai: #a44500;
+    --derived: #687780;
+    --indep: #925f00;
+    --open: #e9edf0;
+    --open-ink: #586670;
+    --conj: #80506a;
+    --node-fill: #ffffff;
+    --node-stroke: #7a8b96;
+    --junction: #45535d;
+    --hl: #dce4ea;
+    --focus: #0072b2;
+    --badge-ink: #ffffff;
+    --warning-bg: #fff0ce;
+    --source-forest: #56b4e9;
+    --source-rust: #e69f00;
+    --source-ochre: #d55e00;
+    --source-slate: #0072b2;
+    --source-berry: #cc79a7;
+    --source-olive: #009e73;
+    --source-misc: #687780;
+    --rel-positive: #56b4e9;
+    --rel-negative: #e69f00;
+    --shadow: 0 4px 24px rgb(32 41 48 / 12%);
+  }
+  :root[data-palette="colourblind"][data-theme="dark"] {
+    --bg: #111820;
+    --panel: #18222b;
+    --panel-2: #23303b;
+    --line: #354550;
+    --line-strong: #718492;
+    --ink: #edf2f5;
+    --ink-2: #c1ced7;
+    --ink-3: #a5b5c1;
+    --accent: #56b4e9;
+    --link-hover: #e69f00;
+    --human: #56b4e9;
+    --assisted: #cc79a7;
+    --ai: #e69f00;
+    --derived: #91a1ad;
+    --indep: #e69f00;
+    --open: #23303b;
+    --open-ink: #a5b5c1;
+    --conj: #cc79a7;
+    --node-fill: #1c2933;
+    --node-stroke: #8094a3;
+    --junction: #c1ced7;
+    --hl: #354654;
+    --focus: #56b4e9;
+    --badge-ink: #111820;
+    --warning-bg: #352b18;
+    --source-misc: #91a1ad;
+    --shadow: 0 4px 24px rgb(0 0 0 / 25%);
+  }
+  /* Source swatches use the unmodified palette; outlined badges allow their
+     text to keep the normal contrast on both light and dark surfaces. */
+  :root[data-palette="colourblind"] .badge.source {
+    background: var(--panel);
+    color: var(--ink);
+    border: 1px solid var(--source-color);
+    border-left-width: 4px;
+  }
+}
+</style>
+<script>/* Apply before paint; share the preference between every map and write-up. */
+(() => {
+  const key = 'pmap-theme';
+  const paletteKey = 'pmap-palette';
+  const system = window.matchMedia?.('(prefers-color-scheme: dark)');
+  let preference;
+  let palette;
+  try { preference = localStorage.getItem(key); } catch (_) {}
+  try { palette = localStorage.getItem(paletteKey); } catch (_) {}
+  if (!['light', 'dark'].includes(preference)) preference = null;
+  if (palette !== 'colourblind') palette = 'default';
+  function apply(theme) {
+    document.documentElement.dataset.theme = theme;
+    document.querySelectorAll('[data-theme-toggle]').forEach(button => {
+      button.textContent = theme === 'dark' ? '[Light mode]' : '[Dark mode]';
+      button.setAttribute('aria-label', `Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`);
+    });
+  }
+  function applyPalette() {
+    document.documentElement.dataset.palette = palette;
+    document.querySelectorAll('[data-colourblind-toggle]').forEach(button => {
+      button.setAttribute('aria-pressed', String(palette === 'colourblind'));
+      button.textContent = `[Colourblind mode: ${palette === 'colourblind' ? 'on' : 'off'}]`;
+    });
+  }
+  const initial = () => preference || (system?.matches ? 'dark' : 'light');
+  apply(initial());
+  applyPalette();
+  document.addEventListener('DOMContentLoaded', () => {
+    apply(initial());
+    applyPalette();
+    document.querySelectorAll('[data-theme-toggle]').forEach(button => {
+      button.addEventListener('click', () => {
+        preference = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+        apply(preference);
+        try { localStorage.setItem(key, preference); } catch (_) {}
+      });
+    });
+    document.querySelectorAll('[data-colourblind-toggle]').forEach(button => {
+      button.addEventListener('click', () => {
+        palette = palette === 'colourblind' ? 'default' : 'colourblind';
+        applyPalette();
+        try { localStorage.setItem(paletteKey, palette); } catch (_) {}
+      });
+    });
+  });
+  system?.addEventListener('change', () => { if (!preference) apply(initial()); });
+  window.addEventListener('storage', event => {
+    if (event.key === key || event.key === null) {
+      preference = ['light', 'dark'].includes(event.newValue) ? event.newValue : null;
+      apply(initial());
+    }
+    if (event.key === paletteKey || event.key === null) {
+      palette = event.newValue === 'colourblind' ? 'colourblind' : 'default';
+      applyPalette();
+    }
+  });
+})();
+</script>
+<link rel="stylesheet" href="../math/katex.min.css">
+<script defer src="../math/katex.min.js"></script>
+<script defer src="../math/contrib/auto-render.min.js"></script>
+<script defer src="../math/math.js"></script></head><body class="writeup-page"><nav class="writeup-nav" aria-label="Write-up navigation"><a href="../index.html">← Back to map</a><div class="display-toggles"><button type="button" class="theme-toggle" data-theme-toggle>[Dark mode]</button><button type="button" class="theme-toggle" data-colourblind-toggle aria-label="Colourblind mode" aria-pressed="false">[Colourblind mode: off]</button></div></nav><header id="title-block-header"><h1>Equivariant block models for Boolean completeness and comprehension</h1></header><p>We construct two pointed action models sharing their entire type
+structure. Both satisfy necessary Boolean completeness and necessary
+Barcan at every applicable type. Inextensible comprehension fails at
+both points, but the two-hat principle distinguishes them.</p>
+<h2 id="objects-arrows-and-types">1. Objects, arrows and types</h2>
+<p>The construction works for any infinite regular cardinal <span
+class="math inline">\kappa</span>. The recorded models take <span
+class="math inline">\kappa=\aleph_0</span>.</p>
+<p>Each of two partitioned sets <span class="math inline">A,B</span> has
+a distinguished singleton <span class="math inline">\{c\}</span> and
+<span class="math inline">\kappa</span> ordinary blocks of cardinality
+<span class="math inline">\kappa</span>. Additionally, <span
+class="math inline">B</span> has <span class="math inline">\kappa</span>
+ordinary blocks of each nonzero cardinality below <span
+class="math inline">\kappa</span>. There are no other blocks. Arrows are
+all maps fixing the distinguished point and sending each block into a
+block. These include the identities and are closed under composition.
+Write <span class="math inline">G_D</span> for the group of
+partition-preserving automorphisms of <span class="math inline">D</span>
+fixing <span class="math inline">c</span>.</p>
+<p>Individuals at <span class="math inline">D</span> are its points,
+transported by the arrows themselves. Recursively, an entity <span
+class="math inline">R</span> of relational type <span
+class="math inline">\bar\sigma t</span> at <span
+class="math inline">D</span> assigns to each arrow <span
+class="math inline">h:D\to E</span> a subset <span
+class="math inline">R_h</span> of the product of the argument domains at
+<span class="math inline">E</span>. For propositions the product is a
+singleton. Admit exactly the profiles satisfying both conditions:</p>
+<ol type="1">
+<li>Some pin <span class="math inline">S\subseteq D</span> of
+cardinality below <span class="math inline">\kappa</span> determines the
+extensions: arrows with common target agreeing on <span
+class="math inline">S</span> give equal extensions.</li>
+<li>For every <span class="math inline">g\in G_E</span>, one has <span
+class="math inline">R_{gh}=gR_h</span>, with the componentwise action on
+tuples.</li>
+</ol>
+<p>Transport is defined by <span
+class="math inline">(hR)_k=R_{kh}</span>. This profile is equivariant
+and pinned by <span class="math inline">h[S]</span>. Transport respects
+identities and composition, so automorphisms act bijectively at every
+type. Moreover, arrows agreeing on a pin of <span
+class="math inline">R</span> give literally identical transported
+entities, since they continue to agree there after every
+postcomposition.</p>
+<p>Application at an object uses membership in the identity extension.
+Quantifiers range over the entire admitted domain at that object.
+Necessity ranges over all outgoing arrows, transporting the parameters.
+Individual constants denote <span class="math inline">c</span> and
+relational constants denote the empty profiles, coherently at both
+objects.</p>
+<p>For a lambda abstraction, its extension at <span
+class="math inline">h</span> consists of precisely the tuples satisfying
+its body with the free parameters transported along <span
+class="math inline">h</span>. A pin is the union of the finitely many
+parameter pins, using singleton pins for individuals. Agreement on this
+union gives identical transported parameters.</p>
+<p>Equivariance follows by simultaneous induction on terms and formulas.
+Application uses equivariance of the profiles; equality uses
+bijectivity; quantification uses the bijections of the entire typed
+domains; and necessity reindexes outgoing arrows by precomposition with
+an automorphism. Boolean operations preserve invariance. The abstraction
+clause commutes with transport by associativity. For relation-valued
+bodies one supplies the remaining arguments at the target. This verifies
+closure under abstraction even with higher quantifiers and
+modalities.</p>
+<p>Equality is literal identity. The singleton tests with extensions
+<span class="math inline">\{ha\}</span> are admitted at every argument
+type and separate distinct entities. Necessary universal coextension is
+equality of relational profiles, whereas current coextension compares
+only identity extensions. In particular, the native order <span
+class="math inline">R\le Z</span> is inclusion <span
+class="math inline">R_h\subseteq Z_h</span> at every outgoing arrow. At
+propositional type equality to top is truth along every outgoing arrow.
+These clauses give the required action interpretation of C.</p>
+<h2 id="boolean-completeness-at-both-objects">2. Boolean completeness at
+both objects</h2>
+<p>Fix either object <span class="math inline">D</span> and an admitted
+property <span class="math inline">X</span> of entities of a relational
+type. Put <span class="math inline">\mathcal E=X_{1_D}</span>. Enlarge a
+pin <span class="math inline">S</span> of <span
+class="math inline">X</span> to contain <span
+class="math inline">c</span> and every block of size below <span
+class="math inline">\kappa</span> that it meets. Regularity keeps the
+enlarged pin below <span class="math inline">\kappa</span> in size.</p>
+<p>Every source automorphism fixing <span class="math inline">S</span>
+pointwise preserves <span class="math inline">\mathcal E</span>, by
+pinning and equivariance. Define a profile by <span
+class="math display">V_h=\bigcup_{f|_S=h|_S}\ \bigcup_{R\in\mathcal
+E}R_f,</span> where <span class="math inline">f</span> has the source
+and target of <span class="math inline">h</span>. This is an admitted
+profile: it is pinned by <span class="math inline">S</span>, and
+postcomposition by a target automorphism bijects the indexing arrows in
+the required way. Taking <span class="math inline">f=h</span> shows that
+<span class="math inline">V</span> is an upper bound.</p>
+<p>Let <span class="math inline">Z</span> be any admitted upper bound,
+with pin <span class="math inline">N\supseteq S</span>. Suppose <span
+class="math inline">b\in R_f</span> contributes to <span
+class="math inline">V_h</span>, and take a pin <span
+class="math inline">T\supseteq S</span> of <span
+class="math inline">R</span>. There is a source automorphism <span
+class="math inline">u</span> fixing <span class="math inline">S</span>
+and moving <span class="math inline">T\setminus S</span> off <span
+class="math inline">N</span>. In blocks of size <span
+class="math inline">\kappa</span> meeting <span
+class="math inline">S</span>, permute the remaining points. Move the
+other blocks meeting <span class="math inline">T</span> to fresh blocks
+of the same cardinality disjoint from the blocks meeting <span
+class="math inline">N</span>. This is possible by the multiplicities of
+the blocks and the completion of the small blocks meeting <span
+class="math inline">S</span>.</p>
+<p>Choose <span class="math inline">k</span> agreeing with <span
+class="math inline">h</span> on <span class="math inline">N</span> and
+with <span class="math inline">fu^{-1}</span> on <span
+class="math inline">u[T]</span>. The prescriptions agree on their
+intersection. Any block meeting both prescriptions meets <span
+class="math inline">S</span>, so its prescribed images lie in a common
+target block. Extend blockwise to an arrow. Since <span
+class="math inline">uR\in\mathcal E</span>, we obtain <span
+class="math display">b\in R_{ku}=(uR)_k\subseteq Z_k=Z_h.</span> Thus
+<span class="math inline">V</span> is the least upper bound. Applying
+this construction to the admitted property <span
+class="math inline">\lambda R.X(\neg R)</span> and complementing the
+resulting supremum gives the greatest lower bound of <span
+class="math inline">X</span>.</p>
+<p>This argument treats arbitrary admitted properties, not arbitrary
+external families. It applies at every relational type at both objects,
+proving necessary Boolean completeness.</p>
+<h2 id="barcan-at-every-type">3. Barcan at every type</h2>
+<p>Given <span class="math inline">h:D\to E</span> and a set <span
+class="math inline">N\subseteq D</span> of size below <span
+class="math inline">\kappa</span>, there is an arrow <span
+class="math inline">j:D\to E</span> agreeing with <span
+class="math inline">h</span> on <span class="math inline">N</span> and
+admitting a section <span class="math inline">s:E\to D</span>. Assign a
+distinct fresh source block of size <span
+class="math inline">\kappa</span> to every ordinary target block, map it
+onto that block and choose a section within it. Preserve the
+prescriptions on <span class="math inline">N</span>, fix <span
+class="math inline">c</span> and complete the maps blockwise.</p>
+<p>Suppose an admitted predicate <span class="math inline">R</span>
+necessarily holds of every current entity of its argument type. Take
+<span class="math inline">N</span> pinning <span
+class="math inline">R</span>. For every entity <span
+class="math inline">b</span> of that type at <span
+class="math inline">E</span>, transport functoriality gives <span
+class="math display">b=j(sb)\in R_j=R_h.</span> Hence <span
+class="math inline">R</span> holds universally at every continuation.
+The argument applies at either object and at every type, including
+propositions. It proves all the stated local and necessary Barcan
+schemas.</p>
+<h2 id="failure-of-inextensible-comprehension">4. Failure of
+inextensible comprehension</h2>
+<p>At either object <span class="math inline">D</span>, take <span
+class="math inline">a</span> in an ordinary block <span
+class="math inline">L</span> of size <span
+class="math inline">\kappa</span>. Let <span
+class="math inline">X_h</span> be the block of <span
+class="math inline">h(a)</span>. This is an admitted property pinned by
+<span class="math inline">\{a\}</span>.</p>
+<p>Suppose an inextensible <span class="math inline">Y</span> has <span
+class="math inline">Y_{1_D}=L</span>, and choose a pin <span
+class="math inline">S</span> of <span class="math inline">Y</span>
+containing <span class="math inline">a,c</span>. Choose <span
+class="math inline">h:D\to B</span> sending the ordinary blocks meeting
+<span class="math inline">S</span> into distinct ordinary blocks,
+injectively on <span class="math inline">S</span>, with <span
+class="math inline">L</span> sent into a block of size below <span
+class="math inline">\kappa</span> large enough for <span
+class="math inline">S\cap L</span>. There is a blockwise extension <span
+class="math inline">k:B\to D</span> of the prescribed inverse on <span
+class="math inline">h[S]</span>.</p>
+<p>Every member of <span class="math inline">L</span> necessarily
+satisfies <span class="math inline">X</span>. The identity instance of
+inextensibility therefore gives <span class="math inline">Y\le X</span>.
+Consequently <span class="math inline">M=Y_h</span> has size below <span
+class="math inline">\kappa</span>.</p>
+<p>At <span class="math inline">B</span> the profile <span
+class="math inline">Z_j=j[M]</span> is an admitted test: it is pinned by
+<span class="math inline">M</span> and target-equivariant. Every member
+of <span class="math inline">M</span> necessarily satisfies it.
+Inextensibility at <span class="math inline">h</span> now gives <span
+class="math display">L=Y_{1_D}=Y_{kh}\subseteq Z_k=k[M],</span> which is
+impossible by cardinality. Inextensible Comprehension therefore fails at
+each of the two points.</p>
+<h2 id="the-two-hat-principle-at-the-uniform-object">5. The two-hat
+principle at the uniform object</h2>
+<p>Let <span class="math inline">q</span> be true at <span
+class="math inline">A</span>, with pin <span
+class="math inline">S</span> containing <span
+class="math inline">c</span>. We claim that <span
+class="math inline">\Diamond_{\ne}q</span> holds at every <span
+class="math inline">h:A\to D</span> having a left inverse on <span
+class="math inline">S</span>.</p>
+<p>Such an <span class="math inline">h</span> is injective on <span
+class="math inline">S</span> and reflects block equivalence there. There
+is a split injection <span class="math inline">k:D\to A</span> with
+<span class="math inline">kh</span> the identity on <span
+class="math inline">S</span>: embed the blocks meeting <span
+class="math inline">h[S]</span> into the corresponding original blocks,
+extending the prescribed inverse, and embed the remaining ordinary
+blocks into distinct fresh ordinary blocks. All ordinary blocks of <span
+class="math inline">A</span> have size <span
+class="math inline">\kappa</span>. A blockwise retraction <span
+class="math inline">l</span> satisfies <span
+class="math inline">lk=1_D</span>.</p>
+<p>Thus <span class="math inline">q_{kh}</span> is true, and every
+proposition true at <span class="math inline">D</span> remains possible
+along <span class="math inline">k</span>, witnessed by <span
+class="math inline">l</span>. No currently true proposition can witness
+<span class="math inline">\Box_{\ne}\neg q</span> at <span
+class="math inline">h</span>. This proves the claim.</p>
+<p>Suppose <span class="math inline">\hat{\hat\Box}p</span> at <span
+class="math inline">A</span>, witnessed by <span
+class="math inline">q</span>. Define <span class="math inline">r</span>
+to be true precisely at arrows into <span class="math inline">A</span>
+agreeing on <span class="math inline">S</span> with some automorphism of
+<span class="math inline">A</span>. This is an admitted proposition,
+pinned by <span class="math inline">S</span>, equivariant and currently
+true. If <span class="math inline">\Diamond r</span> holds at <span
+class="math inline">h</span>, a witnessing continuation followed by the
+inverse automorphism gives a left inverse of <span
+class="math inline">h</span> on <span class="math inline">S</span>. The
+claim yields <span class="math inline">\Diamond_{\ne}q</span> there,
+hence <span class="math inline">p</span> by the choice of <span
+class="math inline">q</span>. Thus <span class="math inline">r</span>
+witnesses <span class="math inline">\Box_{\ne}p</span>.</p>
+<h2 id="separation-at-the-mixed-object">6. Separation at the mixed
+object</h2>
+<p>At <span class="math inline">B</span> take <span
+class="math inline">a</span> in an ordinary singleton block. Let <span
+class="math inline">q</span> be true at <span
+class="math inline">h</span> exactly when <span
+class="math inline">h(a)</span> lies in an ordinary singleton block.
+This proposition is admitted and currently true.</p>
+<p>We show that necessarily <span class="math inline">\Diamond_{\ne}q\to
+q</span>. If <span class="math inline">h(a)=c</span>, then <span
+class="math inline">q</span> is impossible along <span
+class="math inline">h</span>. Otherwise, if <span
+class="math inline">q_h</span> is false, choose <span
+class="math inline">b\ne h(a)</span> in the same block. At the target of
+<span class="math inline">h</span> the admitted proposition <span
+class="math inline">s</span> expressing the distinctness of these two
+individuals is true. Whenever a continuation <span
+class="math inline">k</span> makes <span
+class="math inline">q_{kh}</span> true, it identifies the two
+individuals, rendering <span class="math inline">s</span> impossible
+thereafter. Thus <span class="math inline">s</span> witnesses <span
+class="math inline">\Box_{\ne}\neg q</span> at <span
+class="math inline">h</span>. This proves the asserted implication, so
+<span class="math inline">q</span> itself witnesses <span
+class="math inline">\hat{\hat\Box}q</span> at <span
+class="math inline">B</span>.</p>
+<p>On the other hand, embed <span class="math inline">B</span> blockwise
+into distinct ordinary blocks of <span class="math inline">A</span>,
+fixing <span class="math inline">c</span>, by a split injection <span
+class="math inline">h:B\to A</span>. Then <span
+class="math inline">q_h</span> is false. Every proposition currently
+true at <span class="math inline">B</span> is possible along <span
+class="math inline">h</span>, using its left inverse. Hence no such
+proposition witnesses <span class="math inline">\Box_{\ne}q</span>. The
+two-hat principle fails at <span class="math inline">B</span>.</p>
+<h2 id="failure-of-modalized-relational-choice">7. Failure of modalized
+relational choice</h2>
+<p>At either object, individual inequality is necessarily serial.
+Suppose a necessarily functional selector entails inequality. Evaluate
+it at the endomorphism collapsing every individual to <span
+class="math inline">c</span>. Every target automorphism fixes this arrow
+under postcomposition, so equivariance makes the selector’s extension
+invariant under every such automorphism. Its unique value at <span
+class="math inline">c</span> must therefore be fixed by every
+automorphism. The only such individual is <span
+class="math inline">c</span>, since each ordinary block has other blocks
+of the same size. This contradicts selection from inequality and proves
+the failure of modalized relational choice.</p>
+<h2 id="paper-references">Paper references</h2>
+<ul>
+<li><strong>Background: Classicism.</strong> Bacon, Andrew, and Cian
+Dorr (2024). Classicism. In Peter Fritz and Nicholas K. Jones (eds),
+Higher-Order Metaphysics, Oxford University Press, pp. 109–190. The map
+was built from the draft dated 16 May 2023, 87 pages, which does not
+differ materially from the published version; all page, proposition and
+footnote locators in this map refer to that draft’s numbering. — §1.3,
+the definition of C</li>
+</ul>
+</body></html>

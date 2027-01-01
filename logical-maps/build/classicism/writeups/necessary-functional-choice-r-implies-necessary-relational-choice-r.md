@@ -12,11 +12,7 @@
 
 ## Proof
 
-Necessitate the recorded implication from Functional Choice to Relational Choice, a theorem of C, and apply K.
-
-## Notes
-
-The boxed form of [[functional-choice-r-implies-relational-choice-r]].
+The necessitated version of [[functional-choice-r-implies-relational-choice-r]].
 
 ## Sources
 

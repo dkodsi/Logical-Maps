@@ -1,0 +1,100 @@
+id: three-object-linear-terminus
+name: A linear three-object model with a finite sink
+certificate:
+  source_id: misc
+  produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  recorded_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  checked_by:
+    - >-
+      GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 25 December 2026
+  date: '2026-12-25'
+sources:
+  - >-
+    GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, A linear countermodel to necessity of arithmetic,
+    25 December 2026.
+  - >-
+    GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Arithmetic variation above a finite terminal object,
+    25 December 2026.
+source_names:
+  - Astra via Kodsi, inverse images, 25 Dec
+  - Astra via Kodsi, CH, 25 Dec
+references:
+  - paper: bacon-dorr-classicism
+    role: background
+    locator: §1.3, the definition of C
+purpose: >-
+  Like [[finite-exits-with-arithmetic-disagreement]], it makes Arithmetic Necessitism hold vacuously,
+  by a finite last world, while Necessity of Arithmetic fails; here the worlds form a chain of three,
+  so that .3, Grzegorczyk's principle and Boolean Completeness for propositions are necessary, and both
+  infinite worlds agree about CH. Every transport is onto and every rigid relation lifts along it, which
+  gives necessary Barcan and the necessary rigidity of rigidity.
+sigma_scope: any Σ
+definition: >-
+  A [[modal-model|modal model]] with three worlds $a<b<c$. The world $c$ is an [[terminals|extensionalist
+  sink]] with one individual and full domains, so every type is finite there. A relation at $b$ is a pair
+  of an extension at $b$ and a relation at $c$, and a relation at $a$ is a pair of an extension at $a$
+  and a relation at $b$; transport reads the second member. At $a$ every such pair is admitted. The individuals
+  at $a$ are those at $b$, which are infinitely many.
+
+
+  Not every pair is admitted at $b$. The part of the model on $b<c$ is a Henkin model of a recursively
+  axiomatized theory $T$, obtained from the completeness theorem. $T$ requires that transport to $c$ be
+  onto at every type; that, for each relation $Y$ at $c$, the pair of its inverse image and $Y$ be admitted;
+  that all four propositions on $b<c$ be admitted; that arithmetic for properties of individuals satisfy
+  the Peano conditions at $b$; and that real number structures there have the verdict on CH that holds
+  in the universe in which the model is built. $T$ has a model with standard arithmetic, so it leaves
+  some true arithmetical sentence unproved; the tail is chosen to deny one. Individual constants denote
+  one fixed individual of $a$, and relational constants $\bot$. Evaluation point: $a$.
+meets:
+  finitely-many-propositions-everywhere: There are eight propositions at $a$, four at $b$ and two at $c$.
+  boundedly-many-propositions: No object has more than eight propositions.
+  boundedly-many-individuals-somewhere: There is one individual at $c$, whose only arrow is its identity.
+  fewer-propositions-after: >-
+    With $n=3$: there are eight propositions at $a$, and two at $c$, whose only arrow is its identity.
+  actual-world-isolated-everywhere: >-
+    At $a$ every pair is admitted, at $b$ all four propositions on $b<c$ are, and at $c$ both propositions;
+    so the proposition true at the object alone is always admitted. Nothing returns.
+  full-actual-extensions: At $a$ every pair of an extension at $a$ and a relation at $b$ is admitted.
+  finite-types-somewhere: >-
+    The world $c$ is an extensionalist sink with one individual and full domains, so every type is finite
+    there.
+  finitely-many-actual-propositions: >-
+    A proposition at $a$ is given by a truth value at each of the three worlds, so there are eight.
+  finite-extension-properties-at-evaluation: >-
+    Every pair of an extension and a relation at $b$ is admitted at $a$, so every set of tuples is an
+    actual extension at the evaluation object, and identity is literal there.
+  infinitely-many-individuals: The record says that the individuals at $a$ are infinitely many.
+arguments:
+  - id: construction
+    choice: uses
+    holds:
+      - arithmetic-necessitism
+      - necessary-grz
+      - necessary-barcan-r
+      - non-contingency-of-ch
+      - necessary-vanishing-actuality
+      - necessary-countable-boolean-completeness-t
+      - necessary-modal-dot-three
+      - necessary-truths-are-nd-necessary
+      - necessary-rigid-rigidity-r
+      - necessary-boolean-completeness-t
+    fails:
+      - necessity-of-arithmetic
+    writeup: three-object-linear-terminus
+    text: >-
+      The finite terminus defeats the necessary infinity hypothesis at every counting type. The first
+      two sites meet the local infinity test and disagree on arithmetic. Both satisfy the same CH scheme.
+      The inverse-image construction lifts rigid relations, and the scalar domains are powersets of the
+      finite chains of observations.
+  - id: any-extension-at-the-first-object
+    choice: uses
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    holds:
+      - axiom-of-infinity-e
+      - well-ordering-r
+    text: >-
+      At $a$ every pair of an extension at $a$ and a relation at $b$ is admitted, so every set of tuples
+      is an extension there. The property that holds, at $a$, of just the properties of individuals with
+      finite extension shows that the infinitely many individuals have no finite number; and a well-ordering
+      of the domain of any type is the extension of a relation.

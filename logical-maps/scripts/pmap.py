@@ -3,11 +3,12 @@
 
 Subcommands
   validate [TOPIC ...]      schema + reference + consistency checks
-  build    [TOPIC ...]      write build/<topic>/ (viewer, data.json, source.zip, AI bundle, write-ups)
+  build    [TOPIC ...]      write build/<topic>/ (viewer, data.json.gz, source.zip, AI bundle, write-ups)
   lean     [TOPIC ...]      regenerate the Lean statements from the records
   lean-check [TOPIC ...]    build the Lean library and verify every lean: claim
   bundle   [TOPIC ...]      write build/<topic>/<topic>-map.zip only: a self-contained
                             working copy (MAP.md, OPEN-QUESTIONS.md, README, records, tooling)
+  data     [TOPIC ...]      write <topic>-data.json here: every record, with the full rankings, as plain JSON
   status   [TOPIC ...]      print a text summary (counts, open pairs, redundancies)
   lynchpins [TOPIC ...]     rank open questions by what each answer would settle
   history  [TOPIC ...]      add the days of the published branch's history to the settled-count ledger
@@ -192,6 +193,7 @@ def load_topic(topic_id: str) -> dict:
                     v = expand_member(d, groups_by_id, vs, library)
                     v.update(id=f"{d['id']}-{suffix}", name=f"{d.get('name', d['id'])} [{tag}]", variant_of=d["id"])
                     v.pop("lean", None)  # the member's Lean model is not the variant's
+                    v.pop("parameters", None)  # what the member's own versions are is said once, on the member
                     lst += flatten_model(v, raw=d)
                 if not flat:  # a withdrawn construction: kept, and validated, but out of the engine
                     retired.append({**full, "_source": d})
@@ -199,6 +201,8 @@ def load_topic(topic_id: str) -> dict:
             d.setdefault("status", "conjectured")
             d.setdefault("certificate", {}).setdefault("lean", "none")
             lst.append(d)
+    visibility = _load_yaml(tdir / "visibility.yaml") if (tdir / "visibility.yaml").exists() else {}
+    apply_sees(models, sources, results, principles, visibility if isinstance(visibility, dict) else {}, groups_by_id, topic.get("background") or [])
     # A generated companion takes the place a file with its id would have.
     models.sort(key=lambda m: str(m.get("id")) + ".yaml" if m.get("_companion_of") else Path(m["_file"]).name)
     order_group_members(models, groups_by_id)
@@ -212,6 +216,7 @@ def load_topic(topic_id: str) -> dict:
     ratings = _load_yaml(tdir / "ratings.yaml") if (tdir / "ratings.yaml").exists() else {}
     return {"ratings": ratings if isinstance(ratings, dict) else {},"topic": topic, "principles": principles, "results": results, "models": models, "paper_catalogue": papers, "papers": papers.get("papers", []) if isinstance(papers, dict) else [],
             "model_sources": sources, "retired_models": retired, "provenance": provenance, "groups": groups,
+            "visibility": visibility if isinstance(visibility, dict) else {},
             "conditions": conditions, "general_arguments": general, "conditions_file": str((tdir / "conditions.yaml").relative_to(ROOT)),
             "background": load_background(tdir, topic)}
 
@@ -470,8 +475,18 @@ def setting_text(group: dict, name: str, setting):
     return setting
 
 
+def with_own_parameters(group: dict | None, rec: dict) -> dict | None:
+    """The group as this member sees it: its parameters, then those the record declares itself for
+    versions that only it has."""
+    own = rec.get("parameters")
+    if not (isinstance(group, dict) and isinstance(own, dict) and own):
+        return group
+    return {**group, "parameters": {**(group.get("parameters") or {}), **own}}
+
+
 def member_settings(group: dict, rec: dict) -> dict:
     """A member's settings, a generated parameter it leaves unset taking the group's default."""
+    group = with_own_parameters(group, rec)
     settings = dict(rec.get("settings") or {}) if isinstance(rec.get("settings"), dict) else {}
     for name, param in (group.get("parameters") or {}).items():
         if isinstance(param, dict) and param.get("generate") and name not in settings and param.get("default"):
@@ -504,6 +519,7 @@ def member_variants(rec: dict, group: dict) -> list[dict]:
     values other than the member's own, each value's `requires` met by the member at those settings,
     so that a value may require a condition another parameter's value meets."""
     import itertools
+    group = with_own_parameters(group, rec)
     base = member_settings(group, rec)
     axes = []
     for name, param in (group.get("parameters") or {}).items():
@@ -533,6 +549,7 @@ def member_variants(rec: dict, group: dict) -> list[dict]:
 
 def variant_label(group: dict, rec: dict, settings: dict) -> tuple[str, str]:
     """The id suffix and the name tag of a variant: its settings that differ from the member's."""
+    group = with_own_parameters(group, rec)
     base = member_settings(group, rec)
     slugs, tags = [], []
     for name, param in (group.get("parameters") or {}).items():
@@ -550,6 +567,7 @@ def conditions_met(rec: dict, group: dict | None, settings: dict, skip: str | No
     a later reason replacing an earlier one. `skip` names a parameter whose value's own `meets` are
     left out (a value's `requires` cannot be met by the value itself)."""
     met, conditional = {}, {}
+    group = with_own_parameters(group, rec)
     if isinstance(group, dict):
         for k, v in (group.get("meets") or {}).items():
             if isinstance(v, dict):  # met by the members that meet these conditions
@@ -575,7 +593,7 @@ def conditions_met(rec: dict, group: dict | None, settings: dict, skip: str | No
 
 def _applied(c: dict, mark: dict, met: dict, texts: dict) -> dict:
     import copy
-    a = {k: copy.deepcopy(v) for k, v in c.items() if k not in ("when", "requires", "_file")}
+    a = {k: copy.deepcopy(v) for k, v in c.items() if k not in ("when", "requires", "members", "_file")}
     a.update(mark)
     if c.get("requires"):
         a["conditions"] = [{"id": k, "text": str((texts.get(k) or {}).get("text", "")), "reason": met.get(k)} for k in c["requires"]]
@@ -587,7 +605,7 @@ def expand_member(rec: dict, groups: dict, settings: dict | None = None, library
     variant's, gets the group's definition completed and its own arguments that apply there, then the
     group's shared arguments that apply. Any record then gets the topic's general arguments whose
     conditions it meets and whose `given` verdicts the arguments so far record as holding."""
-    group = groups.get(rec.get("group"))
+    group = with_own_parameters(groups.get(rec.get("group")), rec)
     library = library or {}
     if not isinstance(group, dict) and not (library.get("arguments") and rec.get("meets")):
         return rec
@@ -596,8 +614,9 @@ def expand_member(rec: dict, groups: dict, settings: dict | None = None, library
     if isinstance(group, dict):
         settings = settings if settings is not None else member_settings(group, rec)
         out["settings"] = settings
-        filled = SLOT.sub(lambda mt: setting_text(group, mt[1], settings.get(mt[1])) or mt[0], str(group.get("definition") or ""))
-        out["definition"] = "\n\n".join(x.strip() for x in (filled, rec.get("definition")) if isinstance(x, str) and x.strip())
+        fill = lambda text: SLOT.sub(lambda mt: setting_text(group, mt[1], settings.get(mt[1])) or mt[0], str(text or ""))
+        mine = fill(rec.get("definition")) if rec.get("parameters") else rec.get("definition")
+        out["definition"] = "\n\n".join(x.strip() for x in (fill(group.get("definition")), mine) if isinstance(x, str) and x.strip())
         texts.update({c.get("id"): c for c in group.get("conditions") or [] if isinstance(c, dict)})
     else:
         settings = {}
@@ -618,7 +637,8 @@ def expand_member(rec: dict, groups: dict, settings: dict | None = None, library
     out["met"] = met  # every condition the record meets at these settings, with its reason
     own = [a for a in rec.get("arguments") or [] if not isinstance(a, dict) or settings_match(a.get("when"), settings)]
     shared = [_applied(c, {"group": group.get("id")}, met, texts) for c in (group or {}).get("arguments") or []
-              if isinstance(c, dict) and settings_match(c.get("when"), settings) and all(k in met for k in c.get("requires") or [])]
+              if isinstance(c, dict) and rec.get("id") in (c.get("members") or [rec.get("id")])
+              and settings_match(c.get("when"), settings) and all(k in met for k in c.get("requires") or [])]
     args = own + shared
     pending = [c for c in library.get("arguments") or [] if isinstance(c, dict) and all(k in met for k in c.get("requires") or [])]
     if choiceless(group, settings):  # without choice, only the arguments reviewed as choice-free
@@ -634,6 +654,111 @@ def expand_member(rec: dict, groups: dict, settings: dict | None = None, library
             args.append(_applied(c, {"general": c.get("id")}, met, texts))
     out["arguments"] = args
     return out
+
+
+def _sees_text(why: str, target: str, forward: bool, got: dict) -> str:
+    """The text of the argument a link gives: why the one model sees the other, then what passes."""
+    both = lambda xs: ", ".join(f"[[{x}]]" for x in xs)
+    out = [(f"[[{target}]] is seen from this model: " if forward else f"This model is seen from [[{target}]]: ") + why.strip(),
+           "So every pure sentence necessary here is true there." if forward else "So every pure sentence necessary there is true here."]
+    say = {"box-fails": "Not necessary here, since they or their necessitations fail there: {}.",
+           "box-holds": "True here, and necessarily so, since they are necessary there: {}.",
+           "holds": "These hold there, and pass from the one model to the other: {}.",
+           "fails": "These fail there, and so fail here: {}.",
+           "differ": "The two models differ on a pure principle ({}), so not every pure truth here is necessary."}
+    out += [say[k].format(both(v)) for k, v in got.items() if v]
+    return " ".join(out)
+
+
+def apply_sees(models: list, sources: list, results: list, principles: list, rules: dict, groups: dict, background=()) -> list:
+    """The verdicts that pass along the links `sees` of the model records, as arguments of the
+    records they reach, marked `sees`. A link stands for the record at its own settings, with those
+    its `when` names, and for the variants that differ from it only in the settings the rules
+    ignore. Verdicts are closed under the proved results, passed, and closed again until nothing is
+    new; each is given by the first link to reach it, so no explanation is circular."""
+    flat = {m["id"]: m for m in models}
+    skip = set(rules.get("ignored_settings") or [])
+    core = lambda settings: {k: v for k, v in (settings or {}).items() if k not in skip}
+    family: dict = {}
+    for m in models:
+        if not m.get("_companion_of"):
+            family.setdefault(m.get("variant_of") or m["id"], []).append(m)
+    links = []
+    for rec in sources:
+        base = flat.get(rec.get("id"))
+        for e in (base or {}).get("sees") or []:
+            if not (isinstance(e, dict) and e.get("model") in flat):
+                continue  # validation reports it
+            want = core({**(base.get("settings") or {}), **(e.get("when") or {})})
+            links += [(m, flat[e["model"]], e) for m in family[base["id"]]
+                      if core(m.get("settings")) == want and m["status"] == flat[e["model"]]["status"] == "proved"]
+    if not links:
+        return []
+    known = {p["id"] for p in principles}
+    boxed = [(p, f"necessary-{p}") for p in rules.get("boxed") or [] if p in known and f"necessary-{p}" in known]
+    persistent, inherited = rules.get("persistent") or [], rules.get("inherited") or []
+    uniform, impure = rules.get("uniform"), set(rules.get("impure") or [])
+    linked = list({m["id"]: m for a, b, _ in links for m in (a, b)}.values())
+    proved = [r for r in results if r.get("status") == "proved"]
+    source = {s.get("id"): s for s in sources}
+    made: dict = {}
+
+    def give(m, other, e, forward, got, holds, fails):
+        if not (holds or fails):
+            return False
+        key = (m["id"], other["id"], forward)
+        a = made.get(key)
+        if a is None:
+            a = made[key] = {"id": ("sees-" if forward else "seen-from-") + other["id"], "sees": other["id"], "by": e.get("by"),
+                             "date": e.get("date"), "holds": [], "fails": [], "_got": {}}
+            a = {k: v for k, v in a.items() if v is not None}
+            made[key] = a
+            m["arguments"] = [*(m.get("arguments") or []), a]
+            if not m.get("variant_of") and m["id"] in source:
+                source[m["id"]]["arguments"] = m["arguments"]
+        for k, v in got.items():
+            a["_got"].setdefault(k, []).extend(x for x in v if x not in a["_got"].get(k, []))
+        a["holds"] += holds
+        a["fails"] += fails
+        a["text"] = _sees_text(e.get("text", ""), other["id"], forward, a["_got"])
+        m["satisfies"] = m["satisfies"] + holds
+        m["violates"] = m["violates"] + fails
+        one = Engine(E.ids, proved, [m], background)  # close it again, so that what is given next is new
+        for table in ("holds", "fails", "model_conflicts"):
+            getattr(E, table).update(getattr(one, table))
+        return True
+
+    E = Engine([p["id"] for p in principles], proved, linked, background)
+    while not E.model_conflicts:  # validation reports a contradiction
+        changed = False
+        for m, n, e in links:
+            hm, fm, hn, fn = E.holds[m["id"]], E.fails[m["id"]], E.holds[n["id"]], E.fails[n["id"]]
+            there = [(p, b) for p, b in boxed if b not in fm and (p in fn or b in fn)]
+            fails = [p for p in persistent if p in fn and p not in fm]
+            holds = [p for p in inherited if p in hn and p not in hm]
+            differ = []
+            if uniform in known and uniform not in fm and uniform not in fails:
+                differ = sorted(p for p in known - impure if (p in hm and p in fn) or (p in fm and p in hn))[:1]
+            changed |= give(m, n, e, True, {"box-fails": [p for p, _ in there], "holds": holds, "fails": fails, "differ": differ},
+                            holds, [b for _, b in there] + fails + ([uniform] if differ else []))
+            if E.model_conflicts:
+                break
+            hm, fm = E.holds[m["id"]], E.fails[m["id"]]
+            here = [(p, b) for p, b in boxed if b in hm and (p not in hn or b not in hn)]
+            holds = [p for p in persistent if p in hm and p not in hn]
+            fails = [p for p in inherited if p in fm and p not in fn]
+            changed |= give(n, m, e, False, {"box-holds": [p for p, _ in here], "holds": holds, "fails": fails},
+                            [x for pair in here for x in pair if x not in hn] + holds, fails)
+            if E.model_conflicts:
+                break
+        if not changed:
+            break
+    for a in made.values():
+        a.pop("_got")
+        for key in ("holds", "fails"):
+            if not a[key]:
+                a.pop(key)
+    return list(made.values())
 
 
 def is_argument_record(rec) -> bool:
@@ -1149,6 +1274,14 @@ def analyse(data: dict, *, include_conjectures=False) -> dict:
 # against full rebuilds in selftest.
 
 
+# The Interesting Questions (Lynchpins.interesting).
+INTERESTING_SHARES = {3: 0.9, 4: 0.75, 5: 0.5}  # principles, False aside: the share of recorded results the relatedness bar lets through
+INTERESTING_MIN_RESULTS = 20  # with fewer results to set the bar, no such list is made
+INTERESTING_MAX_OPEN = 0.25  # nor for a map with more of its questions open: there strong claims are still worth asking first
+INTERESTING_NO = 3  # "if no" counts this many times as much as "if yes"
+INTERESTING_CAP, INTERESTING_LISTED = 5, 30  # at most 5 uses of a principle in each run of 30 rows
+
+
 class Lynchpins:
     """The open questions of a topic, relative to a background, scored by what either answer settles.
 
@@ -1203,7 +1336,7 @@ class Lynchpins:
         self.proper = [a for a in self.reps if a not in self.trivial]
         self.unknown = {m["id"]: [c for c in ids if c not in E.holds[m["id"]] and c not in E.fails[m["id"]]]
                         for m in self.witnesses}
-        self._rows = self._ranked = self._auto = self._recorded_rows = None
+        self._rows = self._ranked = self._auto = self._recorded_rows = self._interesting = None
         self._universe()
 
     def _index(self):
@@ -1409,18 +1542,21 @@ class Lynchpins:
         out += [(S, FALSE) for (S, _, _), st in zip(self.sets, self.qfalse) if st == "open"]
         return out
 
-    def settled_by(self, data: dict) -> list:
+    def settled_by(self, data: dict, groups=None) -> list:
         """These questions as a part of the evidence settles them: data's results and models
         (a subset of this map's, such as the Lean-checked part) under the same background. Per
         premise set, (settled conclusions, consistency status), in the terms of `settled` and
-        `qfalse`. The questions stay this map's, so the counts are comparable."""
+        `qfalse`. The questions stay this map's, so the counts are comparable. `groups` gives other
+        questions than those with up to two premises: (premise ids, conclusion mask, whether consistency is asked)."""
         other = Lynchpins(data, self.background[len(data["topic"].get("background", [])):], self.negative, universe=False)
         assert other.ids == self.ids
         out = []
-        for (S, pm, _), g, st in zip(self.sets, self.qmask, self.qfalse):
-            F = other._cl(S)
+        if groups is None:
+            groups = ((S, g, st is not None) for (S, _, _), g, st in zip(self.sets, self.qmask, self.qfalse))
+        for S, g, consistency in groups:
+            pm, F = self._mask(S), other._cl(S)
             if F & other.BAD:
-                out.append((g, None if st is None else "proved")); continue
+                out.append((g, "proved" if consistency else None)); continue
             held = [Fm for H, Fm in other.wit if H & pm == pm]
             refuted = 0
             for Fm in held:
@@ -1429,7 +1565,7 @@ class Lynchpins:
             for low in self._bits(g & ~s):
                 if other._ext(F, self.id_of[low]) & other.BAD:
                     s |= low
-            out.append((s, None if st is None else "refuted" if held else "open"))
+            out.append((s, None if not consistency else "refuted" if held else "open"))
         return out
 
     def progress(self, *, include_selection: bool = False, lean: dict | None = None) -> dict:
@@ -1800,6 +1936,338 @@ class Lynchpins:
             row["tier"] = max(tiers, key=LYNCHPIN_TIERS.index)
         return row
 
+    # -- interesting questions ------------------------------------------------
+    def interesting(self) -> dict:
+        """Open questions with up to four premises about principles that belong together, in an
+        order that favours weak, and so likelier, implications and varies its principles.
+
+        Two principles are related as far as they keep the same company: the cosine similarity of
+        their rows in the table counting, for each pair, the proved results that mention both. A
+        question is as related as its least related pair (False aside), and the recorded results
+        with at least two premises, each scored without itself, set the bars. With ⊥ not counted as
+        a principle, the list has
+        - every open question about one or two principles;
+        - those about k = 3, 4 or 5, with up to four premises, that a share INTERESTING_SHARES[k] of
+          those results would clear: the more principles, the higher the bar. With four premises,
+          every question left by dropping one must also be refuted, so that all four are needed;
+        - the open strengthenings of a recorded result by one change, whatever their score: a
+          premise dropped or replaced by a weaker principle, or the conclusion by a stronger one.
+        As elsewhere a question is asked only where no smaller premise set proves or excludes the
+        conclusion, and equivalent questions share a row.
+
+        An answer is scored by the other questions on the list it settles, and a question by the arithmetic mean of the two scores, three parts "if no" to one
+        part "if yes": the number it is expected to settle if one question in four is true. The
+        rows are then picked one at a time. A question counts half as much each time a row already
+        picked would settle it, and in each run of INTERESTING_LISTED rows no principle, its boxed
+        form and its versions at other types counted as one, occurs more than INTERESTING_CAP times
+        while another question is left."""
+        pool = self._interesting_pool()
+        if pool is None:
+            return {"rows": []}
+        found, bar, index, score_of = pool["found"], pool["bar"], pool["index"], pool["score_of"]
+        ids, proper, bit, BAD, ext, n = self.ids, self.proper, self.bit, self.BAD, self._ext, len(self.proper)
+        # One row for each question, headed by its shortest and most related form.
+        order = lambda q: (len(q[0]), -round(score_of(*q), 9), [index[x] for x in q[0]], index.get(q[1], n))
+        questions = sorted(((key, sorted(forms, key=order)) for key, forms in found.items()), key=lambda item: order(item[1][0]))
+        N = len(questions)
+        by_yes, by_no = [set() for _ in range(N)], [set() for _ in range(N)]   # what each answer to i settles
+        by_conclusion = {}
+        for i, (_, forms) in enumerate(questions):
+            by_conclusion.setdefault(forms[0][1], []).append((i, self._mask(forms[0][0])))
+        for j, ((F, X), forms) in enumerate(questions):
+            cb = bit[forms[0][1]]
+            for c, asked in by_conclusion.items():
+                Z = W = None
+                for i, pm in asked:
+                    if i == j:
+                        continue
+                    if not pm & ~F:
+                        Z = ext(F, c) if Z is None else Z
+                        if Z & (cb | BAD):   # i entails j: yes to i proves j, and no to j refutes i
+                            by_yes[i].add(j)
+                            by_no[j].add(i)
+                            continue
+                    if not cb & BAD and not pm & ~X:
+                        W = ext(X, c) if W is None else W
+                        if W & BAD:          # yes to i makes j's premises incompatible with its conclusion
+                            by_yes[i].add(j)
+        # A rule also adds to what the recorded models hold and fail, as in with_rule.
+        mentions, concluding = {a: 0 for a in proper}, {}   # the questions with a premise, and with a conclusion
+        for i, (_, forms) in enumerate(questions):
+            S, c = forms[0]
+            for x in S:
+                mentions[x] |= 1 << i
+            concluding[c] = concluding.get(c, 0) | 1 << i
+        ALL, id_of, everything = self.ALL, self.id_of, (1 << N) - 1
+
+        def held_by(H):
+            out = everything
+            for low in self._bits(ALL & ~H):
+                out &= ~mentions[id_of[low]]
+            return out
+
+        def concluded(M):
+            out = 0
+            for low in self._bits(M):
+                out |= concluding.get(id_of[low], 0)
+            return out
+        failing = [(held_by(H), concluded(Fm), ALL & ~H & ~Fm) for H, Fm in self.wit]
+        for i, (_, forms) in enumerate(questions):
+            S, c = forms[0]
+            pm, new = self._mask(S), 0
+            for w, ((H, Fm), (base, failed, undecided)) in enumerate(zip(self.wit, failing)):
+                D, grew = undecided, not pm & ~H
+                for x in S:
+                    D &= self.trig[w][x]
+                if not D and not (grew and c != FALSE and not H & bit[c]):
+                    continue
+                H2, NF = self._witness_under(w, c)
+                NF = concluded(NF & (undecided if grew else D))
+                if grew and H2 != H:
+                    new |= held_by(H2) & (failed | NF | concluding.get(FALSE, 0))
+                elif NF:
+                    new |= base & NF
+            by_yes[i].update(low.bit_length() - 1 for low in self._bits(new & ~(1 << i)))
+        settlers = [[] for _ in range(N)]    # settlers[j]: (i, the part an answer to i that settles j plays in i's score)
+        for i in range(N):
+            for j in by_yes[i]:
+                settlers[j].append((i, 1))
+            for j in by_no[i]:
+                settlers[j].append((i, INTERESTING_NO))
+        plain = [INTERESTING_NO * len(by_no[i]) + len(by_yes[i]) for i in range(N)]
+        # In whole numbers, so that the order cannot depend on rounding.
+        weight = [1 << 20] * N
+        value = [(plain[i] + INTERESTING_NO + 1) << 20 for i in range(N)]
+        family = [{self._principle_family(x) for x in (*forms[0][0], forms[0][1]) if x != FALSE} for _, forms in questions]
+        left, order, used = set(range(N)), [], {}
+        while left:
+            if len(order) % INTERESTING_LISTED == 0:
+                used = {}
+            free = [i for i in left if all(used.get(f, 0) < INTERESTING_CAP for f in family[i])] or left
+            i = max(free, key=lambda i: (value[i] * weight[i], plain[i], -i))
+            left.discard(i)
+            order.append(i)
+            for f in family[i]:
+                used[f] = used.get(f, 0) + 1
+            for j in {i} | by_yes[i] | by_no[i]:
+                lost = weight[j] - max(weight[j] >> 1, 1)
+                weight[j] -= lost
+                for k, part in settlers[j]:
+                    value[k] -= part * lost
+        asked = {}
+        for r in self._recorded_rows or []:
+            if r["kind"] == "question":
+                asked[tuple(r["premises"]), r["conclusion"]] = r
+        rows = []
+        for rank, i in enumerate(order, 1):
+            forms = questions[i][1]
+            (S, c), size = forms[0], len(forms[0][0])
+            row = {"kind": "question", "premises": list(S), "conclusion": c, "yes": len(by_yes[i]), "no": len(by_no[i]),
+                   "score": round(plain[i] / (INTERESTING_NO + 1), 2), "rank": rank}
+            # As in the other lists: the ways of putting the premises, and the conclusions, all interchangeable.
+            sets, conclusions = list(dict.fromkeys(T for T, _ in forms)), list(dict.fromkeys(d for _, d in forms))
+            if len(sets) > 1:
+                row["premise_sets"] = [list(T) for T in sets]
+            if len(conclusions) > 1:
+                row["conclusions"] = conclusions
+            records = {(e["kind"], e["id"]): e for T, d in forms for e in asked.get((tuple(sorted(T, key=proper.index)), d), {}).get("conjectures", [])}
+            if records:
+                row["conjectures"] = list(records.values())
+            rows.append(row)
+        return {"rows": rows, "bars": {str(k): round(v, 4) for k, v in bar.items()}}
+
+    def _interesting_pool(self) -> dict | None:
+        """The questions that qualify for the list (see `interesting`), or None for a map without it:
+        the open ones in `found`, by what makes them equivalent, and in `asked` the settled ones too,
+        for counting."""
+        if getattr(self, "_pool", None) is None:
+            self._pool = (self._find_interesting(),)
+        return self._pool[0]
+
+    def _find_interesting(self) -> dict | None:
+        from itertools import combinations
+        proper, bit, BAD = self.proper, self.bit, self.BAD
+        if self.inconsistent or _open_share(self.progress()) > INTERESTING_MAX_OPEN:
+            return None
+        rep_of = {x: cls[0] for cls in self.classes for x in cls}
+        index = {a: i for i, a in enumerate(proper)}
+        n = len(proper)
+        # Which principles each proved result mentions, and how often each pair is mentioned together.
+        recorded = []
+        co = [[0] * n for _ in range(n)]
+        for r in self.results:
+            P = sorted({index[rep_of[x]] for x in r["premises"] if rep_of.get(x) in index})
+            c = r["conclusion"] if r["conclusion"] == FALSE else rep_of.get(r["conclusion"])
+            if c != FALSE and c not in index:
+                continue
+            Z = sorted({*P, *([] if c == FALSE else [index[c]])})
+            recorded.append((P, c, Z))
+            for x in Z:
+                for y in Z:
+                    co[x][y] += 1
+
+        def company(Z, out=()):
+            """The rows of Z in the table, scaled for how often each principle occurs and to length
+            one; `out` names the principles of a result to leave out."""
+            deg = [max(co[i][i] - (i in out), 1) for i in range(n)]
+            rows = {}
+            for x in Z:
+                v = [1.0 if y == x else (co[x][y] - (x in out and y in out)) / (deg[x] * deg[y]) ** 0.5 for y in range(n)]
+                norm = sum(a * a for a in v) ** 0.5
+                rows[x] = [a / norm for a in v]
+            return rows
+        dot = lambda v, w: sum(a * b for a, b in zip(v, w))
+
+        def alone(Z):
+            """How related the principles of a recorded result are by the other results alone."""
+            rows = company(Z, set(Z))
+            return min((dot(rows[x], rows[y]) for x, y in combinations(Z, 2)), default=1.0)
+        marks = sorted((alone(Z) for P, c, Z in recorded if len(P) >= 2 and len(Z) == len(P) + (c != FALSE)), reverse=True)
+        if len(marks) < INTERESTING_MIN_RESULTS:
+            return None
+        bar = {k: max(marks[min(len(marks) - 1, int(share * len(marks)))], 1e-9) for k, share in INTERESTING_SHARES.items()}
+        rel = [[1.0] * n for _ in range(n)]
+        rows = company(range(n))
+        for x, y in combinations(range(n), 2):
+            rel[x][y] = rel[y][x] = dot(rows[x], rows[y])
+        near = lambda k: [{y for y in range(n) if y != x and rel[x][y] >= bar[k]} for x in range(n)]
+
+        ext, closures = self._ext, {(): self._cl(())}
+
+        def cl(S):
+            F = closures.get(S)
+            if F is None:
+                F = closures[S] = ext(cl(S[:-1]), S[-1])
+            return F
+        holds, fails = {a: 0 for a in proper}, {a: 0 for a in proper}
+        for i, (H, Fm) in enumerate(self.wit):
+            for a in proper:
+                if H & bit[a]:
+                    holds[a] |= 1 << i
+                elif Fm & bit[a]:
+                    fails[a] |= 1 << i
+        everywhere = (1 << len(self.wit)) - 1
+
+        def models_of(S):
+            m = everywhere
+            for x in S:
+                m &= holds[x]
+            return m
+        refuted = lambda S, c: bool(models_of(S) & (everywhere if c == FALSE else fails[c]))
+        smaller = lambda S: [S[:i] + S[i + 1:] for i in range(len(S))]
+        independent = lambda S: all(not cl(T) & (bit[x] | BAD) for x, T in zip(S, smaller(S)))
+
+        def is_open(S, c):
+            """An open question, asked where no smaller premise set proves or excludes c; S independent."""
+            F = cl(S)
+            if F & BAD or refuted(S, c):
+                return False
+            if c == FALSE:
+                return True
+            return not F & bit[c] and not ext(F, c) & BAD   # so no smaller set settles it either
+
+        found = {}   # (closure of S, closure with c) -> the ways of asking it
+        score_of = lambda S, c: min((rel[x][y] for x, y in combinations([index[a] for a in (S if c == FALSE else (*S, c))], 2)), default=1.0)
+
+        def add(S, c):
+            F = cl(S)
+            found.setdefault((F, F | bit[FALSE] if c == FALSE else ext(F, c)), set()).add((S, c))
+        asked = {}   # premises -> [the conclusions asked about, those still open], as masks: settled questions too
+
+        def ask(S, c):
+            """Count S ⊢ c, for S independent, if it is a question: no smaller premise set proves or excludes c."""
+            F = cl(S)
+            if c == FALSE:
+                settled = F & BAD or models_of(S)
+            elif F & BAD:
+                return
+            elif F & bit[c] or ext(F, c) & BAD:
+                if any(cl(T) & bit[c] or ext(cl(T), c) & BAD for T in smaller(S)):
+                    return
+                settled = True
+            else:
+                settled = refuted(S, c)
+            masks = asked.setdefault(S, [0, 0])
+            masks[0] |= bit[c]
+            if not settled:
+                masks[1] |= bit[c]
+        clears = lambda S, c: len(S) + (c != FALSE) < 3 or score_of(S, c) >= bar[len(S) + (c != FALSE)]
+        for S, c in self.open_questions():
+            S = tuple(sorted(S, key=index.get))
+            if clears(S, c):
+                add(S, c)
+        for (S, _, _), g, st in zip(self.sets, self.qmask, self.qfalse):
+            S = tuple(sorted(S, key=index.get))
+            for c in [*(self.id_of[low] for low in self._bits(g)), *([FALSE] if st else [])]:
+                if clears(S, c):
+                    ask(S, c)
+        for k in (3, 4):   # premises; with a principle for a conclusion there is one principle more
+            adj, closer = near(k), near(k + 1)
+
+            def cliques(S, candidates):
+                if len(S) == k:
+                    yield tuple(proper[x] for x in S), candidates
+                    return
+                for x in sorted(candidates):
+                    if (not S or x > S[-1]) and independent((*(proper[y] for y in S), proper[x])):
+                        yield from cliques((*S, x), candidates & adj[x])
+            for S, candidates in cliques((), set(range(n))):
+                # With four premises, every question left by dropping one has to be refuted.
+                parts = [models_of(T) for T in smaller(S)] if k > 3 else []
+                together = all(index[b] in closer[index[a]] for a, b in combinations(S, 2))
+                for c in [FALSE, *(proper[x] for x in sorted(candidates) if together and all(x in closer[index[a]] for a in S))]:
+                    if all(m & (everywhere if c == FALSE else fails[c]) for m in parts):
+                        ask(S, c)
+                        if is_open(S, c):
+                            add(S, c)
+        # The strengthenings of the recorded results by one change.
+        above = {p: [q for q in proper if q != p and cl((p,)) & bit[q]] for p in proper if not cl((p,)) & BAD}   # weaker
+        below = {c: [d for d in above if d != c and cl((d,)) & bit[c]] for c in proper}                          # stronger
+        for P, c, _ in recorded:
+            P = [proper[x] for x in P]
+            if any(p not in above for p in P):
+                continue
+            tries = [([y for y in P if y != x] + more, c) for x in P for more in ([], *([q] for q in above[x]))]
+            tries += [(P, d) for d in (below[c] if c != FALSE else ())]
+            for S, d in tries:
+                S = set(S)
+                S = tuple(sorted((x for x in S if not any(y != x and cl((y,)) & bit[x] for y in S)), key=index.get))
+                if d not in S and len(S) <= 4 and independent(S):
+                    ask(S, d)
+                    if is_open(S, d):
+                        add(S, d)
+        return {"found": found, "asked": asked, "bar": bar, "index": index, "score_of": score_of}
+
+    def interesting_progress(self, lean: dict | None = None) -> dict | None:
+        """How many of the questions that qualify for the Interesting Questions, settled or not, are
+        open; None without that list. Equivalent questions count separately, as in `progress`. For the
+        viewer, which counts those about the shown principles, a group is the number of premises, the premises, and for
+        each conclusion three times its index (one past the last principle is False) plus 0 if it is settled
+        by Lean-checked evidence alone (or lean is not given), 1 if by other evidence, 2 if open."""
+        pool = self._interesting_pool()
+        if pool is None:
+            return None
+        at, no = {x: i for i, x in enumerate([*self.ids, FALSE])}, self.bit[FALSE]
+        rows = [(S, g, o) for S, (g, o) in pool["asked"].items()]
+        part = self.settled_by(lean, [(S, g & ~no, bool(g & no)) for S, g, _ in rows]) if lean is not None else [(g, "proved") for _, g, _ in rows]
+        groups, counts = [], [0, 0, 0]
+        for (S, g, o), (s, st) in zip(rows, part):
+            s = s & ~no | (no if st in ("proved", "refuted") else 0)
+            codes = []
+            for low in self._bits(g):
+                k = 2 if o & low else 0 if s & low else 1
+                counts[k] += 1
+                codes.append(3 * at[self.id_of[low]] + k)
+            groups.append([len(S), *(at[x] for x in S), *codes])
+        out = {"questions": sum(counts), "open": counts[2], "groups": groups}
+        if lean is not None:
+            out["lean_open"] = counts[1] + counts[2]
+        return out
+
+    def _principle_family(self, x):
+        """The principle's name without its boxes and type, which its variants share."""
+        return _re.sub(r"\s*\([^()]*\)$", "", self.names[x].lstrip("□ ")).strip()
+
     def rank(self, top: int | None = 50, score_all: bool = True) -> dict:
         """The open questions and model checks scored for both answers, in two orders, and the
         questions recorded conjectures ask. Equivalent premise sets and conditionally equivalent
@@ -1815,7 +2283,8 @@ class Lynchpins:
         """
         full = getattr(self, "_full_rank", None)   # ranked already, in a worker process
         if full is not None and score_all:
-            return full if top is None else {**full, "rows": full["rows"][:top], "auto": full["auto"][:top]}
+            return full if top is None else {**full, "rows": full["rows"][:top], "auto": full["auto"][:top],
+                                             "interesting": full["interesting"][:top]}
         if self._rows is None:
             self._rows = self._question_rows()
         rows = self._rows
@@ -1856,11 +2325,14 @@ class Lynchpins:
             r.setdefault("rank", None)
             if r.get("status", "open") == "open" and "yes" not in r:
                 self._score(r)
+        if score_all and self._interesting is None:
+            self._interesting = self.interesting()["rows"]
         p = self.progress()
         return {"inconsistent_background": self.inconsistent, "classes": self.classes, "trivial": self.trivial,
                 "fitting_models": [m["id"] for m in self.witnesses], "progress": p, "open": p["open"],
                 "rows": [self._group_summary(g) for g in self._ranked[:top]] if self._ranked is not None else [],
-                "auto": [self._group_summary(g) for g in self._auto[:top]] if self._auto is not None else [], "recorded": recorded}
+                "auto": [self._group_summary(g) for g in self._auto[:top]] if self._auto is not None else [],
+                "interesting": (self._interesting or [])[:top], "recorded": recorded}
 
 LYNCHPIN_MAX_OPEN = 0.75  # bundles skip a map in which more of its implication questions than this are open
 PROGRESS_PREMISES = 2  # the settled share counts implication questions with up to this many premises
@@ -1897,9 +2369,13 @@ def _open_share(p: dict) -> float:
 
 def progress_report(data: dict) -> list[dict]:
     """The settled share under the topic background and under each preset; see Lynchpins.progress."""
-    lean = lean_checked(data)
-    return [{"background": bid, "name": name, "principles": L.background, "negative": [], **L.progress(include_selection=True, lean=lean)}
-            for bid, name, L in _engines(data)]
+    lean, out = lean_checked(data), []
+    for bid, name, L in _engines(data):
+        out.append({"background": bid, "name": name, "principles": L.background, "negative": [], **L.progress(include_selection=True, lean=lean)})
+        share = L.interesting_progress(lean)
+        if share:
+            out[-1]["interesting"] = share
+    return out
 
 
 def lean_index_axioms(topic_dir: Path, topic: dict) -> dict:
@@ -1941,7 +2417,7 @@ def lean_checked(data: dict) -> dict | None:
 # The settled counts over time, for the chart on the Changes tab: one point for each day on which
 # the published site changed, for the whole map under the topic background alone. The site is
 # deployed from the committed build, so a day counts when a commit of the published branch's
-# first-parent history changed the topic's data.json, and its point is the last such commit that
+# first-parent history changed the topic's data file (site_data_files), and its point is the last such commit that
 # day. Days with source changes only did not go live; neither did commits a fast-forward brought
 # into the first-parent history with their own earlier dates (as on 6 December 2026). The Changes
 # tab's publication ledger dates records the same way. Each commit is loaded by its own pmap.py, which knows its record
@@ -1974,6 +2450,28 @@ json.dump({"topic": {"id": d["topic"].get("id"), "background": d["topic"].get("b
            "lean_axioms": lean_axioms(pmap.TOPICS / sys.argv[1], d["topic"])},
           open(sys.argv[2], "w"))
 """
+
+
+def site_data_files(topic_id: str) -> list[str]:
+    """The topic's data file on the site, as paths in the repository: today's, then the plain
+    data.json that builds wrote before late December 2026."""
+    where = (BUILD / topic_id).relative_to(ROOT.parent)
+    return [(where / name).as_posix() for name in ("data.json.gz", "data.json")]
+
+
+def read_site_data(blob: bytes) -> dict:
+    """The payload in a topic's data file, gzipped or plain, still in the viewer's encoding."""
+    import gzip
+    return json.loads(gzip.decompress(blob) if blob[:2] == b"\x1f\x8b" else blob)
+
+
+def write_site_data(payload: dict, outdir: Path) -> None:
+    """Write data.json.gz, the same bytes for the same payload, and drop the plain data.json that
+    builds left beside it before 30 December 2026."""
+    import gzip
+    text = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+    (outdir / "data.json.gz").write_bytes(gzip.compress(text, 9, mtime=0))
+    (outdir / "data.json").unlink(missing_ok=True)
 
 
 def history_path(topic_id: str) -> Path:
@@ -2028,8 +2526,7 @@ def update_history(topic_id: str, ref: str = HISTORY_REF, rebuild: bool = False)
     path = history_path(topic_id)
     old = json.loads(path.read_text()) if path.exists() else {}
     known = {} if rebuild or old.get("version") != HISTORY_VERSION else {x["commit"]: x for x in old.get("points", [])}
-    file = (BUILD / topic_id / "data.json").relative_to(ROOT.parent).as_posix()
-    log = subprocess.run(["git", "log", ref, "--first-parent", "--format=%H %cd", "--date=short", "--", file],
+    log = subprocess.run(["git", "log", ref, "--first-parent", "--format=%H %cd", "--date=short", "--", *site_data_files(topic_id)],
                          cwd=ROOT.parent, capture_output=True, text=True, check=True).stdout.split("\n")
     last = {}
     for line in reversed([x for x in log if x.strip()]):   # oldest first; a later commit that day replaces an earlier one
@@ -2061,7 +2558,8 @@ def history_export(topic_id: str, data: dict) -> dict | None:
 
 # When a record went live. The Changes tab dates a row by the day it first appeared on the
 # published site, not by the date its author gave it: a record written on the 22nd and pushed on
-# the 25th is news on the 25th. The site's own history says when. `build/<topic>/data.json` at
+# the 25th is news on the 25th. The site's own history says when. The topic's data file
+# (`build/<topic>/data.json.gz`, before late December 2026 `data.json`) at
 # the last commit of each day of the published branch is what was live that day, and `pmap.py
 # history` (or `published`) reads those and keeps, in topics/<topic>/published.json, the first day
 # each record, change, argument and revision was seen. A build gives every one that day as
@@ -2082,6 +2580,7 @@ def published_items(payload: dict):
     date in its list, an argument of a model's own the n-th with its date and verdicts. It reads
     the payload as the viewer receives it or before its encoding, of any age."""
     import hashlib
+    payload = restore_repeats(payload)
     shared = payload.get("shared_arguments") or []
 
     def nth(seen: dict, key: str) -> str:
@@ -2146,16 +2645,17 @@ def update_published(topic_id: str, ref: str = HISTORY_REF, rebuild: bool = Fals
     for line in reversed([x for x in log if x.strip()]):   # oldest first; a later commit that day replaces an earlier one
         commit, day = line.split()
         last[day] = commit
-    file = (BUILD / topic_id / "data.json").relative_to(ROOT.parent).as_posix()
     for day, commit in sorted(last.items()):
         if days.get(day) == commit[:8]:
             continue
-        blob = subprocess.run(["git", "show", f"{commit}:{file}"], cwd=ROOT.parent, capture_output=True)
-        if blob.returncode:
+        blobs = (subprocess.run(["git", "show", f"{commit}:{file}"], cwd=ROOT.parent, capture_output=True)
+                 for file in site_data_files(topic_id))
+        blob = next((b.stdout for b in blobs if not b.returncode), None)
+        if blob is None:
             continue   # no build of this topic that day
         try:
-            payload = json.loads(blob.stdout)
-        except ValueError:
+            payload = read_site_data(blob)
+        except (ValueError, OSError, EOFError):
             continue
         new = 0
         for key, _ in published_items(payload):
@@ -2301,6 +2801,33 @@ LYNCHPIN_VERDICTS = {"proved": {"entails": "proved", "not": "refuted"}, "refuted
                      "consistent": {"entails": "refuted", "not": "proved"}}
 
 
+def factor_premises(sets: list) -> list:
+    """Equivalent premise combinations with what they share taken out, as (common premises, choices)
+    groups, a choice being a list of alternative conjunctions: A ∧ C or A ∧ D is A ∧ (C or D), and
+    every pairing of A or B with C or D is (A or B) ∧ (C or D). Without anything shared by all, they are
+    grouped by the premise most of them share. (factorPremises in viewer/template.html does the same.)"""
+    common = [x for x in sets[0] if all(x in S for S in sets)]
+    rests = [[x for x in S if x not in common] for S in sets]
+    if len(sets) == 1:
+        return [(common, [])]
+    if all(rests):
+        if len(rests) > 3 and all(len(S) == 2 for S in rests):
+            names = list(dict.fromkeys(x for S in rests for x in S))
+            right = [x for x in names[1:] if any(x in S and names[0] in S for S in rests)]
+            left = [x for x in names if x not in right]
+            if (len(left) > 1 and len(right) > 1 and len(left) * len(right) == len(rests)
+                    and all(any(x in left for x in S) and any(x in right for x in S) for S in rests)):
+                return [(common, [[[x] for x in side] for side in (left, right)])]
+        if common:
+            return [(common, [rests])]
+    count = {x: sum(x in S for S in sets) for S in sets for x in S}
+    most = max(count.values())
+    if common or most < 2:
+        return [(list(S), []) for S in sets]
+    pivot = next(x for S in sets for x in S if count[x] == most)
+    return [*factor_premises([S for S in sets if pivot in S]), *factor_premises([S for S in sets if pivot not in S])]
+
+
 def lynchpin_row_text(r: dict, nm, conjecture: bool = False, auto: bool = False) -> str:
     """S ⊢ c for a question, model: principle for a model check; a starred tier marks a recorded
     conjecture. As a recorded conjecture, ⊬ when the record denies the entailment; as an automatically
@@ -2311,10 +2838,13 @@ def lynchpin_row_text(r: dict, nm, conjecture: bool = False, auto: bool = False)
         return f"{r['model']}: {'¬' if claim == 'not' else ''}{nm(r['principle'])}{star}"
     turnstile = "⊬" if claim == "not" else "⊢"
     premise_sets = r.get("premise_sets", [r["premises"]])
+    groups = factor_premises(premise_sets)
     antecedents = []
-    for S in premise_sets:
-        text = ' ∧ '.join(nm(x) for x in S) or '⊤'
-        antecedents.append(f"({text})" if len(premise_sets) > 1 and len(S) > 1 else text)
+    for common, choices in groups:
+        parts = [nm(x) for x in common]
+        parts += [f"({' or '.join(' ∧ '.join(nm(x) for x in S) for S in choice)})" for choice in choices]
+        text = ' ∧ '.join(parts) or '⊤'
+        antecedents.append(f"({text})" if len(groups) > 1 and len(parts) > 1 else text)
     conclusions = ' or '.join(nm(c) for c in r.get("conclusions", [r["conclusion"]]))
     return f"{' or '.join(antecedents)} {turnstile} {conclusions}{star}"
 
@@ -2362,6 +2892,9 @@ def lynchpin_text(report: dict, names: dict, top: int = 10) -> list[str]:
     if report["auto"]:
         o += ["automatically generated conjectures: questions ranked by how many questions would be settled by a negative result (“if no” rank, if yes / if no):"]
         o += [f"#{r['auto_rank']:<6d}{lynchpin_auto_scores(r)[0]:5d} /{lynchpin_auto_scores(r)[1]:4d}   {lynchpin_row_text(r, nm, auto=True)}" for r in report["auto"][:top]]
+    if report["interesting"]:
+        o += ["interesting questions, with up to four premises about related principles, weak implications and varied principles first (rank, if yes / if no, among the questions on this list):"]
+        o += [f"#{r['rank']:<6d}{r['yes']:5d} /{r['no']:4d}   {lynchpin_row_text(r, nm)}" for r in report["interesting"][:top]]
     return o
 
 
@@ -2435,6 +2968,14 @@ def lynchpin_md(lynch: dict, data: dict, topic_id: str, top: int = 5) -> list[st
             o += ["Automatically generated conjectures: questions ranked by how many questions would be settled by a negative result.", "",
                   "| “If no” rank | Conjecture | if yes | if no |", "|---:|---|---:|---:|"]
             o += [f"| {r['auto_rank']} | {lynchpin_row_text(r, nm, auto=True)} | {lynchpin_auto_scores(r)[0]} | {lynchpin_auto_scores(r)[1]} |" for r in rep["auto"][:top]]
+            o += [""]
+        if rep["interesting"]:
+            o += ["Interesting questions: open questions with up to four premises whose principles tend to occur in the same "
+                  "results. Each answer is scored by the other questions on this list it would settle, with if no counting "
+                  f"{INTERESTING_NO} times as much as if yes, since weaker implications are likelier to be true; variants of "
+                  "a question higher up are moved down.", "",
+                  "| Rank | Question | if yes | if no |", "|---:|---|---:|---:|"]
+            o += [f"| {r['rank']} | {lynchpin_row_text(r, nm)} | {r['yes']} | {r['no']} |" for r in rep["interesting"][:top]]
             o += [""]
     return o
 
@@ -2603,7 +3144,27 @@ def group_errors(data: dict, ids) -> list[str]:
         for pid in c.get("given") or []:
             if pid not in ids:
                 errors.append(f"{f}: given names unknown principle '{pid}'")
+    def parameter_errors(f: str, params: dict, conditions: list) -> list[str]:
+        out = []
+        for name, param in params.items():
+            if not isinstance(param, dict):
+                continue
+            values = param.get("values") if isinstance(param.get("values"), dict) else None
+            if param.get("generate") and values is None:
+                out.append(f"{f}: parameter '{name}' is generated but has no named values")
+            if param.get("default") is not None and (values is None or param["default"] not in values):
+                out.append(f"{f}: the default of '{name}' is not one of its values")
+            for v in values or {}:
+                for cond in value_entry(param, v).get("requires") or []:
+                    if cond not in conditions:
+                        out.append(f"{f}: value '{v}' of '{name}' requires unknown condition '{cond}'")
+                for cond in value_entry(param, v).get("meets") or {}:
+                    if cond not in conditions:
+                        out.append(f"{f}: value '{v}' of '{name}' meets '{cond}', which is no condition of the group or the topic")
+        return out
+
     groups = {}
+    raw = {rec.get("id"): rec for rec in data.get("model_sources", [])}
     for g in data.get("groups", []):
         f = g["_file"]
         stem = Path(f).stem
@@ -2626,21 +3187,7 @@ def group_errors(data: dict, ids) -> list[str]:
         for slot in SLOT.findall(str(g.get("definition") or "")):
             if slot not in params:
                 errors.append(f"{f}: the definition's slot {{{{{slot}}}}} is no parameter")
-        for name, param in params.items():
-            if not isinstance(param, dict):
-                continue
-            values = param.get("values") if isinstance(param.get("values"), dict) else None
-            if param.get("generate") and values is None:
-                errors.append(f"{f}: parameter '{name}' is generated but has no named values")
-            if param.get("default") is not None and (values is None or param["default"] not in values):
-                errors.append(f"{f}: the default of '{name}' is not one of its values")
-            for v in values or {}:
-                for cond in value_entry(param, v).get("requires") or []:
-                    if cond not in conditions:
-                        errors.append(f"{f}: value '{v}' of '{name}' requires unknown condition '{cond}'")
-                for cond in value_entry(param, v).get("meets") or {}:
-                    if cond not in conditions:
-                        errors.append(f"{f}: value '{v}' of '{name}' meets '{cond}', which is no condition of the group or the topic")
+        errors += parameter_errors(f, params, conditions)
         seen = set()
         for c in g.get("arguments") or []:
             if not isinstance(c, dict):
@@ -2650,8 +3197,12 @@ def group_errors(data: dict, ids) -> list[str]:
                 errors.append(f"{where}: duplicate shared argument id")
             seen.add(c.get("id"))
             errors += _argument_checks(c, where, ids, papers, (ROOT / f).parent.parent / "writeups", data)
+            for mid in c.get("members") or []:
+                if (raw.get(mid) or {}).get("group") != g.get("id"):
+                    errors.append(f"{where}: members names '{mid}', which is not a member")
+            whose = [params, *((raw.get(mid) or {}).get("parameters") or {} for mid in c.get("members") or [])]
             for name, want in (c.get("when") or {}).items():
-                values = (params.get(name) or {}).get("values") if isinstance(params.get(name), dict) else None
+                values = {v: e for ps in whose if isinstance(ps.get(name), dict) for v, e in (ps[name].get("values") or {}).items()} or None
                 if not isinstance(values, dict):
                     errors.append(f"{where}: when names '{name}', which is not a parameter with named values")
                     continue
@@ -2663,6 +3214,8 @@ def group_errors(data: dict, ids) -> list[str]:
                     errors.append(f"{where}: requires unknown condition '{cond}'")
     for rec in data.get("model_sources", []):
         if "group" not in rec:
+            if "parameters" in rec:
+                errors.append(f"{rec['_file']}: parameters of its own are only for a group's member")
             if "settings" in rec:
                 errors.append(f"{rec['_file']}: settings is only for a group's member")
             for cond in rec.get("meets") or {}:
@@ -2673,6 +3226,9 @@ def group_errors(data: dict, ids) -> list[str]:
         if g is None:
             errors.append(f"{f}: no group groups/{rec.get('group')}.yaml")
             continue
+        for name in set(g.get("parameters") or {}) & set(rec.get("parameters") or {}):
+            errors.append(f"{f}: its own parameter '{name}' is already one of {g.get('id')}'s")
+        g = with_own_parameters(g, rec)
         params = g.get("parameters") if isinstance(g.get("parameters"), dict) else {}
         settings = rec.get("settings") if isinstance(rec.get("settings"), dict) else {}
         for name in settings:
@@ -2685,6 +3241,10 @@ def group_errors(data: dict, ids) -> list[str]:
                 values = (params[name] or {}).get("values") if isinstance(params[name], dict) else None
                 errors.append(f"{f}: setting '{name}' must be " + (f"one of {sorted(values)} or {{text: ...}}" if isinstance(values, dict) else "prose"))
         conditions = {c.get("id") for c in g.get("conditions") or [] if isinstance(c, dict)} | set(topic_conditions)
+        errors += parameter_errors(f, rec.get("parameters") or {}, conditions)
+        for slot in SLOT.findall(str((rec.get("_raw") or rec).get("definition") or "")) if rec.get("parameters") else []:
+            if slot not in params:
+                errors.append(f"{f}: the definition's slot {{{{{slot}}}}} is no parameter")
         for cond in (rec.get("meets") or {}):
             if cond not in conditions:
                 errors.append(f"{f}: meets '{cond}', which is no condition of {g.get('id')} or the topic")
@@ -2703,6 +3263,33 @@ def group_errors(data: dict, ids) -> list[str]:
         for a in rec.get("arguments") or []:
             if isinstance(a, dict) and a.get("group") and a.get("id") in own:
                 errors.append(f"{f}: argument id '{a['id']}' is also a shared argument of {g.get('id')} that applies to it")
+    return errors
+
+
+def visibility_errors(data: dict, ids) -> list[str]:
+    """The errors of the topic's visibility rules and of the links `sees` of its models."""
+    errors, rules = [], data.get("visibility") or {}
+    lists = {k: rules.get(k) or [] for k in ("boxed", "persistent", "inherited", "impure")}
+    for key, pids in lists.items():
+        for p in pids:
+            for x in [p, f"necessary-{p}"] if key == "boxed" else [p]:
+                if x not in ids:
+                    errors.append(f"visibility.yaml: {key} names unknown principle '{x}'")
+            if key != "impure" and p in lists["impure"]:
+                errors.append(f"visibility.yaml: '{p}' is listed both as {key} and as impure")
+    flat = {m["id"]: m for m in data["models"]}
+    for rec in data.get("model_sources", []):
+        for e in rec.get("sees") or []:
+            if not isinstance(e, dict):
+                continue
+            n = flat.get(e.get("model"))
+            if n is None or n.get("_companion_of"):
+                errors.append(f"{rec['_file']}: sees unknown model '{e.get('model')}'")
+            skip = set(rules.get("ignored_settings") or [])
+            want = {k: v for k, v in {**(rec.get("settings") or {}), **(e.get("when") or {})}.items() if k not in skip}
+            if not any({k: v for k, v in (m.get("settings") or {}).items() if k not in skip} == want
+                       for m in data["models"] if rec["id"] in (m["id"], m.get("variant_of"))):
+                errors.append(f"{rec['_file']}: sees '{e.get('model')}' at settings no variant has: {e.get('when')}")
     return errors
 
 
@@ -2823,7 +3410,7 @@ def model_coverage(data: dict, an: dict) -> list[dict]:
             sat, vio = m["satisfies"], m["violates"]
             # A group's shared argument lists everything its argument shows; only a record's own arguments
             # are held to minimal verdicts.
-            shared = {p for _, a in _live_arguments(rec) if a.get("group") or a.get("general") for p in (a.get("holds") or []) + (a.get("fails") or [])}
+            shared = {p for _, a in _live_arguments(rec) if a.get("group") or a.get("general") or a.get("sees") for p in (a.get("holds") or []) + (a.get("fails") or [])}
             redundant = [f"holds {p}" for p in sat if p not in shared and p in E.cl([x for x in sat if x != p])[0]]
             redundant += [f"fails {v}" for v in vio if v not in shared and E._reaches(sat, v, [x for x in vio if x != v])]
             if redundant:
@@ -2964,10 +3551,9 @@ def validate_topic(topic_id: str, *, quiet=False) -> bool:
             if pid not in ids:
                 errors.append(f"topic.yaml: background preset '{preset_id}' references unknown principle '{pid}'")
 
-    for key in ("initial_principles", "auxiliary_principles"):
-        for pid in data["topic"].get(key, []):
-            if pid not in ids:
-                errors.append(f"topic.yaml: {key} references unknown principle '{pid}'")
+    for pid in data["topic"].get("initial_principles", []):
+        if pid not in ids:
+            errors.append(f"topic.yaml: initial_principles references unknown principle '{pid}'")
     for key, label in (("views", "view"), ("lattice_views", "lattice view")):
         seen, defaults = set(), 0
         for view in data["topic"].get(key, []):
@@ -3067,6 +3653,7 @@ def validate_topic(topic_id: str, *, quiet=False) -> bool:
                 errors.append(f"{r['_file']}: conclusion is among the premises")
 
     errors += argument_errors(data, ids)
+    errors += visibility_errors(data, ids)
     for side in data.get("provenance", []):
         check(_schema("provenance"), side, side["_file"])
     top_entries = {g.get("id") for g in data.get("groups", [])} | {m.get("id") for m in data.get("model_sources", []) if not m.get("group")} | {m.get("id") for m in data["models"] if not m.get("group") and not m.get("variant_of") and not m.get("_companion_of")}
@@ -3263,10 +3850,11 @@ def literature_md(data: dict, prefix: str = "") -> str:
     return "\n".join(lines)
 
 
+# Inline math may cross soft line breaks within a paragraph.
 _MATH_OR_CODE = _re.compile(
     r'(?P<fence>^ {0,3}(?P<ticks>`{3,}|~{3,})[^\n]*\n.*?^ {0,3}(?P=ticks)[ \t]*$)'
     r'|(?P<code>(?P<tick>`+)[^`]*?(?P=tick))'
-    r'|(?P<math>(?<!\\)(?:\$\$[\s\S]*?(?<!\\)\$\$|\\\[[\s\S]*?\\\]|\\\([\s\S]*?\\\)|\$(?!\s)(?:\\.|[^$\n])+?(?<![\\\s])\$(?!\d)))',
+    r'|(?P<math>(?<!\\)(?:\$\$[\s\S]*?(?<!\\)\$\$|\\\[[\s\S]*?\\\]|\\\([\s\S]*?\\\)|\$(?!\s)(?:\\[^\n]|[^\\$\n]|\n(?![ \t]*\n))+?(?<![\\\s])\$(?!\d)))',
     _re.M | _re.S)
 _CROSS_REF_TEXT = _re.compile(r"\[\[([a-z0-9]+(?:-[a-z0-9]+)*)(?:\|([^\]]*))?\]\]")
 
@@ -3306,7 +3894,7 @@ def _background_item_meta(item: dict) -> list[str]:
 
 
 def background_item_md(item: dict) -> str:
-    """An item as plain Markdown, for the bundle and the downloaded data.json."""
+    """An item as plain Markdown, for the downloaded data."""
     lines = [f'<a id="{item["id"]}"></a>**{background_item_label(item)}.** `{item["id"]}`', "", item["body"], ""]
     meta = _background_item_meta(item) + ([f"*Lean:* " + ", ".join(f"`{n}`" for n in item["lean"])] if item.get("lean") else [])
     return "\n".join(lines + ([" ".join(meta), ""] if meta else []))
@@ -3354,7 +3942,7 @@ def render_background(bg: dict, payload: dict, literature: bool = True) -> dict:
 
 
 def enriched_payload(topic_id: str, downloads: dict, *, base: dict | None = None) -> dict:
-    """export_json plus the topic's prose, so a downloaded data.json is self-explaining. With `base`,
+    """export_json plus the topic's prose, so the downloaded data is self-explaining. With `base`,
     an export already made, a deep copy of it is enriched instead of a fresh export."""
     import copy
     payload = copy.deepcopy(base) if base is not None else export_json(topic_id)
@@ -3527,9 +4115,23 @@ def paper_references_md(item: dict, data: dict, prefix: str = "") -> str:
 
 
 def argument_md(item: dict, data: dict, level: int = 3, link=lambda wid: f"[{wid}]({wid}.html)",
-                prefix: str = "../") -> list[str]:
+                prefix: str = "../", given: dict | None = None) -> list[str]:
     """Markdown for a model in the argument format: its construction's standing, then each argument
-    with the verdicts it settles and its reasons. A companion shows its conjectured arguments."""
+    with the verdicts it settles and its reasons. A companion shows its conjectured arguments.
+    `given` maps each long text already printed in the document to the place that gives it: such
+    a text is cited, not repeated, and those printed here are added to it."""
+    def once(text: str, here: str) -> str:
+        if given is None or len(text) < 200:
+            return text
+        if text in given:
+            return f"[As given under {given[text]}.]"
+        given[text] = here
+        return text
+    def conditions(a: dict) -> list[str]:
+        flat = lambda x: " ".join(str(x or "").split())
+        return [f"It requires that {once(flat(c.get('text')), 'the same condition of ' + chr(96) + item['id'] + chr(96))} "
+                f"Here: {once(flat(c.get('reason')), chr(96) + item['id'] + chr(96))}" for c in a.get("conditions") or []]
+
     names = {FALSE: "⊥", **{p["id"]: p["name"] for p in data["principles"]}}
     papers = {p["id"]: p for p in data.get("papers", [])}
     out = []
@@ -3553,7 +4155,7 @@ def argument_md(item: dict, data: dict, level: int = 3, link=lambda wid: f"[{wid
             w = a["withdrawn"]
             out += [f"*Withdrawn {w.get('date', '')}" + (f" by {w['by']}" if w.get("by") else "") + f": {w.get('reason', '')}*", ""]
         if (a.get("text") or "").strip():
-            out += [a["text"].strip(), ""]
+            out += [once(a["text"].strip(), f"`{item['id']}`"), ""]
         reasons = []
         if isinstance(a.get("source"), dict):
             paper = papers.get(a["source"].get("paper"), {})
@@ -3574,13 +4176,11 @@ def argument_md(item: dict, data: dict, level: int = 3, link=lambda wid: f"[{wid
             reasons.append(f"Provenance: `provenance/{a['provenance']}.yaml`.")
         if a.get("general"):
             reasons.append(f"General argument `arguments/{a['general']}`.")
-            reasons += [f"It requires that {' '.join(str(c.get('text', '')).split())} Here: {' '.join(str(c.get('reason') or '').split())}"
-                        for c in a.get("conditions") or []]
+            reasons += conditions(a)
         elif a.get("group"):
             group = next((g for g in data.get("groups", []) if g.get("id") == a["group"]), {})
             reasons.append(f"From the group *{group.get('name', a['group'])}*, shared argument `{a['group']}#{a.get('id')}`.")
-            reasons += [f"It requires that {' '.join(str(c.get('text', '')).split())} Here: {' '.join(str(c.get('reason') or '').split())}"
-                        for c in a.get("conditions") or []]
+            reasons += conditions(a)
         elif a.get("id"):
             reasons.append(f"Address: `{item.get('companion_of') or item['id']}#{a['id']}`.")
         reasons.append(f"By {_with_date(by, date)}." if by else f"{date}.")
@@ -3682,13 +4282,11 @@ def _markdown_fallback(md: str) -> str:
     marker = 'PMAPMATHTOKEN'
     while marker in md:
         marker += 'X'
-    # Code alternatives come first: examples of TeX remain literal code.
+    # Only a paragraph start can introduce an indented code block.
+    # Indented continuations of list items may still contain math.
     tokens = re.compile(
-        r'(?P<fence>^ {0,3}(?P<ticks>`{3,}|~{3,})[^\n]*\n.*?^ {0,3}(?P=ticks)[ \t]*$)'
-        r'|(?P<indent>^(?: {4}|\t)[^\n]*(?:\n(?: {4}|\t)[^\n]*)*)'
-        r'|(?P<code>(?P<tick>`+)[^`]*?(?P=tick))'
-        r'|(?P<math>(?<!\\)(?:\$\$[\s\S]*?(?<!\\)\$\$|\\\[[\s\S]*?\\\]|\\\([\s\S]*?\\\)|\$(?!\s)(?:\\.|[^$\n])+?(?<![\\\s])\$(?!\d)))',
-        re.M | re.S)
+        r'(?P<indent>(?:\A|(?<=\n\n))(?: {4}|\t)[^\n]*(?:\n(?: {4}|\t)[^\n]*)*)|'
+        + _MATH_OR_CODE.pattern, _MATH_OR_CODE.flags)
     def protect(match):
         if not match.group('math'):
             return match[0]
@@ -3732,6 +4330,13 @@ def _writeup_xrefs(md: str, data: dict, bg: dict) -> str:
     return _CROSS_REF_TEXT.sub(link, md)
 
 
+def _argument_writeups(data: dict) -> dict:
+    """Include member arguments that apply only in a generated variant."""
+    return {a["writeup"]: {"id": a["writeup"]}
+            for key in ("model_sources", "groups", "models") for rec in data.get(key, [])
+            for _, a in _arguments(rec) if isinstance(a, dict) and a.get("writeup")}
+
+
 def render_writeups(topic_id: str, data: dict, outdir: Path) -> dict:
     """Write build/<topic>/writeups/<id>.{md,html}; return {id: {md, html, handwritten}}."""
     from html import escape
@@ -3740,8 +4345,7 @@ def render_writeups(topic_id: str, data: dict, outdir: Path) -> dict:
     src = TOPICS / topic_id / "writeups"
     files = {}
     # A write-up an argument names need not belong to a record of its own; it is published too.
-    named = {a["writeup"]: {"id": a["writeup"]} for s in data.get("model_sources", []) + data.get("groups", []) for _, a in _arguments(s)
-             if isinstance(a, dict) and a.get("writeup")}
+    named = _argument_writeups(data)
     # So is one a Background item links to.
     bg = load_background(TOPICS / topic_id, data["topic"])
     for i in bg["items"]:
@@ -3865,10 +4469,10 @@ LYNCHPIN_ID_FIELDS = ("premises", "premise_sets", "conclusion", "conclusions", "
 
 
 def compact_viewer_payload(payload: dict) -> dict:
-    """The payload as the viewer receives it (data.json and the page), encoded to fit the website
+    """The payload as the viewer receives it (data.json.gz and the page), encoded to fit the website
     host's 25 MiB limit per file; `decodePayload` in viewer/template.html restores it exactly.
 
-    - Each lynchpin report's `rows` become a table, `{"fields": [...], "data": [[...], ...]}`, a
+    - Each lynchpin report's `rows`, and its `interesting` questions, become a table, `{"fields": [...], "data": [[...], ...]}`, a
       missing field null (no row stores a null), with ids dictionary-encoded in `lynchpins.strings`.
     - `auto` is dropped when it is exactly `rows` ordered by `auto_rank`, as `build` makes it; the
       report is marked `auto_from_rows` and the viewer rebuilds it.
@@ -3908,6 +4512,11 @@ def compact_viewer_payload(payload: dict) -> dict:
                 return index[v]
             return v
 
+        def table(rows):
+            fields = sorted({k for r in rows for k in r})
+            return {"fields": fields, "data": [
+                [enc(r[f]) if f in LYNCHPIN_ID_FIELDS and f in r else r.get(f) for f in fields] for r in rows]}
+
         reports = []
         for rep in lp["reports"]:
             rep = dict(rep)
@@ -3917,10 +4526,9 @@ def compact_viewer_payload(payload: dict) -> dict:
                                              key=lambda r: r["auto_rank"]):
                     del rep["auto"]
                     rep["auto_from_rows"] = True
-                fields = sorted({k for r in rows for k in r})
-                rep["rows"] = {"fields": fields, "data": [
-                    [enc(r[f]) if f in LYNCHPIN_ID_FIELDS and f in r else r.get(f) for f in fields]
-                    for r in rows]}
+                rep["rows"] = table(rows)
+            if rep.get("interesting"):
+                rep["interesting"] = table(rep["interesting"])
             reports.append(rep)
         out["lynchpins"] = {**lp, "reports": reports, "strings": strings}
     seen: dict[str, int] = {}
@@ -3938,6 +4546,66 @@ def compact_viewer_payload(payload: dict) -> dict:
                 for a in m["arguments"]]} if m.get("arguments") else m
             for m in payload.get("models", [])]
     return out
+
+
+# The parts of the viewer payload in which `share_repeats` stores a repeated value once.
+SHARED_VALUE_PARTS = ("models", "model_details", "shared_arguments", "general_arguments", "groups", "conditions", "results", "principles")
+
+
+def share_repeats(payload: dict, shortest: int = 60) -> dict:
+    """The compact viewer payload with every string, list and object of SHARED_VALUE_PARTS that
+    occurs more than once, and is not shorter than `shortest` characters of JSON, stored once in
+    `shared_values` and cited as `{"$v": i}`. A stored value may cite only earlier ones.
+    `restore_repeats`, and `decodePayload` in viewer/template.html, undo it exactly. The input is
+    not modified."""
+    dump = lambda x: json.dumps(x, ensure_ascii=False, separators=(",", ":"))
+    parts = [k for k in SHARED_VALUE_PARTS if k in payload]
+    seen: dict[str, int] = {}
+
+    def count(x, top=False):
+        if not isinstance(x, (str, list, dict)):
+            return
+        if not top and len(k := dump(x)) >= shortest:
+            seen[k] = seen.get(k, 0) + 1
+            if seen[k] > 1:
+                return
+        for v in x.values() if isinstance(x, dict) else x if isinstance(x, list) else ():
+            count(v)
+    for part in parts:
+        count(payload[part], top=True)
+    at: dict[str, int] = {}
+    values: list = []
+
+    def inside(x):
+        return {k: share(v) for k, v in x.items()} if isinstance(x, dict) else [share(v) for v in x] if isinstance(x, list) else x
+
+    def share(x):
+        if not isinstance(x, (str, list, dict)):
+            return x
+        if len(k := dump(x)) >= shortest and seen.get(k, 0) > 1:
+            if k not in at:
+                value = inside(x)   # its own parts first, so that it cites only earlier values
+                at[k] = len(values)
+                values.append(value)
+            return {"$v": at[k]}
+        return inside(x)
+    out = {**payload, **{part: inside(payload[part]) for part in parts}}
+    return {**out, "shared_values": values} if values else payload
+
+
+def restore_repeats(payload: dict) -> dict:
+    """`payload` as it was before `share_repeats`; any other payload is returned as it is."""
+    if "shared_values" not in payload:
+        return payload
+    values: list = []
+
+    def back(x):
+        if isinstance(x, dict):
+            return values[x["$v"]] if "$v" in x else {k: back(v) for k, v in x.items()}
+        return [back(v) for v in x] if isinstance(x, list) else x
+    for v in payload["shared_values"]:
+        values.append(back(v))
+    return {k: back(v) if k in SHARED_VALUE_PARTS else v for k, v in payload.items() if k != "shared_values"}
 
 
 def _lean_url_base(payload: dict) -> str | None:
@@ -3960,21 +4628,151 @@ VIEWER_PAYLOAD_TARGET = 20 * 2 ** 20  # bytes: what the page's data is cut to wh
 RANKING_LISTED = 30                   # the rows the viewer lists from a ranking
 # Parts of the viewer payload that the page loads only when first needed, each from its own
 # script beside the page (a script, not a fetch, so that a copy opened from disk works too).
-# data.json keeps them inline. Each part's keys are those its viewer code alone reads.
+# data.json.gz keeps them inline. Each part's keys are those its viewer code alone reads.
 PAGE_CHUNKS = {"conjectures": ("lynchpins", "progress")}
 
 
-def write_page_chunks(payload: dict, where: Path) -> dict:
-    """The page's payload: `payload` without the PAGE_CHUNKS keys, which go to scripts
+def _viewer_json(viewer_payload: dict) -> str:
+    """Serialize the page's payload. Only above the host limit, shorten its
+    encoded ranking tables and share identical variant fields with the base model."""
+    def dump():
+        return json.dumps(viewer_payload, ensure_ascii=False, separators=(",", ":"))
+
+    text = dump()
+    if len(text.encode("utf-8")) <= HOST_FILE_LIMIT:
+        return text
+    for rep in (viewer_payload.get("lynchpins") or {}).get("reports") or []:
+        table = rep.get("rows")
+        if not isinstance(table, dict):
+            continue
+        fields, rows = table["fields"], table["data"]
+        # Frequent fields first. Null padding denotes absent fields, never stored values.
+        order = sorted(range(len(fields)), key=lambda i: -sum(row[i] is not None for row in rows))
+        table["fields"] = [fields[i] for i in order]
+        for row in rows:
+            row[:] = [row[i] for i in order]
+            while row and row[-1] is None:
+                row.pop()
+    # Generated variants often repeat condition proofs, histories and notes.
+    # Copy on write: compact_viewer_payload can still share the original records.
+    models = list(viewer_payload.get("models") or [])
+    bases = {m["id"]: m for m in models if not m.get("variant_of")}
+    for i, model in enumerate(models):
+        base = bases.get(model.get("variant_of"))
+        if base is None:
+            continue
+        fields = [k for k in ("meets", "history", "notes") if model.get(k) and model[k] == base.get(k)]
+        if fields:
+            variant = dict(model, inherited_fields=fields)
+            for k in fields:
+                del variant[k]
+            models[i] = variant
+    if models:
+        viewer_payload["models"] = models
+    return dump()
+
+
+def split_model_details(page: dict) -> tuple[dict, dict]:
+    """Keep the verdicts, source and change history on the page. Defer the prose
+    used on model/group pages and by full-text search. Each group opens with
+    one request, including its variants and their shared arguments."""
+    import hashlib
+    page = restore_repeats(page)
+    details = []
+    # General arguments and conditions already appear on the page. Reuse their
+    # text by position only for exact matches, preserving model-specific edits.
+    texts = {x["text"]: i for i, x in enumerate(page.get("general_arguments", []) + page.get("conditions", []))
+             if "text" in x}
+
+    def compact_text(obj):
+        if isinstance(obj, dict) and obj.get("text") in texts:
+            return {**obj, "text": texts[obj["text"]]}
+        return obj
+
+    def defer(record, fields):
+        body = {k: record[k] for k in fields if k in record}
+        if not body:
+            return record
+        row = {k: v for k, v in record.items() if k not in body}
+        row["$detail"] = len(details)
+        # Collect backlinks before replacing any condition text with its index.
+        refs = sorted(set(CROSS_REF.findall(_prose_text(body))))
+        if refs:
+            row["$refs"] = refs
+        if body.get("conditions"):
+            body["conditions"] = [compact_text(c) for c in body["conditions"]]
+        details.append(compact_text(body))
+        return row
+
+    def argument(a):
+        # A conjectured addition quotes its text in Changes.
+        return a if a.get("standing") == "conjectured" else defer(a, ("text", "conditions", "lean", "notes"))
+
+    def record(m, fields):
+        row = defer(m, fields)
+        if m.get("arguments"):
+            row = {**row, "arguments": [argument(a) for a in m["arguments"]]}
+        return row
+
+    model_fields = ("definition", "met", "meets", "purpose", "notes", "description", "sigma_scope")
+    group_fields = ("definition", "meets", "about", "notes", "conditions")
+    page["models"] = [record(m, model_fields) for m in page["models"]]
+    if "groups" in page:
+        page["groups"] = [record(g, group_fields) for g in page["groups"]]
+    if "shared_arguments" in page:
+        page["shared_arguments"] = [argument(a) for a in page["shared_arguments"]]
+
+    # Limit full-text search to eight parallel files. A shared argument used
+    # across groups travels once per file that needs it, always at the same index.
+    chunks, batches = {}, {}
+
+    def collect(group, row):
+        for x in (row, *row.get("arguments", [])):
+            if "$ref" in x:
+                x = page["shared_arguments"][x["$ref"]]
+            if "$detail" in x:
+                if group not in chunks:
+                    chunks[group] = f"model-details-{hashlib.sha256(group.encode()).digest()[0] % 8}"
+                i = x["$detail"]
+                batches.setdefault(chunks[group], {})[i] = details[i]
+
+    for g in page.get("groups", []):
+        collect(g["id"], g)
+    for m in page["models"]:
+        collect(m.get("group") or "", m)
+    page["model_chunks"] = chunks
+    return share_repeats(page), {k: share_repeats({"model_details": v}) for k, v in batches.items()}
+
+
+def model_verdicts(engine: Engine) -> dict[str, str]:
+    """One explicit sign per principle for the proved, unfiltered base theory.
+    Leave conflicts to the viewer so it can reconstruct their proofs."""
+    return {mid: "".join("+" if p in held else "-" if p in engine.fails[mid] else "?"
+                         for p in engine.ids)
+            for mid, held in engine.holds.items() if mid not in engine.model_conflicts}
+
+
+def write_page_chunks(payload: dict, where: Path, engine: Engine) -> dict:
+    """Move on-demand data from the page to scripts
     `<name>-<hash>.js` in `where` that set `window.PMAP_CHUNKS[name]`; `chunks` maps each name to
     its file. Stale chunk scripts in `where` are removed. The input is not modified."""
     import hashlib
     page = dict(payload)
     files = {}
-    for name, keys in PAGE_CHUNKS.items():
-        part = {k: page.pop(k) for k in keys if k in page}
+    parts = {name: {k: page.pop(k) for k in keys if k in page} for name, keys in PAGE_CHUNKS.items()}
+    # Only split model details on maps already large enough to need share_repeats.
+    if page.get("shared_values") and page.get("models"):
+        page, models = split_model_details(page)
+        parts.update(models)
+        page["server_analysis"] = {"conjectures": page["server_analysis"]["conjectures"],
+                                   "verdicts": model_verdicts(engine)}
+        # Readers see the rendered versions. Keep the Markdown sources in data.json and downloads.
+        for key in ("background_md", "extraction_md", "contribute_md"):
+            page.pop(key, None)
+    for name in (*PAGE_CHUNKS, "model-details"):
         for old in where.glob(f"{name}-*.js"):
             old.unlink()
+    for name, part in parts.items():
         if not part:
             continue
         text = json.dumps(part, ensure_ascii=False, separators=(",", ":"))
@@ -4016,18 +4814,24 @@ def truncate_rankings(payload: dict, target: int = VIEWER_PAYLOAD_TARGET) -> dic
     rows are seen only under a narrow filter. A cut report keeps
     - every row to rank `cut` of the high-value questions, and to `cut` of the automatic conjectures;
     - every core question, every model check, and every row a recorded conjecture asks about;
-    - the first thirty rows, in either order, among the principles of each category and each named view.
+    - the first thirty rows, in either order, among the principles of each category and each named view;
+    - the whole list of interesting questions, which is short.
     `cut` is the same in every report, a multiple of 1000, and the largest for which the encoded
     payload fits `target`. A report that lost rows is marked `truncated: {"rank": cut, "rows": n}`,
     n its rows before the cut. Every kept row keeps its ranks and scores, so the viewer's lists are
     exact down to `cut`; below it they list what is stored, and the viewer, which counts the open
     questions among the shown principles from the status table (`progress.selection`), ends such a
-    list with the number of questions it leaves out. The bundle's data.json keeps every row.
+    list with the number of questions it leaves out. `pmap.py data` writes every row.
     The input is not modified."""
     lp = payload.get("lynchpins")
     if not (isinstance(lp, dict) and lp.get("reports")):
         return payload
-    size = lambda p: len(json.dumps(compact_viewer_payload(p), ensure_ascii=False, separators=(",", ":")).encode("utf-8"))
+    length = lambda p: len(json.dumps(p, ensure_ascii=False, separators=(",", ":")).encode("utf-8"))
+    if length(compact_viewer_payload(payload)) <= target:
+        return payload
+    # Everything but the rankings is the same at every cut, and is measured once.
+    rest = length(share_repeats(compact_viewer_payload({k: v for k, v in payload.items() if k != "lynchpins"})))
+    size = lambda p: rest + len(',"lynchpins":') + length(compact_viewer_payload({"lynchpins": p["lynchpins"]})["lynchpins"])
     if size(payload) <= target:
         return payload
     selections = _ranking_selections(payload)
@@ -4073,7 +4877,7 @@ def truncate_rankings(payload: dict, target: int = VIEWER_PAYLOAD_TARGET) -> dic
 
 
 def build_topic(topic_id: str, out: Path | None = None, *, fragment: bool = False, starter_archive: Path | None = None) -> Path:
-    """Build build/<topic>/ : index.html (viewer), data.json, source.zip, <topic>-map.zip, writeups/, sources/, lean/.
+    """Build build/<topic>/ : index.html (viewer), data.json.gz, source.zip, <topic>-map.zip, writeups/, sources/, lean/.
     With --out, write only the viewer HTML to that path (fragment=True omits the page skeleton)."""
     import shutil
     if not validate_topic(topic_id, quiet=True):
@@ -4099,7 +4903,7 @@ def build_topic(topic_id: str, out: Path | None = None, *, fragment: bool = Fals
         shutil.copytree(sources_dir, outdir / "sources",
                         ignore=shutil.ignore_patterns(*IGNORE))
     lean_dir = TOPICS / topic_id / "lean"
-    downloads = {"bundle": f"{topic_id}-map.zip", "json": "data.json", "zip": "source.zip"}
+    downloads = {"bundle": f"{topic_id}-map.zip", "json": "data.json.gz", "zip": "source.zip"}
     if starter_archive:
         shutil.copy2(starter_archive, outdir / starter_archive.name)
         downloads["starter"] = starter_archive.name
@@ -4171,13 +4975,16 @@ def build_topic(topic_id: str, out: Path | None = None, *, fragment: bool = Fals
                 if isinstance(a, dict) and a.get("lean") and (a.get("general") or a.get("group")):
                     a["lean"] = mark(a["lean"], a["general"] if a.get("general") else f"{a['group']}/{a.get('id')}")
     # Compact: the website host serves no file over 25 MiB, and indentation alone added half again.
-    # The rankings of open questions are cut first when the page would still come too near it.
-    viewer_payload = compact_viewer_payload(truncate_rankings(payload))
-    (outdir / "data.json").write_text(json.dumps(viewer_payload, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-    bundle_topic(topic_id, data=data, an=an, base=base)
+    # The rankings of open questions, a file of their own (PAGE_CHUNKS), are cut when that comes too near it.
+    ranked = truncate_rankings({k: payload[k] for k in ("topic", "principles", *PAGE_CHUNKS["conjectures"]) if k in payload})
+    viewer_payload = compact_viewer_payload({**payload, **{k: ranked[k] for k in PAGE_CHUNKS["conjectures"] if k in ranked}})
+    if len(json.dumps(viewer_payload, ensure_ascii=False, separators=(",", ":")).encode("utf-8")) > VIEWER_PAYLOAD_TARGET:
+        viewer_payload = share_repeats(viewer_payload)
+    write_site_data(viewer_payload, outdir)
+    bundle_topic(topic_id, data=data, an=an)
     html = TEMPLATE.read_text(encoding="utf-8").replace("<!--__PMAP_THEME__-->", theme_head(topic_id, math_path=None if out else 'math'))
-    page_payload = write_page_chunks(viewer_payload, (out or outdir / "index.html").parent)
-    blob = json.dumps(page_payload, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    page_payload = write_page_chunks(viewer_payload, (out or outdir / "index.html").parent, an["engine"])
+    blob = _viewer_json(page_payload).replace("</", "<\\/")
     html = html.replace("/*__PMAP_DATA__*/null", blob)
     html = html.replace("__PMAP_TITLE__", payload["topic"]["title"])
     if not fragment:
@@ -4190,7 +4997,7 @@ def build_topic(topic_id: str, out: Path | None = None, *, fragment: bool = Fals
     out.write_text(html, encoding="utf-8")
     if out == page:
         chunk_files = [outdir / f for f in (page_payload.get("chunks") or {}).values()]
-        for f in (page, outdir / "data.json", outdir / "source.zip", outdir / f"{topic_id}-map.zip", *chunk_files):
+        for f in (page, outdir / "data.json.gz", outdir / "source.zip", outdir / f"{topic_id}-map.zip", *chunk_files):
             if f.exists() and f.stat().st_size > HOST_FILE_LIMIT:
                 print(f"WARNING: {f.relative_to(ROOT)} is {f.stat().st_size / 2 ** 20:.1f} MiB; "
                       "the website host serves no file over 25 MiB", file=sys.stderr)
@@ -4229,7 +5036,7 @@ def lean_coverage(data: dict) -> dict:
             # A whole-model certificate proving only the record's own arguments' verdicts: its statement
             # leaves out what a group's shared or a general argument adds.
             own = [a for a in item.get("arguments") or [] if isinstance(a, dict) and not a.get("withdrawn")
-                   and not a.get("group") and not a.get("general")]
+                   and not a.get("group") and not a.get("general") and not a.get("sees")]
             item = {**item, "satisfies": [p for p in item["satisfies"] if any(p in (a.get("holds") or []) for a in own)],
                     "violates": [p for p in item["violates"] if any(p in (a.get("fails") or []) for a in own)]}
         used = (item["premises"] + [item["conclusion"]]) if "premises" in item \
@@ -4269,7 +5076,7 @@ def lean_variant_key(group: dict, member: dict, variant: dict, cfg: dict) -> str
     "" when the two have the same Lean model of the pure language."""
     sigma = (cfg["verdict"].get("relative_models") or {}).get("setting")
     ms, vs = member.get("settings") or {}, variant.get("settings") or {}
-    return "-".join(f"{k}-{vs.get(k)}" for k in (group.get("parameters") or {})
+    return "-".join(f"{k}-{vs.get(k)}" for k in {**(group.get("parameters") or {}), **(member.get("parameters") or {})}
                     if k != sigma and vs.get(k) != ms.get(k))
 
 
@@ -5012,7 +5819,6 @@ def lean_check(topic_id: str, update: bool = False) -> bool:
 #   AGENTS.md / CLAUDE.md the same rules in imperative form, auto-read by agents
 #   MAP.md                every principle, proof, model and derived verdict
 #   OPEN-QUESTIONS.md     everything the map does not settle, and how to settle it
-#   data.json             the same records structured
 #   scripts/ schema/ viewer/ topics/ Makefile requirements.txt
 # so that `python3 scripts/pmap.py validate` works straight after unzipping.
 
@@ -5246,6 +6052,19 @@ def bundle_map_md(topic_id: str, data: dict, an: dict) -> str:
     o += ["## 5. Models", "",
           "A model witnesses consistency, and so refutes every implication from what it satisfies "
           "to what it violates. Independence is never recorded directly; the model is the record.", ""]
+    given: dict[str, str] = {}   # each long text printed so far, and where: later uses cite it
+    shared = [(f"arguments/{a['id']}", "", a) for a in data.get("general_arguments", [])] \
+        + [(f"{g['id']}#{a.get('id')}", f" (group *{g.get('name', g['id'])}*)", a)
+           for g in data.get("groups", []) for a in g.get("arguments") or [] if (a.get("text") or "").strip()]
+    if shared:
+        o += ["### Shared arguments", "",
+              "Each is given to every model that meets its conditions. A model below that has one names it, "
+              "with the reason why each condition is met there.", ""]
+        for ref, whose, a in shared:
+            verdicts = [f"holds: {', '.join(label(x) for x in a['holds'])}"] if a.get("holds") else []
+            verdicts += [f"fails: {', '.join(label(x) for x in a['fails'])}"] if a.get("fails") else []
+            o += [f"#### `{ref}`{whose}", "", "; ".join(verdicts).capitalize() + ".", "", a["text"].strip(), ""]
+            given.setdefault(a["text"].strip(), f"`{ref}` in *Shared arguments*")
     for m in data["models"]:
         o += [f"### {m['name']} — `{m['id']}`", ""]
         if m.get("companion_of"):
@@ -5268,7 +6087,7 @@ def bundle_map_md(topic_id: str, data: dict, an: dict) -> str:
         if (m.get("definition") or "").strip():
             o += ["Definition.", "", m["definition"].strip(), ""]
         if "arguments" in m:
-            o += ["Arguments:", ""] + argument_md(m, data, 4, link=lambda wid: f"`writeups/{wid}.md`", prefix=f"topics/{topic_id}/")
+            o += ["Arguments:", ""] + argument_md(m, data, 4, link=lambda wid: f"`writeups/{wid}.md`", prefix=f"topics/{topic_id}/", given=given)
         if m.get("checks"):
             o += ["Executable checks: " + ", ".join(f"`{c}`" for c in m["checks"]) + ".", ""]
         if (m.get("notes") or "").strip() and not m.get("companion_of"):
@@ -5493,11 +6312,12 @@ def bundle_readme_md(topic_id: str, data: dict, an: dict) -> str:
          f"3. **`topics/{topic_id}/extraction.md`** — how the records were read out of the sources, "
          "which transcription decisions were made, and what was deliberately left out.",
          f"4. **`topics/{topic_id}/sources/`** — the original papers.", "",
-         "`data.json` holds the same records structured, if you would rather compute over them than "
-         "read them; `scripts.pmap.Engine` recomputes the derived verdicts.", "",
+         f"To compute over the records rather than read them, `python3 scripts/pmap.py data` writes them all to "
+         f"`{topic_id}-data.json`, with the full rankings of the open questions (a shared argument's text once, under "
+         "`general_arguments` or its group, and not on each model that has it); `scripts.pmap.Engine` recomputes "
+         "the derived verdicts.", "",
          "## Layout", "", "```",
          f"MAP.md OPEN-QUESTIONS.md      the map as prose",
-         f"data.json                    the records, structured",
          f"topics/{topic_id}/",
          f"  topic.yaml                  title, source catalog, categories, viewer packages",
          f"  background/<page>.md        the framework in full, one topic per page" if (TOPICS / topic_id / "background").is_dir()
@@ -5712,9 +6532,35 @@ def bundle_agents_md(topic_id: str, data: dict) -> str:
     ]) + "\n"
 
 
-def bundle_topic(topic_id: str, *, data: dict | None = None, an: dict | None = None, base: dict | None = None) -> Path:
-    """Write build/<topic>/<topic>-map.zip — a self-contained working copy. A build passes its data,
-    analysis and export so that nothing is analysed or ranked a second time."""
+def cite_shared_arguments(payload: dict) -> dict:
+    """The records as `pmap.py data` writes them, with the text and revisions of a shared argument given only on the
+    argument itself, under `general_arguments` or its group. A model's copy that differs keeps its
+    own; every copy keeps its verdicts, its conditions' reasons, and the ids that lead to the text."""
+    source = {("general", a["id"]): a for a in payload.get("general_arguments") or []}
+    source |= {(g["id"], a.get("id")): a for g in payload.get("groups") or [] for a in g.get("arguments") or [] if isinstance(a, dict)}
+    for m in payload.get("models") or []:
+        for i, a in enumerate(m.get("arguments") or []):
+            if not isinstance(a, dict):
+                continue
+            of = source.get(("general", a["general"]) if a.get("general") else (a.get("group"), a.get("id")))
+            if of is None or of is a:
+                continue
+            m["arguments"][i] = {k: v for k, v in a.items() if not (k in ("text", "revisions", "notes") and v and v == of.get(k))}
+    return payload
+
+
+def write_records(topic_id: str, out: Path | None = None) -> Path:
+    """Write a topic's records, prose and full rankings as one plain JSON file. It is far too large
+    for the website, and the bundle leaves it out because it can be written from what is there."""
+    out = out or Path(f"{topic_id}-data.json")
+    out.write_text(json.dumps(cite_shared_arguments(enriched_payload(topic_id, {})),
+                              indent=1, ensure_ascii=False), encoding="utf-8")
+    return out
+
+
+def bundle_topic(topic_id: str, *, data: dict | None = None, an: dict | None = None) -> Path:
+    """Write build/<topic>/<topic>-map.zip — a self-contained working copy. A build passes its data
+    and analysis so that nothing is analysed or ranked a second time."""
     import shutil, tempfile
     data = data if data is not None else load_topic(topic_id)
     an = an if an is not None else analyse(data)
@@ -5751,9 +6597,6 @@ def bundle_topic(topic_id: str, *, data: dict | None = None, an: dict | None = N
             "and [OPEN-QUESTIONS.md](OPEN-QUESTIONS.md) for what is unsettled.\n", encoding="utf-8")
         (root / "MAP.md").write_text(bundle_map_md(topic_id, data, an), encoding="utf-8")
         (root / "OPEN-QUESTIONS.md").write_text(bundle_open_md(topic_id, data, an, lynch), encoding="utf-8")
-        (root / "data.json").write_text(json.dumps(
-            enriched_payload(topic_id, {"json": "data.json"}, base=base),
-            indent=1, ensure_ascii=False), encoding="utf-8")
         (root / "Makefile").write_text(
             "PY ?= python3\n.PHONY: validate status build checks lean\n"
             "validate: ; $(PY) scripts/pmap.py validate\n"
@@ -6011,6 +6854,32 @@ def _selftest_possibilities():
     assert E2.holds["m"] == {"a"} and E2.fails["m"] == {"c", "d"}, "the engine ignores can_* verdicts"
 
 
+def _selftest_sees():
+    """Verdicts pass along `sees` by the rules alone, reach the right variants, and settle no more."""
+    P = [{"id": x} for x in ("p", "necessary-p", "q", "back", "free", "sig")]
+    rules = {"ignored_settings": ["sigma"], "boxed": ["p"], "persistent": ["q"], "inherited": ["back"], "impure": ["sig"]}
+    results = [{"id": "t", "premises": ["necessary-p"], "conclusion": "p", "status": "proved"}]
+    link = {"model": "n", "text": "An arrow leads there.", "by": "X", "date": "2026-01-01"}
+    def run(sat_m, vio_m, sat_n, vio_n, **kw):
+        M = lambda i, s, v, **k: {"id": i, "satisfies": s, "violates": v, "status": "proved", "arguments": [], "settings": {"sigma": "top", "size": "one"}, **k}
+        m = M("m", sat_m, vio_m, sees=[{**link, **kw}])
+        ms = [m, M("m-s", sat_m, vio_m, variant_of="m", settings={"sigma": "atom", "size": "one"}),
+              M("m-z", sat_m, vio_m, variant_of="m", settings={"sigma": "top", "size": "two"}), M("n", sat_n, vio_n)]
+        made = apply_sees(ms, [{"id": x["id"], "_file": x["id"], "sees": x.get("sees")} for x in (m, ms[3])], results, P, rules, {})
+        return [(sorted(x["satisfies"]), sorted(x["violates"])) for x in ms], made
+    got, made = run([], [], ["back", "free", "sig"], ["p", "q"])
+    assert got[0] == got[1] == (["back"], ["necessary-p", "q"]), got
+    assert got[2] == ([], []), "a variant that differs in more than an ignored setting does not see it"
+    assert got[3] == (["back", "free", "sig"], ["p", "q"]) and {a["sees"] for a in made} == {"n"}, "nothing else passes"
+    assert "An arrow leads there." in made[0]["text"] and "_got" not in made[0]
+    got, _ = run(["necessary-p", "q", "free", "sig"], ["back"], [], [])
+    assert got[3] == (["necessary-p", "p", "q"], ["back"]), got
+    got, _ = run([], [], [], ["p"], when={"size": "two"})
+    assert got == [([], []), ([], []), ([], ["necessary-p"]), ([], ["p"])], got
+    data = {"visibility": {"boxed": ["q"]}, "models": [{"id": "m", "settings": {}}], "model_sources": [{"id": "m", "_file": "m", "sees": [{**link, "model": "x"}]}]}
+    assert len(visibility_errors(data, {"q"})) == 2, "a rule without its box and a link to no model"
+
+
 def _selftest_groups():
     """Expansion and validation of a group's members."""
     import copy
@@ -6091,6 +6960,12 @@ def _selftest_groups():
     assert variant_label(gen, mem, vs[2]) == ("sigma-atom-size-one", "Σ atom; one thing")
     v = expand_member(mem, {"g": gen}, vs[0])
     assert v["definition"] == "Arrows: the truncations. One. Σ is top." and [a.get("id") for a in v["arguments"]] == ["always", "top", "either", "perturbed"]
+    # A proof can be named only by a member argument at a nondefault size.
+    special = {**mem, "arguments": [{"text": "Small case.", "writeup": "small-case", "when": {"size": "one"}}]}
+    source = expand_member(special, {"g": gen})
+    variant = expand_member(special, {"g": gen}, vs[0])
+    assert "small-case" not in _argument_writeups({"model_sources": [source]})
+    assert "small-case" in _argument_writeups({"model_sources": [source], "models": [source, variant]})
     prose = {**mem, "settings": {"monoid": "x", "sigma": {"text": "Σ is mine."}}}
     assert [a.get("text") for a in expand_member(prose, {"g": gen})["arguments"]][:2] == ["Own.", "Own prose."]
     assert len(member_variants(prose, gen)) == 5, "the member's own prose stays one of its choices"
@@ -6099,6 +6974,18 @@ def _selftest_groups():
     assert V.is_valid({k: x for k, x in clean(mem).items() if k != "definition"})
     bad_gen = copy.deepcopy(gen)
     bad_gen["parameters"]["size"]["default"] = "huge"
+    # A member may have versions of its own, and a shared argument may name the members it is given to.
+    sg = {"id": "s", "_file": "topics/t/groups/s.yaml", "name": "S", "definition": "Shared.", "parameters": {}, "arguments": [
+        {"id": "both", "members": ["x", "y"], "holds": ["a"], "text": "T.", "by": "B", "date": "2026-01-01"},
+        {"id": "far", "members": ["x"], "when": {"exit": "far"}, "fails": ["b"], "text": "T.", "by": "B", "date": "2026-01-01"}]}
+    xr = {"id": "x", "_file": "topics/t/models/x.yaml", "group": "s", "definition": "Its exit is {{exit}}.", "settings": {"exit": "near"}, "arguments": [],
+          "parameters": {"exit": {"text": "The exit.", "generate": True, "values": {"near": "near", "far": {"text": "far", "label": "far exit"}}}}}
+    yr, zr = {"id": "y", "group": "s", "settings": {}, "definition": "Y {{braces}}."}, {"id": "z", "group": "s", "settings": {}, "definition": "Z."}
+    assert member_variants(xr, sg) == [{"exit": "far"}] and member_variants(yr, sg) == [] and variant_label(sg, xr, {"exit": "far"}) == ("exit-far", "far exit")
+    xv = expand_member(xr, {"s": sg}, {"exit": "far"})
+    assert xv["definition"] == "Shared.\n\nIts exit is far." and [a["id"] for a in xv["arguments"]] == ["both", "far"] and "members" not in xv["arguments"][0]
+    assert [[a["id"] for a in expand_member(m, {"s": sg})["arguments"]] for m in (xr, yr, zr)] == [["both"], ["both"], []]
+    assert expand_member(yr, {"s": sg})["definition"] == "Shared.\n\nY {{braces}}.", "only a record with parameters has slots"
     bad_gen["parameters"]["sigma"]["values"]["atom"]["requires"] = ["nowhere"]
     bad_mem = {**mem, "arguments": [{"holds": ["b"], "text": "Own.", "when": {"size": "medium"}}]}
     full_bad = expand_member(bad_mem, {"g": bad_gen})
@@ -6189,6 +7076,7 @@ def selftest():
     _selftest_arguments()
     _selftest_possibilities()
     _selftest_groups()
+    _selftest_sees()
     P = lambda i: {"id": i, "name": i}
     R = lambda i, prem, c: {"id": i, "premises": prem, "conclusion": c, "status": "proved", "certificate": {"provenance": "human", "lean": "none"}}
     M = lambda i, sat, viol: {"id": i, "satisfies": sat, "violates": viol, "status": "proved", "certificate": {"provenance": "human", "lean": "none"}}
@@ -6537,6 +7425,65 @@ def selftest():
     assert Lb.trivial == ["p", "q"] and Lb.reps == ["p", "r", "s"] and Lb.witnesses == [ly["models"][0]], (Lb.trivial, Lb.reps)
     assert sorted(Lb.open_questions()) == [((), "r"), (("r",), FALSE), (("r",), "s"), (("r", "s"), FALSE), (("s",), FALSE), (("s",), "r")], Lb.open_questions()
     agree(Lb)
+    # Interesting questions: scores by full engine rebuilds, the stated membership and the variety of the order.
+    import random as _random
+    rng = _random.Random(7)
+    names, seen_rules = [f"{b}P{i}{t}" for i in range(4) for b, t in (("", ""), ("□", ""), ("", " (type t)"))], set()
+    while len(seen_rules) < 26:
+        *prem, concl = rng.sample(range(12), rng.choice([3, 3, 4]))
+        seen_rules.add((tuple(sorted(prem)), concl))
+    iq_models = [M(f"m{i}", [names[k] for k in rng.sample(range(12), 5)], []) for i in range(200)]
+    iq_rules = [R(f"r{i}", [names[x] for x in pr], names[c]) for i, (pr, c) in enumerate(sorted(seen_rules))]
+    E0 = Engine(names, iq_rules, [], [])
+    for m in iq_models:   # each fails most of what it is not forced to hold
+        m["violates"] = [x for x in names if x not in E0.cl(m["satisfies"])[0] and rng.random() < 0.9]
+    Li = Lynchpins({"topic": ly["topic"], "principles": [P(x) for x in names], "results": iq_rules, "models": iq_models})
+    iq = Li.interesting()["rows"]
+    assert len(iq) > INTERESTING_LISTED and {len(r["premises"]) for r in iq} >= {2, 3, 4}, "the fixture has a list to test"
+    def answered(L, qs, results, models):
+        E = Engine(L.ids, results, models, L.background, L.negative)
+        wit = [(E.holds[m["id"]], E.fails[m["id"]]) for m in E.models if m["id"] not in E.model_conflicts]
+        yes = lambda S, c: E.conflict(S) is not None or (c != FALSE and (c in E.cl(S)[0] or E.conflict([*S, c]) is not None))
+        return sum(1 for S, c in qs if yes(S, c) or any(set(S) <= H and (c == FALSE or c in F) for H, F in wit))
+    asks = [(r["premises"], r["conclusion"]) for r in iq]
+    assert not answered(Li, asks, Li.results, Li.models), "every listed question is open"
+    for r in iq[:12] + iq[-12:]:
+        S, c = r["premises"], r["conclusion"]
+        others = [q for q in asks if q != (S, c)]
+        assert r["yes"] == answered(Li, others, [*Li.results, R("h", S, c)], Li.models), (S, c, "if yes")
+        assert r["no"] == answered(Li, others, Li.results, [*Li.models, M("h", S, [c] if c != FALSE else [])]), (S, c, "if no")
+    shorts = {(frozenset(S), c) for r in iq for S in r.get("premise_sets", [r["premises"]]) for c in r.get("conclusions", [r["conclusion"]])}
+    assert all((frozenset(S), c) in shorts for S, c in Li.open_questions() if len(S) + (c != FALSE) < 3), "every open question about two principles is listed"
+    assert Li._principle_family("□P1") == Li._principle_family("P1 (type t)") == "P1", "boxes and types do not make a new principle"
+    assert [r["rank"] for r in iq] == list(range(1, len(iq) + 1)) and INTERESTING_NO * iq[0]["no"] + iq[0]["yes"] == max(INTERESTING_NO * r["no"] + r["yes"] for r in iq), "the best score comes first"
+    for sets, text in [([["a", "b", "c"], ["a", "d"]], "a ∧ (b ∧ c or d)"), ([["a", "c"], ["a", "d"], ["b", "c"], ["b", "d"]], "(a or b) ∧ (c or d)"),
+                       ([["a", "b"], ["a", "c"], ["d"]], "(a ∧ (b or c)) or d"), ([["a", "b"], ["c", "d"]], "(a ∧ b) or (c ∧ d)")]:
+        assert lynchpin_row_text({"kind": "question", "premises": sets[0], "premise_sets": sets, "conclusion": "z"}, str) == text + " ⊢ z"
+    # Its settled share: every question that qualifies, checked against the definition one by one.
+    pool, holds = Li._interesting_pool(), lambda S: [m for m in Li.witnesses if set(S) <= Li.E.holds[m["id"]]]
+    def verdict(S, c):
+        if Li.E.conflict(set(S) | ({c} - {FALSE})) is not None or c != FALSE and Li.E.entails(set(S), c)[0]:
+            return "settled"
+        return "settled" if any(c == FALSE or c in Li.E.fails[m["id"]] for m in holds(S)) else "open"
+    counted = {(S, c): "open" if o & Li.bit[c] else "settled" for S, (g, o) in pool["asked"].items() for c in map(Li.id_of.get, Li._bits(g))}
+    assert len(set(counted.values())) == 2 and all(verdict(*q) == st for q, st in counted.items()), "each status is right"
+    assert all(Li.E.conflict(T) is None and (c == FALSE or not Li.E.entails(set(T), c)[0] and Li.E.conflict({*T, c}) is None)
+               for S, c in counted for T in ([x for x in S if x != y] for y in S)), "no smaller premise set settles it"
+    share = Li.interesting_progress()
+    assert (share["questions"], share["open"]) == (len(counted), sum(st == "open" for st in counted.values()))
+    # Which questions qualify: a principle more, a higher bar, and none for one or two principles.
+    size, cleared = lambda S, c: len(S) + (c != FALSE), lambda S, c: pool["score_of"](S, c) >= pool["bar"][len(S) + (c != FALSE)]
+    assert pool["bar"][3] <= pool["bar"][4] <= pool["bar"][5]
+    asked2 = [(tuple(sorted(S, key=pool["index"].get)), c) for (S, _, _), g, st in zip(Li.sets, Li.qmask, Li.qfalse)
+              for c in [*map(Li.id_of.get, Li._bits(g)), *([FALSE] if st else [])]]
+    assert all(q in counted for q in asked2 if size(*q) < 3 or cleared(*q)), "and every one that clears its bar"
+    assert share["open"] == sum(len(forms) for forms in pool["found"].values()), "what is open is what the list holds"
+    whole = {"topic": ly["topic"], "principles": [P(x) for x in names], "results": iq_rules, "models": iq_models}
+    assert Li.interesting_progress(whole)["lean_open"] == share["open"] and Li.interesting_progress({**whole, "results": [], "models": []})["lean_open"] == share["questions"]
+    assert Lynchpins(ly).interesting_progress() is None
+    assert not Lynchpins(ly).interesting()["rows"], "too few results to tell which principles are related"
+    enc_iq = compact_viewer_payload({"topic": {}, "lynchpins": {"reports": [{"trivial": [], "rows": [], "auto": [], "interesting": iq}]}})
+    assert len(enc_iq["lynchpins"]["reports"][0]["interesting"]["data"]) == len(iq)
     # The page's rankings are cut only when the payload would outgrow it, and then to a common rank:
     # whole above it, and below it the core questions, model checks, recorded conjectures and the
     # first rows among each category's principles. The stored rows of a ranking account for its
@@ -6566,6 +7513,13 @@ def selftest():
     assert len(kept) < n and [r["rank"] for r in rep["rows"]] == sorted(kept) and [r["auto_rank"] for r in rep["auto"]] == sorted(r["auto_rank"] for r in rep["rows"])
     assert "auto" not in compact_viewer_payload(small)["lynchpins"]["reports"][0], "the cut rows still rebuild the automatic conjectures"
     assert len(synth) == n and "truncated" not in big["lynchpins"]["reports"][0], "the input is not modified"
+    # Repeated values are stored once and restored exactly, nested ones included.
+    long = "A reason long enough to be worth storing once, however many models it is given for."
+    rep = {"text": long, "conditions": [{"reason": long, "n": 1}]}
+    twice = {"topic": {"id": "t"}, "models": [{"id": "m", "a": [rep]}, {"id": "n", "a": [rep, long]}, {"id": "o", "a": None}], "progress": [long, long]}
+    once = share_repeats(twice)
+    assert json.dumps(once).count(long) == 3 and restore_repeats(once) == twice, "stored once, outside the parts not shared"
+    assert share_repeats(big) is big and restore_repeats(big) is big, "nothing repeated, nothing changed"
     # What the Changes tab dates has a key that names it across builds, encoded or not, and gets the
     # day the publication ledger first saw it, or the build's day when the ledger has not seen it.
     own = {"holds": ["p"], "date": "2026-01-02", "text": "T", "revisions": [{"date": "2026-01-03", "note": "n"}]}
@@ -6602,7 +7556,7 @@ def selftest():
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="pmap", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
-    for name in ("validate", "build", "status", "bundle", "lean", "lean-check", "lynchpins", "history", "published"):
+    for name in ("validate", "build", "status", "bundle", "lean", "lean-check", "lynchpins", "history", "published", "data"):
         s = sub.add_parser(name)
         s.add_argument("topics", nargs="*")
         if name in ("history", "published"):
@@ -6616,6 +7570,8 @@ def main(argv=None):
             s.add_argument("--model", help="print only this model's coverage report (argument format)")
         if name == "lean-check":
             s.add_argument("--update", action="store_true", help="persist stated/verified certificates after a successful audit")
+        if name == "data":
+            s.add_argument("--out", help="output path (single topic only; default: <topic>-data.json in this directory)")
         if name == "build":
             s.add_argument("--out", help="output HTML path (single topic only)")
             s.add_argument("--fragment", action="store_true", help="omit the <html>/<head>/<body> wrapper")
@@ -6672,6 +7628,8 @@ def main(argv=None):
             print(f"wrote {path.relative_to(ROOT)}" if path else f"{t}: no Lean library configured")
         elif a.cmd == "lean-check":
             ok &= lean_check(t, update=a.update)
+        elif a.cmd == "data":
+            print(f"wrote {write_records(t, Path(a.out) if a.out else None)}")
         elif a.cmd == "bundle":
             z = bundle_topic(t)
             print(f"wrote {z.relative_to(ROOT)}")

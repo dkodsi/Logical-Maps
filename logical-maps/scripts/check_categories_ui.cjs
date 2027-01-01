@@ -28,27 +28,36 @@ try{
   {
     const d=page(data(4)).window.document;
     assert.ok(d.querySelector('[data-tab="principles"]').hidden,'An index is optional');
+    d.querySelector('.tab[data-tab="models"]').click();
     for (const [view,selector] of Object.entries(lists))
       assert.ok([...d.querySelectorAll(`${selector} details[data-category]`)].every(g=>g.open),`A short list opens in the ${view}`);
   }
   {
     const f=data(3);
-    f.topic.auxiliary_principles=['alpha0'];
+    f.topic.principle_categories=[{...categories[0],hidden_by_default:true},categories[1]];
+    f.principles[0].aliases=['Original name'];
     f.topic.views=[{id:'overview',name:'Overview',principles:['alpha1'],
       index_sections:[{name:'First group',categories:['one']}]}];
     f.principles[0].variants=[{id:'other',name:'Other wording',statement:'A formulation.'}];
     f.principles.push({id:'necessary-alpha0',name:'□Alpha 0',statement:'Boxed.',category:'one'});
     const w=page(f).window,d=w.document,find=s=>d.querySelector(s);
+    assert.equal(find('#index-find'),null,'Defer the index until opened');
     find('[data-tab="principles"]').click();
-    assert.equal(find('#index-standard').getAttribute('aria-pressed'),'true');
+    assert.equal(find('#index-full').getAttribute('aria-pressed'),'true');
     assert.equal(d.querySelectorAll('.index-grid a').length,7,'Includes unlisted categories and separate boxed links');
     const a=find('.index-grid [data-index-id="alpha0"]'),b=find('.index-grid [data-index-id="necessary-alpha0"]');
     assert.equal(a.closest('li'),b.closest('li'));
-    assert.equal(a.closest('details').open,false);
+    assert.equal(a.closest('section').querySelector('h2').textContent,'First group');
+    assert.equal(find('[data-index-id="beta0"]').closest('section').querySelector('h2').textContent,'Group two');
     assert.ok(w.eval("state.excluded.has('alpha0') && state.excluded.has('necessary-alpha0') && !state.excluded.has('beta1')"));
-    find('#index-find').value='Other wording';
-    find('#index-find').dispatchEvent(new w.Event('input'));
-    assert.ok(a.closest('details').open && !a.closest('li').hidden,'Search exposes hidden formulations');
+    find('#index-brief').click();
+    assert.ok(a.closest('li').hidden);
+    for (const query of ['Other wording','Original name','□Alpha 0']) {
+      find('#index-find').value=query;
+      find('#index-find').dispatchEvent(new w.Event('input'));
+      assert.ok(!a.closest('li').hidden,'Search matches '+query);
+      assert.ok(find('[data-index-id="beta0"]').closest('li').hidden);
+    }
     assert.ok(w.eval("state.excluded.has('alpha0')"),'Index search leaves the diagram alone');
     find('#index-full').click();
     find('#index-graph').click();
@@ -67,6 +76,8 @@ try{
     'A topic with no categories of its own has nothing to choose between, so its one list stays open');
 
   const dom=page(data(10)),w=dom.window,d=w.document;
+  d.querySelector('.tab[data-tab="models"]').click();
+  d.querySelector('.tab[data-tab="graph"]').click();
   const state=view=>[...d.querySelectorAll(`${lists[view]} details[data-category]`)].map(g=>`${g.dataset.category}:${g.open?'open':'closed'}`);
   const summary=(view,category)=>d.querySelector(`${lists[view]} details[data-category="${category}"] > summary`);
 

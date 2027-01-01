@@ -13,11 +13,11 @@
 
 ## Proof
 
-The proof of [[actuality-and-five-implies-nd-necessity-imply-inextensible-comprehension]] uses its premises only at finitely many closed instances and nothing beyond C. So for each closed instance of the conclusion, C proves the conditional from the corresponding premise instances to it. Necessitate that theorem and apply K with the boxed premise instances. Generalization over the admitted types is metalinguistic; no type quantifier is placed inside the box.
+The necessitated version of [[actuality-and-five-implies-nd-necessity-imply-inextensible-comprehension]].
 
 ## Notes
 
-Boxed counterpart of [[actuality-and-five-implies-nd-necessity-imply-inextensible-comprehension]]. The boxed results from □Actuality with □BF, and with □Truths are ND-necessary, now follow from it.
+The boxed results from □Actuality with □BF, and with □Truths are ND-necessary, now follow from it.
 
 ## Sources
 

@@ -1,0 +1,45 @@
+id: finite-weak-inextensibility-by-fresh-moves-here
+requires:
+- omission-after-fresh-moves-here
+choice: uses
+holds:
+- finite-weak-inextensibility-r
+by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi; this formulation, Claude Opus 5.6 (Anthropic), prompted by
+  Cian Dorr
+date: '2026-12-26'
+text: >-
+  Let $F$ be a relation at the evaluation object $V$ whose actual extension $E$ is infinite, and
+  take $b_n$, $h_n$ and $X$ as the condition provides. By (c) every present instance of $F$
+  necessarily has $X$. But after each $h_n$ something, namely the tuple $b_n$ itself (not its
+  image), has $F$ and lacks $X$; so by (d) it is not necessary that whatever has $F$ has $X$, that
+  is, not $F\le X$. Hence $F$ is not weakly inextensible. So a weakly inextensible relation has a
+  finite actual extension, and is therefore [[finite-relations|finite]].
+
+
+  The work lies in checking (c), and it is done in one of two ways. In both, $X$ is given by a
+  table that is full except that after $h_n$ it omits $b_n$ alone (or $b_n$ with its finitely many
+  images under the symmetries that $X$ must respect, in which case the $b_n$ are chosen from
+  different orbits, and 'is $b_n$' below means 'is one of those images'); and the filter makes
+  failure after only finitely many of the $h_n$ harmless, so it is enough that a given tuple
+  becomes $b_n$ after $h_n$ for only finitely many $n$. This is applied anew at each point where
+  $X$ is still, or again, in its initial state, to what the tuple has become there; so finitely
+  many moves are discarded at each such point.
+
+
+  *Lower priority.* Moves have a priority and a column, and a move of lower priority overrides
+  those of higher priority. $F$ and all the $b_n$ are unchanged by moves of priority at or above
+  some $k$, and $h_n$ is the move of priority $j>k$ and column $n$. Suppose $a$ becomes $b_n$
+  after $h_n$ and $b_{n'}$ after $h_{n'}$. Apply next a move of priority $k$ and column $m$. It
+  leaves $b_n$ and $b_{n'}$ as they are, but its effect after $h_n$ is the same as after $h_{n'}$.
+  So for almost all $m$ the results are the same, and $b_n=b_{n'}$. So $a$ meets at most one
+  omission.
+
+
+  *Return.* The move $h_n$, of index $j$ above the bound of $F$, is undone by a return $R_j$ that
+  may follow it. If $R_j$ takes the members of $E$ to infinitely many tuples, choose the $b_n$ to
+  have different images; a tuple $a$ that becomes $b_n$ after $h_n$ is the image of $b_n$ under
+  $R_j$, which fixes $n$. Otherwise $R_j$ takes infinitely many members of $E$ to one tuple $u$,
+  and only $u$ can become one of them after an $h_n$; choose the $b_n$ among them so that $b_n$ is
+  not what $u$ becomes after $h_n$. The table of $X$ omits $b_n$ just when $h_n$ is the only
+  entrance not yet undone, letters of index above $j$ being ignored, and it is full for good after
+  any other letter; so $X$ satisfies the restrictions on tables.

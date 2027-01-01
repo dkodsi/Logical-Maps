@@ -12,11 +12,7 @@
 
 ## Proof
 
-Every boxed instance of BF (relational types) is a boxed instance of BF.
-
-## Notes
-
-The boxed form of [[barcan-r-implies-barcan-relational]].
+The necessitated version of [[barcan-r-implies-barcan-relational]].
 
 ## Sources
 

@@ -1,0 +1,97 @@
+id: recurrent-cantor-retraction
+name: A recurrent Cantor family of retractions
+group: entities-supported-by-clopen-partitions
+settings: {}
+certificate:
+  source_id: misc
+  produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  recorded_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  checked_by:
+    - GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 25 December 2026
+    - >-
+      GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent check of the choice obstruction, 25 December
+      2026
+  date: '2026-12-25'
+sources:
+  - >-
+    GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, The recurrent Cantor model, 25 December 2026.
+  - >-
+    GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, obstruction to choice at the clopen stage, 25 December 2026.
+source_names:
+  - Astra via Kodsi, 25 Dec
+  - Astra via Kodsi, 25 Dec
+references:
+  - paper: bacon-dorr-classicism
+    role: background
+    locator: Appendix D, action models
+sigma_scope: any Σ
+purpose: >-
+  A category in which every object returns to the evaluation object, passing on the way through a Cantor
+  family of arrows. The return is designed to give Rigid Comprehension at every object and Transversal
+  Choice at $A$, while at $B$, where exchanging the two halves of a clopen set moves any selection between
+  them, Relational Choice fails. So neither choice principle is necessary.
+definition: >-
+  There are three objects $A$, $B$, $C$, with one arrow from $A$ to $B$, one arrow $j_z$ from $B$ to $C$
+  for each point $z$ of Cantor space $K$, and one [[loops-and-returns|return]] from $C$ to $A$. Going
+  once round the cycle from $A$ is the identity of $A$, so $A$ is a retract of both other objects. There
+  is one individual. An entity at $A$ has an arbitrary actual extension, an extension at $B$ invariant
+  under every homeomorphism of $K$, and an arbitrary extension at $C$, the same for every $j_z$. An entity
+  at $B$ has an actual extension [[external-support|supported]] by a partition of $K$ into finitely many
+  clopen sets, a locally constant assignment of extensions at $C$ to the points of $K$, and the entity
+  at $A$ to which it returns. An entity at $C$ is an arbitrary extension with the entity at $A$ to which
+  it returns. Relational constants of Σ denote top, and individual constants the one individual. Evaluate
+  at $A$.
+meets:
+  one-individual: There is one individual at every object.
+  sigma-top: >-
+    Every relational constant denotes top. An individual constant, if Σ has one, can only denote the one
+    individual, so a sentence it occurs in is equivalent at every world to its universal generalization,
+    and the arguments using this condition are unaffected.
+  retractions: Every arrow out of $A$ can be continued back to $A$, and the circuit is the identity.
+  comparable-arrows: Every arrow out of $A$ can be continued to the identity of $A$.
+  directed-arrows-everywhere: Every object has an arrow to $A$, and any two arrows continued to $A$ agree
+    there.
+  crossing-persistent-propositions-somewhere: >-
+    At $B$: true at $j_z$ for $z$ in a clopen set $D$ and after the return; the same with the complement
+    of $D$.
+  recurrent-proposition: $\{1_A\}$, which is possible again after every arrow.
+  split-proposition: $\{1_A\}$.
+  identity-singletons: >-
+    The proposition true at the identity alone is false on every indexed family, so it is admitted.
+  unique-retractions-everywhere: There is one arrow into $A$ from each object, and no $j_z$ has a retraction.
+  finitely-many-propositions: There are eight at $A$, one for each assignment of truth values to $A$,
+    $B$ and $C$.
+  finite-extension-properties-everywhere: >-
+    The property of having a finite extension is unchanged by every homeomorphism of the Cantor space
+    and given by one rule at every object, so it is admitted.
+  infinitely-many-propositions-eventually-everywhere: Every object has an arrow to $B$, where there are
+    infinitely many clopen propositions.
+  finitely-many-propositions-somewhere: >-
+    There are eight propositions at $A$, one for each assignment of truth values to $A$, $B$ and $C$.
+  trivial-isomorphisms-everywhere: >-
+    Going round from $A$ is the identity of $A$, but the composites from $B$ to $B$ and from $C$ to $C$
+    through $A$ are not identities. So no arrow except an identity is invertible.
+  pure-named-constant: Every relational constant denotes the top element of its type.
+  arrows-back-fixing-names: >-
+    Going once round the cycle from $A$ is the identity of $A$, so from each object the rest of the cycle
+    leads back.
+  finitely-many-actual-propositions: There are eight at $A$, one for each assignment of truth values to
+    $A$, $B$ and $C$.
+  pure-truths-recur: The arrows lead from $A$ to $B$, from $B$ to $C$ and from $C$ back to $A$.
+arguments:
+  - id: construction
+    choice: uses
+    holds:
+      - necessary-rigid-comprehension-r
+      - gallin-extensional-comprehension-r
+      - functional-choice-r
+    fails:
+      - necessary-atomicity-t
+      - necessary-relational-choice-r
+    writeup: recurrent-cantor-retraction
+    text: >-
+      The images of any supported extension at B form a locally constant family. Exact images therefore
+      give rigid representatives throughout. A common return gives Gallin representatives at A, and both
+      outgoing maps admit arbitrary prescribed sections on the image of A. An interval at B is the atomless
+      algebra of clopen subsets of Cantor space. Swapping two clopen halves of a cell prevents selection
+      at B.

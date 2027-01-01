@@ -1,0 +1,180 @@
+id: stack-retract-with-finite-exits
+name: A stack retract with finite exits
+group: front-stages-with-constant-forecasts
+settings: {}
+certificate:
+  source_id: misc
+  produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  recorded_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  checked_by:
+    - >-
+      GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
+  date: '2026-12-24'
+sources:
+  - >-
+    GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, A stack retract with finite exits, 24 December 2026.
+source_names:
+  - Astra via Kodsi, 24 Dec
+references:
+  - paper: bacon-dorr-classicism
+    role: background
+    locator: §1.3, the definition of C
+purpose: >-
+  Puts in front of an ultrafilter version of [[reduced-power-stack]] a stage whose entities look the same
+  after all moves of the stack, and adds sinks with finite domains. An infinite property is weakly rigid
+  at the first stage, but every inextensible relation is finite, necessarily, because finiteness carries
+  back from the stack along the return. At the sinks there are only finitely many propositions, so Infinity
+  is not necessary at any type.
+sigma_scope: any Σ
+definition: >-
+  The [[core-and-stages|stages]] are $A$, where the model is evaluated, $B$, and infinitely many [[terminals|sinks]]
+  $E_0,E_1,\dots$, each the full one-world model on one individual. There is one individual everywhere.
+  A relational entity at $A$ consists of an extension at $A$, an extension at $B$, and one entity of each
+  $E_n$, all chosen independently. An entity at $B$ assigns, to each finite sequence of the moves $R$
+  (a [[loops-and-returns|return]]) and $H_0,H_1,\dots$ ([[roots-and-entrances|entrances]]), an extension
+  at $B$ and an $A$-entity, all these $A$-entities having the same components at the sinks. An entrance
+  followed at once by $R$ cancels. Two such tables are identified when they agree along a tree of sequences
+  in which each member has as continuations $R$ and $H_i$ for almost all $i$, in the sense of a fixed
+  free ultrafilter. The actual extension of a $B$-entity is what it assigns to the empty sequence.
+
+
+  The arrow $h:A\to B$ takes an entity to the table with the same value for every sequence, namely its
+  extension at $B$ and the entity itself. The arrow $r:B\to A$ gives the $A$-entity assigned to the empty
+  sequence, so $h$ followed by $r$ is the identity. A proposition is necessary at $A$ when it is true
+  at $A$, at $B$ after $h$, and at every $E_n$. The structure so defined is a [[large-set-model|large-set model]], not an [[action-model|action model]].
+meets:
+  retract: >-
+    The arrow $h$ is undone by $r$. At $B$ change only the $A$-entity assigned to the empty sequence, keeping
+    the components at the sinks full. Tables are compared along trees that contain almost all entrances.
+  one-individual: There is one individual at $A$, at $B$ and at every sink.
+  dead-end-arrows-everywhere: >-
+    Each sink $E_n$ sees only itself. From $A$ there is an arrow to $E_0$, and from $B$ the return $r$
+    to $A$ followed by that arrow.
+  fewer-propositions-after: >-
+    At $A$ the truth values at the sinks $E_0,E_1,\dots$ are independent, so there are infinitely many
+    propositions. At $E_0$, which sees only itself, there are two.
+  boundedly-many-propositions-somewhere: Take $E_0$ and $n=2$. The sink $E_0$ sees only itself and has
+    two propositions.
+  disjoint-persistent-propositions: >-
+    Take the propositions at $A$ that are true at $E_0$ only and at $E_1$ only. A sink sees only itself,
+    so each stays true wherever it is true.
+  full-actual-extensions-everywhere: The extensions at $A$, at $B$ and at the sinks are arbitrary sets
+    of tuples.
+  uniform-well-orders: >-
+    For each type, the constant table: at every arrow, one fixed well-order of the domain at the arrow's
+    target.
+  finite-after-a-returned-move-everywhere: >-
+    From $A$ go to $B$ and return. At $B$ take the identity: inextensible relations are finite there,
+    by the omission of one tuple at each entrance $H_i$, with $R$ as the return. At the sinks every type
+    is finite.
+  countable-family-without-join-somewhere: >-
+    At $B$, let $p_k$ be true exactly after $k+2$ successive entrances $H_i$, with all $A$-entities false.
+    Let $z$ be entailed by every $p_k$. For each $n$ let $k(n)$ be the greatest $k\le n$ such that, beyond
+    the entrance numbered $n$, $z$ is true wherever $p_0,\dots,p_k$ are, as the model compares tables
+    (if there is none, let $r$ be false there); $k(n)$ exceeds any given number for almost all $n$. Let
+    $r$ be true, beyond the entrance numbered $n$, exactly where $p_{k(n)}$ is. Then $r$ is compatible
+    with $z$, being true after almost every entrance only where $z$ is, and incompatible with each $p_k$,
+    since $k(n)\ne k$ for almost all $n$. At the later stage every set of tuples may be an actual extension.
+  isolated-incomparable-arrows: >-
+    Take the arrows to two of the exits. Each leads to an extensionalist sink, whose only arrow is its
+    identity, and an entity has an arbitrary component at each sink.
+  supported-extensions-in-agreeing-universes: >-
+    At $A$ the extension of an entity is chosen freely, at $B$ a table with the same entry everywhere
+    is admitted, and the sinks are full. So every set of tuples is an actual extension. Take the universe
+    itself, and a trivial group, at each object.
+  finite-types-somewhere: Each $E_n$ is the full one-world model on one individual.
+  finite-extension-properties-at-evaluation: >-
+    Every set of tuples is an actual extension at the evaluation object, and identity is literal there.
+  infinitely-many-propositions: A proposition at $A$ may have any truth values at the infinitely many
+    sinks.
+  real-number-structure-with-finite-rigidity: >-
+    The type is $t$. For each set $A$ of natural numbers there is the proposition of $A$, the evaluation
+    object, true at just the sinks $E_n$ with $n$ in that set. Every set of tuples is an actual extension.
+    Finite Rigidity follows from [[necessary-finite-inextensibility-r]], which is proved separately for
+    this model.
+  pure-truth-lost-for-good: There are infinitely many propositions; at a sink there are two.
+  recoverable-or-settled: >-
+    From $B$, after any sequence of moves of the constant table given by $h$, the return leads to the
+    original entity at $A$; the other worlds seen are the sinks.
+arguments:
+  - id: construction
+    choice: uses
+    holds:
+      - arithmetic-necessitism
+      - necessary-finite-inextensibility-r
+    fails:
+      - finite-weak-rigidity-r
+    writeup: stack-retract-with-finite-exits
+    text: >-
+      At a sink there are finitely many entities of each type, so the axioms of infinity are never necessary,
+      and Arithmetic Necessitism holds because its condition fails. At $B$ suppose $F$ has infinitely
+      many instances. Either some instance is not the return of an instance after almost every entrance,
+      and it can be left out after the return alone, or one can leave out a different instance after each
+      entrance; each instance necessarily has the property so obtained, but $F$ does not entail it. So
+      inextensible relations at $B$ are finite. If $F$ is inextensible at $A$, its image under $h$ is,
+      and every instance of $F$ is the return of an instance of that image, since otherwise it could be
+      left out on returning. So $F$ is finite. At a sink every relation is finite. On the other hand let
+      $F$ have every proposition of $A$ at $A$, just their images at $B$, and every proposition at the
+      sinks. Any property that each proposition of $A$ necessarily has is entailed by $F$, so $F$ is weakly
+      rigid, and it is infinite.
+  - id: algebra-at-the-evaluation-stage
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    choice: uses
+    holds:
+      - boolean-completeness-r
+      - atomicity-r
+    text: >-
+      At $A$ the actual extension, the extension at $B$ and the entities at the sinks are chosen independently.
+      For each relational type, therefore, the entities at $A$ ordered by entailment form a product of
+      the full powersets of the tuples at $A$ and at $B$ and the domains of the full one-world models
+      at the sinks. Each factor is complete and atomic, so the product is. Every set of entities has a
+      least upper bound, and every nonzero entity has an atom below it, concentrated on one tuple in one
+      factor.
+  - id: self-atom-at-two-sinks
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    choice: free
+    fails:
+      - self-atoms-are-atoms-t
+    text: >-
+      A proposition at $A$ is given by a truth value at $A$, one at $B$ and one at each sink. The proposition
+      true at $E_0$ and at $E_1$ only is not an atom. It is possible only at these two sinks, and there
+      it is top, which is an atom because a sink has two propositions. So it is a self-atom.
+  - id: truths-restored-by-the-return
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    choice: free
+    fails:
+      - strong-actuality
+    text: >-
+      Let $w$ be a true proposition of $A$. After $h$ its $A$-component is $w$ itself at every sequence
+      of moves. Let $q$ be a proposition of $B$ whose $A$-component is top at the empty sequence and is
+      a proposition false at $A$ and true at every sink at the sequence consisting of the return $R$ alone.
+      Returning directly from $B$ makes both $w$ and $q$ true at $A$; making the move $R$ within the stack
+      and then returning makes $w$ true and $q$ false. So after $h$ the proposition $w$ entails neither
+      $q$ nor its negation, and $w$ is not a strong atom.
+  - id: finite-inextensibility-and-the-continuum
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    choice: uses
+    fails:
+      - analytic-necessitism
+    text: >-
+      Finite Inextensibility is necessary here. At $A$ there are infinitely many propositions, and every
+      set of them is an actual extension, so there are real number structures whose numbers are propositions,
+      or properties of propositions. The set of numbers of such a structure is infinite, so no relation
+      with that extension is inextensible, and a fortiori none is rigid. So the numbers of such a structure
+      do not form a rigid relation as Analytic Necessitism requires.
+  - id: infinitely-many-propositions-at-the-evaluation-stage
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    choice: free
+    holds:
+      - axiom-of-infinity-t
+    text: >-
+      The truth values at the sinks are independent, so there are infinitely many propositions at $A$.
+      Every set of properties of propositions is the extension at $A$ of some entity, in particular the
+      set of those whose extension is finite. That set contains the empty property and is closed under
+      adding one instance, so it contains every property with finitely many instances in the sense of
+      the Axiom of Infinity. It does not contain the property that every proposition has.

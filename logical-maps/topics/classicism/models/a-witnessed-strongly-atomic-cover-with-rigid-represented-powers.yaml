@@ -1,0 +1,102 @@
+id: a-witnessed-strongly-atomic-cover-with-rigid-represented-powers
+name: A witnessed strongly atomic cover with rigid represented powers
+certificate:
+  source_id: misc
+  produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  recorded_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  checked_by:
+    - >-
+      GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 25 December 2026
+  date: '2026-12-25'
+sources:
+  - >-
+    GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, A witnessed strongly atomic cover with rigid represented
+    powers, 25 December 2026.
+source_names:
+  - Astra via Kodsi, 25 Dec
+references:
+  - paper: bacon-dorr-classicism
+    role: background
+    locator: §1.3, the definition of C
+purpose: >-
+  Based on [[sequence-cover-reduced-retraction]], replacing its sequences modulo finite differences by
+  families modulo sets smaller than a cardinal $\kappa$ above $2^{2^{\aleph_0}}$, and its root by an infinite
+  tree. Boolean Completeness, Strong Atomicity and Modal Well-Ordering hold at the root, the tree gives
+  Possibly Witnessed Possibility, and the choice of $\kappa$ gives Second-Order Analytic Necessitism,
+  although □Inextensible Comprehension fails.
+definition: >-
+  Let $\kappa$ be the successor cardinal of $2^{2^{\aleph_0}}$. There are three kinds of object, $r$,
+  $s$ and $z$. The individuals at $r$ and $s$ are the ordinals below $\kappa$.
+
+
+  An entity of relational type at $r$ is an actual extension together with a family of extensions at $s$,
+  one for each ordinal below $\kappa$, two families being the same if they differ at fewer than $\kappa$
+  places. At $s$ it is an actual extension together with an entity at $r$, which is its transport along
+  an arrow $j$ from $s$ to $r$. From $r$ one passes to $s$ by picking a place in the family; since a family
+  is known only up to small changes, this is done by an ultrafilter, and leads to an ultrapower of $s$.
+
+
+  At $z$, where the model is evaluated, an entity is a function from the finite sequences over a large
+  set $B$. To each it assigns an actual extension, an extension at $r$ and a family of extensions at $s$,
+  now taken exactly. An individual at $z$ assigns an ordinal below $\kappa$ to each sequence. For each
+  $b$ in $B$ a loop of $z$ restricts these functions to the sequences beginning with $b$. An arrow $d$
+  to $r$ reads the values at the empty sequence, forgetting small changes in the family, and for each
+  ordinal $i$ below $\kappa$ an arrow $a_i$ to $s$, with $j\circ a_i=d$, reads its member at $i$.
+
+
+  Each pure description that is to be possible has its own member $b$ of $B$, and the constants of Σ are
+  [[gluing|glued]] on the sequences beginning with it.
+sigma_scope: >-
+  Any set-sized signature Σ of individual and relational constants, with all indicated type, arity and
+  pure-formula schemas holding simultaneously at the root.
+arguments:
+  - id: construction
+    choice: uses
+    holds:
+      - possibly-witnessed-possibility-r
+      - strong-atomicity-t
+      - second-order-analytic-necessitism
+      - boolean-completeness-r
+      - modal-well-ordering-r
+    fails:
+      - necessary-inextensible-comprehension-r
+    writeup: a-witnessed-strongly-atomic-cover-with-rigid-represented-powers
+    text: >-
+      Exact tree profiles give strong atomicity and witnessed possibilities, while the completeness of
+      the small-set ideal supports rigid represented powers even at propositional carrier type, despite
+      an accessible failure of Inextensible Comprehension.
+  - id: at-the-empty-sequence
+    choice: uses
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    holds:
+      - vanishing-actuality
+      - necessary-axiom-of-infinity-e
+      - necessary-axiom-of-infinity-t
+    fails:
+      - pure-b-r
+    text: >-
+      At $z$ the values at different sequences, and the actual extension and the rest, are chosen independently.
+      So the proposition whose value is the truth in the actual extension at the empty sequence, and which
+      is false otherwise, is admitted; it entails every truth, and is lost at every other arrow, never
+      to return. That is Vanishing Actuality. At $r$, $s$ and $z$ alike there are infinitely many individuals
+      and propositions, and any set of entities is an actual extension, so that some property of properties
+      holds of just the properties with finite extension. This gives both Axioms of Infinity there, and
+      they are preserved in the iterated ultrapowers that later arrows lead to, which satisfy the same
+      pure sentences. As for B, instances of .3 fail at $z$ and at no later object of the other kinds.
+      At $z$ let $p$ and $q$ be the propositions that one has gone by $b$, and by a different $b^{\prime}$:
+      each could be necessary while the other is false. At $r$ no proposition but $\top$ is possibly necessary,
+      so .3 holds there. At $s$, $\Box p$ is possible only if the transport of $p$ to $r$ is $\top$. If
+      that is so of $p$ and of $q$, both are true everywhere but perhaps at the present point, and there
+      one is necessary only if it is true; so whichever of them is true there, or either if both are false,
+      is true wherever the other is necessary. The pure sentence that some instance of .3 fails is therefore
+      true at $z$, and false at $r$ and at everything after it, where it is no longer possible.
+meets:
+  actual-world-isolated: >-
+    An entity at $z$ gives data to each finite sequence, exactly and independently. Take the proposition
+    whose actual extension is true at the empty sequence and which is empty everywhere else. A loop restricts
+    it to longer sequences, and $d$ and the $a_i$ read empty data, so once $z$ is left, or a loop taken,
+    it is false for good.
+  split-proposition: >-
+    The proposition true at $s$ and false at $z$ and $r$: every world sees $r$, from which one can go
+    to $s$ and back.

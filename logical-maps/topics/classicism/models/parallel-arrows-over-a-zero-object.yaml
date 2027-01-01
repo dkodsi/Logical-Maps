@@ -1,0 +1,84 @@
+id: parallel-arrows-over-a-zero-object
+name: 'Full action model: parallel arrows over a zero object'
+group: full-action-models
+settings:
+  construction: >-
+    There are three objects, $B$, $W$ and $V$. Between any two objects, in either direction, and
+    from each to itself there is a *zero* arrow, and any composite with a zero arrow is a zero
+    arrow; the zero arrow from $B$ to itself is its identity. The only other arrows are the
+    identities of $W$ and $V$ and two parallel arrows $a,b$ from $W$ to $V$. The model is
+    evaluated at $B$.
+  individuals: singleton
+  sigma:
+    text: >-
+      Every relational constant denotes the top element of its type, and every individual
+      constant the one individual.
+    sigma_scope: any Σ
+certificate:
+  source_id: misc
+  produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  recorded_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  checked_by:
+    - >-
+      GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
+  date: '2026-12-24'
+sources:
+  - >-
+    GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Promoting the self-atom implication with propositional
+    Barcan, 24 December 2026.
+source_names:
+  - Astra via Kodsi, 24 Dec
+references:
+  - paper: bacon-dorr-classicism
+    role: background
+    locator: §1.3, the definition of C
+purpose: >-
+  A new small full action model. A zero object gives every arrow out of the evaluation object a retraction,
+  and so Gallin Extensional Comprehension, while two parallel arrows between the other objects form a
+  self-atom that is not an atom. It shows □Strong Actuality, □Truths are two-hat necessary and Gallin
+  Extensional Comprehension together consistent with the failure of □Self-atoms are atoms.
+meets:
+  nonidentity-arrow: The zero arrow from $B$ to $W$.
+  retractions: Any arrow out of $B$ followed by the zero arrow back is the zero arrow $1_B$.
+  coherent-retractions: Let $r_g$ be the zero arrow back; preceded by any arrow it is again zero.
+  nonepic-arrow: $a$ and $b$ agree after the zero arrow from $B$ to $W$.
+  returning-arrow: The zero arrow from $B$ to $W$.
+  noninvertible-retracted-arrow: 'The zero arrow from $B$ to $W$: back and out again is zero, not $1_W$.'
+  unique-retractions-everywhere: Besides identities only arrows out of $B$ have retractions, and there
+    is one arrow back.
+  fixed-arrow: The zero loop of $W$ fixes the zero arrow from $B$ to $W$.
+  comparable-arrows: All arrows out of $B$ are zero arrows, each obtained from any other.
+  incomparable-arrows-somewhere: 'At $W$: $a$ and $b$.'
+  directed-arrows: Follow both by zero arrows to one object.
+  directed-arrows-everywhere: Follow both by zero arrows to one object.
+  comparable-free-arrows: The only free arrow out of $B$ is $1_B$.
+  uniquely-factored-free-arrows: The only free arrow is $1_B$, and each object has one arrow to $B$.
+  finitely-many-arrows-everywhere: 3 arrows out of $B$, 6 out of $W$, 4 out of $V$.
+  finitely-many-propositions: There are three arrows out of $B$, so eight propositions.
+  finitely-many-propositions-somewhere: There are eight at $B$.
+  finitely-many-propositions-everywhere: 8 at $B$, 64 at $W$, 16 at $V$.
+  boundedly-many-propositions: At most 64.
+  trivial-isomorphisms-everywhere: >-
+    A round trip between two different objects is a zero arrow at both ends, and the zero loops of $W$
+    and $V$ are not their identities. The loops of $W$ and $V$ other than their identities are zero arrows,
+    which are not invertible, and $B$ has only its identity.
+  pure-named-constant: Every relational constant denotes the top element of its type.
+  arrows-back-fixing-names: >-
+    The zero arrow leads from every object to $B$. There is one individual, the constants of Σ denote
+    top, and top is carried to top by every arrow.
+  incomparable-free-arrows-somewhere: >-
+    At $W$, the arrows $a$ and $b$ to $V$, whose only loops are its identity and the zero arrow.
+arguments:
+  - id: construction
+    choice: uses
+    holds:
+      - necessary-strong-actuality
+      - gallin-extensional-comprehension-r
+      - modal-well-ordering-r
+      - necessary-truth-implies-two-hat-necessity
+    fails:
+      - necessary-self-atoms-are-atoms-r
+    writeup: parallel-arrows-over-a-zero-object
+    text: >-
+      The construction verifies □Strong Actuality, Gallin Extensional Comprehension, Modal Well-Ordering,
+      □Truths are two-hat necessary. It refutes □Self-atoms are atoms.

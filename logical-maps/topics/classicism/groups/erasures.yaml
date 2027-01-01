@@ -1,0 +1,48 @@
+id: erasures
+name: Erasures
+about: >-
+  In these models each object has a linearly ordered set of index points, and an arrow carries a final
+  segment of the order at its source isomorphically onto a final segment, often the whole, of the
+  order at its target. The points below the segment are *erased*, and nothing that has been erased
+  comes back. Of any two such arrows one erases everything that the other does and can be reached by
+  continuing it, which gives [[modal-dot-three]] where there are no arrows of another kind. An entity
+  depends on finitely many points, and on them only up to the symmetries of the order.
+
+
+  In [[ordered-erasures]] there is one object, and the points that survive are rearranged to fill the
+  whole order again, so that every arrow leads to a world with a full copy of it. There are then no
+  atoms. In one of its two versions every point carries an equivalence relation on the points below
+  it, and this refutes [[transversal-r]]. [[dense-pivot-cuts-with-class-labels]] modifies that
+  version: an arrow may cut only between the two halves of a doubled point, a finite pin can record
+  such a cut exactly, and [[necessary-atomicity-r]] takes the place of Atomlessness.
+  [[ordered-erasures-at-the-fan-centre]] combines the erasures of [[ordered-erasures]] with a chain of
+  three objects, the second of which has infinitely many arrows to the third, so that least upper
+  bounds can be missing at one object and not at another. In
+  [[final-ray-entrances-with-a-movable-lower-endpoint]] the segments have least points and a root is
+  placed in front; the least point supplies an atom that is not a [[self-atoms|self-atom]].
+
+
+  Compare [[class-erasures]] and [[partial-class-isomorphisms-with-terminals]], where what is erased
+  is part of a set with an equivalence relation, and [[initial-segment-arrows-with-endpoint]], where
+  the points above a cut are lost.
+definition: >-
+  Each object has an infinite set of [[words-and-coefficients|index points]], which are not
+  individuals. The points are linearly ordered, and may have further structure. Each arrow acts on
+  them as an isomorphism from a final segment of the points of its source, possibly all of them, onto
+  a final segment of the points of its target, possibly all of them. The points outside this domain
+  are *erased* by the arrow. A composite acts as the composite partial map, so a point is erased by a
+  composite if either step erases it.
+
+
+  There is one individual at each object. An entity of relational type assigns to each outgoing arrow
+  an extension over the domains at its target. Unless the text below makes an exception, it must have
+  a finite [[pinning|pin]], where agreement on a pin includes agreement about which points are erased,
+  and it must obey the [[symmetry-constraint|symmetry constraint]] for the automorphisms of the
+  structure at the target of each arrow.
+parameters: {}
+order:
+  - ordered-erasures
+  - ordered-erasures-at-the-fan-centre
+  - final-ray-entrances-with-a-movable-lower-endpoint
+  - dense-pivot-cuts-with-class-labels
+arguments: []

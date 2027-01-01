@@ -1,0 +1,126 @@
+# What passes between two models when one sees the other (the field `sees` of a model record).
+#
+# M sees N when every closed pure sentence true at N's evaluation point is possible at M's; that is,
+# when whatever pure sentence is necessary at M is true at N. Each rule needs only C, and is applied
+# instance by instance. A principle in none of the lists passes in neither direction.
+#
+# Rules and proofs: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr, 26 December 2026.
+
+# Settings of a group in which M and N may differ, and to which a link is indifferent.
+ignored_settings: [sigma]
+
+# P such that `necessary-P` is exactly the box of P. If P or its box fails at N, the box fails at M;
+# if the box holds at M, P and its box hold at N.
+boxed:
+- actuality
+- atomicity-r
+- atomicity-t
+- atomlessness
+- atoms-are-self-atoms-r
+- atoms-are-self-atoms-t
+- atoms-are-strong-atoms-r
+- atoms-are-strong-atoms-t
+- axiom-of-infinity-e
+- axiom-of-infinity-t
+- barcan-r
+- barcan-relational
+- barcan-t
+- boolean-completeness-r
+- boolean-completeness-t
+- countable-boolean-completeness-r
+- countable-boolean-completeness-t
+- distinctness-necessary-r
+- distinctness-necessary-t
+- extensionality-r
+- finite-inextensibility-r
+- finite-rigidity-r
+- finite-weak-inextensibility-r
+- finite-weak-rigidity-r
+- five-implies-nd-necessity
+- five-implies-two-hat-necessity
+- fregean-axiom
+- functional-choice-r
+- functionality-r
+- gallin-extensional-comprehension-r
+- grz
+- inextensible-comprehension-r
+- intensional-choice-r
+- irrecoverability
+- mckinsey
+- modal-b
+- modal-dot-three
+- modal-dot-two
+- modal-five
+- modalized-relational-choice-r
+- persistent-comprehension-r
+- plenitude-r
+- potential-infinity-e
+- potential-infinity-t
+- relational-choice-r
+- rigid-comprehension-r
+- rigid-power-r
+- rigid-rigidity-r
+- self-atomicity-r
+- self-atomicity-t
+- self-atoms-are-atoms-r
+- self-atoms-are-atoms-t
+- self-atoms-are-strong-atoms-r
+- self-atoms-are-strong-atoms-t
+- strong-actuality
+- strong-atomicity-r
+- strong-atomicity-t
+- tame-rigidity-r
+- tractarianism-r
+- transversal-choice-r
+- transversal-r
+- truth-implies-five-necessity
+- truth-implies-two-hat-necessity
+- truths-are-nd-necessary
+- two-hat-implies-nd-necessity
+- vanishing-actuality
+- vicinity
+- weak-rigid-comprehension-r
+- weakly-inextensible-comprehension-r
+- weakly-rigid-power-r
+- weakly-rigid-weak-rigidity-r
+- well-ordering-r
+
+# If P holds at M it holds at N; if it fails at N it fails at M.
+persistent:
+- necessity-of-arithmetic
+- necessity-of-analysis
+- necessity-of-second-order-analysis
+- non-contingency-of-ch
+- modal-well-ordering-r
+- no-pure-contingency-r
+- pure-b-r
+- finitude-r
+- analytic-necessitism
+- second-order-analytic-necessitism
+
+# If P holds at N it holds at M; if it fails at M it fails at N.
+inherited:
+- distinctness-schema-r
+- possible-infinity-e
+- possible-infinity-t
+- potential-infinity-e
+- potential-infinity-t
+
+# If this principle holds at M, then M and N agree on every pure principle; so if they differ on one,
+# it fails at M.
+uniform: no-pure-contingency-r
+
+# The principles about Σ, to which no rule applies.
+impure:
+- converse-witnessed-possibility-r
+- distinctness-signature-r
+- independence-signature-r
+- logical-necessity-r
+- modal-freedom-signature-r
+- no-contingency-signature-r
+- possibility-plus-signature-r
+- possibly-witnessed-possibility-r
+- separated-structure-r
+- signature-b-r
+- strong-possibility-signature-r
+- witnessed-possibility-r

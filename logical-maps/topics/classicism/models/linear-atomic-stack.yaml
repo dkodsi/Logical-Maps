@@ -1,0 +1,127 @@
+id: linear-atomic-stack
+name: Linearly compared forecasts with one mathematical exit
+group: reduced-power-stacks
+settings: {}
+certificate:
+  source_id: misc
+  produced_by: GPT-6.3 Astra (OpenAI) via Codex and the API, prompted by Daniel Kodsi
+  recorded_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  checked_by:
+    - GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
+  date: '2026-12-24'
+sources:
+  - >-
+    GPT-6.3 Astra (OpenAI) via Codex and the API, prompted by Daniel Kodsi, Atomic forecasts with disagreeing
+    mathematics, 24 December 2026.
+source_names:
+  - OpenAI via Kodsi, 24 Dec
+references:
+  - paper: bacon-dorr-classicism
+    role: background
+    locator: §1.3, the definition of C
+purpose: >-
+  Joins the ultrafilter version of [[forecast-floor-cofinite-full]] to a copy of the same construction
+  made inside a countable model of set theory that is wrong about arithmetic and about CH. Atomicity and
+  Relational Choice remain necessary, but arithmetic, analysis and the size of the continuum are now contingent.
+  Functional Choice fails, because all individuals have the same image in the second model.
+sigma_scope: any Σ
+definition: >-
+  The model is the variant of [[forecast-floor-cofinite-full]] with a free ultrafilter and all entities
+  admitted, changed in two ways. The individuals are the natural numbers, and each relational entity has
+  a further component, its *whole value* in a second model. To choose the second model, let $T$ be ZC
+  together with whichever of CH and its negation is false in the universe of sets; take a countable model
+  of $T$ in which $T$ is inconsistent, and carry out the same construction inside that model. A relational
+  entity is thus a pair: an entity of the stack, whose extensions now contain tuples of such pairs, and
+  an arbitrary entity of the second model. No return or entrance changes the second component. Every individual
+  is sent to $0$ in the second model. The second component of what a formula defines is the value of the
+  formula in the second model, so a proposition is necessary when it is necessary in the stack and its
+  second component is top. The model is evaluated at the bottom stage of the stack. That describes the
+  model for closed formulas without constants. When Σ is not empty, a compactness argument gives a model
+  of the same pure sentences in which the constants satisfy Independence (Σ); that model need not have
+  this concrete form. The structure so defined is a [[large-set-model|large-set model]], not an [[action-model|action model]].
+meets:
+  direct: >-
+    The extensions after the different single entrances can be chosen independently. Drop from a broad
+    tree the first entrances after which the given tuple is omitted; elsewhere, and in the second model,
+    the relation holds of everything.
+  split-proposition: >-
+    Take the proposition true at the stages of even depth, paired in the second component with the proposition
+    defined in the same way in the second model. A proposition is possible when it is possible in the
+    stack or its second component is not bottom. From every stage of the stack a further entrance changes
+    the parity of the depth, and the same is true, by the same construction, in the second model.
+  full-actual-extensions-everywhere: >-
+    An actual extension at any stage of the stack may be any set of tuples; the second model is the same
+    construction in a countable model of ZC, and its extensions are all the sets of tuples in that model.
+  uniform-well-orders: >-
+    For each type, the constant table: at every arrow, one fixed well-order of the domain at the arrow's
+    target. In the second component the well-order is chosen inside the second model's own universe.
+  omission-with-returns: >-
+    As in [[forecast-floor-cofinite-full]], $X$ and $T$ being top in the second model. The second model
+    is the same construction inside a model of set theory, and the argument is repeated there.
+  ultrafilter-forecasts: >-
+    Returns are tested individually and entrances through the ultrafilter. The second component is an
+    entity of the same construction inside a model of set theory.
+  countable-family-without-join: >-
+    Let $p_k$ be true exactly after $k+2$ successive entrances. Let $z$ be entailed by every $p_k$. For
+    each $n$ let $k(n)$ be the greatest $k\le n$ such that, beyond the entrance numbered $n$, $z$ is true
+    wherever $p_0,\dots,p_k$ are, as the model compares tables (if there is none, let $r$ be false there);
+    $k(n)$ exceeds any given number for almost all $n$. Let $r$ be true, beyond the entrance numbered
+    $n$, exactly where $p_{k(n)}$ is. Then $r$ is compatible with $z$, being true after almost every entrance
+    only where $z$ is, and incompatible with each $p_k$, since $k(n)\ne k$ for almost all $n$. All second
+    components are false. Any set of tuples may be the actual extension of an admitted entity here, so
+    the property and the pairing with numerals are in the domain.
+  self-atoms-in-a-line: >-
+    The exact worlds at a stage are the stage itself and those got by successive returns, which are in
+    a line; everything else is reached by an entrance, compared modulo the filter, and an entrance is
+    undone by a return. The second model is reached from every world of the first and does not lead back;
+    its exact worlds come after the others in the line, and its entrances have returns in the same way.
+  pure-truth-lost-for-good: >-
+    The arithmetical sentence that $T$ is consistent, true at the start; in the second model, from which
+    nothing leads back, it is false for ever.
+arguments:
+  - id: construction
+    choice: uses
+    holds:
+      - necessary-modal-dot-three
+      - necessary-relational-choice-r
+      - necessary-finite-weak-rigidity-r
+      - necessary-finite-inextensibility-r
+      - independence-signature-r
+      - necessary-atomicity-r
+    fails:
+      - necessity-of-arithmetic
+      - necessity-of-analysis
+      - non-contingency-of-ch
+      - functional-choice-r
+      - finite-weak-inextensibility-r
+    writeup: return-series-forecasts
+    text: >-
+      Top prefixes compare boxes. Atomic forecasts and the two omission tests work at every depth. Current
+      graphs give Relational Choice, but the individual projection collapses inputs. The exit changes
+      arithmetic, analysis and CH. Distinct length tests permit finite assignment for Independence.
+  - id: merging-in-the-second-model
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    choice: free
+    fails:
+      - distinctness-necessary-t
+    text: >-
+      Two propositions that have the same second component and differ in the stack are distinct. In the
+      second model they coincide, and a proposition is necessary only if its second component is top there.
+      So it is not necessary that they are distinct.
+  - id: infinite-domains-in-both-parts
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    choice: uses
+    holds:
+      - necessary-axiom-of-infinity-e
+      - necessary-axiom-of-infinity-t
+    text: >-
+      In the stack every set of tuples is an actual extension at every stage, the individuals are the
+      natural numbers, and there are infinitely many propositions, since the entries of a forecast are
+      independent. The set of properties with finite extension is therefore itself an extension, and it
+      separates every finite property of individuals or of propositions from the property of being one.
+      So neither the individuals nor the propositions are finite in number. This argument uses only ZC.
+      It can be carried out inside the second model, about the construction made there, so there too the
+      Axiom of Infinity holds at every stage, at both types, and its value in the second component is
+      top.

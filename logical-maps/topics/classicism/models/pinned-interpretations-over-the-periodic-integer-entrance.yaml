@@ -41,6 +41,14 @@ settings:
       and transports belonging to the original component domains.
 meets:
   free-root-component: Every set of current tuples occurs at the identity with empty extensions at every entrance.
+  supported-extensions-in-agreeing-universes: >-
+    A root relation has an arbitrary actual extension, and the group there is trivial. The
+    component is [[periodic-integer-entrance]]. At $r$ the group is that of the integers, that
+    is, of the loops there, which translate actual extensions, with the subgroups $k\mathbb Z$
+    for $k\ge1$: every relation at $r$ is fixed by the members of one of these, and any set of
+    tuples so fixed is the actual extension of a relation whose extensions along the arrows to
+    $s$ are empty. At $s$ every set of tuples is an actual extension and the group is trivial.
+    Take the universe itself at each object.
 arguments:
 - id: barcan-scopes
   holds: [barcan-r, necessary-barcan-t, necessary-strong-actuality]
@@ -55,3 +63,10 @@ arguments:
     The finite-orbit tester at the old source refutes relational Barcan.
     The current-only scalar witnesses Strong Actuality at the new and old
     roots, and top does so at the terminal.
+sees:
+- model: periodic-integer-entrance
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  text: >-
+    The root has arrows to every object of its one component, and so to the evaluation point of
+    [[periodic-integer-entrance]].

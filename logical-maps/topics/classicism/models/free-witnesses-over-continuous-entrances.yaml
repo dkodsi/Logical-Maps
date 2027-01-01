@@ -1,0 +1,141 @@
+id: free-witnesses-over-continuous-entrances
+name: Free witnesses over continuous entrances
+group: coalesced-sums
+settings:
+  construction:
+    text: >-
+      The sole component has objects $w$, $v$ and a [[terminals|sink]] $d$. For each point $i$ of Cantor space
+      there is an arrow $f_i:w\to v$; there are two arrows $l_0,l_1:v\to w$, with $l_b\circ f_i=1_w$; and each
+      object has exactly one arrow to $d$. There is one individual. The domains at $w$ and $v$ contain the
+      intensions whose extension at $f_i$, and at $f_i\circ l_b$ for each $b$, is a locally constant function
+      of $i$; the domains at $d$ are full. The new root, where the model is evaluated, is called $Z$. $\Theta$
+      is an auxiliary language with a name for the individual and infinitely many constants of each relational
+      type.
+  root-arrows:
+    text: >-
+      The arrows from $Z$ to itself are the words in countably many letters (more, if Σ is uncountable, so
+      that there are enough for what follows), composed by concatenation. After each word there is an arrow to
+      each object of the component for every interpretation of $\Theta$ there.
+  domains:
+    text: >-
+      A relational entity at $Z$ consists, for each word, of an arbitrary extension and a closed term of
+      $\Theta$; its value along an arrow to an old object is what the term for that word denotes under the
+      arrow's interpretation (compare [[descriptive-coalesced-sum|descriptive coalesced sums]]).
+  sigma:
+    text: >-
+      The constants of Σ are [[gluing|glued]]: each pattern of constants that is to be possible has its own
+      letter, and after a word beginning with that letter the constants behave as a chosen witness does.
+certificate:
+  source_id: misc
+  produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  recorded_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  checked_by:
+    - >-
+      GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
+  date: '2026-12-24'
+sources:
+  - >-
+    GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Witnesses, vicinity and split returns, 24 December
+    2026.
+source_names:
+  - Astra via Kodsi, 24 Dec
+references:
+  - paper: bacon-dorr-classicism
+    role: background
+    locator: §1.3, the definition of C
+purpose: >-
+  Varies [[descriptor-entrance-to-two-returns]]: the arrow with two retractions is replaced by a Cantor
+  family of such arrows, a sink is added, and the evaluation point gets free letters at which the constants
+  realize possible witnesses. Self-Atomicity, □Atoms are self-atoms (type t), □McKinsey and Possibly Witnessed
+  Possibility hold together, while □Strong Actuality fails.
+sigma_scope: any Σ
+meets:
+  one-individual: By construction.
+  finitely-many-individuals-everywhere: Every object has one individual.
+  extensionally-full: >-
+    At $Z$ the extension at each word, the identity included, is arbitrary. At $w$ and $v$ only the extensions
+    at the arrows $f_i$ and $f_i\circ l_b$ are restricted, and no identity is among them. The domains
+    at $d$ are full.
+  finite-extension-properties-everywhere: Actual extensions are unrestricted at every object.
+  identity-singletons: >-
+    At $Z$, take the term $\bot$ after every word. At $w$ and $v$ the proposition is false at all the
+    arrows $f_i$ and $f_i\circ l_b$.
+  dead-end-arrow: The arrow from each object to the sink, whose only arrow is its identity.
+  dead-end-arrows-everywhere: The arrow from each object to the sink, whose only arrow is its identity.
+  disjoint-persistent-propositions: >-
+    At $Z$, for a constant $C$ of $\Theta$ of type $t$, the proposition that is false at every word and
+    is given after every word by the term $\Box C$, and the one given in the same way by $\Box\neg C$.
+    Each is true somewhere, since $C$ may be interpreted by $\top$ or by $\bot$; they are true together
+    nowhere; and both persist.
+  disjoint-persistent-propositions-somewhere: >-
+    At $Z$, for a constant $C$ of $\Theta$ of type $t$, the proposition that is false at every word and
+    is given after every word by the term $\Box C$, and the one given in the same way by $\Box\neg C$.
+    Each is true somewhere, since $C$ may be interpreted by $\top$ or by $\bot$; they are true together
+    nowhere; and both persist.
+  crossing-persistent-propositions: >-
+    At $Z$, for a constant $C$ of $\Theta$ of type $t$, the proposition that is false at every word and
+    is given after every word by the term $\Box C$, and the one given in the same way by $\Box\neg C$.
+    Each is true somewhere, since $C$ may be interpreted by $\top$ or by $\bot$; they are true together
+    nowhere; and both persist.
+  crossing-persistent-propositions-somewhere: >-
+    At $Z$, for a constant $C$ of $\Theta$ of type $t$, the proposition that is false at every word and
+    is given after every word by the term $\Box C$, and the one given in the same way by $\Box\neg C$.
+    Each is true somewhere, since $C$ may be interpreted by $\top$ or by $\bot$; they are true together
+    nowhere; and both persist.
+  infinitely-many-propositions: >-
+    At $Z$, for each word the proposition true at that word alone, with the term $\bot$ after every word.
+  finitely-many-propositions-somewhere: The sink, whose only arrow is its identity, has two propositions.
+  boundedly-many-propositions-somewhere: The sink, whose only arrow is its identity, has two propositions.
+  finitely-many-propositions-after-an-arrow: An arrow to the sink, where there are two propositions.
+  fewer-propositions-after: >-
+    The sink has two propositions and sees only itself, and $Z$ has infinitely many propositions.
+  real-number-structure-of-propositions-possible: >-
+    At $Z$ actual extensions are unrestricted, and there is a proposition for each set of words.
+  recurrent-proposition: >-
+    At $Z$, true at $1_Z$, false at every other word, and given after every word by the closed pure term
+    that says that Strong Actuality fails. This sentence is true at $w$, where $l_0$ and $l_1$ are two
+    left inverses of $f_i$. It is false at $v$, where no arrow other than the identity has a left inverse,
+    and at $d$. From $1_Z$ go to $v$ and then by $l_0$ to $w$. From an arrow into $w$ go along $f_i$ to
+    $v$, and return by $l_0$.
+  actual-world-isolated: >-
+    At $Z$ take the proposition with extension true at the empty word alone and with a closed term for
+    the contradictory proposition at every word. A nonempty word cannot be continued to the empty one,
+    and nothing leads back from $w$, $v$ or $d$.
+  trivial-isomorphisms-everywhere: >-
+    $l_b\circ f_i=1_w$, but $f_i\circ l_b\neq1_v$; the loops at $Z$ are free words, and nothing leads
+    back to $Z$. So only identities are invertible.
+  returning-arrow-outside-a-truth-somewhere: >-
+    At $w$, the arrow $f_i$ has a retraction, and the proposition true at $1_w$ alone is false there;
+    it is admitted, since a proposition at $w$ or $v$ need only be locally constant along the $f_i$ and
+    the $f_i\circ l_b$, where these are empty.
+  separated-retractions-somewhere: >-
+    At $w$, the arrow $f_i$ has the two retractions $l_0$ and $l_1$, and the proposition true at the first
+    alone is admitted, since a proposition at $w$ or $v$ need only be locally constant along the $f_i$
+    and the $f_i\circ l_b$, where these are empty.
+  noninvertible-retracted-arrow-somewhere: At $w$, the arrow $f_i$ has the retractions $l_0$ and $l_1$,
+    but $f_i\circ l_b\neq1_v$.
+  full-actual-extensions-everywhere: >-
+    At $Z$, after each word, the extension is arbitrary. At $w$ and $v$ any set of tuples is the extension
+    of an intension that is empty at the arrows $f_i$ and $f_i\circ l_b$, and at $d$ the domains are full.
+  countable-family-without-join-somewhere: >-
+    At $w$, let $p_n$ be true at the arrows $f_i$ whose point $i$ begins with exactly $2n$ zeros. A proposition
+    entailed by every $p_n$ is, at the $f_i$, a locally constant function of $i$, so it is true wherever
+    $i$ begins with $m$ zeros, for some $m$; let $r$ be true at $f_i$ when $i$ begins with exactly $2m+1$
+    zeros. Only extensions at the $f_i$ and $f_i\circ l_b$ are restricted, so actual extensions are arbitrary.
+  infinitely-many-propositional-atoms: >-
+    For each word there is the proposition true at that word alone, with $\bot$ as its term everywhere.
+  countable-parts-of-infinite-extensions: The extension of an entity of $Z$ at each word is arbitrary.
+arguments:
+  - id: construction
+    choice: uses
+    holds:
+      - necessary-atoms-are-self-atoms-t
+      - necessary-mckinsey
+      - possibly-witnessed-possibility-r
+      - self-atomicity-r
+    fails:
+      - necessary-strong-actuality
+    writeup: free-witnesses-with-splitting-returns
+    text: >-
+      The construction verifies □Atoms are self-atoms (type t), □McKinsey, Possibly Witnessed Possibility,
+      Self-Atomicity. It refutes □Strong Actuality.

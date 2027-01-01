@@ -399,6 +399,9 @@ is, with one that is weakly persistent and weakly inextensible.</li>
 <li><strong>¬ Two-hat necessities are ND-necessary.</strong> Whatever is
 two-hat necessary is ND-necessary: the distinctness-preserving modality
 agrees with its hat.</li>
+<li><strong>¬ □Inextensible Comprehension.</strong> Necessarily, every
+relation, including a proposition, is coextensive with an inextensible
+one.</li>
 <li><strong>¬ Relational Choice.</strong> Every serial binary relation
 has a functional subrelation.</li>
 <li><strong>¬ Finite Rigidity.</strong> Every rigid relation, including
@@ -412,6 +415,9 @@ sentence of the language of the fixed signature Sigma, if true, is
 necessary. A sentence schema, standing to No Pure Contingency as
 Possibility Maximalism (signature Σ) stands to Possibility Maximalism
 (pure).</li>
+<li><strong>¬ Intensional Choice.</strong> If a property is necessarily
+instantiated, then some property entailing it is necessarily uniquely
+instantiated.</li>
 <li><strong>¬ Self-Atomicity (type t).</strong> Every possible
 proposition is entailed by a self-atom: a possible proposition that
 necessarily, if true, is an atom, that is, one that entails that it is
@@ -442,8 +448,7 @@ surjections <span class="math inline">f</span> of the bases with <span
 class="math inline">f[E_V]\subseteq E_W</span>. The symmetry group at
 <span class="math inline">V</span> consists of the permutations
 preserving <span class="math inline">E_V</span> setwise. Every object
-carries the ideal of finite sets. Evaluation point: <span
-class="math inline">1_{W_1}</span>.</p>
+carries the ideal of finite sets.</p>
 <p>Individuals, fixed for this record: the individuals at each object
 are the base the construction describes, and the arrows act on them as
 on the base.</p>
@@ -451,6 +456,8 @@ on the base.</p>
 constants <span class="math inline">c, d</span> denoting the
 propositions <span class="math inline">p, q</span> given for this record
 under the condition independent-pair.</p>
+<p>The evaluation point is the identity arrow of <span
+class="math inline">W_1</span>.</p>
 <p><em>A member of the group Symmetric ideally-full models, which
 supplies this definition with the record’s settings, and the arguments
 marked as shared.</em></p>
@@ -647,6 +654,23 @@ class="math inline">p</span>.</p>
 By Claude Opus 5.5 (Anthropic), prompted by Cian Dorr, in a trawl for
 cheaply settled verdicts; checked by Claude Opus 5.5 (Anthropic),
 prompted by Cian Dorr, 2026-10-29.</em></p>
+<h3 id="fails-inextensible-comprehension.">Fails □Inextensible
+Comprehension.</h3>
+<p>At <span class="math inline">W_\infty</span> collect the propositions
+testing injectivity on finite sets of coloured points. A proposed
+inextensible spelling has a finite pin. A trip through <span
+class="math inline">W_m</span> restoring that pin forces all the
+original propositions to have pins of size at most <span
+class="math inline">m</span>, by applying inextensibility first at <span
+class="math inline">W_\infty</span> and then at <span
+class="math inline">W_m</span>. Testing injectivity on <span
+class="math inline">m+1</span> coloured points contradicts this.</p>
+<p><em>Write-up: <a
+href="symmetric-recurrent-colours.html">symmetric-recurrent-colours</a>.
+Address:
+<code>symmetric-recurrent-colours-sigma-independent-pair#pin-bound-after-a-return</code>.
+By OpenAI API researchers, prompted by Daniel Kodsi,
+2026-12-24.</em></p>
 <h3 id="fails-relational-choice.">Fails Relational Choice.</h3>
 <p>At the types <span class="math inline">(e\to t)</span> and <span
 class="math inline">e</span>. Let <span class="math inline">U:=\lambda
@@ -1172,6 +1196,91 @@ exactly two propositional constants <span class="math inline">c,d</span>
 class="math inline">p,q</span> that meet the conditions of
 independent-pair. Here: This is the interpretation. By Claude Opus 5.5
 (Anthropic), prompted by Cian Dorr, 2026-12-02.</em></p>
+<h3 id="fails-intensional-choice.">Fails Intensional Choice.</h3>
+<p>At the type of the condition’s <span class="math inline">F</span>.
+Suppose <span class="math inline">G</span> entails <span
+class="math inline">F</span> and is necessarily uniquely instantiated.
+Let <span class="math inline">h</span> be the world that the condition
+gives for <span class="math inline">G</span>, and let <span
+class="math inline">\{y\}</span> be the extension of <span
+class="math inline">G</span> at <span class="math inline">h</span>. Then
+<span class="math inline">y</span> is in the extension of <span
+class="math inline">F</span> at <span class="math inline">h</span>,
+since <span class="math inline">G</span> entails <span
+class="math inline">F</span>. By the condition a permutation moves <span
+class="math inline">y</span> and preserves the extension of <span
+class="math inline">G</span> at <span class="math inline">h</span>; so
+that extension also contains something other than <span
+class="math inline">y</span>, a contradiction. <span
+class="math inline">F</span> is necessarily instantiated, so Intensional
+Choice fails for it. In the usual case let the set <span
+class="math inline">N</span> pin <span class="math inline">G</span> down
+and take <span class="math inline">h</span> and <span
+class="math inline">g</span> as described there. Since <span
+class="math inline">g\circ h</span> agrees with <span
+class="math inline">h</span> on <span class="math inline">N</span>, the
+extension of <span class="math inline">G</span> at <span
+class="math inline">g\circ h</span> is the same as at <span
+class="math inline">h</span>; by symmetry it is also the image of that
+extension under <span class="math inline">g</span>. So <span
+class="math inline">g</span> preserves the extension of <span
+class="math inline">G</span> at <span class="math inline">h</span>. The
+condition collapse-onto-point describes the case in which <span
+class="math inline">h(N)</span> is a single point outside the extension
+of <span class="math inline">F</span> at <span
+class="math inline">h</span>.</p>
+<p><em>General argument
+<code>arguments/intensional-choice-moved-instances</code>. It requires
+that There is a necessarily instantiated entity <span
+class="math inline">F</span> of some type <span
+class="math inline">\sigma t</span> at the evaluation object such that,
+for every entity <span class="math inline">G</span> of that type there,
+some world <span class="math inline">h</span> that counts for necessity
+there has every member of <span class="math inline">F</span>’s extension
+at <span class="math inline">h</span> sent to something else by a
+permutation of the domain that preserves <span
+class="math inline">G</span>’s extension at <span
+class="math inline">h</span>. (The usual case: entities are
+<a class="xref" data-xref="symmetry-constraint" href="../index.html#background/models/symmetry-constraint">symmetric</a>
+and
+<a class="xref" data-xref="pinning" href="../index.html#background/models/pinning">pinned
+down</a> by small sets of points, and for every pinning set <span
+class="math inline">N</span> there is an arrow <span
+class="math inline">h</span> (where tables are compared by a filter, one
+in every large set of the arrows compared) such that each member of
+<span class="math inline">F</span>’s extension at <span
+class="math inline">h</span> is moved by a symmetry <span
+class="math inline">g</span> of <span class="math inline">h</span>’s
+target that fixes <span class="math inline">h(N)</span> pointwise, with
+<span class="math inline">g\circ h</span> again an arrow. If the model
+is obtained by compactness from models with the same true pure
+sentences, this is required of those.) The worlds that </em>count for
+necessity* at an object are such that a proposition is necessary there
+if and only if it is true at all of them; in an action model they are
+the arrows out of the object. Where tables are compared by a filter or
+on broad trees, no single arrow counts, and “some world that counts” may
+be read as some arrow in each large set. In a Boolean-valued model the
+worlds include all choices of the generic filter that reads the values.
+Here: Fix a point <span class="math inline">a</span>. At an arrow <span
+class="math inline">h</span> let <span class="math inline">F</span> hold
+of the propositions that <span class="math inline">h(a)</span> and <span
+class="math inline">y</span> have the same image, for <span
+class="math inline">y\ne h(a)</span>. Given <span
+class="math inline">N</span>, let <span class="math inline">h</span> be
+an arrow into <span class="math inline">W_1</span> that sends all of
+<span class="math inline">N</span>, the point <span
+class="math inline">a</span> and every coloured point to the one
+coloured point <span class="math inline">p</span>. The symmetries fix
+<span class="math inline">p</span> and move every other point. By Claude
+Opus 5.5 (Anthropic), prompted by Cian Dorr, in a trawl for cheaply
+settled verdicts; checked by Claude Opus 5.5 (Anthropic), prompted by
+Cian Dorr; this formulation, Claude Opus 5.6 (Anthropic), prompted by
+Cian Dorr, 2026-10-29.*</p>
+<p><em>Revised 2026-12-26 by Claude Opus 5.6 (Anthropic), prompted by
+Cian Dorr:</em> Stated for permutations that preserve the extension of
+<span class="math inline">G</span>, with symmetry and pinning as the
+usual case, so that it no longer requires symmetric-domains and covers
+infinite pinning sets, sinks and symmetries that are not arrows.</p>
 <h3 id="holds-axiom-of-infinity-type-e.-1">Holds □Axiom of Infinity
 (type e).</h3>
 <p>In an action model a closed sentence holds at an arrow out of the
@@ -1275,6 +1384,22 @@ states: a reachable object with no atom of type <span
 class="math inline">t</span> satisfies Atomlessness. The bridge verdicts
 and the failure of Self-Atomicity are now also consequences of
 □Atomlessness by recorded results.</p>
+<h3 id="holds-b-for-pure-sentences.-1">Holds B for pure sentences.</h3>
+<p>Let <span class="math inline">\varphi</span> be a closed pure
+sentence true at the evaluation point. Every world seen sees a world at
+which <span class="math inline">\varphi</span> is true, so <span
+class="math inline">\Diamond\varphi</span> is true at every world seen;
+that is, <span class="math inline">\Box\Diamond\varphi</span>.</p>
+<p><em>General argument <code>arguments/pure-truths-recur-pure-b</code>.
+It requires that Every world seen from the evaluation point sees a world
+at which the same closed pure sentences are true as at the evaluation
+point: for instance one of the same object, or, where the later domains
+are ultrapowers, one of an ultrapower of that object. This is so in an
+action model if from the target of every arrow out of the evaluation
+object there is an arrow back to the evaluation object. (The model need
+not be an action model.) Here: There are arrows between every two
+objects. By Claude Opus 5.6 (Anthropic), prompted by Cian Dorr,
+2026-12-26.</em></p>
 <h3 id="holds-necessity-of-second-order-analysis.">Holds Necessity of
 Second-Order Analysis.</h3>
 <p>Let <span class="math inline">v</span> be reachable from the

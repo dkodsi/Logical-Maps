@@ -39,68 +39,92 @@ name: Reduced-power retractions
 # to mention no old model), are lifted from the former and gated to `loops: cantor`.
 # finite-root-bounds is gated to `loops: none`: the testers of the write-up sections it cites
 # are not loop tables, and finite-inextensible-relations replaces them.
+# Widened 26 December 2026 (Claude Opus 5.6, prompted by Cian Dorr) by six records of 24-26 December. The
+# definition's fixed sentences on the two kinds of stage and on a root entity's two coordinates became the
+# values `two` and `sets` of the new parameters `stages` and `coordinates`, so that the definitions of the
+# eleven earlier members are unchanged. The new members give prose of their own, `ground` included, so that
+# none of the shared arguments that name `ground: universe` applies to them.
 about: >-
-  These models have two kinds of [[core-and-stages|stage]], roots and sites, and a domain of each
-  type for each kind. Take the basic member, [[reduced-power-retraction]], whose *entrance
-  indices* are the natural numbers. A root entity of relational type is a pair: its actual
-  extension, which may be any set of tuples, and a forecast of its extension at a site, one set
-  of site tuples for each index, counted only up to changes at finitely many indices (the
-  [[reduced-returns|germ]] of the sequence). A site entity is also a pair: its actual extension,
-  again any set of tuples, and the root entity it will return to. An
-  [[roots-and-entrances|entrance]] leads from a root to a site and reads the forecasts at a free
-  ultrafilter, as an ultrapower does; no single index gives an arrow, since a germ has no value
-  at one index. Each root entity arrives at the site with its forecast as actual extension and
-  itself as return coordinate. The site's [[loops-and-returns|return]] hands every entity's
-  return coordinate back, hence "retraction".
+  These models have two kinds of [[core-and-stages|stage]], roots and sites, and a domain of each type for
+  each kind; a few of them have further kinds. Take the basic member, [[reduced-power-retraction]],
+  whose *entrance indices* are the natural numbers. A root entity of relational type is a pair: its actual
+  extension, which may be any set of tuples, and a forecast of its extension at a site, one set of site
+  tuples for each index, counted only up to changes at finitely many indices (the [[reduced-returns|germ]]
+  of the sequence). A site entity is also a pair: its actual extension, again any set of tuples, and the
+  root entity it will return to. An [[roots-and-entrances|entrance]] leads from a root to a site and reads
+  the forecasts at a free ultrafilter, as an ultrapower does; no single index gives an arrow, since a germ
+  has no value at one index. Each root entity arrives at the site with its forecast as actual extension
+  and itself as return coordinate. The site's [[loops-and-returns|return]] hands every entity's return
+  coordinate back, hence "retraction".
 
 
-  So, still in the basic member, the two kinds of stage look different from inside. A root has
-  few entities, relative to what lies ahead: a root entity cannot settle what it does at any one
-  index, only at almost all of them. A site has many. Over each root entity it has a site entity
-  for every set of site tuples, and only one of these is the arrival of that root entity. The
-  new entities are why the Barcan Formula fails there. They are also temporary: at the return
-  all the site entities over a root entity become that entity again. A round trip therefore
-  loses nothing of a root entity, while what the entity does at any one entrance is fixed only
-  up to the ideal; the members exploit this tension.
+  So, still in the basic member, the two kinds of stage look different from inside. A root has few
+  entities, relative to what lies ahead: a root entity cannot settle what it does at any one index, only
+  at almost all of them. A site has many. Over each root entity it has a site entity for every set of site
+  tuples, and only one of these is the arrival of that root entity. The new entities are why the Barcan
+  Formula fails there. They are also temporary: at the return all the site entities over a root entity
+  become that entity again. A round trip therefore loses nothing of a root entity, while what the entity
+  does at any one entrance is fixed only up to the ideal; the members exploit this tension.
 
 
-  The stages form a tree in which the kinds alternate. A return does not lead back to the root
-  that the entrance left but to a fresh root. In the basic member the fresh root's domains are
-  ultrapowers of the root domains: the old entities are there as constant sequences, satisfying
-  the same formulas as before, among new ones such as nonstandard numbers. The fresh root has
-  entrances of its own, one for each choice of an ultrafilter at each of its indices, and so on.
-  Every stage is then an ultrapower of one of the two domains, so by Łoś's theorem a formula
-  holds at a stage when it holds at almost every index, and everything can be computed in the
-  two domains.
+  The stages form a tree in which the kinds alternate. In the basic member a return does not lead back to
+  the root that the entrance left but to a fresh root, whose domains are ultrapowers of the root domains:
+  the old entities are there as constant sequences, satisfying the same formulas as before, among new ones
+  such as nonstandard numbers. The fresh root has entrances of its own, one for each choice of an
+  ultrafilter at each of its indices, and so on. Every stage is then an ultrapower of one of the two
+  domains, so by Łoś's theorem a formula holds at a stage when it holds at almost every index, and
+  everything can be computed in the two domains.
 
 
   The members vary the ideal $J$ of negligible sets of indices: the finite sets of naturals in
   [[reduced-power-retraction]], an ideal that also allows principal entrances, a Boolean quotient
-  containing every small complete algebra, or, over a countable ground, the sets of size at most
-  $\lambda$ on $\lambda^+$, with generic ultrapowers in place of actual ones ($\lambda$
-  generated). They vary the return (a projection, or a germ modulo the finite ideal, so that the
-  return is itself a generic ultrapower). Some add forcing entrances, entrances into
-  extensionalist [[terminals|sinks]] (these records call them terminals), or a Cantor family of
-  entrances into an old model. Two give each root [[loops-and-returns|loops]], one for each
-  element of the Cantor group, so that a root has no actual-world proposition:
-  [[reduced-power-retraction-with-cantor-loops]], which shows that Finite Inextensibility does
-  not imply Actuality, and [[cantor-loops-with-reduced-returns-and-maximalist-exits]]. The
-  constructions are by OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi, the first of the two with
-  loops being the second without its entrances into the old model;
-  [[reduced-power-retraction]] drew on the ultrapowers of [[iterated-ultrafilter-fronts]].
-  Related: [[principal-entrances]] enters through principal entrances and puts the reduced power
-  on the return side; [[sequence-cover-reduced-retraction]] builds on
-  [[reduced-power-retraction]]; [[witnessed-diagonal-ultrapowers]] end in a single ultrapower
-  with no return; [[reduced-power-stack]] has one kind of stage, which has both a root's forecast
-  and a site's memory, so that the finiteness principles true at these roots are necessary there.
+  containing every small complete algebra, or, over a countable ground, the sets of size at most $\lambda$
+  on $\lambda^+$, with generic ultrapowers in place of actual ones ($\lambda$ generated). They vary the
+  return (a projection, or a germ modulo the finite ideal, so that the return is itself a generic
+  ultrapower). Some add forcing entrances, entrances into extensionalist [[terminals|sinks]] (these
+  records call them terminals), or a Cantor family of entrances into an old model. Two give each root
+  [[loops-and-returns|loops]], one for each element of the Cantor group, so that a root has no
+  actual-world proposition: [[reduced-power-retraction-with-cantor-loops]], which shows that Finite
+  Inextensibility does not imply Actuality, and
+  [[cantor-loops-with-reduced-returns-and-maximalist-exits]]. These constructions are by OpenAI Codex
+  (GPT-6.2 Astra), prompted by Daniel Kodsi, the first of the two with loops being the second without its
+  entrances into the old model; [[reduced-power-retraction]] drew on the ultrapowers of
+  [[iterated-ultrafilter-fronts]]. Related: [[principal-entrances]] enters through principal entrances and
+  puts the reduced power on the return side; [[sequence-cover-reduced-retraction]] builds on
+  [[reduced-power-retraction]]; [[witnessed-diagonal-ultrapowers]] end in a single ultrapower with no
+  return; [[reduced-power-stack]] has one kind of stage, which has both a root's forecast and a site's
+  memory, so that the finiteness principles true at the root of [[reduced-power-retraction]] are necessary
+  there.
+
+
+  Two members vary the constructions over a countable ground. In [[gallin-exact-and-countable-ideal]] a root also has
+  numbered entrances, no two of which are ever confused, and an entity may treat only finitely many of
+  them differently from the rest. In [[reverse-cohen-entrances]] the first root lives in a forcing extension and its sites in the ground. What a root knows of its sites must then be given by a sequence that belongs to the
+  ground; a site, for its part, remembers a root entity by a forcing name. This lets one table in the ground serve for all inputs, even when a
+  choice function at the root is new.
+
+
+  Seven further models keep the scheme and change the sites or the way back. [[ultrafilter-retraction]] uses
+  one free ultrafilter in place of the ideal of finite sets, which gives Atomicity; its versions give the
+  site a stack of further entrances and returns, add symmetries, or attach a model with a Stone exit. In
+  [[finite-entrances-and-returns]] the site itself changes with the entrance, and each site is finite in
+  some respect. [[cocountable-entrances-with-ultrapower-return]] ignores countable sets of entrances and
+  returns through an ultrapower. In [[recurrent-fork]] there are three kinds of site, one of which sees the other two, while these do not see each other; so
+  .3 holds at the root but is not necessary. Two members have a third kind of stage: in [[binary-string-returns]] it
+  lies on the way back, reached from the site by one arrow for each finite binary string; in
+  [[folded-return-atom]] it lies after the site, and an atom of the site can be split there. In
+  [[ground-forecasts-with-frozen-stack-returns]] the root is in $L$ and the site is a
+  [[reduced-power-stack]] in a Cohen extension.
+
+
+  Not all the members are literally [[action-model|action models]]. In [[ultrafilter-retraction]],
+  [[finite-entrances-and-returns]], [[cocountable-entrances-with-ultrapower-return]],
+  [[folded-return-atom]] and [[ground-forecasts-with-frozen-stack-returns]] the first root and its sites
+  are taken as they stand, without the later ultrapowers: a single entrance does not act on germs, and to
+  be necessary at the root is to be true there and after almost every entrance. Those five are [[large-set-model|large-set models]]. In the other members every arrow acts on entities, because an entrance
+  is given by an ultrafilter, or by a generic one, and leads into an ultrapower.
 definition: >-
-  {{ground}} Two kinds of [[core-and-stages|stage]] alternate, roots and sites: an
-  [[roots-and-entrances|entrance]] leads from a root to a site, and a
-  [[loops-and-returns|return]] from a site to a root. {{bound}} At a root an entity of
-  relational type has two coordinates. One is its actual extension, an arbitrary set of tuples
-  of root arguments. The other is the [[reduced-returns|germ]] of a sequence of sets of tuples
-  of site arguments, one set for each entrance index: two sequences have the same germ when
-  their terms agree, as whole sets, off a set of indices in $J$. {{loops}} {{return}}
+  {{ground}} {{stages}} {{bound}} {{coordinates}} {{loops}} {{return}}
   {{entrances}} {{excursion}} {{columns}} {{terminals}} {{individuals}} The designated point is
   the initial root. {{names}}
 parameters:
@@ -131,6 +155,27 @@ parameters:
         brief: a countable ground satisfying ¬CH
         meets:
           countable-ground: The construction starts from a countable transitive ground satisfying ¬CH.
+  stages:
+    text: >-
+      The kinds of stage, and how one follows another.
+    values:
+      two:
+        text: >-
+          Two kinds of [[core-and-stages|stage]] alternate, roots and sites: an
+          [[roots-and-entrances|entrance]] leads from a root to a site, and a [[loops-and-returns|return]]
+          from a site to a root.
+        brief: roots and sites, alternating
+  coordinates:
+    text: >-
+      What a root entity is, and what a root knows of the stages ahead.
+    values:
+      sets:
+        text: >-
+          At a root an entity of relational type has two coordinates. One is its actual extension, an
+          arbitrary set of tuples of root arguments. The other is the [[reduced-returns|germ]] of a
+          sequence of sets of tuples of site arguments, one set for each entrance index: two sequences
+          have the same germ when their terms agree, as whole sets, off a set of indices in $J$.
+        brief: an extension and the germ of a sequence of sets of site tuples
   bound:
     text: >-
       The entrance indices and the ideal $J$ on them. Over a countable ground the indices are
@@ -356,6 +401,11 @@ conditions:
   text: There is a forcing entrance adding Cohen reals.
 - id: no-cohen-excursion
   text: There is no forcing entrance adding Cohen reals.
+- id: separate-omissions-at-entrances
+  text: >-
+    At the designated point a relation may omit one chosen tuple immediately after each entrance and hold
+    of everything otherwise. A tuple necessarily has such a relation if the set of entrances at which it
+    is the one omitted is negligible.
 
 # Ordered 2 December 2026: none is from the literature. The three constructions in the universe of
 # sets, each modifying the one before, then the two that add terminals to the last of them; then the
@@ -368,13 +418,22 @@ order:
 - reduced-power-retraction-with-cantor-loops
 - cantor-loops-with-reduced-returns-and-maximalist-exits
 - mixed-reduced-power-retraction
+- ultrafilter-retraction
+- finite-entrances-and-returns
+- folded-return-atom
+- binary-string-returns
 - universal-boolean-retraction
 - boolean-retraction-disagreeing-arithmetic
 - boolean-retraction-fixed-ch
 - countable-ideal-retraction
+- gallin-exact-and-countable-ideal
 - countable-entrances-with-finite-ideal-returns
+- cocountable-entrances-with-ultrapower-return
+- recurrent-fork
 - cardinal-ideal-retraction-with-continuum-collapse
 - cardinal-ideal-retraction-with-cohen-returns
+- reverse-cohen-entrances
+- ground-forecasts-with-frozen-stack-returns
 arguments:
 # From the former group boolean-retractions-with-arithmetic-terminals.
 - id: necessary-powers
@@ -702,3 +761,16 @@ arguments:
     root where $p$ is false, and an entrance from there to a site where $p$ is true and $q$ is not
     possible. So no world that the site sees witnesses Irrecoverability for $p$. The first entrance
     leads to a site, so □Irrecoverability fails at the root.
+- id: single-omission
+  members: [folded-return-atom, ground-forecasts-with-frozen-stack-returns]
+  requires: [separate-omissions-at-entrances]
+  choice: uses
+  by: GPT-6.3 Astra (OpenAI) via Codex and the API, prompted by Daniel Kodsi
+  date: '2026-12-25'
+  holds: [finite-weak-rigidity-r]
+  writeup: return-series-forecasts
+  text: >-
+    Each of a list of distinct members of a weakly rigid relation persists on a large set of indices.
+    At index $n$ take the last successful one among the first $n$, if any, and omit its image. The positions
+    tend to infinity modulo the filter. By returning, a fixed tuple can be omitted only on a negligible
+    set. Yet inclusion fails at a large set of first entrances.

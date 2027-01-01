@@ -375,6 +375,14 @@ structure in every possible world or false in every real number
 structure in every possible world. One sentence for each type <span
 class="math inline">\sigma</span> and each second-order analytical
 sentence.</li>
+<li><strong>Second-Order Analytic Necessitism.</strong> If there could
+be a real number structure, there is a rigid one, necessarily a real
+number structure, together with represented powers of every arity up to
+<span class="math inline">n</span>: rigid properties of rigid relations
+among the structure’s numbers and reals that necessarily represent every
+relation on them. One sentence for each type <span
+class="math inline">\sigma</span> and each <span
+class="math inline">n\ge1</span>.</li>
 <li><strong>Grz.</strong> The Grzegorczyk axiom: every truth could be
 true and necessarily impossible if false.</li>
 <li><strong>□Grz.</strong> Necessarily, every truth could be true and
@@ -383,6 +391,11 @@ necessarily impossible if false.</li>
 a functional subrelation.</li>
 <li><strong>Actuality.</strong> There is a true proposition that entails
 every true proposition.</li>
+<li><strong>Transversal Choice.</strong> Every equivalence relation, at
+any type including e, has a transversal, that is, a property with
+exactly one instance in each of its cells.</li>
+<li><strong>Well-Ordering.</strong> Every type, including e, is
+well-ordered by some relation.</li>
 <li><strong>.3.</strong> The axiom .3: of any two propositions,
 necessarily the first is false unless settled true, or necessarily the
 second is.</li>
@@ -393,9 +406,23 @@ second is.</li>
 necessary is necessarily possible.</li>
 <li><strong>□.2.</strong> Necessarily, whatever is possibly necessary is
 necessarily possible.</li>
+<li><strong>Strong Actuality.</strong> There is a true strong atom: a
+true proposition that necessarily entails every proposition or its
+negation.</li>
+<li><strong>Vanishing Actuality.</strong> There is an actual-world
+proposition that is, necessarily, impossible if false: a true
+proposition that entails every true proposition and that is true at
+every world from which it is possible.</li>
 <li><strong>Truths are ND-necessary.</strong> Every truth is
 ND-necessary, that is, necessary under the distinctness-preserving
 modality.</li>
+<li><strong>Inextensible Comprehension.</strong> Every relation,
+including a proposition, is coextensive with a inextensible one.</li>
+<li><strong>Persistent Comprehension.</strong> Every relation, including
+a proposition, is coextensive with a persistent one.</li>
+<li><strong>Transversal.</strong> There is a property of properties that
+picks out exactly one property from each coextension class, that is,
+exactly one property coextensive with any given property.</li>
 <li><strong>□Axiom of Infinity (type e).</strong> Necessarily, there are
 not finitely many individuals.</li>
 <li><strong>¬ Modalized Relational Choice.</strong> Every necessarily
@@ -412,6 +439,11 @@ class="math inline">\sigma</span>; one instance for each <span
 class="math inline">\sigma</span>.</li>
 <li><strong>¬ B for pure sentences.</strong> The B instance for every
 closed sentence in the pure language.</li>
+<li><strong>¬ ND (type t).</strong> Distinct propositions are
+necessarily distinct.</li>
+<li><strong>¬ Plenitude.</strong> Every total single-valued binary
+relation is represented by an operation. Its output type is relational,
+as required by the type system.</li>
 <li><strong>¬ Witnessed Possibility.</strong> For pure-formulas P with
 free variables among a finite tuple x, and distinct matching nonlogical
 constants c, a witness to P entails that P at those constants is
@@ -686,6 +718,38 @@ complete ordered fields. The swaps act trivially on a structure because
 each fixes its zero and preserves its successor and membership; the
 argument had been that each is an automorphism of a complete ordered
 field. The verdict is unchanged.</p>
+<h3 id="holds-second-order-analytic-necessitism.">Holds Second-Order
+Analytic Necessitism.</h3>
+<p>A real number structure at either object has continuum many reals
+(second-order-analysis). So there is none at type <span
+class="math inline">e</span>, there being countably many individuals,
+and none at the types built from <span class="math inline">t</span>
+alone, which are finite. Let <span class="math inline">\tau</span> be
+any other type; it is relational and involves <span
+class="math inline">e</span>. By induction on such types, <span
+class="math inline">H</span> has continuum many entities of type <span
+class="math inline">\tau</span> fixed by the whole group: one of the
+argument types is <span class="math inline">e</span> or again of this
+kind, so it has infinitely many entities fixed by the group, the <span
+class="math inline">L_i</span> if it is <span
+class="math inline">e</span>; and every set of tuples of fixed entities
+is a fixed extension, so different sets of entities in that argument
+place, with fixed entities in the others, give different fixed entities
+of type <span class="math inline">\tau</span>. At the root take the
+entities with empty actual extension and these as components. Choose
+some of them to serve as the numbers and the reals of a structure. Let
+the properties of being one of its numbers and one of its reals, its
+successor and membership relations, and every relation of any number of
+places among them, have at each object the images of their members as
+extension. In <span class="math inline">H</span> these extensions
+consist of fixed tuples, so they are admitted. Such relations are rigid:
+they are persistent, and whatever necessarily holds of the members holds
+of their images. The property of being one of the relations of a given
+number of places so obtained is of the same form, and represents every
+relation on the structure at both objects.</p>
+<p><em>Address:
+<code>coalesced-swappable-pairs-root#represented-powers</code>. By
+GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 2026-12-26.</em></p>
 <h3 id="holds-grz.">Holds Grz.</h3>
 <p>Let <span class="math inline">p</span> be true at the root. If no
 <span class="math inline">\neg p</span>-world after the root is followed
@@ -769,6 +833,46 @@ the root (Classicism, Appendix E, p. 83, on the distinctness-preserving
 collapse). By Andrew Bacon and Cian Dorr, 2026-09-17.</em></p>
 <p><em>Revised 2026-10-02 by Claude Opus 5.5 (Anthropic), at Cian Dorr’s
 direction:</em> The three members’ versions stated once.</p>
+<h3 id="holds-transversal-choice-relational-choice-well-ordering.">Holds
+Transversal Choice, Relational Choice, Well-Ordering.</h3>
+<p>Let <span class="math inline">M</span> be the universe of the
+condition; it satisfies Choice, and the domains at the evaluation object
+are sets in it. Transversal Choice: the extension of an equivalence
+relation on a type is a set in <span class="math inline">M</span>, so
+<span class="math inline">M</span> has a set with exactly one member in
+each class. That set is the extension of some property, and this
+property is a transversal. Relational Choice: the extension of a serial
+relation is a set in <span class="math inline">M</span> in which every
+input has an output, so <span class="math inline">M</span> has a subset
+of it that is a function defined on every input, and this is the
+extension of some relation. Well-Ordering: <span
+class="math inline">M</span> has a well-order of the domain of the type,
+and this is the extension of some relation <span
+class="math inline">R</span>; the extension of any property is a set in
+<span class="math inline">M</span>, so it has an <span
+class="math inline">R</span>-least member if it is not empty. None of
+the three principles contains a modal operator, so extensions at the
+evaluation object are all that matters. The identity in the definition
+of a functional relation is genuine identity there: singletons are
+extensions, so distinct entities at the evaluation object differ in some
+property. In a Boolean-valued universe these are theorems of set theory
+about the sets of that universe, so they have value one. In an
+ultraproduct the principles hold because they hold in each factor.</p>
+<p><em>General argument
+<code>arguments/choice-full-actual-extensions</code>. It requires that
+At the evaluation object every set of tuples from the domains there is
+the extension of some entity there. More generally, the sets may be
+taken in a universe <span class="math inline">M</span> that satisfies
+Zermelo set theory with Choice (the universe of sets, a set model of the
+theory, or a forcing extension read through names or Boolean values):
+the domains are then sets of <span class="math inline">M</span>, and the
+extensions of the relational entities are exactly the sets of tuples in
+<span class="math inline">M</span>. If the model is an ultraproduct or
+is obtained by compactness, this is required of each factor. (Unlike
+extensionally-full, the model need not be an action model.) Here: The
+actual extension of an entity at the root is an arbitrary set of tuples,
+whatever its components. By Claude Opus 5.6 (Anthropic), prompted by
+Cian Dorr, 2026-12-26.</em></p>
 <h3 id="holds-.3.">Holds .3.</h3>
 <p>Suppose <span class="math inline">\Box p\land\neg q</span> holds at
 an arrow <span class="math inline">h</span> and <span
@@ -836,17 +940,115 @@ class="math inline">m,m^{\prime}</span>. Here: Out of the root every
 arrow leads to the arrow into <span class="math inline">H</span>; <span
 class="math inline">H</span> has one arrow. By Claude Opus 5.5
 (Anthropic), prompted by Cian Dorr, 2026-12-09.</em></p>
-<h3 id="holds-truths-are-nd-necessary.">Holds Truths are
-ND-necessary.</h3>
-<p>For a true <span class="math inline">p</span>, <span
-class="math inline">a\le p</span>, since <span
-class="math inline">a</span> entails every truth. Take <span
-class="math inline">q:=a</span> in the definition of <span
-class="math inline">\Box_{\ne}p</span>: at a world in <span
-class="math inline">a</span>, <span class="math inline">p</span> holds;
-at a world outside <span class="math inline">a</span>, <span
-class="math inline">\Diamond a</span> fails. So every truth is <span
-class="math inline">\Box_{\ne}</span>-necessary.</p>
+<h3 id="fails-nd-type-t-plenitude.">Fails ND (type t), Plenitude.</h3>
+<p>Let <span class="math inline">h</span> be an arrow other than the
+identity, and <span class="math inline">p</span> the proposition true at
+the identity only. Then <span class="math inline">p\ne\bot</span>, but
+<span class="math inline">h</span> carries both to <span
+class="math inline">\bot</span>. So Distinctness is Necessary (type t)
+fails. Plenitude fails for the relation <span
+class="math inline">U</span>, of type <span
+class="math inline">ttt</span>, whose actual extension relates <span
+class="math inline">p</span> to <span class="math inline">\top</span>
+and every other proposition to <span class="math inline">\bot</span>;
+the condition provides it, and it is functional. An operation <span
+class="math inline">X</span> of type <span class="math inline">tt</span>
+with <span class="math inline">Xp=\top</span> and <span
+class="math inline">X\bot=\bot</span> would give, applying its transport
+along <span class="math inline">h</span> to <span
+class="math inline">\bot</span>, both <span
+class="math inline">\top</span> and <span
+class="math inline">\bot</span>, which are distinct at the target of
+<span class="math inline">h</span>.</p>
+<p><em>General argument
+<code>arguments/isolated-free-root-nonidentity</code>. It requires that
+The model is an action model, its domains perhaps restricted. No arrow
+out of the evaluation object, other than its identity, can be followed
+by an arrow that makes the composite the identity. For every relational
+type and every set <span class="math inline">E</span> of tuples from the
+domains there, the domain contains the entity <span
+class="math inline">E^\circ</span> whose actual extension is <span
+class="math inline">E</span> and whose extension at every other arrow is
+empty. Here: No arrow leads back to the root, whose only loop is its
+identity. The actual extension of an entity at the root is an arbitrary
+function of the arguments, and its components may be chosen separately,
+for instance all bottom. It requires that Some arrow out of the
+evaluation object is not its identity. Here: The entrances to the
+components are such arrows. By Claude Opus 5.6 (Anthropic), prompted by
+Cian Dorr, 2026-12-26.</em></p>
+<h3
+id="holds-strong-actuality-vanishing-actuality-truths-are-nd-necessary-inextensible-comprehension-persistent-comprehension-transversal.">Holds
+Strong Actuality, Vanishing Actuality, Truths are ND-necessary,
+Inextensible Comprehension, Persistent Comprehension, Transversal.</h3>
+<p>By the first part of the condition, the transport of <span
+class="math inline">E^\circ</span> along any arrow <span
+class="math inline">h</span> other than the identity has an empty
+extension at every arrow, so it is the bottom element; for the extension
+of <span class="math inline">h\cdot E^\circ</span> at <span
+class="math inline">k</span> is that of <span
+class="math inline">E^\circ</span> at <span class="math inline">k\circ
+h</span>, which is not the identity. Let <span
+class="math inline">p</span> be the proposition true at the identity
+only.</p>
+<p><em>Strong Actuality, Vanishing Actuality.</em> <span
+class="math inline">p</span> is true, and it entails every truth. After
+any other arrow it is bottom, so there it entails everything, and <span
+class="math inline">\Diamond p\to p</span> holds. So necessarily <span
+class="math inline">p</span> entails every proposition or its negation,
+and necessarily it is true if possible.</p>
+<p><em>Truths are ND-necessary.</em> If <span
+class="math inline">q</span> is true, then <span
+class="math inline">\Box(\Diamond p\to q)</span>, since <span
+class="math inline">\Diamond p</span> is true at the identity only; and
+<span class="math inline">p</span> is true.</p>
+<p><em>Inextensible and Persistent Comprehension.</em> Let <span
+class="math inline">X</span> have actual extension <span
+class="math inline">E</span>. <span class="math inline">E^\circ</span>
+is coextensive with <span class="math inline">X</span>. It is
+inextensible: if <span class="math inline">Y</span> is necessarily true
+of each member of <span class="math inline">E</span>, then <span
+class="math inline">E^\circ\le Y</span>, since the extension of <span
+class="math inline">E^\circ</span> is empty except at the identity; and
+after any other arrow <span class="math inline">E^\circ</span> is
+bottom. The complement of <span class="math inline">D^\circ</span>,
+where <span class="math inline">D</span> is the complement of <span
+class="math inline">E</span>, is also coextensive with <span
+class="math inline">X</span>; it is true of everything after every other
+arrow, so it is persistent.</p>
+<p><em>Transversal.</em> Let <span class="math inline">\mathcal F</span>
+be the set of all <span class="math inline">E^\circ</span> for <span
+class="math inline">E</span> a set of entities of type <span
+class="math inline">\sigma</span>. By the condition some property, <span
+class="math inline">\mathcal F^\circ</span>, has <span
+class="math inline">\mathcal F</span> as its actual extension. Any
+property with actual extension <span class="math inline">E</span> is
+coextensive with <span class="math inline">E^\circ</span> and with no
+other member of <span class="math inline">\mathcal F</span>.</p>
+<p><em>General argument <code>arguments/isolated-free-root</code>. It
+requires that The model is an action model, its domains perhaps
+restricted. No arrow out of the evaluation object, other than its
+identity, can be followed by an arrow that makes the composite the
+identity. For every relational type and every set <span
+class="math inline">E</span> of tuples from the domains there, the
+domain contains the entity <span class="math inline">E^\circ</span>
+whose actual extension is <span class="math inline">E</span> and whose
+extension at every other arrow is empty. Here: No arrow leads back to
+the root, whose only loop is its identity. The actual extension of an
+entity at the root is an arbitrary function of the arguments, and its
+components may be chosen separately, for instance all bottom. By Claude
+Opus 5.6 (Anthropic), prompted by Cian Dorr, 2026-12-26.</em></p>
+<h3 id="holds-truths-are-nd-necessary-vanishing-actuality.">Holds Truths
+are ND-necessary, Vanishing Actuality.</h3>
+<p>Let <span class="math inline">a</span> be the proposition of the
+condition. It is true and entails every truth. No world outside <span
+class="math inline">a</span> sees a world in <span
+class="math inline">a</span>, so <span class="math inline">\Box(\Diamond
+a\to a)</span>. That is Vanishing Actuality. If <span
+class="math inline">p</span> is true, <span class="math inline">a</span>
+entails <span class="math inline">p</span>, so <span
+class="math inline">\Box(\Diamond a\to p)</span>, and <span
+class="math inline">a</span> witnesses that <span
+class="math inline">p</span> is ND-necessary.</p>
 <p><em>General argument
 <code>arguments/nd-necessity-isolated-actual-world</code>. It requires
 that The actual-world proposition <span class="math inline">a</span> is
@@ -856,13 +1058,18 @@ class="math inline">a</span>. Here: The singleton root proposition, true
 at the root’s identity arrow and nowhere in a component, is in the
 domain and entails every truth; the components have no arrows back to
 the root (Classicism, Appendix E, p. 83, on the distinctness-preserving
-collapse). By Claude Fable 5.1 (Anthropic), prompted by Cian Dorr,
-2026-09-23.</em></p>
+collapse). By Claude Fable 5.1 (Anthropic), prompted by Cian Dorr;
+clause for Vanishing Actuality, Claude Opus 5.6 (Anthropic), prompted by
+Cian Dorr, 2026-09-23.</em></p>
 <p><em>Revised 2026-10-02 by Claude Opus 5.5 (Anthropic), at Cian Dorr’s
 direction:</em> The finite-support, symmetric and full action models’
 copies (eight records) stated once for the topic; what varied, why no
 world outside the actual world sees back into it, is each record’s
 reason for meeting actual-world-isolated.</p>
+<p><em>Revised 2026-12-26 by Claude Opus 5.6 (Anthropic), prompted by
+Cian Dorr:</em> Clause for Vanishing Actuality added, and the proof
+stated so as to give both. The Lean proof covers only the first
+clause.</p>
 <h3 id="holds-axiom-of-infinity-type-e.">Holds □Axiom of Infinity (type
 e).</h3>
 <p>In an action model a closed sentence holds at an arrow out of the

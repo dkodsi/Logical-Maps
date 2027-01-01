@@ -39,6 +39,21 @@ settings:
       and transports belonging to the original component domains.
 meets:
   free-root-component: Every set of current tuples occurs at the identity with empty extensions at every entrance.
+  actual-world-isolated-everywhere: >-
+    At the root the actual extension is arbitrary, and the proposition true there and false at
+    every entrance has an empty pin. The component is the full model on two objects with one
+    arrow from the first to the second. Nothing leads back anywhere.
+  full-actual-extensions-everywhere: >-
+    The root has arbitrary actual extensions, and the component is a full action model.
+  uniform-well-orders: >-
+    For each type, the constant table: at every arrow, one fixed well-order of the domain at the
+    arrow's target. At the root its pin is empty.
+  supported-extensions-in-agreeing-universes: >-
+    A root relation has an arbitrary actual extension, and the component is a full action model.
+    Take the universe itself, and a trivial group, at each object.
+  finite-types-somewhere: >-
+    The component is the full action model of a chain of two objects with one and two
+    individuals, so every type is finite at each of its objects.
 arguments:
 - id: barcan-scopes
   holds: [barcan-r, necessary-barcan-relational, necessary-strong-actuality]
@@ -53,3 +68,10 @@ arguments:
     terminal individual is absent from the image of the earlier singleton.
     The current-only scalar is a true strong atom at the new root and at
     the old initial point, and top is a true strong atom at the terminal.
+sees:
+- model: full-two-object-chain-new-individual
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  text: >-
+    The root has arrows to every object of its one component, and so to the evaluation point of
+    [[full-two-object-chain-new-individual]].

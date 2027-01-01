@@ -12,7 +12,7 @@
 
 ## Proof
 
-The type $t$ instance of the schema, under the box.
+The necessitated version of [[self-atoms-are-strong-atoms-r-implies-self-atoms-are-strong-atoms-t]].
 
 ## Sources
 

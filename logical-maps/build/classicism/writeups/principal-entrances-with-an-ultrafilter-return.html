@@ -330,13 +330,14 @@ body.writeup-page { max-width: 82ch; margin: 3em auto; padding: 0 1.5em 3em; fon
 on <span class="math inline">\omega</span> in the initial ground
 structure of the <a
 href="principal-entrances-with-generic-returns.html">principal-entrance
-model</a>. Carry it along the elementary embeddings. Use the same three
-settings as in that construction. One has natural-number individuals and
-one ordinary entrance. The other two have singleton individuals and
-countably many ordinary entrances. The third also has the independent
-Cohen excursion adding <span class="math inline">\omega_2</span> reals
-over a constructible ground. All sets, finite types and ultrapowers
-below are internal to the indicated set structures.</p>
+model</a>. Carry it along the elementary embeddings. Begin with the same
+three settings as in that construction. One has natural-number
+individuals and one ordinary entrance. The other two have singleton
+individuals and countably many ordinary entrances. The third also has
+the independent Cohen excursion adding <span
+class="math inline">\omega_2</span> reals over a constructible ground.
+All sets, finite types and ultrapowers below are internal to the
+indicated set structures.</p>
 <p>At a root, a relational entity consists of its current tuple set
 <span class="math inline">Q</span>, an independent tuple set <span
 class="math inline">V_i</span> at each ordinary site, and in the Cohen
@@ -369,35 +370,111 @@ root separation argument then detects it. At the forcing site the second
 factor is the whole returned ground algebra. A root has the same
 coordinatewise order as before. Full comprehension of actual extensions
 here and below means in the set structure used at that point.</p>
+<h2 id="giving-each-entrance-a-forecast">Giving each entrance a
+forecast</h2>
+<p>A fourth setting keeps the root calculations but changes the sites.
+With only a return, a site relation can have arbitrary current extension
+and bottom return and so be inextensible. We add a test at each of its
+children to prevent this.</p>
+<p>Use the same constructible ground and Cohen forcing, singleton
+individuals and any signature with top relations. On each of the
+ordinary and forcing sides, give the root an independent entrance row
+for <strong>every finite word</strong> <span
+class="math inline">w</span> of naturals, including the empty word. Use
+a single name for the array on the forcing side, modulo forced equality
+as before. For each word a subset of the argument domain can be named by
+its Boolean membership values on a set of names for the arguments. This
+bounds the names needed for the array.</p>
+<p>At a site of level <span class="math inline">l</span> on either side,
+a relation has a tree and a return tag. The tree assigns each word <span
+class="math inline">u</span> a set of argument tuples at level <span
+class="math inline">l+|u|</span>, with the current extension at the
+empty word. Use the <a href="free-returns.html">broad trees of freely
+branching returns</a>. Identify trees agreeing on all rows of a
+prefix-closed subtree containing the root and retaining ultrafilter-many
+children at each of its nodes. Use <span class="math inline">U</span> on
+the ordinary side and a fixed name for a free ultrafilter in the forcing
+extension. At level zero keep the original return tag, an ultrapower
+class or a checked ground entity. At positive levels the tag is a whole
+entity one level lower. For each relation type first form the root sort
+and the tree factors from the lower argument types, then form the site
+sorts by recursion on the level.</p>
+<p>The direct entrance <span class="math inline">h_w</span> reads the
+root array <span class="math inline">Q</span> as the tree <span
+class="math inline">u\mapsto Q_{wu}</span> at level <span
+class="math inline">|w|</span>. Its tag is the same input at the
+preceding prefix, with the original constant or literal return at the
+empty word. In particular <strong>every</strong> <span
+class="math inline">h_w</span> is injective. A return <span
+class="math inline">J</span> reads the tag. To rise from a site, take
+one child subtree and use the entire parent as the tag. This uses a
+representative. Individual columns do not act on the quotient.</p>
+<p>For the term calculation use the original root clause at each word,
+evaluating the body of an abstract on the transported parameters and all
+local bound arguments. At a site use the same rule up the tree and
+evaluate the return tag on returned parameters. At ordinary level zero
+take the class of the root evaluations on representatives, and at
+forcing level zero use the ground evaluation. The root operation at this
+type of abstract is already defined from its proper subterms. Only the
+tags still require recursion on the level. Application uses the
+corresponding slices.</p>
+<p>Changing representatives for finitely many parameters leaves a common
+broad tree on which their <strong>whole</strong> shifted values agree.
+At a retained node use the subtree there and equality at the preceding
+prefixes for its tags. Thus the comparison is uniform in fresh bound
+arguments. With the array representatives at <span
+class="math inline">h_w</span>, rising along <span
+class="math inline">u</span> gives exactly <span
+class="math inline">h_{wu}</span>, since a return deletes the last rise.
+This proves compatibility for the tree rows and induction on prefixes
+gives it for the tags, starting with the ordinary constant sequence or
+the checked input. This gives substitution and both conversions as in
+the two constructions. Current singletons separate values. H-equivalent
+bodies give equal rows at every assignment and equal tags by the same
+induction, giving Logical Equivalence.</p>
+<p>In particular, inclusion tests all root rows (forced inclusion of the
+whole named array). At a site it tests inclusion on a broad tree and on
+the return tag. These tests can be made in the initial ground and its
+forcing extensions alone. The ordinary bottom test is the root
+comparison on <span class="math inline">U</span>-many indices by Łoś,
+including when the comparison concerns an entire term. Thus the
+description by successive ultrapowers needs no external induction on
+nonstandard word lengths.</p>
 <h2 id="rigid-bounds-and-gallin-comprehension">Rigid bounds and Gallin
 comprehension</h2>
-<p>All root entrances are injective on existing entities. Programming
-the selected outputs on their images gives Functional Choice.
-Coordinatewise unions, including the forced union of the checked family
-in the optional Cohen coordinate, give local Boolean Completeness at
-every relational type. The stagewise prescription of current well-orders
-gives Modal Well-Ordering. For a current tuple set <span
-class="math inline">E</span> use the root relation <span
-class="math inline">K_E</span> with extensions at the entrances the
-exact images of <span class="math inline">E</span>. The proof of local
-Weak Rigid Comprehension in the principal-entrance model applies:
-coordinate inclusions for a necessary tester hold after every elementary
-or literal return and at the final entrance. Any weakly inextensible
-relation with extension <span class="math inline">E</span> lies below
-<span class="math inline">K_E</span>. If <span
+<p>In all four settings use every independent entrance row, including
+every word when forecasts are present. All root entrances are injective
+on existing entities. Programming the selected outputs on their images
+gives Functional Choice. Coordinatewise unions, including the forced
+union of the checked family in the optional Cohen coordinate, give local
+Boolean Completeness at every relational type. The stagewise
+prescription of current well-orders gives Modal Well-Ordering. For a
+current tuple set <span class="math inline">E</span> use the root
+relation <span class="math inline">K_E</span> with extensions at the
+entrances the exact images of <span class="math inline">E</span>. The
+proof of local Weak Rigid Comprehension in the principal-entrance model
+applies: coordinate inclusions for a necessary tester hold after every
+elementary or literal return and at the final entrance. Any weakly
+inextensible relation with extension <span class="math inline">E</span>
+lies below <span class="math inline">K_E</span>. If <span
 class="math inline">E</span> is internally infinite, take a sequence of
-distinct <span class="math inline">a_n\in E</span>. At the ordinary
-site, the tester with full actual extension and low tag requiring
-inequality to <span class="math inline">[a_n]_U</span> necessarily
-covers every tuple in its actual extension, since each has the constant
-return of an old tuple. But the returned extension at the root contains
-<span class="math inline">[a_n]_U\in jE</span>. The site image fails
-weak inextensibility. Thus all inextensible root bounds are internally
-finite, the finite-bound theorem gives local Rigid Power, and Tame
-Rigidity and Inextensible Comprehension fail. Each site separately has
-an inextensible representative for every actual extension by taking the
-bottom return, so Weakly Inextensible Comprehension holds
-throughout.</p>
+distinct <span class="math inline">a_n\in E</span>. At an ordinary
+entrance (the empty word with forecasts), the entrance extension
+therefore contains only images of old tuples. Use a tester full at this
+site, including its whole tree when present. For its low tag take the
+sequence whose <span class="math inline">n</span>th root relation omits
+<span class="math inline">a_n</span> just in the current extension and
+is full elsewhere. Each entrance member returns to a constant tuple, so
+passes at all but at most one index, hence necessarily. But the returned
+extension at the root contains <span class="math inline">[a_n]_U\in
+jE</span>. The site image fails weak inextensibility. Thus all
+inextensible root bounds are internally finite, the finite-bound theorem
+gives local Rigid Power, and Tame Rigidity and Inextensible
+Comprehension fail. At every site, putting the extension in the current
+row alone gives a weakly inextensible representative, since current
+inclusion suffices to cover it. Thus Weakly Inextensible Comprehension
+holds throughout. Only without forecasts does the bottom return by
+itself make such a representative inextensible.</p>
 <p>For Gallin Extensional Comprehension, retain <span
 class="math inline">E</span> as the actual extension at the root. At an
 ordinary entrance prescribe the extension on a site tuple <span
@@ -409,9 +486,12 @@ representatives it is the condition that the indices at which their
 entries are in <span class="math inline">E</span> belong to <span
 class="math inline">U</span>, using constant representatives of
 individual arguments. At a forcing site pull <span
-class="math inline">E</span> back along the literal return map. Along a
-high step on an old tuple <span class="math inline">a</span>, the
-displayed test has truth <span class="math inline">j a\in jE</span>,
+class="math inline">E</span> back along the literal return map. With
+forecasts first project down the prefixes to level zero. This
+prescription works on arbitrary site tuples. A rise retains its parent,
+so it preserves the final bottom tag. A prefix return preserves it too.
+Along a high step on an old tuple <span class="math inline">a</span>,
+the displayed test has truth <span class="math inline">j a\in jE</span>,
 equivalent to <span class="math inline">a\in E</span>. On an arbitrary
 site tuple it agrees with membership at the next root by its definition.
 These two statements and their negations hold at all subsequent ground
@@ -438,6 +518,42 @@ disagree on CH and on the analytical assertion that every real is
 constructible, using the real-structure labels verified in the <a
 href="principal-entrances-with-generic-returns.html">original
 construction</a>.</p>
+<h2 id="finite-inextensibility-at-all-heights">Finite Inextensibility at
+all heights</h2>
+<p>In the forecast setting consider an inextensible relation <span
+class="math inline">F</span> at any site with current extension <span
+class="math inline">E</span>. For almost all first columns <span
+class="math inline">n</span> the child relation is weakly inextensible.
+Write <span class="math inline">V_n</span> for its current extension.
+Then <span class="math inline">E\subseteq J[V_n]</span>. Otherwise, for
+a missed tuple <span class="math inline">x</span>, take the child tester
+with full tree and parent tag full except for omitting <span
+class="math inline">x</span> in the parent’s current row. Every member
+of <span class="math inline">V_n</span> passes necessarily. But
+inclusion fails at the parent since returning the child relation gives
+<span class="math inline">F</span>.</p>
+<p>If <span class="math inline">E</span> is infinite choose a lift <span
+class="math inline">y_n\in V_n</span> for each good column with all
+<span class="math inline">J y_n</span> distinct. At the parent use the
+tester full except that at the one-letter node <span
+class="math inline">n</span> it omits <span
+class="math inline">y_n</span>. Every fixed tuple necessarily passes,
+since it can encounter an omission in at most one first column and the
+lower tag is full. Inclusion fails on every broad tree. This is the <a
+href="free-returns.html">immediate child test</a> with a single return.
+Thus every inextensible extension is finite. Internal finite adjunction
+gives Frege finiteness. The proof works at every level in the ground and
+in the forcing extension. Together with the root bound it gives
+necessary Finite Inextensibility.</p>
+<p>Two other calculations below also apply to this setting. The diagonal
+test for failure of necessary Weak Rigid Comprehension uses the ordinary
+empty-word entrance with the site tester full on the entire tree. The
+Cohen argument uses just the empty-word forcing row. Its scalar interval
+is the complete Cohen algebra, so it is atomless and supplies at least
+<span class="math inline">\aleph_2</span> ground labels still
+distinguished by checked tags in the extension.</p>
+<p>The remaining calculations concern the original three settings except
+for those two applications.</p>
 <h2 id="rigid-power-at-the-sites">Rigid Power at the sites</h2>
 <p>Let <span class="math inline">G</span> be rigid at an ordinary or
 forcing site, with actual extension <span class="math inline">E</span>
@@ -609,6 +725,8 @@ href="principal-entrances-with-generic-returns.html">principal-entrance
 model</a>.</p>
 <p>OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi, 27 November
 2026.</p>
+<p>Forecast construction by GPT-6.3 Astra (OpenAI) in New R-to-T,
+prompted by Daniel Kodsi, 25 December 2026.</p>
 <h2 id="paper-references">Paper references</h2>
 <ul>
 <li><strong>Background: Classicism.</strong> Bacon, Andrew, and Cian

@@ -1,0 +1,20 @@
+id: necessary-transversal-exchangeable-classes
+requires:
+- exchangeable-classes-somewhere
+choice: free
+fails:
+- necessary-transversal-r
+by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+date: '2026-12-26'
+text: >-
+  Work at the object $W$ of the condition. Suppose a property $F$ of type $(\sigma t)t$ holds
+  there of exactly one entity for each extension, $\sigma t$ being the type of the condition. Let
+  the set $P$ pin $F$ down, let $E$ be the extension that the condition gives for $P$, and let $Y$
+  be the entity with extension $E$ of which $F$ holds. Let $S\supseteq P$ pin $Y$ down, and take
+  $g$, $g'$ and $f$ for $S$. As $g$ fixes $P$ pointwise, $g\cdot F=F$, so $F$ holds of $g\cdot Y$,
+  whose extension is $g\cdot E=E$. By uniqueness $g\cdot Y=Y$. Hence $g[S]$, which pins down
+  $g\cdot Y$, also pins down $Y$. Now the extension of $Y$ at $f$ is $E$, since $f$ agrees with
+  the identity on $S$. So its extension at $g'\circ f$ is $g'\cdot E$, by symmetry. But $g'\circ
+  f$ agrees with $f$ on $g[S]$, so the extension of $Y$ at $g'\circ f$ is the same as at $f$,
+  namely $E$. So $g'\cdot E=E$, against the condition. So Transversal fails at $W$, and is not
+  necessary at the evaluation object.

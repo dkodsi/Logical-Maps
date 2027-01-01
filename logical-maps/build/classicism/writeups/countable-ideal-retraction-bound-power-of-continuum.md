@@ -20,6 +20,7 @@
 - **□Truths are two-hat necessary.** Necessarily, every truth is two-hat necessary. In C this is the identity $\hat{\hat\Box}=\lambda p\, .\,p$.
 - **Independence (signature Σ).** No constant of Sigma is a pure operation applied to other constants: for a closed pure term A and distinct constants c, d_1,…,d_n with n ≥ 0, c differs from A applied to the d’s. With n = 0, no constant denotes a pure entity.
 - **Second-Order Analytic Necessitism.** If there could be a real number structure, there is a rigid one, necessarily a real number structure, together with represented powers of every arity up to $n$: rigid properties of rigid relations among the structure's numbers and reals that necessarily represent every relation on them. One sentence for each type $\sigma$ and each $n\ge1$.
+- **□.3.** Necessarily, of any two propositions, necessarily the first is false unless settled true, or necessarily the second is.
 - **¬ Rigid Power.** If a relation is rigid, so is the property of being a rigid relation that entails it.
 - **¬ Weakly Rigid Power.** If a relation is weakly rigid, so is the property of being a weakly rigid relation that entails it.
 - **¬ Weak Rigid Comprehension.** Every relation, including a proposition, is coextensive with a weakly rigid one, that is, with one that is weakly persistent and weakly inextensible.
@@ -98,6 +99,12 @@ Give the sole propositional name an entrance support with both it and its comple
 For each finite arity take the exact-image predicates for all internal relations on the number and real labels, and the exact-image family of these predicates. Its size is at most the chosen null bound. No new subsets of these label tuples appear under any generic embedding, so every relation at every continuation agrees there with a representative.
 
 *Write-up: [countable-ideal-retraction](countable-ideal-retraction.html). Address: `countable-ideal-retraction-bound-power-of-continuum#powers-of-the-real-carriers`. By OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi, 2026-11-27.*
+
+### Holds □.3.
+
+At any root no nontop proposition $x$ ever becomes top. An entrance retains $j(x)$ as the return coordinate of the whole site proposition, and elementarity keeps this coordinate distinct from top. Returning gives $j(x)$ itself. Induct on the length of a history. Thus at the root, if $p$ is nontop then $\Box(\Box p\to q)$ holds, and if it is top then $\Box(\Box q\to p)$ holds. At a site a nontop return coordinate of either proposition likewise keeps it nontop everywhere, since all proper continuations begin with the return. If both return coordinates are top, both propositions hold at every proper continuation. At the site itself either $p$ is top, giving the second box, or $\Box p$ is false, giving the first box. This proves .3 at every stage for each of the three bounds.
+
+*Address: `countable-ideal-retraction-bound-power-of-continuum#comparison-at-roots-and-sites`. By OpenAI API researchers, prompted by Daniel Kodsi, 2026-12-24.*
 
 
 ## Sources

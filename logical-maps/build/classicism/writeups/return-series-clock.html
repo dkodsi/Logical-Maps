@@ -1,0 +1,653 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>A minimum clock with time-dependent permutations</title><link rel="icon" type="image/png" href="../favicon.png">
+<style>/* Fixed forest palette, adapted from the supplied style example.
+   Semantic and source hues retain their meaning in both modes. */
+:root {
+  --bg: #f3f1e8;
+  --panel: #f8f7f0;
+  --panel-2: #e9ecdf;
+  --line: #d4d9c9;
+  --line-strong: #a2ae97;
+  --ink: #283c28;
+  --ink-2: #4f604b;
+  --ink-3: #5f6d58;
+  --accent: #356044;
+  --link-hover: #914b30;
+  --human: #3e7052;
+  --assisted: #746044;
+  --ai: #a35b36;
+  --derived: #7b8271;
+  --indep: #a0483a;
+  --open: #e2e5d9;
+  --open-ink: #65705f;
+  --conj: #896b27;
+  --star-new: #b07a12;
+  --star-lit: #3b67a0;
+  --node-fill: #f8f7f0;
+  --node-stroke: #98a68b;
+  --junction: #52634b;
+  --hl: #e0e7cd;
+  --focus: #914b30;
+  --badge-ink: #ffffff;
+  --warning-bg: #f4e6dc;
+  --source-forest: #3e7052;
+  --source-rust: #a25336;
+  --source-ochre: #896b27;
+  --source-slate: #4c7279;
+  --source-berry: #80556d;
+  --source-olive: #69753c;
+  --source-misc: #696d61;
+  --shadow: 0 4px 24px rgb(40 60 40 / 12%);
+  --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  --serif: var(--sans);
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --bg: #0e1912;
+  --panel: #142018;
+  --panel-2: #1d2b20;
+  --line: #304332;
+  --line-strong: #596e51;
+  --ink: #d7dfca;
+  --ink-2: #b3c1a7;
+  --ink-3: #96aa8d;
+  --accent: #a6c699;
+  --link-hover: #dfab89;
+  --human: #94bc95;
+  --assisted: #c1ad8d;
+  --ai: #dca17b;
+  --derived: #83937c;
+  --indep: #e09b86;
+  --open: #243327;
+  --open-ink: #a2b398;
+  --conj: #d0b36b;
+  --star-new: #e0b24e;
+  --star-lit: #93b6e2;
+  --node-fill: #19261c;
+  --node-stroke: #627957;
+  --junction: #b3c1a7;
+  --hl: #30422a;
+  --focus: #dfab89;
+  --badge-ink: #0e1912;
+  --warning-bg: #32251f;
+  --source-forest: #94bc95;
+  --source-rust: #dca17b;
+  --source-ochre: #d0b36b;
+  --source-slate: #95bcc1;
+  --source-berry: #c5a0b7;
+  --source-olive: #b6c383;
+  --source-misc: #a9b09c;
+  --shadow: 0 4px 24px rgb(0 0 0 / 25%);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); scrollbar-color: var(--line-strong) var(--bg); }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.6 var(--sans); }
+button, input, select { font: inherit; color: inherit; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { color: var(--link-hover); text-decoration: underline; text-underline-offset: 3px; }
+input[type="checkbox"] { accent-color: var(--accent); }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+::selection { background: var(--hl); color: var(--ink); }
+.theme-toggle { border: 0; padding: 6px 0; background: transparent; color: var(--ink-2); cursor: pointer; font: 13px var(--sans); white-space: nowrap; }
+.theme-toggle:hover { color: var(--link-hover); }
+.display-toggles { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 16px; }
+.theme-toggle[aria-pressed="true"] { color: var(--accent); }
+
+/* A prismatic name: one rainbow wheel around a point in the word, spinning;
+   --prism-x and --prism-y move that point off the middle.
+   Pure spectral stops, turned by a registered angle rather than a hue
+   filter, which would muddy them. */
+@property --prism { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+.prismatic { font-weight: 600; color: transparent; background: conic-gradient(from var(--prism) at var(--prism-x, 50%) var(--prism-y, 50%), #ff1a1a, #ff8a00, #ffd000, #22c33a, #00a8f0, #3d4bff, #b026ff, #ff1a1a); -webkit-background-clip: text; background-clip: text; animation: prism-spin 6s linear infinite; }
+/* As a link it keeps the gradient on hover, under an accent underline. */
+a.prismatic, a.prismatic:hover { color: transparent; }
+a.prismatic:hover { text-decoration-color: var(--accent); }
+@keyframes prism-spin { to { --prism: 360deg; } }
+@media (prefers-reduced-motion: reduce) { .prismatic { animation: none; } }
+
+/* Standalone write-ups use the same quiet, ruled typography as the map. */
+html:has(body.writeup-page) { background: var(--bg); }
+body.writeup-page { max-width: 82ch; margin: 3em auto; padding: 0 1.5em 3em; font: 16px/1.7 var(--sans); overflow-wrap: anywhere; }
+.writeup-nav { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 16px; border-bottom: 1px solid var(--line); padding-bottom: 12px; margin-bottom: 24px; font-size: 13px; }
+.writeup-page h1 { font-size: 1.4em; line-height: 1.4; margin: 0 0 20px; color: var(--ink); }
+.writeup-page h2 { font-size: 1.15em; line-height: 1.4; margin: 1.8em 0 .5em; padding-top: 14px; border-top: 1px solid var(--line); }
+.writeup-page h3 { font-size: 1em; }
+.writeup-page p { margin: 0 0 12px; }
+.writeup-page .cert { color: var(--ink-2); font-size: .85em; }
+.writeup-page code, .writeup-page pre { font: .85em/1.6 var(--mono); color: var(--ink); }
+.writeup-page pre { padding: 14px; background: var(--panel-2); overflow-x: auto; }
+.writeup-page blockquote { color: var(--ink-2); border-left: 2px solid var(--line-strong); margin-left: 0; padding-left: 20px; }
+.writeup-page math[display="block"] { display: block; overflow-x: auto; padding: 8px 0; }
+.writeup-page table { display: block; overflow-x: auto; border-collapse: collapse; }
+.writeup-page th, .writeup-page td { border-bottom: 1px solid var(--line); padding: 8px 12px; }
+@media (max-width: 600px) {
+  body.writeup-page { margin: 1.5em auto; padding: 0 1em 2em; }
+}
+@media print {
+  :root, :root[data-theme="dark"] { --bg: white; --ink: #283c28; --ink-2: #4f604b; --accent: #356044; --line: #d4d9c9; color-scheme: light; }
+  .writeup-nav { display: none; }
+  body.writeup-page { max-width: none; margin: 0; padding: 0; }
+}
+
+/* Teal-grey, muted rust, deep teal and warm stone. Screen-only overrides
+   preserve print styling. */
+@media screen {
+  :root {
+    --bg: #ebf1f1;
+    --panel: #e1eae9;
+    --panel-2: #d0dfde;
+    --line: #c0cecd;
+    --line-strong: #849997;
+    --ink: #303b3a;
+    --ink-2: #4a5a59;
+    --ink-3: #526160;
+    --accent: #884932;
+    --link-hover: #6f3827;
+    --derived: #6f8180;
+    --open: #d6e2e1;
+    --open-ink: #526160;
+    --node-fill: #f1f6f6;
+    --node-stroke: #7f9391;
+    --junction: #596b6a;
+    --human: #2f6b66;
+    --source-forest: #2f6b66;
+    --hl: #e6ddd0;
+    --focus: #884932;
+    --shadow: 0 4px 24px rgb(48 59 58 / 10%);
+  }
+
+  :root[data-theme="dark"] {
+    --bg: #171e1d;
+    --panel: #202a29;
+    --panel-2: #2b3736;
+    --line: #3d4b4a;
+    --line-strong: #6b817f;
+    --ink: #dbe8e7;
+    --ink-2: #b9cbca;
+    --ink-3: #a6bdbb;
+    --accent: #e2ad92;
+    --link-hover: #f0c3aa;
+    --derived: #87a09e;
+    --open: #303d3c;
+    --open-ink: #aec6c4;
+    --node-fill: #263130;
+    --node-stroke: #738d8b;
+    --junction: #b3cbc9;
+    --human: #86c0b6;
+    --source-forest: #86c0b6;
+    --hl: #463f37;
+    --focus: #e2ad92;
+    --badge-ink: #171e1a;
+    --shadow: 0 4px 24px rgb(0 0 0 / 24%);
+  }
+}
+
+/* Shared Okabe–Ito palette: https://jfly.uni-koeln.de/color/#pallet
+   Loaded after topic themes. Sky blue and orange distinguish positive and
+   negative relations; darker inks keep small labels readable in light mode.
+   Neutral surfaces are identical across maps. Print uses the shared theme. */
+@media screen {
+  :root[data-palette="colourblind"] {
+    --bg: #f4f5f6;
+    --panel: #ffffff;
+    --panel-2: #e9edf0;
+    --line: #d0d6da;
+    --line-strong: #87949d;
+    --ink: #202930;
+    --ink-2: #45535d;
+    --ink-3: #586670;
+    --accent: #0072b2;
+    --link-hover: #925f00;
+    --human: #0072b2;
+    --assisted: #80506a;
+    --ai: #a44500;
+    --derived: #687780;
+    --indep: #925f00;
+    --open: #e9edf0;
+    --open-ink: #586670;
+    --conj: #80506a;
+    --node-fill: #ffffff;
+    --node-stroke: #7a8b96;
+    --junction: #45535d;
+    --hl: #dce4ea;
+    --focus: #0072b2;
+    --badge-ink: #ffffff;
+    --warning-bg: #fff0ce;
+    --source-forest: #56b4e9;
+    --source-rust: #e69f00;
+    --source-ochre: #d55e00;
+    --source-slate: #0072b2;
+    --source-berry: #cc79a7;
+    --source-olive: #009e73;
+    --source-misc: #687780;
+    --rel-positive: #56b4e9;
+    --rel-negative: #e69f00;
+    --shadow: 0 4px 24px rgb(32 41 48 / 12%);
+  }
+  :root[data-palette="colourblind"][data-theme="dark"] {
+    --bg: #111820;
+    --panel: #18222b;
+    --panel-2: #23303b;
+    --line: #354550;
+    --line-strong: #718492;
+    --ink: #edf2f5;
+    --ink-2: #c1ced7;
+    --ink-3: #a5b5c1;
+    --accent: #56b4e9;
+    --link-hover: #e69f00;
+    --human: #56b4e9;
+    --assisted: #cc79a7;
+    --ai: #e69f00;
+    --derived: #91a1ad;
+    --indep: #e69f00;
+    --open: #23303b;
+    --open-ink: #a5b5c1;
+    --conj: #cc79a7;
+    --node-fill: #1c2933;
+    --node-stroke: #8094a3;
+    --junction: #c1ced7;
+    --hl: #354654;
+    --focus: #56b4e9;
+    --badge-ink: #111820;
+    --warning-bg: #352b18;
+    --source-misc: #91a1ad;
+    --shadow: 0 4px 24px rgb(0 0 0 / 25%);
+  }
+  /* Source swatches use the unmodified palette; outlined badges allow their
+     text to keep the normal contrast on both light and dark surfaces. */
+  :root[data-palette="colourblind"] .badge.source {
+    background: var(--panel);
+    color: var(--ink);
+    border: 1px solid var(--source-color);
+    border-left-width: 4px;
+  }
+}
+</style>
+<script>/* Apply before paint; share the preference between every map and write-up. */
+(() => {
+  const key = 'pmap-theme';
+  const paletteKey = 'pmap-palette';
+  const system = window.matchMedia?.('(prefers-color-scheme: dark)');
+  let preference;
+  let palette;
+  try { preference = localStorage.getItem(key); } catch (_) {}
+  try { palette = localStorage.getItem(paletteKey); } catch (_) {}
+  if (!['light', 'dark'].includes(preference)) preference = null;
+  if (palette !== 'colourblind') palette = 'default';
+  function apply(theme) {
+    document.documentElement.dataset.theme = theme;
+    document.querySelectorAll('[data-theme-toggle]').forEach(button => {
+      button.textContent = theme === 'dark' ? '[Light mode]' : '[Dark mode]';
+      button.setAttribute('aria-label', `Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`);
+    });
+  }
+  function applyPalette() {
+    document.documentElement.dataset.palette = palette;
+    document.querySelectorAll('[data-colourblind-toggle]').forEach(button => {
+      button.setAttribute('aria-pressed', String(palette === 'colourblind'));
+      button.textContent = `[Colourblind mode: ${palette === 'colourblind' ? 'on' : 'off'}]`;
+    });
+  }
+  const initial = () => preference || (system?.matches ? 'dark' : 'light');
+  apply(initial());
+  applyPalette();
+  document.addEventListener('DOMContentLoaded', () => {
+    apply(initial());
+    applyPalette();
+    document.querySelectorAll('[data-theme-toggle]').forEach(button => {
+      button.addEventListener('click', () => {
+        preference = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+        apply(preference);
+        try { localStorage.setItem(key, preference); } catch (_) {}
+      });
+    });
+    document.querySelectorAll('[data-colourblind-toggle]').forEach(button => {
+      button.addEventListener('click', () => {
+        palette = palette === 'colourblind' ? 'default' : 'colourblind';
+        applyPalette();
+        try { localStorage.setItem(paletteKey, palette); } catch (_) {}
+      });
+    });
+  });
+  system?.addEventListener('change', () => { if (!preference) apply(initial()); });
+  window.addEventListener('storage', event => {
+    if (event.key === key || event.key === null) {
+      preference = ['light', 'dark'].includes(event.newValue) ? event.newValue : null;
+      apply(initial());
+    }
+    if (event.key === paletteKey || event.key === null) {
+      palette = event.newValue === 'colourblind' ? 'colourblind' : 'default';
+      applyPalette();
+    }
+  });
+})();
+</script>
+<link rel="stylesheet" href="../math/katex.min.css">
+<script defer src="../math/katex.min.js"></script>
+<script defer src="../math/contrib/auto-render.min.js"></script>
+<script defer src="../math/math.js"></script></head><body class="writeup-page"><nav class="writeup-nav" aria-label="Write-up navigation"><a href="../index.html">← Back to map</a><div class="display-toggles"><button type="button" class="theme-toggle" data-theme-toggle>[Dark mode]</button><button type="button" class="theme-toggle" data-colourblind-toggle aria-label="Colourblind mode" aria-pressed="false">[Colourblind mode: off]</button></div></nav><header id="title-block-header"><h1>A minimum clock with time-dependent permutations</h1></header><p>GPT-6.3 Astra (OpenAI) via Codex and the API, prompted by Daniel
+Kodsi, 24 December 2026.</p>
+<p>We work in ZFC with a fixed set-sized signature. Use the clock v by
+itself, or evaluate at one of two new roots above v. As in <a
+href="paired-prefix-cuts.html">paired prefix cuts</a>, comparability
+comes from the order of the arrows. The root construction is related to
+<a
+href="shifted-pairs-and-ordinal-entrances.html#shifted-paired-sites-beneath-a-root">shifted
+pairs under a root</a>. The two entrances differ in the condition on a
+single exit row. This changes Intensional Choice at the root without
+changing the modal comparison or the power argument.</p>
+<h2 id="clock-construction">Clock construction</h2>
+<p>Let I=ℕ∪{∞} with ∞ largest, ℕ starting at 0. At v use the
+endomorphisms <span class="math inline">h_i</span> composing by minimum,
+identity <span class="math inline">h_\infty</span>. A stream, including
+a stream of sets, is required to agree with its ∞ value from some finite
+time on. Write D for a countably infinite set of symbols with one
+distinguished ∗ and let G be the group of streams of permutations of D
+fixing ∗, acting coordinatewise on streams of symbols. Write <span
+class="math inline">\rho_i g</span> for the stream truncated by minimum
+with i. These are group endomorphisms composing by minimum. A finite S⊂D
+supports a point or subset of a G-set if every g fixing S pointwise at
+every coordinate preserves that point or subset. The only modal arrows
+at the clock are truncations.</p>
+<p>Individuals at v are all streams in D, and <span
+class="math inline">h_i</span> acts by truncation. Recursively on the <a
+href="../index.html#background/framework">types</a>, for each <span
+class="math inline">\sigma_1\ldots\sigma_l t</span> take all streams
+<span class="math inline">A=(A_i)</span> of subsets of the product of
+the literal argument domains, each row finitely supported under the
+previously defined actions. Include <span
+class="math inline">l=0</span>, so a scalar is a bit stream. Again <span
+class="math inline">h_i</span> truncates by minimum, without changing
+the arguments in any stored row. Define</p>
+<p><span class="math display">
+(gA)_i = (\rho_i g)[A_i],
+</span></p>
+<p>using the action on tuples. This is a group action. Each new row is
+supported. Applying any fixed group element to a supported set preserves
+finite support, since the union of the images of a finite support under
+its finitely many coordinate permutations is finite. The transformed
+stream stabilizes since both <span class="math inline">A_i</span> and
+<span class="math inline">\rho_i g</span> eventually stabilize. Each
+whole entity has a finite support by taking the union over its finitely
+many distinct rows, since any <span class="math inline">\rho_i</span>
+preserves the condition of fixing that support. Individuals have their
+finite ranges as supports. In all sorts</p>
+<p><span class="math display">
+h_i(gx) = (\rho_i g)(h_i x)
+</span></p>
+<p>by composition of truncations. Finally i↦<span
+class="math inline">h_i</span> x stabilizes to x for each x.</p>
+<p>Here are the semantic checks. Truth reads the ∞ row. A full
+application <span class="math inline">A[x]</span> has bit i given by
+membership of <span class="math inline">h_i</span> x in <span
+class="math inline">A_i</span>. For partial applications plug the
+transported initial arguments into that row, leaving the other arguments
+free. In an abstract the row at i uses parameters transported by <span
+class="math inline">h_i</span> and all fresh untransported local bound
+arguments. Use ordinary Boolean operations, quantification over entire
+local domains, and literal equality at the present point. Their
+propositional rows likewise use the transported parameters and fresh
+bound variables. Individual symbols denote the constant ∗ stream and
+relation symbols top.</p>
+<p>In detail, by syntax induction the resulting operations commute with
+<span class="math inline">h_i</span>, and evaluation at the present
+point is equivariant for G (invariant for truth). For application,
+substituting g into the data changes row i by <span
+class="math inline">\rho_i g</span> on the remaining arguments by the
+displayed law. Each partial row is supported by the row support and the
+supports of the substituted arguments at i. Stabilization follows from
+stabilization of these data. For abstraction the current truth condition
+on any tuple is equivariant by the induction hypothesis. Thus row i is
+supported by supports of the transported parameters, applying g to the
+original parameters acts there by <span class="math inline">\rho_i
+g</span>, and the whole row stabilizes uniformly because those finitely
+many transported parameters stabilize. The same argument for
+quantification uses bijectivity of every group action on the full
+quantified domain. Boolean operations and equality respect the same rule
+directly. In all cases further truncation by j gives the operation on
+<span class="math inline">h_j</span> parameters since <span
+class="math inline">h_i h_j=h_{\min(i,j)}</span>. This proves the
+induction, including for curried abstractions by leaving the remaining
+arguments free in each row. Consequently substitution and beta and eta
+hold rowwise. Singletons are available as current extensions at all
+sorts by finite support. This gives H with ordinary current classical
+laws. An H-theorem of equivalence holds under every assignment, in
+particular with any transported parameters and every fresh argument
+tuple. The abstractions have identical rows, giving Logical Equivalence
+with its theoremhood requirement. Thus C holds. Equality to top tests
+all arrows, and the order on relations is inclusion at every row.</p>
+<p><strong>Minimum loops with optional exits.</strong> The stabilization
+argument also works for the <a
+href="maximalist-truncation-root.html#truncation-loops">maximalist
+truncation root</a>. Allow an additional column <span
+class="math inline">v_i</span> of whole entities at a fixed old site,
+stabilized to <span class="math inline">v_\infty</span> and reindexed by
+the same minimum rule. At exit <span class="math inline">i</span> use
+the old operation on the transported parameters. Their eventual equality
+gives equality of whole output entities there. In the loop column, as
+above, each parameter eventually returns to itself, so one bound works
+for every fresh argument. Composition checks the operations also along
+every old continuation.</p>
+<p>In either version a true proposition <span
+class="math inline">p</span> contains a final interval of loop indices.
+Let <span class="math inline">q</span> select that interval alone, with
+bottom old coordinates if present. Then <span
+class="math inline">\Diamond q=q</span> because the index cannot
+increase and no old exit returns. This gives <span
+class="math inline">q\land\Box(\Diamond q\to p)</span> and hence
+ND-necessity of every truth.</p>
+<p>There is a common obstruction to weakly inextensible comprehension.
+Suppose <span class="math inline">h_i</span> misses a point of a sort
+<span class="math inline">X</span> at arbitrarily late finite <span
+class="math inline">i</span>, and the test full except for that point at
+that row is admitted. Any coextension of the universal predicate on
+<span class="math inline">X</span> is eventually full on the loops.
+Choose such an <span class="math inline">i</span> after stabilization.
+All current members necessarily pass the test, but the coextension fails
+to entail it.</p>
+<h2 id="free-entrance">Free entrance</h2>
+<p>Add r with only the identity and <span class="math inline">j:r\to
+v</span>, satisfying <span class="math inline">h_i j=j</span>. Use one
+individual at r mapped to the constant ∗ stream. At each relational type
+take every pair consisting of an arbitrary current extension on the
+already constructed r arguments and any v entity fixed by every <span
+class="math inline">h_i</span>. The second coordinate is transport by j.
+These fixed entities are exactly the constant-row tables with supported
+extension. Define operations in the current row as before, with the exit
+value calculated by the v operation on j-transported parameters. This is
+fixed by every <span class="math inline">h_i</span> by the commutation
+just proved, also for abstractions with all fresh v arguments. Thus the
+domains are closed and substitution, beta, eta and Logical Equivalence
+follow by the same row argument, now testing the identity and exit. All
+current singleton tests are available, and the designated primitives
+commute with j. The order here is inclusion in both coordinates. The new
+entrance adds no outgoing moves at v.</p>
+<h2 id="modal-laws">Modal laws</h2>
+<p>Arrows out of either point are comparable by postcomposition, so two
+arrows cannot respectively settle p while falsifying q and settle q
+while falsifying p. This proves .3. At v every arrow admits continuation
+to <span class="math inline">h_0</span>, whose further continuations all
+equal <span class="math inline">h_0</span>. At r the analogous final
+arrow is j itself. Thus possible necessity and necessary possibility of
+any current scalar both coincide with truth on this final arrow, giving
+.2 and McKinsey. For Grz at v, any true p has a first finite true row
+n. After <span class="math inline">h_n</span> it is true and at every
+continuation where false it has moved to an earlier row, from which all
+further rows are false. At r the identity itself witnesses Grz for each
+truth, since falsity on exit is permanent for transported propositions.
+These arguments are local on the entire domains at both points, hence
+prove all four boxed laws. At v every closed sentence of the chosen
+signature is invariant under truncation by commutation, proving No
+Contingency there.</p>
+<h2 id="atoms">Atoms</h2>
+<p>At v any nonempty relation has a tuple at a finite row. Isolating
+that tuple just at that row gives an atom. No self-atom exists.
+Transporting to such a row makes the entity currently instantiated, with
+that tuple on an entire tail and hence not an atom. At r a nonempty
+first component can be refined to a singleton there with empty second
+component. A nonempty second component can be refined to a constant-row
+singleton with empty first component, an atom among the allowed pairs.
+This proves necessary Atomicity at both points. Any self-atom at r must
+have empty second component (a nonempty transported constant table is
+instantiated and not an atom at v), so is a first-component singleton.
+It decides every relation or its negation at r and becomes bottom at v,
+hence is strong. This also proves the asserted self-atom law at v
+vacuously. At r scalars form the entire four-element Boolean algebra, so
+Boolean Completeness at t holds. The scalar (true,false) witnesses both
+Strong and Vanishing Actuality.</p>
+<h2 id="power">Power</h2>
+<p>For either point, Weakly Inextensible means that at each outgoing
+arrow f the extension is included in f[E], E the current extension,
+using componentwise transport on tuples. Sufficiency follows directly
+from <a href="../index.html#background/rigidity">weak
+inextensibility</a>. Any test necessarily accepting each current member
+accepts all its images. At v a violation at finite i is detected by a
+test full except for the offending tuple in row i, admissible by finite
+support. At r a violation on exit is detected by a full current test
+whose exit is the constant table omitting the offending tuple. In each
+case all current members necessarily pass, but the tested relation does
+not entail the test. Weak persistence is the opposite inclusion. So weak
+rigidity means exact images. It persists because images compose.</p>
+<p>For exact F at v write <span class="math inline">E=F_\infty</span>,
+so <span class="math inline">F_i=h_i[E]</span>. At arrow <span
+class="math inline">h_k</span>, take any weakly rigid Z≤<span
+class="math inline">h_k</span> F. Its present extension B lies in <span
+class="math inline">F_k</span>. Set <span class="math inline">A=\{x\in
+E:h_k x\in B\}</span>. Then <span class="math inline">h_k[A]=B</span>.
+We must admit <span class="math inline">W_i=h_i[A]</span> as a table.
+Take one finite support for all raw <span class="math inline">F_i</span>
+and for B. For any g fixing this support and x∈E,</p>
+<p><span class="math display">
+h_i(gx)=\rho_i(g) h_i x = g h_i x.
+</span></p>
+<p>Indeed <span class="math inline">g h_i x</span> belongs to <span
+class="math inline">F_i</span>, hence is fixed by <span
+class="math inline">h_i</span>, and <span class="math inline">h_i g h_i
+x=\rho_i(g) h_i x</span>. Thus A and all its images are supported. Once
+<span class="math inline">F_i</span>=E, all members of E are fixed by
+<span class="math inline">h_i</span>, so W stabilizes. It is exact by
+construction, lies below F, and <span class="math inline">h_k</span> W=Z
+since the two exact tables have current extension B. At the entrance use
+<span class="math inline">A=\{x\in E:jx\in B\}</span> for B the present
+extension of exact <span class="math inline">Z\le jF</span>. Since
+B⊆j[E] consists of j-images, every <span class="math inline">h_i</span>
+fixes each member of B, and exactness makes Z a constant-row table. Thus
+<span class="math inline">(A,Z)</span> is an allowed exact lift below F.
+Identity lifts are immediate. Thus the property of being weakly rigid
+below F has exact images. Persistence and order give the forward
+inclusion and the lifts give the reverse inclusion. This gives necessary
+Weakly Rigid Power in all arities including the empty tuple.</p>
+<h2 id="failures-at-the-clock">Failures at the clock</h2>
+<p>Each supported current extension can be presented by a constant
+table. Suppose a transversal of coextension of unary predicates on
+individuals has current support S. For d outside S distinct from ∗ take
+the current subset <span
+class="math inline">C_d=\{u:u_\infty=d\}</span>. It is supported by {d}.
+Let A be its unique selected presentation. Every g fixing S with final
+permutation identity preserves <span class="math inline">C_d</span>,
+hence fixes the literal A by uniqueness. For arbitrary g fixing S and
+finite i, choose such a g’ agreeing with g through i by using identity
+later. Since <span class="math inline">\rho_i</span>(g’)=<span
+class="math inline">\rho_i</span>(g), we get <span
+class="math inline">(gA)_i=A_i</span>. Stabilization gives equality also
+at ∞. But a constant transposition of d with another fresh symbol moves
+<span class="math inline">C_d</span>. This contradiction proves failure
+of Transversal. For failure of Relational Choice, take the serial
+relation from unary predicates to individuals requiring membership in
+their current extension when nonempty, and allowing any output
+otherwise. This current relation is invariant, thus admitted. For a
+proposed choice graph of finite support choose two fresh symbols. The
+constant predicate table whose extension consists of their two constant
+streams is fixed by their constant transposition. Its allowed outputs
+are exchanged, impossible.</p>
+<p>Barcan at t fails using a test full except at row 0, where it accepts
+precisely the two constant propositions. Every transported source
+proposition passes but fresh nonconstant ones fail there. The
+obstruction above applies to <span class="math inline">X=t</span>. At
+any finite <span class="math inline">i</span> the proposition true just
+at <span class="math inline">i+1</span> is outside <span
+class="math inline">h_i[t]</span>, and the single omission test is
+supported since the group fixes scalars. Vicinity fails because the true
+final intervals [n,∞] equal their own possibility and no true stream
+lies below them all.</p>
+<h2 id="verdicts-at-the-entrance">Verdicts at the entrance</h2>
+<p>At r the clock failures of Transversal, Relational Choice and Weakly
+Inextensible Comprehension refute the respective boxed assertions.
+Barcan at t fails at r itself by taking a full current test whose exit
+accepts exactly the two constant v propositions in every row. All
+j-images pass, but fresh nonconstant propositions fail. On the positive
+side every current extension is admitted. Thus Transversal Choice holds
+by external choice on the current equivalence classes in every sort.
+Taking the second coordinate empty gives Inextensible Comprehension
+since there are no later members. Taking it top gives Persistent
+Comprehension since all later tuples pass.</p>
+<h2
+id="necessary-intensional-choice-for-the-original-clock-and-its-free-entrance">Necessary
+Intensional Choice for the original clock and its free entrance</h2>
+<p>At the clock <span class="math inline">v</span> a necessarily
+inhabited predicate has a nonempty row at every time, including
+infinity. It uses just finitely many distinct rows. For each such row
+choose one of its members. Replace the entire row by the singleton of
+this choice, using the same singleton for all equal rows. Every selected
+member has finite support. The resulting table has admissible rows and
+is eventually constant, so it selects necessarily and entails the
+original predicate. This applies to each argument type, even to tuple
+arguments.</p>
+<p>At the free root <span class="math inline">r</span>, make a singleton
+selection in the present extension and another in the nonempty constant
+exit extension. The latter singleton has finite support. A constant
+table with this extension is fixed by every truncation and so is an
+admissible exit. This proves the local instance. Since it also holds at
+<span class="math inline">v</span>, both points satisfy every boxed
+instance. This argument involves only finitely many external
+selections.</p>
+<h2 id="an-invariant-entrance">An invariant entrance</h2>
+<p>Keep <span class="math inline">v</span> unchanged. In the entrance
+construction restrict the constant exit tables to those whose row is
+invariant under the whole group <span class="math inline">G</span>.
+Denote the new root by <span class="math inline">r&#39;</span>. Write
+<span class="math inline">j</span> for the only exit. Every <span
+class="math inline">j</span>-image is now separately fixed by every
+group element and by every truncation. The dummy individual is fixed
+too. Commutation with truncations and equivariance of all operations at
+<span class="math inline">v</span>, including abstraction with
+unrestricted bound variables, give closure of exit values. The free
+first component gives all current extensions. The proof of C at the
+original root thus applies verbatim.</p>
+<p>At any relational type the root order is the product of a full
+powerset and the algebra of invariant subsets of the exit tuple domain.
+Intersections of any family of invariant sets are invariant, even if the
+family has no support. Hence Boolean Completeness holds at the root at
+every relational type. For Atomicity, refine a nonempty exit row to a
+single orbit of tuples with empty current extension. The orbit is an
+invariant set and has no nonempty proper invariant subset. The
+first-component singleton argument is unchanged. The argument about
+self-atoms uses only that any nonempty constant table is instantiated
+and is not an atom at <span class="math inline">v</span>, so it too is
+unchanged.</p>
+<p>Apply <a
+href="invariant-truncation-entrance.html#two-entrances">exact images at
+a covariant entrance</a> with only the identity loop. The exit row <span
+class="math inline">j[E]</span> is invariant for every current <span
+class="math inline">E</span> by pointwise fixation. This proves Rigid
+Comprehension and the exact image criterion for weak rigidity. For the
+power lift the exit subrelation has current extension <span
+class="math inline">B</span> contained in <span
+class="math inline">j[E]</span> and so has a constant, invariant table
+by exactness. Its full preimage in <span class="math inline">E</span>
+gives the required lift as in the original proof.</p>
+<p>The modal laws and the two forms of Actuality use the same scalar
+order and arrows. Current Transversal Choice follows from arbitrary
+current extensions. Bottom and top exits still supply Inextensible and
+Persistent Comprehension. The root Barcan counterexample uses only a
+constant table testing the two constant propositions, which is
+invariant. The boxed failures at the clock are unaffected. Finally take
+an individual predicate with full current extension and constant exit
+row all streams except the constantly distinguished stream. It is
+invariant and necessarily inhabited. Any selector would at the exit have
+an invariant singleton in this row. Every such stream has at least one
+symbol other than the distinguished symbol. A constant permutation
+interchanging that symbol with a fresh one moves the stream. Thus
+Intensional Choice fails at this new root.</p>
+</body></html>

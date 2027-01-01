@@ -29,7 +29,7 @@
 
 Form the external ultrapower ${}^*H$ of the ground classical hierarchy $H$ over a free ultrafilter on the naturals, and make it a one-world [[terminals|terminal]]; its *diagonal* entities are the images of entities of $H$ under the diagonal embedding. Each object of the base (a *position*) has an attached *middle point*, an object between it and the terminal, at which a relational entity has an unrestricted actual extension and an unrestricted whole value at the terminal (any entity of ${}^*H$). At a position, give a relational entity independent unrestricted current and middle-point extensions and a diagonal whole value at the terminal. Individuals at positions and middle points agree and transport diagonally to the terminal. Use the one-proposition signature. Use countably many free word generators at a single base point. [[gluing|Glue]] whole base witnesses below fresh final letters and assign old scalar witnesses on separate fresh entrances. Use the internal hierarchy on the naturals of a countable model of Zermelo set theory with Choice, the opposite CH sign and an internal proof of contradiction in that theory.
 
-*A member of the group Diagonal ultrapowers after a base and its middle points, which supplies this definition with the record's settings, and the arguments marked as shared.*
+*A member of the group Chains ending in an ultrapower, with diagonal values at the start, which supplies this definition with the record's settings, and the arguments marked as shared.*
 
 ## Arguments
 
@@ -37,31 +37,31 @@ Form the external ultrapower ${}^*H$ of the ground classical hierarchy $H$ over 
 
 The independent positions realize the scalar matrices. A singleton at a position is strong, including a diagonal singleton in any occupied terminal extension at the root. Whole scalar transports are onto. Use external current orders and diagonal terminal orders. Identity-only extensions give inextensible coextensions. The middle numeral tester misses a new terminal number, while all points satisfy individual Infinity. A root property tester detects a nondiagonal terminal singleton in a middle property. An actual real structure at individual-property type cannot have a rigid number predicate that remains a Peano domain at the terminal.
 
-*Write-up: [witnessed-possibility-before-diagonal-ultrapowers](witnessed-possibility-before-diagonal-ultrapowers.html). From the group *Diagonal ultrapowers after a base and its middle points*, shared argument `witnessed-diagonal-ultrapowers#witnesses-and-extensions`. By OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi, 2026-11-27.*
+*Write-up: [witnessed-possibility-before-diagonal-ultrapowers](witnessed-possibility-before-diagonal-ultrapowers.html). From the group *Chains ending in an ultrapower, with diagonal values at the start*, shared argument `witnessed-diagonal-ultrapowers#witnesses-and-extensions`. By OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi, 2026-11-27.*
 
 ### Holds □Rigid Power. Fails Tame Rigidity.
 
 Single-tuple holes at each tree or word and middle position, followed by unrestricted internal holes from that middle point, make every extension of a rigid base bound an exact direct image. Each diagonal extension at the terminal of the bound consequently contains only diagonal tuples and must be externally finite. Every subset of the base extension has an admitted rigid exact-image profile because each of its terminal images is a finite set of diagonal tuples. Pulling back the actual extension of a future rigid subrelation gives the required rigid lift. Middle and terminal powers use the single-exit and classical arguments. The universal individual predicate is weakly rigid at the base but loses weak inextensibility at the middle point.
 
-*Write-up: [witnessed-possibility-before-diagonal-ultrapowers](witnessed-possibility-before-diagonal-ultrapowers.html). From the group *Diagonal ultrapowers after a base and its middle points*, shared argument `witnessed-diagonal-ultrapowers#powers`. By OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi, 2026-11-27.*
+*Write-up: [witnessed-possibility-before-diagonal-ultrapowers](witnessed-possibility-before-diagonal-ultrapowers.html). From the group *Chains ending in an ultrapower, with diagonal values at the start*, shared argument `witnessed-diagonal-ultrapowers#powers`. By OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi, 2026-11-27.*
 
 ### Fails Countable Boolean Completeness, Weak Rigid Comprehension, Necessity of Arithmetic, Necessity of Analysis.
 
 The base and middle actual extensions give standard arithmetic. The terminal has the arithmetical theory of the countable ground model. Distinct standard singleton entries have no join since its extension at the terminal would be the standard cut. Omission of each unwanted ground singleton also precludes a weakly rigid coextension of that cut at the base.
 
-*Write-up: [witnessed-possibility-before-diagonal-ultrapowers](witnessed-possibility-before-diagonal-ultrapowers.html). From the group *Diagonal ultrapowers after a base and its middle points*, shared argument `witnessed-diagonal-ultrapowers#nonstandard-ground`. By OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi, 2026-11-27.*
+*Write-up: [witnessed-possibility-before-diagonal-ultrapowers](witnessed-possibility-before-diagonal-ultrapowers.html). From the group *Chains ending in an ultrapower, with diagonal values at the start*, shared argument `witnessed-diagonal-ultrapowers#nonstandard-ground`. By OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi, 2026-11-27.*
 
 ### Fails Non-contingency of the Continuum Hypothesis.
 
 At individual-property type real structures exist at the base and terminal, where they have the opposite prescribed CH signs.
 
-*Write-up: [witnessed-possibility-before-diagonal-ultrapowers](witnessed-possibility-before-diagonal-ultrapowers.html). From the group *Diagonal ultrapowers after a base and its middle points*, shared argument `witnessed-diagonal-ultrapowers#changed-ch`. By OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi, 2026-11-27.*
+*Write-up: [witnessed-possibility-before-diagonal-ultrapowers](witnessed-possibility-before-diagonal-ultrapowers.html). From the group *Chains ending in an ultrapower, with diagonal values at the start*, shared argument `witnessed-diagonal-ultrapowers#changed-ch`. By OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi, 2026-11-27.*
 
 ### Holds Axiom of Infinity (type t).
 
 The base has unrestricted actual extensions and distinct scalar word markers, so its standard numeral cut contains no numeral counting the propositions.
 
-*Write-up: [witnessed-possibility-before-diagonal-ultrapowers](witnessed-possibility-before-diagonal-ultrapowers.html). From the group *Diagonal ultrapowers after a base and its middle points*, shared argument `witnessed-diagonal-ultrapowers#scalar-infinitude`. By OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi, 2026-11-27.*
+*Write-up: [witnessed-possibility-before-diagonal-ultrapowers](witnessed-possibility-before-diagonal-ultrapowers.html). From the group *Chains ending in an ultrapower, with diagonal values at the start*, shared argument `witnessed-diagonal-ultrapowers#scalar-infinitude`. By OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi, 2026-11-27.*
 
 
 ## Sources

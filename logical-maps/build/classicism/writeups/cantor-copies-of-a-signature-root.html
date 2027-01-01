@@ -356,6 +356,8 @@ class="math inline">\sigma</span> when it injects into the finite
 cardinalities of properties of type <span
 class="math inline">\sigma</span>; one instance for each <span
 class="math inline">\sigma</span>.</li>
+<li><strong>¬ Rigid Power.</strong> If a relation is rigid, so is the
+property of being a rigid relation that entails it.</li>
 </ul>
 <h2 id="definition">Definition</h2>
 <p>Add a
@@ -381,11 +383,11 @@ entity consists of its extensions at the root loops, a whole value at
 each old component, and whole values at the terminals forming a locally
 constant section, all chosen independently. The public names have their
 old values at every entrance. Evaluate at the identity of the root.</p>
-<p>The copies are of a fixed signature Possibility+ model, for instance
-the signature-definable root
+<p>The copies are of the signature-definable root
 <a class="xref" data-xref="coalesced-definable-root-signature" data-default="1" href="coalesced-definable-root-signature.html">Coalesced
-sum: exits into components for Σ, definable root</a>; the loops are
-those of
+sum: exits into components for Σ, definable root</a>, built with
+countably many extra individual names and then restricted to Σ. The
+loops are those of
 <a class="xref" data-xref="stone-terminal-cantor" data-default="1" href="stone-terminal-cantor.html">Cantor
 root loops over the signature-definable point with free
 constants</a>.</p>
@@ -409,6 +411,40 @@ Address:
 <code>cantor-copies-of-a-signature-root#two-clopen-splittings</code>. By
 OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi,
 2026-11-27.</em></p>
+<h3 id="fails-rigid-power.">Fails Rigid Power.</h3>
+<p>Each label varies with one Cantor bit. All labels together have
+constant image. No rigid subfamily can pick out the even labels at a
+given copy since that image must be locally constant too. A tester
+omitting just that subfamily witnesses failure of weak
+inextensibility.</p>
+<p><em>Write-up: <a
+href="swapping-labels-at-canonical-exits.html">swapping-labels-at-canonical-exits</a>.
+Address: <code>cantor-copies-of-a-signature-root#swapping-labels</code>.
+By GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi,
+2026-12-25.</em></p>
+<h3 id="holds-possibility-signature-σ.">Holds Possibility+ (signature
+Σ).</h3>
+<p>Let <span class="math inline">P</span> be a formula of the language
+of Σ, consistent with C(Σ), and let <span class="math inline">\bar
+x</span> be distinct individuals at the evaluation point, all distinct
+from the individuals denoted by constants in <span
+class="math inline">P</span>. The individuals to which they are carried
+are again distinct from one another and from those the constants of
+<span class="math inline">P</span> denote there. So by Possibility+
+(signature Σ) at that point <span class="math inline">P</span> is
+possible of them there, and hence of <span class="math inline">\bar
+x</span> at the evaluation point. The empty list is included.</p>
+<p><em>General argument
+<code>arguments/entrance-to-possibility-plus</code>. It requires that
+Some arrow, or some exit to another model, leads from the evaluation
+object to a point at which Possibility+ (signature Σ) holds when each
+constant of Σ is interpreted by the entity to which its denotation is
+carried. It carries distinct individuals to distinct individuals, and
+whatever is possible there of the entities carried there is possible of
+the original entities at the evaluation point. Here: Each old entrance
+is the identity on individuals and preserves what every constant
+denotes. By Claude Opus 5.6 (Anthropic), prompted by Cian Dorr,
+2026-12-26.</em></p>
 <h2 id="sources">Sources</h2>
 <ul>
 <li><strong>Codex via Kodsi, 27 Nov</strong> — OpenAI Codex (GPT-6.2

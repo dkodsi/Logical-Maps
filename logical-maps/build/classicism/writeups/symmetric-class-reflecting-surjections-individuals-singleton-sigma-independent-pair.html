@@ -332,7 +332,9 @@ model, with infinitely many infinite classes, arrows collapsing only
 within a class and symmetries preserving the classes), with Claude Opus
 5.5 (Anthropic), who fixed the arrows and wrote the verification;
 recorded by Claude Opus 5.5 (Anthropic), prompted by Cian Dorr, 16
-October 2026.
+October 2026; checked by GPT-6.3 Astra (OpenAI), prompted by Daniel
+Kodsi, separate check of the parity counterexample and the finite-pin
+lifting step for the independent-pair signature, 24 December 2026.
 </p>
 <h2 id="package">Package</h2>
 <ul>
@@ -896,16 +898,17 @@ and <span class="math inline">g\circ h</span> is an arrow, and is pinned
 down by a finite set of individuals, its extension at an arrow depending
 only on the arrow’s values there. Here: The relational domains hold
 exactly the symmetric intensions pinned down by a finite set (Dorr,
-draft, Definitions 15–18). It requires that Write <span
-class="math inline">G_U</span> for the symmetry group of an object <span
-class="math inline">U</span> (its identity alone in a model without
-symmetries), a group of arrows <span class="math inline">U\to U</span>
-acting on the domains at <span class="math inline">U</span> by
-transport. At every object reachable from the evaluation point the
-domain of each relational type holds every intension whose value at an
-arrow depends only on the arrow’s codomain <span
-class="math inline">U</span> and is a set of tuples of entities at <span
-class="math inline">U</span> closed under transport by <span
+draft, Definitions 15–18). It requires that The model is an action
+model, its domains perhaps restricted, with tables compared exactly (not
+only up to a filter). Write <span class="math inline">G_U</span> for the
+symmetry group of an object <span class="math inline">U</span> (its
+identity alone in a model without symmetries), a group of arrows <span
+class="math inline">U\to U</span> acting on the domains at <span
+class="math inline">U</span> by transport. At every object reachable
+from the evaluation point the domain of each relational type holds every
+intension whose value at an arrow depends only on the arrow’s codomain
+<span class="math inline">U</span> and is a set of tuples of entities at
+<span class="math inline">U</span> closed under transport by <span
 class="math inline">G_U</span>; and identity at every type is literal at
 the identity arrow of the evaluation object. Here: Every pinning ideal
 contains <span class="math inline">\varnothing</span>, and an intension
@@ -1331,8 +1334,8 @@ Inextensible Comprehension fail (added later on 16 October), the
 arguments for them in symmetric-all-surjections needing arrows that
 cannot split a class. A subsequent argument establishes necessary
 Countable Boolean Completeness and necessary Tame Rigidity at all types.
-Rigid Power, Rigid Rigidity and their weak forms remain open here. No
-Lean verification is claimed.</p>
+With the base individuals, the parity argument now refutes Weakly Rigid
+Weak Rigidity for both signatures. No Lean verification is claimed.</p>
 <h2 id="sources">Sources</h2>
 <ul>
 <li><strong>Dorr 16 Oct</strong> — Cian Dorr, construction of 16 October
@@ -1342,6 +1345,9 @@ write-up.</li>
 Completeness does not imply Rigid Comprehension, draft of 30 July 2026,
 §3 (symmetric ideally-full models), Definitions 15–18, p. 8, and
 Proposition 20.</li>
+<li><strong>GPT-6.3 Astra via Kodsi, 24 Dec</strong> — GPT-6.3 Astra
+(OpenAI), prompted by Daniel Kodsi, parity obstruction to Weakly Rigid
+Weak Rigidity with the base individuals, 24 December 2026.</li>
 </ul>
 <p class="cert">
 Record:

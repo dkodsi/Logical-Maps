@@ -1,0 +1,118 @@
+id: priority-profiles-disagreeing-mathematics
+name: Priority profiles with disagreeing mathematics
+group: letters-undone-by-returns
+settings: {}
+certificate:
+  source_id: misc
+  produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026
+  recorded_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026
+  checked_by:
+    - GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
+  date: '2026-12-24'
+sources:
+  - >-
+    GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, priority profiles with disagreeing mathematics, 24 December
+    2026.
+  - >-
+    The internal grounds of [[stone-terminals-disagreeing-arithmetic]] and the testers of [[priority-profiles]].
+source_names:
+  - Astra via Kodsi, 24 Dec
+  - Stone terminals and priority profiles
+references:
+  - paper: bacon-dorr-classicism
+    role: background
+    locator: §1.3, the definition of C
+purpose: >-
+  Adds to [[priority-profiles]] exits to three versions of the same model, built inside models of set
+  theory that disagree with one another. Designed to show that □Finite Weak Inextensibility is compatible
+  with the failure of Necessity of Arithmetic, of both necessities of analysis, and of Non-contingency
+  of the Continuum Hypothesis; ordinary extensional models at the exits would have destroyed □Finite Weak
+  Inextensibility.
+sigma_scope: any Σ
+definition: >-
+  The main object is that of [[priority-profiles]], except that the individuals are the natural numbers,
+  which no letter moves: an entity of relational type is given by a table, which assigns a set of tuples
+  to each word in the entrances $H_{i,n}$ and the returns $R_i$, and tables that agree on a broad tree
+  of words are identified. So this is a [[large-set-model|large-set model]], not literally an [[action-model|action model]].
+
+
+  There are also three exits. They lead to copies of [[priority-profiles]], with natural numbers as individuals,
+  built inside three countable models of Zermelo set theory with Choice, one of which says that this theory
+  is inconsistent, while the other two disagree about the continuum hypothesis. In each copy the natural
+  numbers, the tables and the broad trees are those of the model of set theory. An entity of the main
+  object has, independently of its table, a component at each exit, which can be any entity of the same
+  type there and which no letter changes. Every individual is sent to zero. Relational constants denote
+  top, and individual constants denote zero. The evaluation point is the empty word at the main object.
+meets:
+  disjoint-persistent-propositions: >-
+    One true at the first exit only, at every arrow there, and one true at the second exit only. Exits
+    are single arrows, never omitted in testing necessity.
+  omission-after-fresh-moves: >-
+    By the return $R_j$, for an index $j$ above the bound of $F$, with the tester described in the argument.
+    $X$ is top at the exits. Each exit leads to the same construction inside a model of set theory, where
+    the argument is repeated.
+  pure-named-constant: Every relational constant denotes the top element of its type.
+  countable-family-without-join: >-
+    Divide the numbers $n$ of the entrances $H_{0,n}$ into infinitely many infinite sets $D_0,D_1,\dots$,
+    and let $p_k$ be true immediately after those numbered by members of $D_k$ and false elsewhere. More
+    exactly, $p_k$ is true at a word just when a single letter $H_{0,n}$ with $n\in D_k$ is left after
+    deleting the letters of positive priority and then, repeatedly, each $H_{0,n}$ with an $R_0$ just
+    after it. This obeys the rules on tables, and the propositions below are to be understood in the same
+    way. A proposition $z$ entailed by every $p_k$ is true after all but finitely many of those in each
+    $D_k$; choose the least such $d_k$ in each $D_k$ and let $r$ be true immediately after those numbered
+    $d_0,d_1,\dots$. Then $r$ is compatible with $z$, and is incompatible with $p_k$, since they overlap
+    at one number only and tables that agree at all but finitely many numbers are identified. Their components
+    at the exits are false. Any set of tuples may be the actual extension of an admitted entity here,
+    so the property and the pairing with numerals are in the domain.
+arguments:
+  - id: individuals
+    choice: uses
+    holds:
+      - necessary-axiom-of-infinity-e
+    writeup: priority-profiles-disagreeing-mathematics
+    text: The individuals at each point form the natural numbers of its own ground.
+  - id: arithmetic
+    choice: uses
+    fails:
+      - necessity-of-arithmetic
+      - necessity-of-analysis
+    writeup: priority-profiles-disagreeing-mathematics
+    text: >-
+      Consistency of Zermelo set theory with Choice is true in the root arithmetic and false in one component.
+      Use $e$ for the Frege numbers and $et$ for a labelled real structure.
+  - id: continuum
+    choice: uses
+    fails:
+      - non-contingency-of-ch
+    writeup: priority-profiles-disagreeing-mathematics
+    text: >-
+      Two components with opposite answers to CH have their internal full real structures at the same
+      type $et$. Each refutes one of the boxes.
+  - id: pure-disagreement
+    by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+    date: '2026-12-24'
+    choice: free
+    fails:
+      - pure-b-r
+    text: >-
+      Use the closed pure sentence $A$ saying that some family $L$ of individual properties contains exactly
+      one property of each current extension, and every subfamily of $L$ either injects into the individuals
+      or is in bijection with $L$. Express both comparisons by relational graphs. Internally in each ordinary
+      component the constant profiles give such representatives, and taking extensions identifies any
+      such system with the internal power set of $\omega$. Current fullness realizes all internal subfamilies
+      and comparison graphs. Hence $A$ expresses the component's continuum hypothesis. It holds in $K^+$
+      and fails in $K^-$. Thus $P=\neg\Box A\wedge\neg\Box\neg A$ is true at the enlarged root. In $K^+$
+      a closed pure sentence has constant profile by the shift law on the empty environment, so $A$ is
+      top and $P$ is bottom. The $K^+$ coordinate of $\Diamond P$ therefore prevents $\Box\Diamond P$
+      at the root.
+  - id: incompatible-component-values
+    by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+    date: '2026-12-24'
+    choice: free
+    fails:
+      - necessary-modal-dot-two
+    text: >-
+      Take $p$ with constant false priority profile, top in $K^0$ and bottom in $K^+$ and $K^-$. The $K^0$
+      coordinate of $\Box p$ is top, so $\Diamond\Box p$ holds. The $K^+$ coordinate of $\Diamond p$ is
+      bottom, so $\Box\Diamond p$ fails. This refutes the universal sentence at the root and therefore
+      its necessity.

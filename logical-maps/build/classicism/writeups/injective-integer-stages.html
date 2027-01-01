@@ -335,22 +335,35 @@ href="symmetric-integer-paired-stages.html">paired integer model</a>
 with the injections and single new individual of the <a
 href="one-new-individual-upper-point.html">upper-point model</a>.</p>
 <h2 id="the-action">The action</h2>
-<p>Choose <span class="math inline">\kappa\ge 2^{\aleph_0}</span> and
-use a pool of size <span class="math inline">\kappa^+</span> at each
-coordinate <span class="math inline">i\in\mathbb Z</span>. At stage
-<span class="math inline">n</span> the <span
-class="math inline">i</span>th individual set is its ordinary pool
-together with one marker <span class="math inline">*_i</span> if <span
-class="math inline">i\le n</span>, and just the ordinary pool otherwise.
-Individuals form the disjoint union of these sets. At an unmarked target
-all local arrows are injections. At a marked target arrows are
-injections into the ordinary pool, or, when the source is also marked,
-permutations preserving the marker. The arrows <span
-class="math inline">n\to m</span> consist of all products of permitted
-local arrows together with a free-word label from a countably infinite
-alphabet. Compose by coordinates and concatenate words. The target
-symmetry group consists of the coordinatewise permutations of the
-ordinary pools, fixing every marker and bearing the empty word.</p>
+<p>We treat two choices of ordinary pools and markers. In both, a marker
+can only keep its identity or become ordinary. All ordinary points stay
+ordinary.</p>
+<p><strong>Separate pools.</strong> Choose <span
+class="math inline">\kappa\ge 2^{\aleph_0}</span> and use a pool of size
+<span class="math inline">\kappa^+</span> at each coordinate <span
+class="math inline">i\in\mathbb Z</span>. At stage <span
+class="math inline">n</span> the <span class="math inline">i</span>th
+individual set is its ordinary pool together with one marker <span
+class="math inline">*_i</span> if <span class="math inline">i\le
+n</span>, and just the ordinary pool otherwise. Individuals form the
+disjoint union of these sets. At an unmarked target all local arrows are
+injections. At a marked target arrows are injections into the ordinary
+pool, or, when the source is also marked, permutations preserving the
+marker. The arrows <span class="math inline">n\to m</span> consist of
+all products of permitted local arrows together with a free-word label
+from a countably infinite alphabet. Compose by coordinates and
+concatenate words. The target symmetry group consists of the
+coordinatewise permutations of the ordinary pools, fixing every marker
+and bearing the empty word.</p>
+<p><strong>One pool.</strong> For <a
+href="integer-stages-with-blocks-of-new-markers.html">blocks of new
+markers</a> take any infinite <span class="math inline">\kappa</span>
+and one ordinary pool of size <span class="math inline">\kappa^+</span>.
+At <span class="math inline">n</span> adjoin the markers <span
+class="math inline">M_n=\{j\in\mathbb Z:j\le n\}\times\kappa</span>.
+Allow every injection satisfying the marker rule above, with the same
+words. Target symmetries are the permutations of the ordinary pool
+fixing all markers and bearing the empty word.</p>
 <p>A relational entity is a left-equivariant profile pinned by at most
 <span class="math inline">\kappa</span> source individuals: at the same
 target and word, agreement of two underlying maps on the pin gives
@@ -361,35 +374,33 @@ parameters therefore gives the pinning and equivariance of each
 abstraction, uniformly over its bound arguments. The admitted type
 domains give an action model of C. Evaluate at stage zero.</p>
 <h2 id="strong-actuality-and-joins">Strong Actuality and joins</h2>
-<p>At a fixed source define an arrow kind by its target, its word and,
-at each coordinate with two marked ends, whether the source marker is
-preserved. All the source markers together form an admitted pin. In a
-given kind choose one representative <span class="math inline">b</span>,
-coordinatewise bijective onto each permitted range. For any arrow <span
-class="math inline">f</span> in that kind and set <span
-class="math inline">S</span> of at most <span
-class="math inline">\kappa</span> source individuals, a target symmetry
-<span class="math inline">g</span> has <span
-class="math inline">gb|_S=f|_S</span>. At each coordinate extend the
-induced partial bijection of ordinary points to a permutation, possible
-since the ordinary pool has size <span
-class="math inline">\kappa^+</span>. On the markers use the specified
-kind. Each kind consequently is a propositional atom, and every
-proposition is a union of kinds.</p>
+<p>In either presentation write <span class="math inline">M_n</span> for
+the source markers. An arrow kind is given by the target, word and
+subset of <span class="math inline">M_n</span> retained as markers. All
+of <span class="math inline">M_n</span> fits in one pin. In each kind
+take a representative <span class="math inline">b</span> mapping the
+source bijectively onto the ordinary pools and the retained markers,
+pool by pool. Discarded markers take different ordinary images first.
+The remaining ordinary places in each pool have cardinality <span
+class="math inline">\kappa^+</span>. In a marked coordinate retaining
+its marker use a permutation as required. Every arrow <span
+class="math inline">f</span> of the kind agrees on any prescribed pin of
+size at most <span class="math inline">\kappa</span> with some <span
+class="math inline">gb</span>, where <span class="math inline">g</span>
+is a target symmetry. Indeed the prescribed partial bijections between
+ordinary images extend to permutations. Hence the kinds are precisely
+the scalar atoms. Every union of kinds is admitted by pinning <span
+class="math inline">M_n</span>.</p>
 <p>At <span class="math inline">n</span> let <span
-class="math inline">P_n</span> consist of the empty-word endomorphisms
-keeping all markers. This is a true atom. After any arrow with nonempty
-word or one losing an original marker it is impossible: an ordinary
-point at a future marked target cannot become its marker. Otherwise the
-target <span class="math inline">m</span> satisfies <span
-class="math inline">m\ge n</span>. A return to <span
-class="math inline">n</span> making <span class="math inline">P_n</span>
-true must have empty word and preserve precisely the marker conditions
-at all <span class="math inline">i\le n</span>. At each <span
-class="math inline">n&lt;i\le m</span> its target is unmarked and there
-is only the injection kind. This describes exactly one return kind, a
-propositional atom. So <span class="math inline">P_n</span> is a true
-strong atom at every stage.</p>
+class="math inline">P_n</span> consist of empty-word endomorphisms
+keeping every marker. This is a true atom. A nonempty word or loss of
+any marker makes it impossible. Otherwise the target satisfies <span
+class="math inline">m\ge n</span>. A return making it true must have
+empty word and preserve all markers of <span
+class="math inline">M_n</span>. Every marker of <span
+class="math inline">M_m\setminus M_n</span> must go into the ordinary
+pool. This specifies exactly one return kind, hence an atom. Thus <span
+class="math inline">P_n</span> is strong at every stage.</p>
 <p>For a family <span class="math inline">X</span> of relations at <span
 class="math inline">n</span>, enlarge its pin <span
 class="math inline">N</span> by all source markers. At each kind
@@ -423,61 +434,50 @@ Completeness at every relational type, including arbitrarily high typed
 arguments.</p>
 <h2 id="a-weakly-rigid-property-at-each-stage">A weakly rigid property
 at each stage</h2>
-<p>Fix <span class="math inline">i=n+1</span>. Take <span
-class="math inline">F</span> whose extension at every arrow from <span
-class="math inline">n</span> consists of the ordinary individuals in
-coordinate <span class="math inline">i</span> of the target. At <span
-class="math inline">n</span> these are all the individuals in that
-coordinate and they necessarily stay ordinary. To prove weak
-inextensibility, let a tester necessarily accept all these individuals
-and let <span class="math inline">y</span> be ordinary in coordinate
-<span class="math inline">i</span> at an arrow <span
-class="math inline">h</span>. Modify <span class="math inline">h</span>
-only at that coordinate, keeping it fixed on the tester’s pin. If <span
-class="math inline">y</span> is absent from the image of that pin,
-extend the partial injection so that a fresh source individual maps to
-<span class="math inline">y</span>. There are always enough unused
-ordinary individuals. The coordinate’s source is unmarked, so this
-remains an allowed arrow of the same kind. The tester has the same
-extension there as at <span class="math inline">h</span>, hence accepts
-<span class="math inline">y</span> at <span
-class="math inline">h</span>. This proves weak rigidity at <span
-class="math inline">n</span>.</p>
-<p>Let <span class="math inline">b:n\to n+1</span> be the inclusion,
-preserving the old marks and bearing the empty word. Its new coordinate
-marker <span class="math inline">*_i</span> is absent from the extension
-of <span class="math inline">bF</span>. Therefore all actual members
-there are necessarily different from <span
-class="math inline">*_i</span>, since every individual map is injective.
-Return by <span class="math inline">c:n+1\to n</span>, an injection on
-coordinate <span class="math inline">i</span> and the identity
-everywhere else, with empty word. The extension of <span
-class="math inline">F</span> at <span class="math inline">cb</span>
-contains <span class="math inline">c(*_i)</span>. Weak inextensibility
-has failed at <span class="math inline">b</span>.</p>
-<p>More generally, let <span class="math inline">Y</span> be any
-inextensible coextension of the coordinate at <span
-class="math inline">n</span>. The tester of being ordinary in coordinate
-<span class="math inline">i</span> necessarily accepts all its current
-members. Weak inextensibility at <span class="math inline">n</span>
-forces <span class="math inline">Y_b</span> below that tester. But <span
-class="math inline">cb</span> is an endomorphism preserving all original
-markers; on a pin of <span class="math inline">Y</span> it agrees with a
-base symmetry. Since the actual extension is exactly the whole
-coordinate, <span class="math inline">Y_{cb}</span> is again that whole
-coordinate. This includes <span class="math inline">c(*_i)</span>,
-contradicting weak inextensibility at <span class="math inline">b</span>
-as above. The same two arguments at each stage refute Tame Rigidity and
-Inextensible Comprehension there.</p>
+<p>Fix a pool <span class="math inline">O</span> gaining a marker <span
+class="math inline">z</span> at <span class="math inline">n+1</span>
+(coordinate <span class="math inline">n+1</span> in the separate-pool
+case). Use the individual predicate <span class="math display">
+F_h=O\setminus h[M_n].
+</span> It is pinned by <span class="math inline">M_n</span>, has
+current extension <span class="math inline">O</span> and is weakly
+persistent by injectivity. If a tester necessarily covers <span
+class="math inline">O</span>, at any arrow <span
+class="math inline">h</span> keep all source markers and the tester pin
+fixed. Every <span class="math inline">y\in F_h</span> is already hit by
+a pinned ordinary input, or can be hit by a fresh such input after
+extending the prescription to an allowed injection. In the separate-pool
+case this coordinate is still unmarked at the source. Thus <span
+class="math inline">F</span> is weakly rigid.</p>
+<p>Use the <a
+href="one-new-individual-upper-point.html#missing-marker-lemma">missing-marker
+lemma</a>. Take the inclusion <span class="math inline">b:n\to
+n+1</span> and a return <span class="math inline">c</span> preserving
+all old markers, sending the new markers to ordinary points and acting
+identically on unaffected pools, with empty words. Use <span
+class="math inline">F</span> as first tester and <span
+class="math inline">x\ne z</span> as second. Every ordinary member on
+entry passes the second test by injectivity. But <span
+class="math inline">c(z)</span> belongs to <span
+class="math inline">F_{cb}</span> and is excluded by that test. More
+generally <span class="math inline">cb</span> agrees on any given pin
+with a symmetry of <span class="math inline">n</span> preserving <span
+class="math inline">O</span>, so every coextension of <span
+class="math inline">O</span> must include <span
+class="math inline">c(z)</span> there. Hence no coextension is
+inextensible and <span class="math inline">F</span> is not rigid. This
+also rules out
+<a class="xref" data-xref="weakly-rigid-power-implies-tame-rigidity" href="../index.html#result/weakly-rigid-power-implies-tame-rigidity">Weakly
+Rigid Power</a>.</p>
 <h2 id="logical-necessity-and-other-verdicts">Logical Necessity and
 other verdicts</h2>
-<p>Translation of the integers, relabelling stage and coordinate
-together, preserves the pure structure. For the recorded one-proposition
-signature, assign one distinct final free letter to each pure matrix
-with an actual witness for its proposition variable at stage zero.
-Prescribe the name on all arrows ending in this letter by the whole
-witness profile with the final letter stripped; on remaining words use
-bottom. The countably many pins have size at most <span
+<p>Translation of the integers, relabelling the stage and each integer
+index together, preserves the pure structure. For the recorded
+one-proposition signature, assign one distinct final free letter to each
+pure matrix with an actual witness for its proposition variable at stage
+zero. Prescribe the name on all arrows ending in this letter by the
+whole witness profile with the final letter stripped; on remaining words
+use bottom. The countably many pins have size at most <span
 class="math inline">\kappa</span> in union. Transport by that letter at
 the identity coefficient realizes the entire chosen witness. Translation
 ensures every pure matrix instantiated at any accessible stage is
@@ -485,22 +485,21 @@ instantiated at zero. Conversely any possible named instance is an
 instance there after forgetting its name and using translation. This
 gives Logical Necessity with a nonvacuous signature.</p>
 <p>Propositional Barcan fails. At <span class="math inline">m=n+1</span>
-the scalar event that an empty-word endomorphism preserves the <span
-class="math inline">i</span>th marker is invariant under the site’s
-symmetries. No proposition transported from <span
-class="math inline">n</span> to <span class="math inline">m</span> can
-distinguish keeping this marker from sending it into the ordinary pool:
-the composites of either empty-word arrow with the given entrance have
-the same kind at <span class="math inline">n</span>. Use a tester
-excluding this event at all arrows from <span
-class="math inline">n</span> ending at <span
+the scalar event that an empty-word endomorphism preserves <span
+class="math inline">z</span> is invariant under the site’s symmetries.
+No proposition transported from <span class="math inline">n</span> to
+<span class="math inline">m</span> can distinguish keeping this marker
+from sending it into the ordinary pool: the composites of either
+empty-word arrow with the given entrance have the same kind at <span
+class="math inline">n</span>. Use a tester excluding this event at all
+arrows from <span class="math inline">n</span> ending at <span
 class="math inline">m</span>, full elsewhere. Every original proposition
 necessarily passes; the excluded one fails at <span
 class="math inline">m</span>.</p>
 <p>Ordinary Relational Choice fails at <span
 class="math inline">e</span>: for any proposed membership selector,
-interchange two ordinary individuals in the same coordinate outside its
-pin. The intension of their pair of haecceities is fixed while the two
+interchange two ordinary individuals in the same pool outside its pin.
+The intension of their pair of haecceities is fixed while the two
 candidates are exchanged. The pure standard Frege numeral terms at each
 type provide invariant extensions at each target, hence an admitted
 current numerical cut. Every stage has infinitely many individuals and
@@ -510,9 +509,9 @@ standard. Under the necessary Peano hypothesis its number predicate has
 exact images and necessarily distinct members, giving Arithmetic
 Necessitism.</p>
 <p>The integer-stage and old-and-new models whose methods are used here
-have their original attributions in the two source write-ups. These
-injective-stage results are ordinary mathematical proofs with two
-independent reviews.</p>
+have their original attributions in the two source write-ups. Two
+independent reviews covered the original separate-pool construction. The
+extension to one pool of new markers uses the common argument below.</p>
 <h2 id="atomicity-transversal-and-intensional-choice">Atomicity,
 Transversal and Intensional Choice</h2>
 <p>For Atomicity take a tuple <span class="math inline">y</span> in a
@@ -570,30 +569,41 @@ with empty word and empty extensions elsewhere. It selects exactly one
 entity per coextension class.</p>
 <p>For Intensional Choice fix a necessarily inhabited profile <span
 class="math inline">F</span> and a pin <span
-class="math inline">N</span> containing the original markers. At each
-stage, word and injection kind choose a representative <span
-class="math inline">b</span> as above, a member <span
-class="math inline">y</span> of its extension and a target support <span
-class="math inline">T</span> for <span class="math inline">y</span>. For
-each ordinary point in <span class="math inline">T\setminus bN</span>
-assign a distinct fresh ordinary source probe in the corresponding
-coordinate outside <span class="math inline">N</span>. For an arrow
-<span class="math inline">f</span> of the same kind prescribe a target
-symmetry sending <span class="math inline">bN</span> to <span
-class="math inline">fN</span> by the pointwise correspondence. Send the
-remaining ordinary support points to the images under <span
-class="math inline">f</span> of their assigned probes. All prescribed
-ordinary values are distinct by injectivity, and every marker is fixed.
-The prescription extends to a target symmetry <span
-class="math inline">g</span>. Its value <span
-class="math inline">gy</span> is uniquely determined by the prescription
-and belongs to <span class="math inline">F_f</span> by equivariance and
-pinning. There are at most <span class="math inline">2^{\aleph_0}</span>
-kinds including words and targets. The union of their probes with <span
-class="math inline">N</span> has size at most <span
-class="math inline">\kappa</span>. The singleton extensions <span
-class="math inline">\{gy\}</span> form an admitted selector at every
-reachable arrow. All three arguments apply at each stage.</p>
+class="math inline">N</span> containing all source markers. Reserve
+<span class="math inline">\kappa</span> ordinary probes outside <span
+class="math inline">N</span> in each source pool. Use the
+<strong>same</strong> reserve for all kinds. At a representative <span
+class="math inline">b</span> choose <span class="math inline">y\in
+F_b</span> and a target support <span class="math inline">T</span> for
+<span class="math inline">y</span>. Assign each ordinary point of <span
+class="math inline">T\setminus bN</span> a different probe in its pool.
+For <span class="math inline">f</span> of this kind take a target
+symmetry <span class="math inline">g</span> sending <span
+class="math inline">bN</span> to <span class="math inline">fN</span> by
+the prescribed correspondence, and each remaining ordinary support point
+to the image under <span class="math inline">f</span> of its assigned
+probe. These are compatible partial bijections by injectivity, and
+extend because the pools have size <span
+class="math inline">\kappa^+</span>. The tuple <span
+class="math inline">gy</span> is independent of the extension and
+belongs to <span class="math inline">F_f</span> by equivariance and
+pinning. Its singleton gives an equivariant selector. The old pin and
+the reserve together have size at most <span
+class="math inline">\kappa</span>, even when the single-pool
+construction has <span class="math inline">2^\kappa</span> kinds. No
+bound on the number of kinds is needed.</p>
+<p>The calculation of <a
+href="countable-bases-and-mathematical-possibilism.html#atomic-scalar-intervals-and-invariant-codes">atomic
+scalar intervals with invariant codes</a> therefore applies to both
+presentations. For Rigid Power one can use the <a
+href="injective-integer-stage-rigid-power.html">representative proof</a>
+in either case, reading the single permitted range as the ordinary pool
+together with the retained markers. On that range the virtual injection
+fixes all retained markers and extends by the identity on the rest. With
+a full block of new markers the <a
+href="integer-stages-with-blocks-of-new-markers.html">common-pin
+proof</a> gives the stronger conclusion that arbitrary subsets of a
+rigid bound have exact spellings.</p>
 <h2 id="paper-references">Paper references</h2>
 <ul>
 <li><strong>Background: Boolean Completeness does not imply Rigid

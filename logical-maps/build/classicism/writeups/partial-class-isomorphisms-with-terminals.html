@@ -382,14 +382,15 @@ class="math inline">T</span>. Give a source relation the same sink
 components as <span class="math inline">Y</span>. At a coefficient <span
 class="math inline">f</span>, use the extension of <span
 class="math inline">Y</span> at any permitted <span
-class="math inline">k</span> such that <span
-class="math display">k(y)=f(h^{-1}(y)) \quad(y\in T),</span> allowing
-both sides to be undefined. The prescribed live values form a partial
-class isomorphism on <span class="math inline">T</span>, because the
-unique live inverse of <span class="math inline">h</span> preserves and
-reflects classes. Thus a <span class="math inline">k</span> exists, and
-all choices give the same extension. This rule is equivariant and pinned
-by <span class="math inline">h^{-1}[T]</span>. At <span
+class="math inline">k</span> such that <span class="math display">
+k(y)=f(h^{-1}(y)) \quad(y\in T),
+</span> allowing both sides to be undefined. The prescribed live values
+form a partial class isomorphism on <span class="math inline">T</span>,
+because the unique live inverse of <span class="math inline">h</span>
+preserves and reflects classes. Thus a <span
+class="math inline">k</span> exists, and all choices give the same
+extension. This rule is equivariant and pinned by <span
+class="math inline">h^{-1}[T]</span>. At <span
 class="math inline">f=lh</span> it gives the extension for <span
 class="math inline">lY</span>, so the source relation transports along
 <span class="math inline">h</span> to <span
@@ -414,9 +415,9 @@ class="math inline">r</span> with current tuple set <span
 class="math inline">E</span> and pin <span class="math inline">N</span>.
 For any enlarged pin <span class="math inline">N&#39;\supseteq N</span>,
 form a profile whose ordinary extension at <span
-class="math inline">h</span> is <span
-class="math display">B_h=\bigcup_{t|_{N&#39;}=h|_{N&#39;}}t[E].</span>
-Its extensions at the sinks are the images of <span
+class="math inline">h</span> is <span class="math display">
+B_h=\bigcup_{t|_{N&#39;}=h|_{N&#39;}}t[E].
+</span> Its extensions at the sinks are the images of <span
 class="math inline">E</span> at each sink. This is an admissible
 equivariant <span class="math inline">N&#39;</span>-pinned profile, and
 the sink types admit all of the displayed images. It necessarily accepts
@@ -503,46 +504,13 @@ necessarily. It uses only actual automorphisms <span
 class="math inline">v</span> on the specified supports.</p>
 <h2 id="failure-of-transversal-and-source-atoms">Failure of Transversal
 and source atoms</h2>
-<p>For each site <span class="math inline">a</span> let <span
-class="math inline">p_a</span> be the scalar reporting that <span
-class="math inline">a</span> is live, with all sink coordinates bottom.
-These are distinct and <span class="math inline">g p_a=p_{ga}</span>.
-For any class <span class="math inline">C</span> and <span
-class="math inline">c\in C</span>, the property of propositions having
-at <span class="math inline">h</span> the codes <span
-class="math inline">p_z</span> with <span class="math inline">z</span>
-in the class of <span class="math inline">h(c)</span>, and empty when
-<span class="math inline">c</span> dies or at the sinks, is pinned by
-<span class="math inline">c</span>. Its actual extension is <span
-class="math inline">\{p_z:z\in C\}</span>.</p>
-<p>A proposed Transversal has a pin <span class="math inline">P</span>.
-Pick a class <span class="math inline">C</span> disjoint from <span
-class="math inline">P</span>. Its unique selected representative <span
-class="math inline">Y</span> must be fixed by group elements fixing
-<span class="math inline">P</span> and preserving <span
-class="math inline">C</span> setwise. Enlarge a pin <span
-class="math inline">S</span> of <span class="math inline">Y</span> to
-contain <span class="math inline">P</span>. Within each class move <span
-class="math inline">S\setminus P</span> off <span
-class="math inline">S</span> using such a group element. The moved set
-<span class="math inline">S&#39;</span> is another pin of <span
-class="math inline">Y</span>. Take a permitted partial surjection fixing
-<span class="math inline">S</span> and undefined on <span
-class="math inline">S&#39;\setminus P</span>. Such a prescription
-extends even when <span class="math inline">S</span> is infinite, since
-each ordinary pool has cardinal <span
-class="math inline">\kappa^+</span>. Its extension for <span
-class="math inline">Y</span> is therefore the class of codes of <span
-class="math inline">C</span>. Postcompose by a permutation fixing <span
-class="math inline">P</span> and swapping <span
-class="math inline">C</span> with a fresh class. The two coefficients
-agree on <span class="math inline">S&#39;</span>, while target
-equivariance requires different extensions. This refutes Transversal.
-The proof adapts the <a href="bounded-partial-injections.html">bounded
-partial-injection argument</a>. Relational Choice fails as well: the
-serial invariant relation on codes asks each to select another member of
-its class, acting as equality on noncodes. A fresh transposition fixing
-the input and the selector pin moves any chosen classmate.</p>
+<p>Apply <a
+href="partial-class-isomorphisms-with-maximalist-exits.html#two-pins-and-a-class-exchange">two
+pins and a class exchange</a> with all terminal values bottom. The
+partial surjections here extend a prescription fixing one pin and
+deleting the other outside their intersection. The corresponding
+liveness codes therefore defeat Transversal, Relational Choice and
+Transversal Choice.</p>
 <p>Every occupied ordinary extension splits by testing whether one fresh
 site is live. Both possibilities extend its prescribed values on a pin
 and retain the whole tuple at issue. Thus every source atom is supported

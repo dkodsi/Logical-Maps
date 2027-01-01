@@ -1,0 +1,17 @@
+id: arrows-back-fixing-names
+requires:
+- arrows-back-fixing-names
+choice: free
+holds:
+- signature-b-r
+- pure-b-r
+by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+date: '2026-12-26'
+text: >-
+  The truth value of a closed sentence at an arrow $m$ is its truth value at the identity of the
+  target of $m$ when each constant $c$ denotes the transport of its denotation along $m$. Let $P$
+  be a closed sentence of the language of Σ that is true at the evaluation point, let $h$ be any
+  arrow out of the evaluation object, and take $k$ as in the condition. The target of $k\circ h$
+  is the evaluation object and every constant denotes there what it denotes at the evaluation
+  point, so $P$ is true at $k\circ h$. Hence $\Diamond P$ is true at $h$. As $h$ was arbitrary,
+  $\Box\Diamond P$. Pure sentences are a special case.

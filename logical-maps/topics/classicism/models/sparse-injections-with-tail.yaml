@@ -1,0 +1,342 @@
+id: sparse-injections-with-tail
+name: Sparse injections with absorbing arrows
+group: versions-of-sparse-injections-with-tail
+settings:
+  construction: fixed
+parameters:
+  construction:
+    text: >-
+      The objects, arrows, domains, evaluation point and interpretation of Σ. The values listed are for
+      [[sparse-injections-with-tail]].
+    generate: true
+    values:
+      fixed:
+        label: fixed constants
+        text: >-
+          There is one object. Its arrows act on a set of auxiliary points. Let $I$ be a dense linear
+          order without endpoints in which every countable subset has strict bounds on both sides. At
+          each integer position there is a pair of points for every $i\in I$, and at each position $n\ge0$
+          one further single point.
+
+
+          The *main* arrows are injections that shift all positions by the same integer. Either the shift
+          is nonnegative and everything is carried along unchanged, or there is a threshold $i\in I$:
+          pairs with index below $i$ are carried along intact, and all other points go to single points
+          or to pairs with index at or above the threshold, no two of them to the same pair, with many
+          pairs left unused. So a pair, once separated, is never reunited. The *absorbing* arrows are
+          $E_x$ for $x\in I$ or $x=0$, a new least element. They satisfy $E_x\circ a=a\circ E_x=E_x$ for
+          main arrows $a$, and $E_x\circ E_y=E_{\max(x,y)}$.
+
+
+          An entity may have any family of extensions such that its extension at a main arrow depends
+          only on the arrow's values at some countable set of points, and its extension at $E_x$ only
+          on which members of some countable subset of $I$ are at most $x$. This is [[pinning|pinning]]
+          by countable sets.
+
+
+          The individuals are the real numbers, fixed by every arrow. The evaluation point is the identity
+          arrow. Every relational constant of Σ denotes the top element of its type and every individual
+          constant one fixed real number.
+      independent:
+        label: independent constants
+        text: >-
+          The arrows, individuals, domains and evaluation point are those of the value *fixed constants*.
+          The constants of Σ are reinterpreted so as to be independent of one another: any finite set
+          of instances of Independence (signature Σ) can be witnessed there, and the model is obtained
+          from these interpretations by compactness. It has the same pure theory as the value *fixed constants*,
+          but need not be literally the structure described there.
+      entrance:
+        label: independent constants at an entrance
+        text: >-
+          Add an isolated [[roots-and-entrances|root]] $R$ in front of the object of the value *fixed
+          constants*. Nothing but the identity leads to $R$, and $R$ has one arrow to the old object for
+          each arrow $a$ of that object, composed as those arrows are. An entity of relational type at
+          $R$ consists of an arbitrary extension at the identity and an arbitrary entity of the type at
+          the old object, its transport along $a$ being that entity's. The individuals are again the real
+          numbers, fixed by every arrow, and the evaluation point is the identity arrow of $R$. The constants
+          of Σ are then made independent by compactness, preserving the pure theory of this structure.
+certificate:
+  source_id: misc
+  produced_by: GPT-6.3 Astra (OpenAI) via Codex and the API, prompted by Daniel Kodsi
+  recorded_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  checked_by:
+    - GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
+  date: '2026-12-24'
+sources:
+  - >-
+    GPT-6.3 Astra (OpenAI) via Codex and the API, prompted by Daniel Kodsi, Countable pins and sparse injections,
+    24 December 2026.
+source_names:
+  - OpenAI via Kodsi, 24 Dec
+references:
+  - paper: bacon-dorr-classicism
+    role: background
+    locator: §1.3, the definition of C
+purpose: >-
+  A one-object companion to [[paired-prefix-cuts]], which refutes the same implication with two objects
+  joined by collapsing maps. Here injections that split pairs of points replace the collapses. □.3, □McKinsey,
+  □Countable Boolean Completeness and Modal Well-Ordering hold, but a 5-necessary proposition need not
+  be two-hat necessary. The value with an entrance adds an isolated root, at which every truth is ND-necessary
+  and only the boxed implication fails.
+sigma_scope: any Σ
+definition: '{{construction}}'
+meets:
+  one-object-action-model:
+    when:
+      construction: fixed
+    text: There is one object, and entities differ whenever their extensions differ at some arrow.
+  extensionally-full:
+    when:
+      construction: fixed
+    text: >-
+      The entity with one given extension at every arrow is pinned by the empty set, and has that extension
+      at the identity.
+  codomain-intensions:
+    when:
+      construction: fixed
+    text: >-
+      With one object such an intension has the same value at every arrow, so it is pinned by the empty
+      set.
+  finite-extension-properties-everywhere:
+    when:
+      construction: fixed
+    text: >-
+      Every set of entities is the extension, at the identity arrow of any object, of some property in
+      the domain there.
+  infinitely-many-individuals:
+    when:
+      construction: fixed
+    text: The individuals are the real numbers, fixed by every arrow of the one object.
+  infinitely-many-individuals-everywhere:
+    when:
+      construction: fixed
+    text: The individuals are the real numbers, fixed by every arrow of the one object.
+  fixed-infinite-individuals:
+    when:
+      construction: fixed
+    text: The individuals are the real numbers, fixed by every arrow of the one object.
+  infinitely-many-propositions:
+    when:
+      construction: fixed
+    text: >-
+      For each integer $n$, the proposition true at exactly the main arrows that shift positions by $n$,
+      which is pinned by any one point.
+  infinitely-many-propositions-everywhere:
+    when:
+      construction: fixed
+    text: >-
+      For each integer $n$, the proposition true at exactly the main arrows that shift positions by $n$,
+      which is pinned by any one point.
+  comparable-arrows:
+    when:
+      construction: fixed
+    text: >-
+      An arrow with threshold $i$ factors through every arrow with threshold $j\ge i$ and every arrow
+      without a threshold; arrows without thresholds compare by their shifts; $E_x$ comes after every
+      main arrow, and the $E_x$ compare by the order of their indices. (Write-up, section on one object
+      with sparse injections.)
+  comparable-arrows-everywhere:
+    when:
+      construction: fixed
+    text: >-
+      An arrow with threshold $i$ factors through every arrow with threshold $j\ge i$ and every arrow
+      without a threshold; arrows without thresholds compare by their shifts; $E_x$ comes after every
+      main arrow, and the $E_x$ compare by the order of their indices. (Write-up, section on one object
+      with sparse injections.)
+  no-atoms-anywhere:
+    when:
+      construction: fixed
+    text: >-
+      At a main arrow, some change of an unpinned value or threshold keeps the pinned values the same,
+      and at $E_x$ a small increase of $x$ crosses none of the countably many pinned members of $I$. So
+      every nonempty proposition can be divided. (Write-up, the same section.)
+  real-number-structure-of-propositions-possible:
+    when:
+      construction: fixed
+    text: >-
+      The model is extensionally full, and for each set $D$ of integers there is the proposition true
+      at exactly the main arrows whose shift is in $D$.
+  full-actual-extensions:
+    when:
+      construction: entrance
+    text: >-
+      An entity at $R$ is an arbitrary extension together with an arbitrary entity at the old object.
+  pure-named-constant:
+    when:
+      construction: fixed
+    text: Every relational constant denotes the top element of its type.
+  isolated-free-root:
+    when:
+      construction: entrance
+    text: >-
+      There are no arrows back to the root, whose only loop is its identity. An entity at $R$ is an arbitrary
+      extension together with an arbitrary entity at the old object; take the bottom element there.
+  nonidentity-arrow:
+    when:
+      construction: entrance
+    text: There is an arrow to another object.
+  countable-joins-everywhere: >-
+    An entity is admitted when it has a countable pin and respects the symmetries of the construction,
+    if any. A countable union of countable pins is countable, and a union of entities that respect the
+    symmetries respects them. So the arrow-by-arrow union of countably many admitted entities is admitted.
+    The numerals are fixed by every arrow and symmetry, so some property has them as its extension. Entailment
+    is inclusion of extensions at every arrow.
+  truth-regained-after-losses:
+    when:
+      construction: entrance
+    text: >-
+      Take $p$ to be true at $R$ and at the main arrows whose shift is even, and false at the absorbing
+      arrows. From a $p$-world, shift by 1 in a way that separates a pair that is still intact (from $R$,
+      any shift by 1 will do): the truth that it was intact, or that one was at $R$, is lost for good,
+      and another shift by 1 makes $p$ true again.
+arguments:
+  - id: common
+    choice: uses
+    writeup: return-series-comparisons
+    text: >-
+      Spare doublets give factorization and the ideal arrows settle scalar tests. Countable unions of
+      pins suffice for countable joins. With an entrance, use the unrestricted current extension and the
+      whole value at the old object.
+    holds:
+      - necessary-modal-dot-three
+      - necessary-mckinsey
+      - modal-well-ordering-r
+      - necessary-countable-boolean-completeness-r
+  - id: fixed
+    when:
+      construction: fixed
+    choice: uses
+    holds:
+      - necessary-atomlessness
+      - no-contingency-signature-r
+    fails:
+      - five-implies-two-hat-necessity
+    writeup: return-series-comparisons
+    text: >-
+      Constant interpretations preserve closed truth. The threshold guards give the two-hat separation.
+  - id: independent
+    when:
+      construction: independent
+    choice: uses
+    holds:
+      - necessary-atomlessness
+      - independence-signature-r
+      - no-pure-contingency-r
+    fails:
+      - five-implies-two-hat-necessity
+      - barcan-t
+    writeup: return-series-comparisons
+    text: >-
+      The infinite scalar domain permits the finite assignment argument. Core restrictions become constant
+      on ideal arrows, which gives the Barcan counterexample.
+  - id: entrance
+    when:
+      construction: entrance
+    choice: uses
+    holds:
+      - strong-actuality
+      - truths-are-nd-necessary
+      - independence-signature-r
+    fails:
+      - necessary-five-implies-two-hat-necessity
+      - barcan-t
+      - atomicity-t
+    writeup: return-series-comparisons
+    text: >-
+      The isolated identity supports a strongest truth. The old object remains accessible, so the failures
+      there obstruct necessary claims at the root.
+  - id: fixed-barcan
+    when:
+      construction: fixed
+    choice: free
+    fails:
+      - barcan-t
+    writeup: return-series-comparisons
+    text: >-
+      Let $Y$ hold at every main arrow of every proposition, and at every absorbing arrow of exactly the
+      propositions that are true at all main arrows or at none. This depends only on whether the arrow
+      is main or absorbing, so $Y$ is in the domain. For any proposition $p$, the transport of $p$ along
+      $E_x$ is true at a main arrow $a$ just if $p$ is true at $a\circ E_x=E_x$, so it is the same at
+      all main arrows. So $\Box Yp$ holds for every proposition $p$. But at $E_x$ the proposition true
+      at just the main arrows with shift $0$ does not have $Y$. So $\forall p\,\Box Yp$ holds and $\Box\forall
+      p\,Yp$ fails. (The write-up gives this argument for the independent interpretation of the constants;
+      it says nothing about them.)
+  - id: unbounded-blocks
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    choice: uses
+    fails:
+      - boolean-completeness-t
+    text: >-
+      The proof is for the structure described at the values *fixed constants* and *independent constants
+      at an entrance* before the constants are reinterpreted. Boolean Completeness (type $t$) is pure,
+      and reinterpreting the constants by compactness preserves the pure theory.
+
+
+      Every countable subset of $I$ has a strict upper bound, so by recursion on the countable ordinals
+      $\alpha$ we can choose $c_\alpha<d_\alpha$ in $I$ with $d_\alpha<c_\beta$ whenever $\alpha<\beta$.
+      Let $p_\alpha$ be the proposition true at exactly the $E_x$ with $c_\alpha\le x<d_\alpha$ (at an
+      entrance, at the arrows from $R$ given by these). There is a property that holds, at the identity
+      arrow, of exactly the $p_\alpha$, since any set of propositions is an extension there. Suppose $q$
+      is its least upper bound. For each $\alpha$ the negation of the proposition true at the $E_x$ with
+      $d_\alpha\le x<c_{\alpha+1}$ is an upper bound, so $q$ is false at $E_{d_\alpha}$. But whether $q$
+      is true at $E_x$ depends only on which members of some countable set $C$ are at most $x$. The intervals
+      from $c_\alpha$ to $d_\alpha$ are disjoint and uncountably many, so for some $\alpha$ no member
+      of $C$ is greater than $c_\alpha$ and at most $d_\alpha$. Since $q$ is true at $E_{c_\alpha}$, it
+      is true at $E_{d_\alpha}$, a contradiction.
+  - id: three-settled-propositions
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    choice: uses
+    fails:
+      - analytic-necessitism
+    text: >-
+      Analytic Necessitism is pure, so it is enough to refute it in the structures described at the values
+      *fixed constants* and *independent constants at an entrance* before the constants are reinterpreted
+      by compactness. In both, every set of tuples is an extension at the identity arrow, and there are
+      continuum many propositions, such as those true at just the main arrows with shift in $D$, for $D$
+      a set of integers. So there is a real number structure of propositions. If the instance at type
+      $t$ held, there would be three propositions $p_0,p_1,p_2$ among the numbers of some such structure
+      that are necessarily pairwise distinct.
+
+
+      Say that $p_i$ is settled at a world if it is necessary or impossible there. A proposition once
+      settled stays settled. Suppose first that no accessible world settles all three. Let $q$ be the
+      proposition that $p_i$ is true for the least $i$ such that $p_i$ is not settled. From any world
+      one can go to a world after which no more of the three become settled. From there on the least unsettled
+      $p_i$ stays the same and is never settled, so it is possible that $q$ and possible that $\neg q$.
+      Hence $\Box\Diamond q$ and $\Box\Diamond\neg q$, contradicting McKinsey, which holds here. So some
+      accessible world settles all three. Two of them are then both necessary there or both impossible
+      there, so they are identical there, a contradiction.
+  - id: pure-theory-independent
+    when:
+      construction: independent
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    choice: free
+    holds:
+      - necessary-axiom-of-infinity-e
+    text: >-
+      This model has the same pure theory as the one with fixed constants, which is an extensionally full
+      action model with one object and infinitely many individuals. There the Axiom of Infinity (type
+      $e$) holds, by the general argument infinitely-many-individuals; and its necessitation holds too,
+      since with one object every true closed pure sentence is necessary. Both are pure.
+  - id: pure-theory-entrance
+    when:
+      construction: entrance
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    choice: free
+    holds:
+      - necessary-axiom-of-infinity-e
+      - necessary-axiom-of-infinity-t
+      - necessity-of-second-order-analysis
+    text: >-
+      These principles are pure, and the constants are made independent without changing the pure theory
+      of the structure described. That structure is an action model in which, at $R$ and at the old object
+      alike, every set of tuples of entities is the extension at the identity arrow of some entity. The
+      individuals are the real numbers at both objects. At both there are infinitely many propositions:
+      at the old object, for each $n$, the proposition true at just the main arrows with shift $n$, and
+      at $R$ any proposition with that one as its transport. So the general arguments necessary-axiom-of-infinity-individuals,
+      necessary-axiom-of-infinity-propositions and second-order-analysis-extensionally-full apply to that
+      structure.

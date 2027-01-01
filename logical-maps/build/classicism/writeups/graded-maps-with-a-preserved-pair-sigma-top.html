@@ -397,6 +397,10 @@ second is.</li>
 necessary is necessarily possible.</li>
 <li><strong>¬ □.2.</strong> Necessarily, whatever is possibly necessary
 is necessarily possible.</li>
+<li><strong>¬ Truths are 5-necessary.</strong> Every truth is
+5-necessary: necessary under every S5 operator.</li>
+<li><strong>¬ Vicinity.</strong> There is a true proposition that
+entails the possibility of each true proposition.</li>
 <li><strong>¬ Witnessed Possibility.</strong> For pure-formulas P with
 free variables among a finite tuple x, and distinct matching nonlogical
 constants c, a witness to P entails that P at those constants is
@@ -660,6 +664,71 @@ nonempty disjoint persistent propositions, as in
 disjoint-persistent-propositions. Here: At the sole object, as in
 disjoint-persistent-propositions. By Claude Opus 5.5 (Anthropic),
 prompted by Cian Dorr, 2026-12-11.</em></p>
+<h3 id="fails-truths-are-5-necessary.">Fails Truths are
+5-necessary.</h3>
+<p>Let <span class="math inline">X</span> be the operator of the
+condition. We check that, at every arrow <span
+class="math inline">k</span>, it is N, K and B, as an S5 operator must
+be. If <span class="math inline">k</span> is in the class on which <span
+class="math inline">X</span> holds just of the true propositions, all
+three are trivial, since each <span class="math inline">X</span>-claim
+is evaluated at <span class="math inline">k</span> alone. Otherwise
+<span class="math inline">X</span> holds at <span
+class="math inline">k</span> of the propositions true at every
+invertible arrow out of the target <span class="math inline">U</span>.
+If <span class="math inline">m</span> out of <span
+class="math inline">U</span> is invertible, <span
+class="math inline">m\circ k</span> is not in the class either, since
+<span class="math inline">k=m^{-1}\circ(m\circ k)</span> and the class
+is closed under following by invertible arrows. <span
+class="math inline">X</span> holds at <span class="math inline">k</span>
+of whatever is necessary, distributes over the conditional, and holds
+only of truths, identities being invertible. Suppose <span
+class="math inline">X</span> does not hold of <span
+class="math inline">q</span> at <span class="math inline">k</span>,
+because <span class="math inline">q</span> is false at an invertible
+<span class="math inline">n</span>. For invertible <span
+class="math inline">m</span> out of <span class="math inline">U</span>,
+<span class="math inline">n\circ m^{-1}</span> is invertible and <span
+class="math inline">q</span> is false at <span
+class="math inline">(n\circ m^{-1})\circ m</span>, so <span
+class="math inline">X</span> does not hold of <span
+class="math inline">q</span> at <span class="math inline">m\circ
+k</span>; thus <span class="math inline">X</span> holds of <span
+class="math inline">\neg Xq</span>. Now if <span
+class="math inline">r</span> is true at <span
+class="math inline">k</span>, <span class="math inline">X</span> does
+not hold of <span class="math inline">\neg r</span>, so it holds of
+<span class="math inline">\neg X\neg r</span>: this is B. So <span
+class="math inline">X</span> is an S5 operator, necessarily. Now let
+<span class="math inline">p</span> be true at the identity and false at
+an invertible arrow. Then <span class="math inline">X</span> does not
+hold of <span class="math inline">p</span> at the identity, so the truth
+<span class="math inline">p</span> is not necessary under every S5
+operator.</p>
+<p><em>General argument
+<code>arguments/five-necessity-isomorphism</code>. It requires that Some
+proposition in the domain at the evaluation object is true at the
+identity and false at an invertible arrow, and the domain there contains
+the operator that holds, at each arrow <span
+class="math inline">k</span>, of the propositions at the target <span
+class="math inline">U</span> of <span class="math inline">k</span> that
+are true at every invertible arrow out of <span
+class="math inline">U</span>. (On some class of arrows that is closed
+under following by invertible arrows and does not contain the identity,
+it may instead hold just of the true propositions.) Where the model is
+an ultraproduct or is obtained by compactness, this is asked of the
+models it is obtained from; in other models that are not literally
+action models, the invertible arrows are those that act on entities and
+have an inverse. Here: Some permutation of <span
+class="math inline">I</span> that fixes both members of <span
+class="math inline">B</span> moves a point <span
+class="math inline">x</span>; with grade zero and the empty word it is
+an invertible arrow. The proposition true at the arrows of grade zero
+whose map fixes <span class="math inline">x</span> is pinned by <span
+class="math inline">x</span>, and is false there. The operator has the
+same extension at every arrow to a given object, so it is admitted. By
+Claude Opus 5.6 (Anthropic), prompted by Cian Dorr, 2026-12-26.</em></p>
 <h3 id="holds-no-pure-contingency.">Holds No Pure Contingency.</h3>
 <p>Closed pure terms denote entities fixed by every arrow (§3.5, p. 58).
 With a single object, a proposition fixed by every arrow contains every
@@ -681,6 +750,45 @@ topic, for every one-object action model; the reason the source’s
 observation holds is spelled out in place of “Boxed positive flags use
 the source’s explicit one-object No Pure Contingency observation,
 applied separately to each closed instance.”</p>
+<h3 id="fails-vicinity.">Fails Vicinity.</h3>
+<p>Vicinity asks for a true proposition <span
+class="math inline">p</span> that entails <span
+class="math inline">\Diamond q</span> for every true <span
+class="math inline">q</span>. Given any true <span
+class="math inline">p</span>, the condition supplies an arrow <span
+class="math inline">h</span> at which <span class="math inline">p</span>
+is true and a true <span class="math inline">q</span> that is impossible
+at <span class="math inline">h</span>. So <span
+class="math inline">p</span> does not entail <span
+class="math inline">\Diamond q</span>. In the case of an ideal: let
+<span class="math inline">N</span> be a set that pins <span
+class="math inline">p</span>, and let <span class="math inline">h</span>
+agree with the identity on <span class="math inline">N</span> and merge
+points <span class="math inline">x</span> and <span
+class="math inline">y</span> outside it; then <span
+class="math inline">p</span> is true at <span
+class="math inline">h</span>, while the proposition that <span
+class="math inline">x</span> and <span class="math inline">y</span> are
+sent to different points is true, and impossible at <span
+class="math inline">h</span>.</p>
+<p><em>General argument <code>arguments/no-vicinity</code>. It requires
+that For every true proposition <span class="math inline">p</span> at
+the evaluation object there is an arrow at which <span
+class="math inline">p</span> is true and some truth of the evaluation
+object is impossible. (For instance: domains are pinned by the sets in
+an ideal, and for each such set some arrow agrees with the identity on
+it but merges two points outside it that no later arrow separates.) In a
+model that is not literally an action model the arrow must be one, or
+belong to a set, that necessity does not disregard; where a model is
+obtained by compactness, this is asked of the models it is obtained
+from. Here: Pins have size at most <span
+class="math inline">\kappa</span>, and <span
+class="math inline">|I|=\kappa^+</span>. For any pin <span
+class="math inline">N</span> some map of grade zero is the identity on
+<span class="math inline">N\cup B</span> and merges two points outside
+it. That these are sent to different points is a truth with a finite
+pin, impossible afterwards. By Claude Opus 5.6 (Anthropic), prompted by
+Cian Dorr, 2026-12-26.</em></p>
 <h3
 id="fails-witnessed-possibility-separated-structure-independence-signature-σ-maximalism-signature-σ.">Fails
 Witnessed Possibility, Separated Structure, Independence (signature Σ),

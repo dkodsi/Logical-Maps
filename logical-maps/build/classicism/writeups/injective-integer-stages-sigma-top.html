@@ -338,6 +338,8 @@ gluing and comprehension counterexamples, 27 November 2026.
 <li><strong>No Pure Contingency.</strong> Each closed sentence of the
 pure language, if true, is necessary. This is a sentence schema, not a
 quantifier over propositions.</li>
+<li><strong>□Rigid Power.</strong> Necessarily, if a relation is rigid,
+so is the property of being a rigid relation that entails it.</li>
 <li><strong>□Strong Actuality.</strong> Necessarily, there is a true
 strong atom: a true proposition that necessarily entails every
 proposition or its negation.</li>
@@ -368,8 +370,9 @@ property.</li>
 <li><strong>□Intensional Choice.</strong> Necessarily, if a property is
 necessarily instantiated, then some property entailing it is necessarily
 uniquely instantiated.</li>
-<li><strong>□Rigid Power.</strong> Necessarily, if a relation is rigid,
-so is the property of being a rigid relation that entails it.</li>
+<li><strong>□Truths are two-hat necessary.</strong> Necessarily, every
+truth is two-hat necessary. In C this is the identity <span
+class="math inline">\hat{\hat\Box}=\lambda p\, .\,p</span>.</li>
 <li><strong>No Contingency (signature Σ).</strong> Each closed sentence
 of the language of the fixed signature Sigma, if true, is necessary. A
 sentence schema, standing to No Pure Contingency as Possibility
@@ -380,6 +383,9 @@ closed sentence of the language of the fixed signature Sigma.</li>
 including a proposition, is coextensive with a inextensible one.</li>
 <li><strong>¬ Tame Rigidity.</strong> Every weakly rigid relation,
 including a proposition, is rigid.</li>
+<li><strong>¬ Weakly Rigid Power.</strong> If a relation is weakly
+rigid, so is the property of being a weakly rigid relation that entails
+it.</li>
 <li><strong>¬ BF (type t).</strong> If every proposition necessarily has
 a property, then necessarily every proposition has it.</li>
 <li><strong>¬ Relational Choice.</strong> Every serial binary relation
@@ -419,11 +425,10 @@ necessarily possible is possibly necessary.</li>
 possible is possibly necessary.</li>
 </ul>
 <h2 id="definition">Definition</h2>
-<p>The objects are
-<a class="xref" data-xref="core-and-stages" href="../index.html#background/models/core-and-stages">stages</a>
-indexed by the integers. Here <span
-class="math inline">\kappa\ge2^{\aleph_0}</span>. At stage <span
-class="math inline">n</span> the points have a coordinate for each
+<p>There are objects indexed by the integers, the
+<a class="xref" data-xref="core-and-stages" href="../index.html#background/models/core-and-stages">stages</a>.
+Here <span class="math inline">\kappa\ge2^{\aleph_0}</span>. At stage
+<span class="math inline">n</span> the points have a coordinate for each
 integer <span class="math inline">i</span>: an ordinary pool of size
 <span class="math inline">\kappa^+</span>, together with one
 <a class="xref" data-xref="markers-and-doublets" href="../index.html#background/models/markers-and-doublets">marker</a>
@@ -433,7 +438,8 @@ unmarked target coordinate by any injection; at a marked one by an
 injection into the ordinary pool, or, when the source coordinate is also
 marked, by a permutation fixing the marker. Target symmetries permute
 each ordinary pool separately. The points are the individuals, and the
-coefficient is the arrow’s action on them. Every arrow carries a
+coefficient is the arrow’s action on them. Every arrow between stages
+carries a
 <a class="xref" data-xref="words-and-coefficients" href="../index.html#background/models/words-and-coefficients">coefficient</a>,
 relating the points of its source stage to those of its target as
 follows. An arrow <span class="math inline">n\to m</span> is an
@@ -445,7 +451,7 @@ a word of a free monoid
 words</a>) on an alphabet of <span
 class="math inline">\max(\aleph_0,|\Sigma|)</span> letters; composition
 composes coefficients and concatenates words. At a relational type an
-entity is a
+entity of a stage is a
 <a class="xref" data-xref="tagged-tuples" href="../index.html#background/models/tagged-tuples">profile</a>
 assigning to each arrow out of its stage an extension of argument tuples
 at the arrow’s target. The profile is
@@ -454,7 +460,8 @@ by at most <span class="math inline">\kappa</span> source points: two
 arrows with common word and target agreeing on the pin have the same
 extension. The profile is equivariant under the target symmetries, which
 bear the empty word, permute ordinary individuals and fix every marker.
-Transport is precomposition. Evaluate at the identity at stage 0.</p>
+Transport is precomposition. There are no other objects. Evaluate at the
+identity at stage 0.</p>
 <p>Σ is one propositional name, denoting top.</p>
 <p><em>A member of the group Translation-homogeneous integer stages,
 which supplies this definition with the record’s settings, and the
@@ -469,69 +476,6 @@ admitting one new marker refutes inextensibility and Tame Rigidity.</p>
 <p><em>Address:
 <code>injective-integer-stages-sigma-top#pure-reduct</code>. By OpenAI
 Codex (GPT-6.2 Astra), prompted by Daniel Kodsi, 2026-11-27.</em></p>
-<h3 id="holds-strong-actuality-boolean-completeness.">Holds □Strong
-Actuality, □Boolean Completeness.</h3>
-<p>All countably many source markers fit into one pin. Each arrow kind,
-word and target is a scalar atom; the kind preserving every current
-marker becomes one return kind or bottom. For each kind choose a
-representative bijective onto each local permitted range. Conjugating
-symmetries along it preserves the source markers, so unions of
-representative extensions of any current family have one common pin and
-give its least upper bound.</p>
-<p><em>Write-up: <a
-href="injective-integer-stages.html">injective-integer-stages</a>.
-Address:
-<code>injective-integer-stages-sigma-top#modal-and-boolean</code>. By
-OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi, 27 November
-2026.</em></p>
-<h3
-id="fails-inextensible-comprehension-tame-rigidity-bf-type-t-relational-choice.">Fails
-Inextensible Comprehension, Tame Rigidity, BF (type t), Relational
-Choice.</h3>
-<p>At the coordinate about to gain a marker, ordinary individuals form a
-weakly rigid predicate. Any possible ordinary member can be realized
-without changing a tester’s pin. At the next stage the new point is
-missing. On a return its image lies in the extension, breaking weak
-inextensibility there. The same return defeats every inextensible
-coextension of the original coordinate. Roots cannot lift the
-proposition testing preservation of that new marker. A fresh
-transposition prevents selection from pairs of individuals.</p>
-<p><em>Write-up: <a
-href="injective-integer-stages.html">injective-integer-stages</a>.
-Address:
-<code>injective-integer-stages-sigma-top#comprehension-and-tameness</code>.
-By OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi, 27 November
-2026.</em></p>
-<h3
-id="holds-axiom-of-infinity-type-e-axiom-of-infinity-type-t-arithmetic-necessitism-necessity-of-arithmetic.">Holds
-□Axiom of Infinity (type e), □Axiom of Infinity (type t), Arithmetic
-Necessitism, Necessity of Arithmetic.</h3>
-<p>The standard numeral denotations give an admitted inductive extension
-at each target and type. Each stage has infinite individual and
-proposition carriers. At Peano types the arithmetic is standard, with
-exactly the images of the same necessarily distinct numerals under the
-necessary Peano guard.</p>
-<p><em>Write-up: <a
-href="injective-integer-stages.html">injective-integer-stages</a>.
-Address: <code>injective-integer-stages-sigma-top#arithmetic</code>. By
-OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi, 27 November
-2026.</em></p>
-<h3 id="holds-atomicity-transversal-intensional-choice.">Holds
-□Atomicity, □Transversal, □Intensional Choice.</h3>
-<p>Each positive extension can be restricted to one orbit of a tuple and
-its marked source preimages, an atom by interpolation on joint pins.
-Supports of a current tuple set are closed under intersection, giving an
-equivariant representative for every coextension class. For a
-necessarily occupied profile, choose one target tuple per arrow kind.
-Additional source probes carry its ordinary support to every arrow of
-that kind. The number of kinds and the resulting common pin are at most
-the chosen support bound.</p>
-<p><em>Write-up: <a
-href="injective-integer-stages.html">injective-integer-stages</a>.
-Address:
-<code>injective-integer-stages-sigma-top#atomicity-and-selections</code>.
-By OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi, 27 November
-2026.</em></p>
 <h3 id="holds-rigid-power.">Holds □Rigid Power.</h3>
 <p>At an arrow bijective onto the ranges permitted by its kind, every
 weakly rigid relation has as its extension the direct image of its
@@ -551,30 +495,98 @@ href="injective-integer-stage-rigid-power.html">injective-integer-stage-rigid-po
 Address: <code>injective-integer-stages-sigma-top#rigid-power</code>. By
 OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi, 27 November
 2026.</em></p>
+<h3 id="holds-strong-actuality-boolean-completeness.">Holds □Strong
+Actuality, □Boolean Completeness.</h3>
+<p>All source markers fit in one pin. The scalar atom keeping them all
+becomes a single return kind or bottom. Each kind has a representative
+onto its permitted range. Conjugation on this range extends the union of
+a family’s representative rows with one common pin.</p>
+<p><em>Write-up: <a
+href="injective-integer-stages.html">injective-integer-stages</a>. From
+the group </em>Translation-homogeneous integer stages<em>, shared
+argument <code>integer-stages#marker-kinds</code>. By OpenAI Codex
+(GPT-6.2 Astra), prompted by Daniel Kodsi, 2026-11-27.</em></p>
+<h3
+id="fails-inextensible-comprehension-tame-rigidity-weakly-rigid-power-bf-type-t-relational-choice.">Fails
+Inextensible Comprehension, Tame Rigidity, Weakly Rigid Power, BF (type
+t), Relational Choice.</h3>
+<p>In a pool receiving a new marker, a tester cannot omit an ordinary
+image attainable off its pin. But after entry the missing marker can be
+excluded throughout, even though its return image reappears in every
+proposed inextensible representative. A fresh transposition obstructs
+selection, and a proposition about the new marker cannot be lifted.</p>
+<p><em>Write-up: <a
+href="injective-integer-stages.html">injective-integer-stages</a>. From
+the group </em>Translation-homogeneous integer stages<em>, shared
+argument <code>integer-stages#omission-at-the-next-stage</code>. By
+OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi,
+2026-11-27.</em></p>
+<h3
+id="holds-axiom-of-infinity-type-e-axiom-of-infinity-type-t-arithmetic-necessitism-necessity-of-arithmetic.">Holds
+□Axiom of Infinity (type e), □Axiom of Infinity (type t), Arithmetic
+Necessitism, Necessity of Arithmetic.</h3>
+<p>The standard numeral extensions are invariant at every stage. Both
+individuals and propositions are infinite, and under the Peano guard the
+numeral extensions have exactly their coherent images.</p>
+<p><em>Write-up: <a
+href="injective-integer-stages.html">injective-integer-stages</a>. From
+the group </em>Translation-homogeneous integer stages<em>, shared
+argument <code>integer-stages#marked-arithmetic</code>. By OpenAI Codex
+(GPT-6.2 Astra), prompted by Daniel Kodsi, 2026-11-27.</em></p>
+<h3 id="holds-atomicity-transversal-intensional-choice.">Holds
+□Atomicity, □Transversal, □Intensional Choice.</h3>
+<p>One kind and one transported tuple give an atom by interpolation.
+Intersections of two supports yield equivariant coextension
+representatives. In choosing one tuple at every kind the same reserve of
+source probes can be reused, no matter how many kinds there are.</p>
+<p><em>Write-up: <a
+href="injective-integer-stages.html">injective-integer-stages</a>. From
+the group </em>Translation-homogeneous integer stages<em>, shared
+argument <code>integer-stages#marked-selections</code>. By OpenAI Codex
+(GPT-6.2 Astra), prompted by Daniel Kodsi, 2026-11-27.</em></p>
 <h3 id="fails-mathematical-possibilism.">Fails Mathematical
 Possibilism.</h3>
-<p>Every scalar is a union of injection kinds, invariant under source
-symmetries. Word events provide real codes; arbitrary current graphs on
-these and the pure ordinal thresholds are admitted. The resulting small
+<p>Word events code reals on fixed scalar labels. Arbitrary graphs on
+them and the fixed ordinal thresholds are admitted. The resulting small
 complete atomless algebra cannot occur in an atomic scalar interval.</p>
 <p><em>Write-up: <a
 href="countable-bases-and-mathematical-possibilism.html">countable-bases-and-mathematical-possibilism</a>.
-Address:
-<code>injective-integer-stages-sigma-top#ordinal-benchmark-and-scalar-intervals</code>.
-By OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi,
-2026-11-27.</em></p>
-<h3 id="fails-mathematical-possibilism.-1">Fails Mathematical
-Possibilism.</h3>
-<p>The word events and pure ordinal thresholds are invariant under every
-stage symmetry, admitting all the current comparisons for the small
-Cantor algebra. Every scalar is a union of injection kinds, so its
-nonzero interval contains an atom.</p>
-<p><em>Write-up: <a
-href="countable-bases-and-mathematical-possibilism.html">countable-bases-and-mathematical-possibilism</a>.
-Address:
-<code>injective-integer-stages-sigma-top#ordinal-benchmark-and-scalar-intervals-top</code>.
-By OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi,
-2026-11-27.</em></p>
+From the group </em>Translation-homogeneous integer stages<em>, shared
+argument <code>integer-stages#marked-intervals</code>. By OpenAI Codex
+(GPT-6.2 Astra), prompted by Daniel Kodsi, 2026-11-27.</em></p>
+<h3 id="holds-truths-are-two-hat-necessary.">Holds □Truths are two-hat
+necessary.</h3>
+<p>At stage <span class="math inline">n</span> let <span
+class="math inline">s_n</span> consist of the empty-word endomorphisms
+preserving every source marker. The markers form a pin of size at most
+<span class="math inline">\kappa</span> and target symmetries preserve
+this event. For every local truth <span class="math inline">p</span>,
+<span class="math inline">s_n\le p</span>. Indeed each such endomorphism
+agrees on a pin of <span class="math inline">p</span> with a symmetry,
+by extending partial bijections of size at most <span
+class="math inline">\kappa</span> in ordinary pools of size <span
+class="math inline">\kappa^+</span>. Now take <span
+class="math inline">h:n\to m</span> outside <span
+class="math inline">s_n</span>. If <span class="math inline">kh\in
+s_n</span>, both words are empty and <span class="math inline">h</span>
+preserves every original marker since ordinary points stay ordinary.
+Thus <span class="math inline">m&gt;n</span>, as equality would put
+<span class="math inline">h</span> in <span
+class="math inline">s_n</span>. The return <span
+class="math inline">k:m\to n</span> permanently loses a marker added at
+<span class="math inline">n+1</span>, so <span
+class="math inline">k(s_m)=\bot</span>. Hence <span
+class="math inline">\Diamond s_m\le\neg h(s_n)</span> at <span
+class="math inline">m</span>, where the local truth <span
+class="math inline">s_m</span> witnesses <span
+class="math inline">\Box_{\ne}\neg h(s_n)</span>. It follows that <span
+class="math inline">\Diamond_{\ne}s_n\le s_n\le p</span>, so <span
+class="math inline">s_n</span> witnesses <span
+class="math inline">\hat{\hat\Box}p</span> at every stage.</p>
+<p><em>From the group </em>Translation-homogeneous integer stages<em>,
+shared argument
+<code>integer-stages#marker-returns-and-two-hat-necessity</code>. By
+GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 2026-12-24.</em></p>
 <h3 id="fails-.3.">Fails .3.</h3>
 <p>Let <span class="math inline">h\in p\setminus q</span> and <span
 class="math inline">h^{\prime}\in q\setminus p</span>. Since <span
@@ -649,6 +661,81 @@ nonempty disjoint persistent propositions, as in
 disjoint-persistent-propositions. Here: At the evaluation object, as in
 disjoint-persistent-propositions. By Claude Opus 5.5 (Anthropic),
 prompted by Cian Dorr, 2026-12-11.</em></p>
+<h3 id="fails-inextensible-comprehension.">Fails Inextensible
+Comprehension.</h3>
+<p>Suppose some inextensible <span class="math inline">Y</span> at <span
+class="math inline">V</span> is coextensive with the property of being
+an entity of type <span class="math inline">\sigma</span>, which
+everything has. Let <span class="math inline">N</span> pin down <span
+class="math inline">Y</span>, and take <span
+class="math inline">i</span> and <span class="math inline">m</span> for
+<span class="math inline">N</span>. Every present instance of <span
+class="math inline">Y</span> necessarily has the first property
+mentioned in the condition, so <span class="math inline">Y</span>
+entails it, and at <span class="math inline">i</span> <span
+class="math inline">Y</span> does not hold of <span
+class="math inline">b</span>. Since <span class="math inline">Y</span>
+is inextensible, it is weakly inextensible at <span
+class="math inline">i</span>; and each of its instances there, being
+different from <span class="math inline">b</span>, necessarily has the
+second property. So at <span class="math inline">i</span> <span
+class="math inline">Y</span> entails the second property, and at <span
+class="math inline">m\circ i</span> there is an entity of <span
+class="math inline">V</span> of which <span class="math inline">Y</span>
+does not hold. But <span class="math inline">m\circ i</span> agrees on
+<span class="math inline">N</span> with a symmetry <span
+class="math inline">g</span> of <span class="math inline">V</span>, so
+the extension of <span class="math inline">Y</span> at <span
+class="math inline">m\circ i</span> is its extension at <span
+class="math inline">g</span>, which is the image under <span
+class="math inline">g</span> of its actual extension, and contains
+everything. This is a contradiction. So Inextensible Comprehension fails
+at type <span class="math inline">\sigma t</span>.</p>
+<p><em>General argument
+<code>arguments/missed-entity-inextensible-comprehension</code>. It
+requires that An entity assigns an extension to each arrow, is
+<a class="xref" data-xref="pinning" href="../index.html#background/models/pinning">pinned
+down</a> by some set of points, and respects the symmetries of the
+objects; there may also be exits at which it takes values of another
+kind. At the evaluation object <span class="math inline">V</span> there
+are a type <span class="math inline">\sigma</span>, an object <span
+class="math inline">W</span> and an entity <span
+class="math inline">b</span> of type <span
+class="math inline">\sigma</span> at <span class="math inline">W</span>
+such that every set <span class="math inline">N</span> that can pin down
+an entity at <span class="math inline">V</span> has arrows <span
+class="math inline">i:V\to W</span> and <span class="math inline">m:W\to
+V</span> for which: <span class="math inline">m\circ i</span> agrees on
+<span class="math inline">N</span> with a symmetry of <span
+class="math inline">V</span>; some property at <span
+class="math inline">V</span> necessarily holds of every entity of type
+<span class="math inline">\sigma</span> at <span
+class="math inline">V</span>, but at <span class="math inline">i</span>
+does not hold of <span class="math inline">b</span>; and some property
+at <span class="math inline">W</span> necessarily holds of every entity
+of type <span class="math inline">\sigma</span> at <span
+class="math inline">W</span> other than <span
+class="math inline">b</span>, but at <span class="math inline">m</span>
+does not hold of some entity of <span class="math inline">V</span>.
+(Typically <span class="math inline">b</span> is an individual that is
+never the image of anything from <span class="math inline">V</span>, and
+<span class="math inline">m</span> takes <span
+class="math inline">b</span> to something that is not the image of
+anything else.) Here: <span class="math inline">V</span> is stage 0,
+<span class="math inline">W</span> is stage 1 and <span
+class="math inline">b</span> is the marker <span
+class="math inline">*_1</span>. Since the ordinary pools are larger than
+any pin, <span class="math inline">i:0\to1</span> and <span
+class="math inline">m:1\to0</span> can be chosen, with the empty word,
+so that <span class="math inline">m\circ i</span> agrees on the pin with
+a target symmetry. The first property is that of not being <span
+class="math inline">*_1</span>: a marker is the image only of the same
+marker, and stage 0 has none. The second is that of not being the image
+of <span class="math inline">*_1</span>, which at <span
+class="math inline">m</span> fails of the ordinary individual <span
+class="math inline">m(*_1)</span>. By GPT-6.3 Astra (OpenAI), prompted
+by Daniel Kodsi; this formulation, Claude Opus 5.6 (Anthropic), prompted
+by Cian Dorr, 2026-12-26.</em></p>
 <h3 id="holds-no-contingency-signature-σ-b-for-sentences-of-σ.">Holds No
 Contingency (signature Σ), B for sentences of Σ.</h3>
 <p>Each constant of Σ denotes what the closed pure term <span

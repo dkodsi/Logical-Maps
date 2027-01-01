@@ -1,0 +1,18 @@
+id: rigid-subrelation-lifts
+requires:
+- rigid-subrelation-lifts
+choice: free
+holds:
+- rigid-power-r
+by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+date: '2026-12-26'
+text: >-
+  Let $F$ be rigid, and let $P$ be the property of being a rigid relation that entails $F$. It is
+  persistent, since [[rigid-necessary|rigidity, if true, is necessary]], and so is entailment. To
+  show that it is inextensible, let $h$ be an arrow out of the object where $F$ is, and let $Z$ be
+  a property at its target that necessarily holds of every rigid relation there that entails
+  $h\cdot F$. Let $k$ be an arrow out of that target, and $G$ a rigid relation at the target of
+  $k$ that entails $k\cdot(h\cdot F)$. By the condition, applied to the arrow $k\circ h$,
+  $G=(k\circ h)\cdot X$ for some rigid $X$ that entails $F$. The transport $h\cdot X$ is rigid and
+  entails $h\cdot F$, so $Z$ necessarily holds of it, and therefore holds at $k$ of $k\cdot(h\cdot
+  X)=G$. So $h\cdot P$ entails $Z$, and $P$ is rigid.

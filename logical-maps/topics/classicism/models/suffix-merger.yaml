@@ -1,0 +1,100 @@
+id: suffix-merger
+name: Monoid with a length-preserving merger and free generators
+certificate:
+  source_id: misc
+  produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  recorded_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  checked_by:
+  - GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
+  date: '2026-12-24'
+sources:
+- GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, A length-preserving collision, 24 December 2026.
+source_names:
+- OpenAI via Kodsi, 24 Dec
+references:
+- paper: bacon-dorr-classicism
+  role: background
+  locator: §1.3, the definition of C
+purpose: >-
+  Adds free generators to [[full-monoid-ac-equals-bc]], whose defining relation is written
+  $ab=cb$ here, and uses them to interpret the constants so that [[logical-necessity-r]] holds.
+  The verdicts on atoms are unchanged. Every atom is a self-atom, since composition adds the
+  lengths of words, and some atom is not a strong atom, since $a$ and $c$ agree when they follow
+  $b$. The model thus shows that Logical Necessity with necessary Rigid Comprehension does not
+  give [[strong-atomicity-t]].
+group: glued-free-monoid
+settings:
+  construction:
+    text: >-
+      There is one object. Its arrows are the words in the letters $a,b,c$ and infinitely many
+      further letters $f_i$, one for each request for a witness described below. They are
+      composed by concatenation, subject only to $ab=cb$. Each word has a unique normal form,
+      obtained by replacing every $cb$ by $ab$, and equal words have the same length. No
+      relation involves the letters $f_i$. Evaluate at the empty word. There is a single
+      individual at every object, and every arrow sends it to the single individual at its
+      target. The constants of Σ are glued as follows. For each pure formula and each matching
+      list of distinct constants of Σ such that the formula is satisfied in this model, choose a
+      tuple satisfying it and a letter $f_i$. After the arrow $f_i$ the listed constants agree
+      with the chosen tuple. These requirements are compatible, because no arrow continues two
+      different letters $f_i$. The values at other arrows are arbitrary, and individual names
+      denote the sole individual.
+    sigma_scope: any Σ
+  sigma: glued
+arguments:
+- id: construction
+  choice: uses
+  holds:
+  - logical-necessity-r
+  writeup: suffix-merger
+  text: Normal forms with distinct extra final letters have disjoint continuation cones. Along each such
+    letter the prescribed witnesses can be read without identifications.
+meets:
+  nonidentity-arrow: The letter $a$.
+  actual-world-isolated: >-
+    Only the identity has length $0$, and lengths add, so the identity never comes after a different
+    arrow. The proposition true at the identity alone is in the domain, the model being full.
+  unique-retractions-everywhere: >-
+    Lengths add, so only the identity has a retraction, namely itself.
+  retracted-arrows-invertible-everywhere: Lengths add, so only the identity has a retraction.
+  trivial-isomorphisms-everywhere: Lengths add, so only the identity is invertible.
+  individuals-settled-for-analysis: 'Clause (a): there is one individual at the sole object.'
+  split-proposition: >-
+    The proposition true at the words of even length: from any word, adding one more generator
+    changes its truth value.
+  recurrent-proposition: >-
+    The proposition true at the words of even length. It contains the identity, and adding one
+    generator leads outside it and adding another leads back.
+  recurrent-arrow-colouring: >-
+    Colour a word of length $n$ by the exponent of $2$ in $n+1$. Generators can be added until the
+    length is any larger number, so every word is followed by ones of every colour. The model is
+    full, so the entities carried by the colouring are in the domain.
+  incomparable-arrows: >-
+    $a$ and $c$: they are different and both have length $1$, so neither comes after the other.
+  one-object-action-model: The arrows are a monoid at one object.
+  infinitely-many-propositions: Take the singletons of words of different lengths.
+  trivial-left-stabilisers-everywhere: Length is additive and only the identity has length zero.
+  incomparable-free-arrows: The arrows $a,c$ are distinct and of length one, so neither is a left multiple
+    of the other and each is fixed only by the identity.
+  free-nonepic-composite: After $b$, the distinct continuations $a,c$ agree. The composite has trivial
+    left stabiliser by length.
+  nonepic-arrow: The defining relation identifies two continuations of $b$.
+  unretracted-arrow: No nonempty word has a left inverse, by length.
+  undirected-arrows: The last letter is unchanged by the reduction, so $a$ and $c$ have no common continuation.
+  actual-world-isolated-everywhere: >-
+    The model is full. Equal words have equal length, so no word but the empty one can be
+    continued to the empty word. There is one object.
+  later-witnesses-glued: >-
+    There is one object, so what is true of some entities at a reachable object is true of some
+    at the evaluation object. Each case has a further final letter of its own; words ending in
+    different such letters have no continuation in common.
+  one-individual: >-
+    There is a single individual at every object.
+  finitely-many-individuals-everywhere: >-
+    There is a single individual at every object.
+  rigid-haecceity-disjunctions: >-
+    Every intension is present, so for any set $E$ of tuples the intension $k\mapsto k\cdot E$ is
+    in the domain, and it is rigid. It is the only rigid relation with actual extension $E$: by
+    persistence a rigid relation $X$ with that extension includes it, and since the members of $E$
+    necessarily fall under it, inextensibility makes it include $X$.
+  identity-singletons: >-
+    The model is full.

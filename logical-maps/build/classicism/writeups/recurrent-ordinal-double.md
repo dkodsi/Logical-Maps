@@ -1,0 +1,148 @@
+# Ordinal switches
+
+<p class='cert'>Model — Source: Misc.; produced by GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi; recorded by GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi; checked by GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 24 December 2026.</p>
+
+## Package
+
+- **Possible Infinity (type e).** Possibly there are not finitely many individuals: the Axiom of Infinity at this type, under a diamond.
+- **B for sentences of Σ.** The B instance for every closed sentence of the language of the fixed signature Sigma.
+- **Modal Well-Ordering.** Every type, including e, has a relation that is necessarily a well-order of it.
+- **□Potential Infinity (type e).** Necessarily, for every natural number there could be at least that many individuals.
+- **□Atomlessness.** Necessarily, every possible proposition has a possible proposition strictly below it.
+- **Finite Weak Inextensibility.** Every weakly inextensible relation, including a proposition, is finite.
+- **□Finite Weak Inextensibility.** Necessarily, every weakly inextensible relation, including a proposition, is finite.
+- **□Truths are ND-necessary.** Necessarily, every truth is ND-necessary. In C this is the identity $\Box_{\ne}=\lambda p\, .\,p$.
+- **Necessity of Arithmetic.** Every arithmetical sentence is either necessarily true or necessarily false, given that possibly zero is not a successor and successor is injective on numbers, where the numbers are the finite cardinalities of properties of a type $\sigma$. One sentence for each type $\sigma$ and each arithmetical sentence at $\sigma$.
+- **Necessity of Second-Order Analysis.** Every second-order analytical sentence is either true in every real number structure in every possible world or false in every real number structure in every possible world. One sentence for each type $\sigma$ and each second-order analytical sentence.
+- **□Atoms are self-atoms.** Necessarily, at each relational type, every atom is a self-atom: necessarily, if it is instantiated, it is an atom.
+- **□Atoms are strong atoms.** Necessarily, at each relational type, every atom is a strong atom: it necessarily entails every entity of the type or its negation.
+- **□Self-atoms are atoms.** Necessarily, at each relational type, every self-atom is an atom.
+- **□Self-atoms are strong atoms.** Necessarily, at each relational type, every self-atom is a strong atom: it necessarily entails every entity of the type or its negation.
+- **¬ Irrecoverability.** Every truth could be true in such a way that, once it has been given up, it can be regained only at worlds from which everything now true is still possible.
+- **¬ Infinity Schema (type e).** There are arbitrarily many pairwise distinct entities of this fixed type; one sentence for each positive integer n.
+- **¬ Countable Boolean Completeness (type t).** Every countable property of propositions has a least upper bound, where a property is countable relative to a type $\sigma$ when it injects into the finite cardinalities of properties of type $\sigma$; one instance for each $\sigma$.
+- **¬ .2.** The Geach axiom, or .2: whatever is possibly necessary is necessarily possible.
+- **¬ Self-Atomicity (type t).** Every possible proposition is entailed by a self-atom: a possible proposition that necessarily, if true, is an atom, that is, one that entails that it is the actual world.
+- **¬ Independence (signature Σ).** No constant of Sigma is a pure operation applied to other constants: for a closed pure term A and distinct constants c, d_1,…,d_n with n ≥ 0, c differs from A applied to the d’s. With n = 0, no constant denotes a pure entity.
+- **¬ Witnessed Possibility.** For pure-formulas P with free variables among a finite tuple x, and distinct matching nonlogical constants c, a witness to P entails that P at those constants is possible.
+- **¬ Separated Structure.** For each typed nonlogical constant c and closed same-typed terms F,G not containing c, equality after application to c implies equality of F and G.
+- **¬ Maximalism (signature Σ).** The Maximalism schema for the fixed nonlogical signature Σ: every closed identity of its language not provable in C(Σ) is false.
+
+## Definition
+
+At an object of the kind called $R$ there are moves $H_{i,n}$, for a countable ordinal $i$, the *index*, and $n\in\mathbb N$, and a *reset* $J_{i,B}$ for each index $i$ and each closed sentence $B$ of the signature. An entity of relational type is given there by a table, which assigns an extension to each finite word of moves, and which is produced by a system of *states*. Each state has an extension and a countable ordinal *height*, besides any further data mentioned below. Moves of index at least the height change nothing; the others lead to a state whose height is at most their index. After $H_{i,n}$ and then $H_{k,m}$ with $k<i$, the state no longer depends on $n$.
+
+Two tables give the same entity if they agree on a tree that at each of its words keeps, for each $i$, all but finitely many $H_{i,n}$, and keeps every reset and every arrow of any other kind described below. What is true throughout such a tree is necessary, except that exits, where there are any, impose a further condition. So a single $H_{i,n}$ acts on tables but not on entities, and this is not literally an [[action-model|action model]].
+
+There are several objects. Worlds are finite sequences of moves within an object and switches between objects. Every ordered pair of distinct objects has a switch, which sends every individual to the individual $0$ of its target.
+
+An entity of relational type is given by a table: an arbitrary extension at each sequence, subject to one condition at the start and after each switch. The condition concerns the moves made before the next switch, and applies to the extension together with everything that can follow a switch. At an object of the kind $R$ these must come from a system of states, as described above. In the tree on which tables are compared every switch and every move is kept, except that at each word it may drop, for each $i$, finitely many of the $H_{i,n}$. Evaluation is at the object of the kind $R$ with one individual. Every relational constant of Σ denotes the top element of its type, and every individual constant the individual $0$.
+
+There are two objects, both of the kind $R$: one with a single individual and one with the natural numbers as individuals.
+
+*A member of the group Moves that lower an ordinal, which supplies this definition with the record's settings, and the arguments marked as shared.*
+
+## Arguments
+
+### Holds Possible Infinity (type e). Fails Irrecoverability.
+
+The proposition $p$ that there is exactly one individual is true at the evaluation point. Suppose it is true at some world. The proposition $q$ that no switch has been made since is also true there; it is given by a table that is constant until the next switch and false from then on. Now switch to the object whose individuals are the natural numbers, where $p$ is false, and back to the object with one individual. $p$ is true again, and $q$ is impossible. So Irrecoverability fails for $p$.
+
+At the object whose individuals are the natural numbers every set of tuples of entities is an actual extension. So there is a property that holds of just those cardinalities that hold only of properties with finitely many instances. It holds of zero and passes to successors, so every finite cardinality has it, and none holds of the property of being an individual. So the Axiom of Infinity (type $e$) holds there, and is possible at the evaluation point.
+
+*Address: `recurrent-ordinal-double#one-individual-lost-and-regained`. By Claude Opus 5.6 (Anthropic), prompted by Cian Dorr, 2026-12-26.*
+
+### Holds B for sentences of Σ, Modal Well-Ordering, □Potential Infinity (type e). Fails Infinity Schema (type e).
+
+Compare the singleton stage with its return after the indicated switch. Recurrent truth does not guarantee preservation of a large rigid field.
+
+*Write-up: [recurrent-ordinal-switches](recurrent-ordinal-switches.html). Address: `recurrent-ordinal-double#shared-construction`. By GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 2026-12-24.*
+
+### Holds □Atomlessness.
+
+Both objects are of the kind $R$. *Atomlessness*: two resets of index at least the height of a proposition leave it unchanged, together with its values after later switches, and some other proposition is made necessary by one of them and impossible by the other. The same applies at each object, so the principle is necessary.
+
+*Write-up: [recurrent-ordinal-switches](recurrent-ordinal-switches.html). Address: `recurrent-ordinal-double#case-double`. By GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 2026-12-24.*
+
+### Holds Finite Weak Inextensibility.
+
+Suppose the extension of $F$ is infinite, and let $b_0,b_1,\dots$ be distinct members of it. Choose countable ordinals $k<j$ greater than the heights of $F$ and of all the $b_n$, and use the relation that omits $b_n$ after $H_{j,n}$. After such a move $F$ still holds of $b_n$, so $F$ does not entail the relation. But a given tuple becomes $b_n$ after $H_{j,n}$ for at most one $n$, or for finitely many when there are cuts: what it becomes after a further move of index $k$ does not depend on $n$, whereas that move leaves each $b_n$ as it was. So every member of the extension of $F$ necessarily has the relation, and $F$ is not weakly inextensible.
+
+*Write-up: [ordinal-resets](ordinal-resets.html). From the group *Moves that lower an ordinal*, shared argument `descending-ordinals#ordinal-omissions`. It requires that Evaluation is at an object of the kind $R$. For any relation $F$ and distinct tuples $b_0,b_1,\dots$ in its extension there is a relation that omits just $b_n$ after $H_{j,n}$, until the next move of lower index, for some $j$ greater than the heights of all of these, and that is full after any exit or switch. Here: By the construction. There are no markers, and the condition on heights concerns only the moves before the next switch. By GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 2026-12-24.*
+
+### Holds □Finite Weak Inextensibility.
+
+The same proof applies at every object of the kind $R$, and at any other object every extension is finite.
+
+*Write-up: [ordinal-resets](ordinal-resets.html). From the group *Moves that lower an ordinal*, shared argument `descending-ordinals#ordinal-omissions-everywhere`. It requires that The same is so at every object of the kind $R$ that can be reached, and at every other object that can be reached all types are finite. Here: Both objects are of the kind $R$. By GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 2026-12-24.*
+
+### Fails Countable Boolean Completeness (type t).
+
+Let $F$ be the property whose actual extension is $\{p_0,p_1,\dots\}$. The relation given with it maps its instances one to one into the numerals, so $F$ is countable. Let $z$ be any upper bound of $F$, that is, a proposition entailed by every $p_n$, and let $r$ be a proposition compatible with $z$ and incompatible with every $p_n$. Then every $p_n$ entails $z\wedge\neg r$, which is therefore an upper bound; and $z$ does not entail it, since $z$ is compatible with $r$. So no upper bound is least.
+
+*General argument `arguments/countable-family-without-join`. It requires that At the evaluation object there are pairwise distinct propositions $p_0,p_1,\dots$ such that every proposition there entailed by all of them is compatible with some proposition $r$ that is incompatible with each of them. Some property in the domain has $\{p_0,p_1,\dots\}$ as its actual extension, and some relation in the domain has as its actual extension a pairing of these propositions with numerals of some type, different propositions being paired with different numerals. (Where a model is obtained by compactness, this is asked of the models it is obtained from: no constant of Σ occurs in the principle.) Here: Divide the numbers $n$ of the moves of priority $0$ into infinitely many infinite sets $D_0,D_1,\dots$, and let $p_k$ be true immediately after those numbered by members of $D_k$ and false elsewhere. In terms of states: the initial state of $p_k$ is false and has height $1$, so that moves of positive index change nothing; $H_{0,n}$ leads to a state of height $0$ that is true just when $n\in D_k$, and a reset of index $0$ to a false one. A proposition $z$ entailed by every $p_k$ is true after all but finitely many of those in each $D_k$; choose the least such $d_k$ in each $D_k$ and let $r$ be true immediately after those numbered $d_0,d_1,\dots$. Then $r$ is compatible with $z$, and is incompatible with $p_k$, since they overlap at one number only and tables that agree at all but finitely many numbers are identified. They are false after any switch. Any set of tuples may be the actual extension of an admitted entity here, so the property and the pairing with numerals are in the domain. By GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi; this formulation, Claude Opus 5.6 (Anthropic), prompted by Cian Dorr, 2026-12-26.*
+
+### Fails .2.
+
+At a world $h$ in $p$ every later world is in $p$, so $\Box p$ holds there; at a world $h^{\prime}$ in $q$ every later world is in $q$ and so outside $p$, so $\Box\neg p$ holds there. So $\Diamond\Box p\land\Diamond\Box\neg p$ holds at the evaluation point, against .2. This is undirected-dot-two without fullness: in a full model the sets of worlds after two arrows with no common later world are such propositions.
+
+*General argument `arguments/disjoint-persistent-dot-two`. It requires that Two nonempty propositions $p,q$ at the evaluation object are disjoint and persistent: $h\in p$ implies $m\circ h\in p$ for every arrow $m$ out of the target of $h$, and likewise for $q$. Here: The propositions $\Box p$ and $\Box\neg p$, for the following proposition $p$. The proposition true just when, before any switch, a move of index 0 has been made and the first such move was $J_{0,B}$, for a fixed sentence $B$. No move of higher index affects it. It is settled by the first move of index 0 or switch, and may be true or false. By Claude Opus 5.5 (Anthropic), prompted by Cian Dorr, 2026-12-11.*
+
+### Holds □Finite Weak Inextensibility.
+
+Let $F$ be a relation at an object $V$ that can be reached whose actual extension $E$ is infinite, and take $b_n$, $h_n$ and $X$ as the condition provides. By (c) every present instance of $F$ necessarily has $X$. But after each $h_n$ something, namely the tuple $b_n$ itself (not its image), has $F$ and lacks $X$; so by (d) it is not necessary that whatever has $F$ has $X$, that is, not $F\le X$. Hence $F$ is not weakly inextensible. So a weakly inextensible relation has a finite actual extension, and is therefore [[finite-relations|finite]].
+
+The work lies in checking (c), and it is done in one of two ways. In both, $X$ is given by a table that is full except that after $h_n$ it omits $b_n$ alone (or $b_n$ with its finitely many images under the symmetries that $X$ must respect, in which case the $b_n$ are chosen from different orbits, and 'is $b_n$' below means 'is one of those images'); and the filter makes failure after only finitely many of the $h_n$ harmless, so it is enough that a given tuple becomes $b_n$ after $h_n$ for only finitely many $n$. This is applied anew at each point where $X$ is still, or again, in its initial state, to what the tuple has become there; so finitely many moves are discarded at each such point.
+
+*Lower priority.* Moves have a priority and a column, and a move of lower priority overrides those of higher priority. $F$ and all the $b_n$ are unchanged by moves of priority at or above some $k$, and $h_n$ is the move of priority $j>k$ and column $n$. Suppose $a$ becomes $b_n$ after $h_n$ and $b_{n'}$ after $h_{n'}$. Apply next a move of priority $k$ and column $m$. It leaves $b_n$ and $b_{n'}$ as they are, but its effect after $h_n$ is the same as after $h_{n'}$. So for almost all $m$ the results are the same, and $b_n=b_{n'}$. So $a$ meets at most one omission.
+
+*Return.* The move $h_n$, of index $j$ above the bound of $F$, is undone by a return $R_j$ that may follow it. If $R_j$ takes the members of $E$ to infinitely many tuples, choose the $b_n$ to have different images; a tuple $a$ that becomes $b_n$ after $h_n$ is the image of $b_n$ under $R_j$, which fixes $n$. Otherwise $R_j$ takes infinitely many members of $E$ to one tuple $u$, and only $u$ can become one of them after an $h_n$; choose the $b_n$ among them so that $b_n$ is not what $u$ becomes after $h_n$. The table of $X$ omits $b_n$ just when $h_n$ is the only entrance not yet undone, letters of index above $j$ being ignored, and it is full for good after any other letter; so $X$ satisfies the restrictions on tables. Since $V$ was any object that can be reached, Finite Weak Inextensibility is necessary.
+
+*General argument `arguments/finite-weak-inextensibility-by-fresh-moves`. It requires that At every object $V$ that can be reached from the evaluation object, either every type has finitely many entities, or the following holds. Let $F$ be an entity of relational type at $V$ and $E$ an infinite set of members of its actual extension. Then there are distinct members $b_0,b_1,\dots$ of $E$, moves $h_0,h_1,\dots$ from $V$ to itself (each $h_n$ may be a family of moves), and an entity $X$ at $V$, such that: (a) after $h_n$, $F$ holds of $b_n$ itself; (b) after $h_n$, $X$ does not hold of $b_n$ itself; (c) $X$ necessarily holds of every tuple of $V$; (d) nothing that is false after every $h_n$ is necessary at $V$. (Since $h_n$ leads back to $V$, $b_n$ is also a tuple of the object it leads to. In (a) and (b) that tuple is meant, and not what $b_n$ becomes after $h_n$, of which $X$ does hold, by (c).) A single $h_n$ need only act on the tables that represent entities, not on the entities themselves. Where the entities at an object are those of a model of set theory, 'finite', 'infinite' and 'sequence' are understood in that model. Here: Lower priority, with $X$ omitting $b_n$ after the $n$th move of a single priority above all the bounds involved (the moves $H_{i,n}$ of the present object), and with $X$ full after any reset or switch. Both kinds of object have such moves. By GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi; this formulation, Claude Opus 5.6 (Anthropic), prompted by Cian Dorr, 2026-12-26.*
+
+### Holds □Truths are ND-necessary.
+
+At any object in question let $p$ be true, and let $q$ be a true proposition that entails $p$ and that stays false once false. Wherever $q$ is possible it is true, and so $p$ is true: $\Box(\Diamond q\to p)$. So every truth is ND-necessary there, and hence necessarily every truth is ND-necessary.
+
+*General argument `arguments/lasting-guards-everywhere`. It requires that At the evaluation object, and at the target of every arrow out of it, every true proposition is entailed by a true proposition in the domain that, once false, is false at every later arrow. In a model that is not literally an action model, “arrow” means “world seen”, sets of worlds that necessity disregards are left out, and “false at every later arrow” means “impossible”. Here: Let $p$ be true, given by a system of states whose first state has height $\eta$. Let $q$ be given by two states, a true one of height $\eta$ and a contradictory one of height $0$ with empty value beyond, the first passing to the second at every move of index below $\eta$ and at every switch. This meets the conditions on systems. The moves of index at least $\eta$ do not change the state of $p$, so $q$ entails $p$; and the second state is never left. Both objects are of the kind $R$. By Claude Opus 5.6 (Anthropic), prompted by Cian Dorr, 2026-12-26.*
+
+### Holds Necessity of Arithmetic, Necessity of Second-Order Analysis.
+
+Fix a reachable object $v$, and argue in $M_v$, where "set", "finite" and "number" have the sense of $M_v$. For any finite number of entities at $v$ some subgroup $H$ in the family fixes them all. If a relation is fixed by $H$ then so is its actual extension, and a set of tuples each of whose members is fixed by $H$ is an actual extension, as are all its subsets.
+
+*Arithmetic.* Let $H$ fix the entities $\mathbf 0_\sigma$ and $\lambda YZ\, .\,Z=\operatorname{Suc}_\sigma Y$. The second relates each $Y$ to $\operatorname{Suc}_\sigma Y$ alone, identity being literal, so if $H$ fixes $Y$ it fixes $\operatorname{Suc}_\sigma Y$. The recursion $s_0=\mathbf 0_\sigma$, $s_{n+1}=\operatorname{Suc}_\sigma s_n$ is carried out in $M_v$, since the actual extension of that relation is a set of $M_v$, and by induction $H$ fixes every $s_n$. So the set of all $s_n$ is an actual extension; it contains $\mathbf 0_\sigma$ and is closed under $\operatorname{Suc}_\sigma$, and it is included in every actual extension with these two properties. It is therefore the extension of $\mathbb N_\sigma$ at $v$. All relations among the $s_n$ are actual extensions too, so $\operatorname{Sum}_\sigma$ and $\operatorname{Prod}_\sigma$ are given by the recursions of $M_v$. If $I_\sigma$ is true at $v$, then so is $I^*_\sigma$ ([[potential-infinity-forms]]), the $s_n$ are all different, and an arithmetical sentence at $\sigma$ is true at $v$ just in case it is true of the natural numbers of $M_v$. An arithmetical sentence is in particular an analytical one, so all the $M_v$ agree about it. Hence it is true at every reachable object where $I_\sigma$ is true, or false at every such object, and the Necessity of Arithmetic holds.
+
+*Analysis.* Let $(N,0,S,X,E)$ be a real number structure at type $\sigma$ at $v$, and let $H$ fix its five members. Since $S$ gives each number one successor, $H$ fixes each term of the sequence that starts from $0$ and follows $S$; the set of these terms is an actual extension, so by leastness it is all of $N$. If $x$ is in $X$ and $h\in H$, then $hx$ is in $X$ and has the same members as $x$, so $hx=x$ by extensionality. Every set of numbers is an actual extension, so by fullness $X$ has exactly one member for each set, in $M_v$, of its numbers. The structure is thus isomorphic to the natural numbers of $M_v$ with all their sets. And every set in $M_v$ of tuples from $N$ and $X$ is an actual extension, so the second-order quantifiers of an analytical sentence range over all relations among the elements of the structure that $M_v$ contains. So the sentence is true of the structure at $v$ just in case it is true of the real numbers of $M_v$, whatever the structure and its type, and all the $M_v$ agree. So the Necessity of Second-Order Analysis holds. No choice is used, in the universe or in the $M_v$.
+
+*General argument `arguments/mathematics-fixed-by-supported-extensions`. It requires that For each object $v$ reachable from the evaluation point there is a model $M_v$ of Zermelo set theory, which may be the universe of sets itself or an internal, even nonstandard, one, such that identity is literal at $v$ and, for any finite number of types, the domains of those types at $v$ are sets of $M_v$ and $M_v$ contains a group acting on them, and a nonempty family of its subgroups any two of which include a third, for which: (a) application at $v$ is preserved, $\bar x$ being in the actual extension of $R$ just in case $g\bar x$ is in that of $gR$; (b) every entity in these domains is fixed by all members of some subgroup in the family; (c) actual extensions are sets of $M_v$, and every set in $M_v$ of tuples from the domains that is fixed by all members of some subgroup in the family is the actual extension of an entity at $v$. Any two of the $M_v$ verify the same second-order analytical sentences of their own real numbers. The simplest case has the universe itself for every $M_v$ and a trivial group: every set of tuples is an actual extension at every reachable object. A closed sentence that is true at every reachable object is necessary at the evaluation point; in a model that is not literally an action model the reachable objects are to be so understood. Here: At the objects $R$ a system with a single state may have any extension, and so may a table at $D$ or $L$ with the same entry everywhere, since no symmetry is imposed. Take the universe itself, and a trivial group, at each object. By Claude Opus 5.6 (Anthropic), prompted by Cian Dorr, 2026-12-26.*
+
+### Holds □Atomlessness, □Atoms are self-atoms, □Atoms are strong atoms, □Self-atoms are atoms, □Self-atoms are strong atoms. Fails Self-Atomicity (type t).
+
+An atom of a relational type at a reachable object would give, by existential projection, an atom of type $t$ there (as in the argument no-actuality-no-self-atoms), which the condition excludes; so no reachable object has an atom of any relational type, nor a self-atom, since a self-atom is an atom where it is instantiated. All four bridge principles therefore hold vacuously at every type and every reachable object, and Self-Atomicity (type t) fails at the evaluation point.
+
+*General argument `arguments/no-atoms-no-self-atoms`. It requires that At every object reachable from the evaluation point, no proposition in the domain is an atom. Here: Let $p$ be a proposition that is not bottom, at either object, and take two resets whose index is at least the height of $p$. They leave $p$ unchanged, together with its values after later switches. Some proposition is made necessary by one of them and impossible by the other, so its conjunction with $p$ is neither $p$ nor bottom. By Claude Fable 5.1 (Anthropic), prompted by Cian Dorr, 25 October 2026.*
+
+*Revised 2026-10-29 by Claude Opus 5.5 (Anthropic), prompted by Cian Dorr:* Now also gives □Atomlessness, which the condition states: a reachable object with no atom of type $t$ satisfies Atomlessness. The bridge verdicts and the failure of Self-Atomicity are now also consequences of □Atomlessness by recorded results.
+
+### Fails Independence (signature Σ), Witnessed Possibility, Separated Structure, Maximalism (signature Σ).
+
+Let $c$ be the constant, of relational type $\tau$, and $A$ a closed pure term with $c=A$ true. True identities are necessary, so $\Box(c=A)$. Independence (signature Σ) fails, since its instance with no further constants says that $c\ne A$. Witnessed Possibility fails for the pure formula $x\ne A$: some entity of type $\tau$ is distinct from $A$, its complement for one, but $c\ne A$ is impossible. Separated Structure fails, since $\lambda x\, .\,x$ and $\lambda x\, .\,A$ agree on $c$ but not on the complement of $A$, and neither contains $c$. Distinctness Maximalism (signature Σ) fails, since $c=A$ is true but not provable in C(Σ), where $c$ may be interpreted by any entity of its type. Nothing is assumed about the arrows, or about whether the model is literally an [[action-model|action model]].
+
+*General argument `arguments/pure-named-constant`. It requires that Some relational constant of Σ denotes, at the evaluation object, the same entity as some closed pure term of its type, for instance the top or the bottom element. Here: The constant of Σ denotes the top element of its type. By Claude Opus 5.6 (Anthropic), prompted by Cian Dorr, 2026-12-26.*
+
+### Fails Irrecoverability.
+
+Irrecoverability says that if $p$ is true, then it is possible that $p$ is true and that every truth $q$ is such that, necessarily, if $p$ has become false then necessarily, if $p$ is true again, $q$ is still possible. Let $w$ be the evaluation point or any world seen from it at which $p$ is true, and let $v$ be as in the condition, and $q$ the proposition true at $w$ and impossible at $v$. From $v$ one sees a world at which $p$ is false, and from this a world at which $p$ is true. At the latter $q$ is not possible, since it is impossible at $v$. So at $w$ the truth $q$ is a counterexample to the generalization. As $w$ was any such world, Irrecoverability fails for $p$.
+
+*General argument `arguments/regained-truth-irrecoverability`. It requires that Some proposition $p$ of the evaluation object is true there, and the following holds of the evaluation point and of every world $w$ seen from it at which $p$ is true. From $w$ one sees a world $v$ such that (i) some proposition true at $w$, which may be any proposition of the object at which $w$ is, is impossible at $v$, and (ii) from $v$ one sees a world at which $p$ is false and from which one sees a world at which $p$ is true. (The model need not be an action model.) Where entities are compared up to a filter or on trees, worlds are counted as they count for necessity: a set of arrows that necessity disregards is left out. In a Boolean-valued model a world includes a generic filter. Here: Take $p$ to say that there have been an even number of switches. After one more switch the truth that there had been no more than there were is lost for good, and after another $p$ is true again. By Claude Opus 5.6 (Anthropic), prompted by Cian Dorr, 2026-12-26.*
+
+
+## Sources
+
+- **OpenAI via Kodsi, 24 Dec** — GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, A return path need not preserve a large rigid field, 24 December 2026.
+
+<p class='cert'>Record: <code>topics/classicism/models/recurrent-ordinal-double.yaml</code></p>
+
+## Paper references
+
+- **Background: Classicism.** Bacon, Andrew, and Cian Dorr (2024). Classicism. In Peter Fritz and Nicholas K. Jones (eds), Higher-Order Metaphysics, Oxford University Press, pp. 109–190. The map was built from the draft dated 16 May 2023, 87 pages, which does not differ materially from the published version; all page, proposition and footnote locators in this map refer to that draft's numbering. — §1.3, the definition of C

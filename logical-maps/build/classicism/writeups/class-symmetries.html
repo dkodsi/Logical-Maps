@@ -1,0 +1,563 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Maps of a partition</title><link rel="icon" type="image/png" href="../favicon.png">
+<style>/* Fixed forest palette, adapted from the supplied style example.
+   Semantic and source hues retain their meaning in both modes. */
+:root {
+  --bg: #f3f1e8;
+  --panel: #f8f7f0;
+  --panel-2: #e9ecdf;
+  --line: #d4d9c9;
+  --line-strong: #a2ae97;
+  --ink: #283c28;
+  --ink-2: #4f604b;
+  --ink-3: #5f6d58;
+  --accent: #356044;
+  --link-hover: #914b30;
+  --human: #3e7052;
+  --assisted: #746044;
+  --ai: #a35b36;
+  --derived: #7b8271;
+  --indep: #a0483a;
+  --open: #e2e5d9;
+  --open-ink: #65705f;
+  --conj: #896b27;
+  --star-new: #b07a12;
+  --star-lit: #3b67a0;
+  --node-fill: #f8f7f0;
+  --node-stroke: #98a68b;
+  --junction: #52634b;
+  --hl: #e0e7cd;
+  --focus: #914b30;
+  --badge-ink: #ffffff;
+  --warning-bg: #f4e6dc;
+  --source-forest: #3e7052;
+  --source-rust: #a25336;
+  --source-ochre: #896b27;
+  --source-slate: #4c7279;
+  --source-berry: #80556d;
+  --source-olive: #69753c;
+  --source-misc: #696d61;
+  --shadow: 0 4px 24px rgb(40 60 40 / 12%);
+  --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  --serif: var(--sans);
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --bg: #0e1912;
+  --panel: #142018;
+  --panel-2: #1d2b20;
+  --line: #304332;
+  --line-strong: #596e51;
+  --ink: #d7dfca;
+  --ink-2: #b3c1a7;
+  --ink-3: #96aa8d;
+  --accent: #a6c699;
+  --link-hover: #dfab89;
+  --human: #94bc95;
+  --assisted: #c1ad8d;
+  --ai: #dca17b;
+  --derived: #83937c;
+  --indep: #e09b86;
+  --open: #243327;
+  --open-ink: #a2b398;
+  --conj: #d0b36b;
+  --star-new: #e0b24e;
+  --star-lit: #93b6e2;
+  --node-fill: #19261c;
+  --node-stroke: #627957;
+  --junction: #b3c1a7;
+  --hl: #30422a;
+  --focus: #dfab89;
+  --badge-ink: #0e1912;
+  --warning-bg: #32251f;
+  --source-forest: #94bc95;
+  --source-rust: #dca17b;
+  --source-ochre: #d0b36b;
+  --source-slate: #95bcc1;
+  --source-berry: #c5a0b7;
+  --source-olive: #b6c383;
+  --source-misc: #a9b09c;
+  --shadow: 0 4px 24px rgb(0 0 0 / 25%);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); scrollbar-color: var(--line-strong) var(--bg); }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.6 var(--sans); }
+button, input, select { font: inherit; color: inherit; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { color: var(--link-hover); text-decoration: underline; text-underline-offset: 3px; }
+input[type="checkbox"] { accent-color: var(--accent); }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+::selection { background: var(--hl); color: var(--ink); }
+.theme-toggle { border: 0; padding: 6px 0; background: transparent; color: var(--ink-2); cursor: pointer; font: 13px var(--sans); white-space: nowrap; }
+.theme-toggle:hover { color: var(--link-hover); }
+.display-toggles { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 16px; }
+.theme-toggle[aria-pressed="true"] { color: var(--accent); }
+
+/* A prismatic name: one rainbow wheel around a point in the word, spinning;
+   --prism-x and --prism-y move that point off the middle.
+   Pure spectral stops, turned by a registered angle rather than a hue
+   filter, which would muddy them. */
+@property --prism { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+.prismatic { font-weight: 600; color: transparent; background: conic-gradient(from var(--prism) at var(--prism-x, 50%) var(--prism-y, 50%), #ff1a1a, #ff8a00, #ffd000, #22c33a, #00a8f0, #3d4bff, #b026ff, #ff1a1a); -webkit-background-clip: text; background-clip: text; animation: prism-spin 6s linear infinite; }
+/* As a link it keeps the gradient on hover, under an accent underline. */
+a.prismatic, a.prismatic:hover { color: transparent; }
+a.prismatic:hover { text-decoration-color: var(--accent); }
+@keyframes prism-spin { to { --prism: 360deg; } }
+@media (prefers-reduced-motion: reduce) { .prismatic { animation: none; } }
+
+/* Standalone write-ups use the same quiet, ruled typography as the map. */
+html:has(body.writeup-page) { background: var(--bg); }
+body.writeup-page { max-width: 82ch; margin: 3em auto; padding: 0 1.5em 3em; font: 16px/1.7 var(--sans); overflow-wrap: anywhere; }
+.writeup-nav { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 16px; border-bottom: 1px solid var(--line); padding-bottom: 12px; margin-bottom: 24px; font-size: 13px; }
+.writeup-page h1 { font-size: 1.4em; line-height: 1.4; margin: 0 0 20px; color: var(--ink); }
+.writeup-page h2 { font-size: 1.15em; line-height: 1.4; margin: 1.8em 0 .5em; padding-top: 14px; border-top: 1px solid var(--line); }
+.writeup-page h3 { font-size: 1em; }
+.writeup-page p { margin: 0 0 12px; }
+.writeup-page .cert { color: var(--ink-2); font-size: .85em; }
+.writeup-page code, .writeup-page pre { font: .85em/1.6 var(--mono); color: var(--ink); }
+.writeup-page pre { padding: 14px; background: var(--panel-2); overflow-x: auto; }
+.writeup-page blockquote { color: var(--ink-2); border-left: 2px solid var(--line-strong); margin-left: 0; padding-left: 20px; }
+.writeup-page math[display="block"] { display: block; overflow-x: auto; padding: 8px 0; }
+.writeup-page table { display: block; overflow-x: auto; border-collapse: collapse; }
+.writeup-page th, .writeup-page td { border-bottom: 1px solid var(--line); padding: 8px 12px; }
+@media (max-width: 600px) {
+  body.writeup-page { margin: 1.5em auto; padding: 0 1em 2em; }
+}
+@media print {
+  :root, :root[data-theme="dark"] { --bg: white; --ink: #283c28; --ink-2: #4f604b; --accent: #356044; --line: #d4d9c9; color-scheme: light; }
+  .writeup-nav { display: none; }
+  body.writeup-page { max-width: none; margin: 0; padding: 0; }
+}
+
+/* Teal-grey, muted rust, deep teal and warm stone. Screen-only overrides
+   preserve print styling. */
+@media screen {
+  :root {
+    --bg: #ebf1f1;
+    --panel: #e1eae9;
+    --panel-2: #d0dfde;
+    --line: #c0cecd;
+    --line-strong: #849997;
+    --ink: #303b3a;
+    --ink-2: #4a5a59;
+    --ink-3: #526160;
+    --accent: #884932;
+    --link-hover: #6f3827;
+    --derived: #6f8180;
+    --open: #d6e2e1;
+    --open-ink: #526160;
+    --node-fill: #f1f6f6;
+    --node-stroke: #7f9391;
+    --junction: #596b6a;
+    --human: #2f6b66;
+    --source-forest: #2f6b66;
+    --hl: #e6ddd0;
+    --focus: #884932;
+    --shadow: 0 4px 24px rgb(48 59 58 / 10%);
+  }
+
+  :root[data-theme="dark"] {
+    --bg: #171e1d;
+    --panel: #202a29;
+    --panel-2: #2b3736;
+    --line: #3d4b4a;
+    --line-strong: #6b817f;
+    --ink: #dbe8e7;
+    --ink-2: #b9cbca;
+    --ink-3: #a6bdbb;
+    --accent: #e2ad92;
+    --link-hover: #f0c3aa;
+    --derived: #87a09e;
+    --open: #303d3c;
+    --open-ink: #aec6c4;
+    --node-fill: #263130;
+    --node-stroke: #738d8b;
+    --junction: #b3cbc9;
+    --human: #86c0b6;
+    --source-forest: #86c0b6;
+    --hl: #463f37;
+    --focus: #e2ad92;
+    --badge-ink: #171e1a;
+    --shadow: 0 4px 24px rgb(0 0 0 / 24%);
+  }
+}
+
+/* Shared Okabe–Ito palette: https://jfly.uni-koeln.de/color/#pallet
+   Loaded after topic themes. Sky blue and orange distinguish positive and
+   negative relations; darker inks keep small labels readable in light mode.
+   Neutral surfaces are identical across maps. Print uses the shared theme. */
+@media screen {
+  :root[data-palette="colourblind"] {
+    --bg: #f4f5f6;
+    --panel: #ffffff;
+    --panel-2: #e9edf0;
+    --line: #d0d6da;
+    --line-strong: #87949d;
+    --ink: #202930;
+    --ink-2: #45535d;
+    --ink-3: #586670;
+    --accent: #0072b2;
+    --link-hover: #925f00;
+    --human: #0072b2;
+    --assisted: #80506a;
+    --ai: #a44500;
+    --derived: #687780;
+    --indep: #925f00;
+    --open: #e9edf0;
+    --open-ink: #586670;
+    --conj: #80506a;
+    --node-fill: #ffffff;
+    --node-stroke: #7a8b96;
+    --junction: #45535d;
+    --hl: #dce4ea;
+    --focus: #0072b2;
+    --badge-ink: #ffffff;
+    --warning-bg: #fff0ce;
+    --source-forest: #56b4e9;
+    --source-rust: #e69f00;
+    --source-ochre: #d55e00;
+    --source-slate: #0072b2;
+    --source-berry: #cc79a7;
+    --source-olive: #009e73;
+    --source-misc: #687780;
+    --rel-positive: #56b4e9;
+    --rel-negative: #e69f00;
+    --shadow: 0 4px 24px rgb(32 41 48 / 12%);
+  }
+  :root[data-palette="colourblind"][data-theme="dark"] {
+    --bg: #111820;
+    --panel: #18222b;
+    --panel-2: #23303b;
+    --line: #354550;
+    --line-strong: #718492;
+    --ink: #edf2f5;
+    --ink-2: #c1ced7;
+    --ink-3: #a5b5c1;
+    --accent: #56b4e9;
+    --link-hover: #e69f00;
+    --human: #56b4e9;
+    --assisted: #cc79a7;
+    --ai: #e69f00;
+    --derived: #91a1ad;
+    --indep: #e69f00;
+    --open: #23303b;
+    --open-ink: #a5b5c1;
+    --conj: #cc79a7;
+    --node-fill: #1c2933;
+    --node-stroke: #8094a3;
+    --junction: #c1ced7;
+    --hl: #354654;
+    --focus: #56b4e9;
+    --badge-ink: #111820;
+    --warning-bg: #352b18;
+    --source-misc: #91a1ad;
+    --shadow: 0 4px 24px rgb(0 0 0 / 25%);
+  }
+  /* Source swatches use the unmodified palette; outlined badges allow their
+     text to keep the normal contrast on both light and dark surfaces. */
+  :root[data-palette="colourblind"] .badge.source {
+    background: var(--panel);
+    color: var(--ink);
+    border: 1px solid var(--source-color);
+    border-left-width: 4px;
+  }
+}
+</style>
+<script>/* Apply before paint; share the preference between every map and write-up. */
+(() => {
+  const key = 'pmap-theme';
+  const paletteKey = 'pmap-palette';
+  const system = window.matchMedia?.('(prefers-color-scheme: dark)');
+  let preference;
+  let palette;
+  try { preference = localStorage.getItem(key); } catch (_) {}
+  try { palette = localStorage.getItem(paletteKey); } catch (_) {}
+  if (!['light', 'dark'].includes(preference)) preference = null;
+  if (palette !== 'colourblind') palette = 'default';
+  function apply(theme) {
+    document.documentElement.dataset.theme = theme;
+    document.querySelectorAll('[data-theme-toggle]').forEach(button => {
+      button.textContent = theme === 'dark' ? '[Light mode]' : '[Dark mode]';
+      button.setAttribute('aria-label', `Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`);
+    });
+  }
+  function applyPalette() {
+    document.documentElement.dataset.palette = palette;
+    document.querySelectorAll('[data-colourblind-toggle]').forEach(button => {
+      button.setAttribute('aria-pressed', String(palette === 'colourblind'));
+      button.textContent = `[Colourblind mode: ${palette === 'colourblind' ? 'on' : 'off'}]`;
+    });
+  }
+  const initial = () => preference || (system?.matches ? 'dark' : 'light');
+  apply(initial());
+  applyPalette();
+  document.addEventListener('DOMContentLoaded', () => {
+    apply(initial());
+    applyPalette();
+    document.querySelectorAll('[data-theme-toggle]').forEach(button => {
+      button.addEventListener('click', () => {
+        preference = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+        apply(preference);
+        try { localStorage.setItem(key, preference); } catch (_) {}
+      });
+    });
+    document.querySelectorAll('[data-colourblind-toggle]').forEach(button => {
+      button.addEventListener('click', () => {
+        palette = palette === 'colourblind' ? 'default' : 'colourblind';
+        applyPalette();
+        try { localStorage.setItem(paletteKey, palette); } catch (_) {}
+      });
+    });
+  });
+  system?.addEventListener('change', () => { if (!preference) apply(initial()); });
+  window.addEventListener('storage', event => {
+    if (event.key === key || event.key === null) {
+      preference = ['light', 'dark'].includes(event.newValue) ? event.newValue : null;
+      apply(initial());
+    }
+    if (event.key === paletteKey || event.key === null) {
+      palette = event.newValue === 'colourblind' ? 'colourblind' : 'default';
+      applyPalette();
+    }
+  });
+})();
+</script>
+<link rel="stylesheet" href="../math/katex.min.css">
+<script defer src="../math/katex.min.js"></script>
+<script defer src="../math/contrib/auto-render.min.js"></script>
+<script defer src="../math/math.js"></script></head><body class="writeup-page"><nav class="writeup-nav" aria-label="Write-up navigation"><a href="../index.html">← Back to map</a><div class="display-toggles"><button type="button" class="theme-toggle" data-theme-toggle>[Dark mode]</button><button type="button" class="theme-toggle" data-colourblind-toggle aria-label="Colourblind mode" aria-pressed="false">[Colourblind mode: off]</button></div></nav><header id="title-block-header"><h1>Maps of a partition</h1></header><h2 id="ordinary-rows">Ordinary rows</h2>
+<p>Work in ZFC. Partition a set <span class="math inline">D</span> into
+equally large classes. Both their size and number are infinite, greater
+than any pin. Write <span class="math inline">G</span> for the
+automorphisms of the partition, allowing exchanges of classes. One may
+adjoin a point <span class="math inline">0</span> outside the classes,
+fixed by all maps.</p>
+<p>Take as ordinary loops permutations, surjections or all maps. Extra
+indices such as a word or an integer multiply independently of the maps.
+A second level may require a constant map. The group <span
+class="math inline">G</span> acts at the identity index. For a relation
+use rows <span class="math inline">P(f,i)</span> on the full tuple
+domain, including the empty tuple for scalars. Require <span
+class="math display">
+P(gf,i)=g[P(f,i)]\quad(g\in G)
+</span> and that at fixed <span class="math inline">i</span> only <span
+class="math inline">f</span> on a small pin matters. One pin works for
+all indices and the exit data. At a loop transport by precomposing on
+the right. Thus a pin <span class="math inline">N</span> goes to <span
+class="math inline">f[N]</span>. Any two maps agreeing on the pin at the
+same index give identical <strong>whole</strong> transports, by
+composing further. The individual action is either fixed or the map
+itself, so individuals too have pins.</p>
+<p>For an abstract evaluate the body at the transported parameters on
+arbitrary local arguments. The union of parameter pins suffices by whole
+agreement. The elements of <span class="math inline">G</span> preserve
+current application, permute each bound domain, and reindex
+continuations bijectively by composition. This proves the equivariance
+clause by term induction. Application takes sections, composition gives
+substitution and conversion, and a difference of ordinary tables is
+detected on some local tuple. Each construction checks the exit clauses
+separately.</p>
+<p>Any tuple set <span class="math inline">U</span> invariant under the
+pointwise stabilizer <span class="math inline">G_N</span> is a current
+extension. At the identity index give it row <span
+class="math inline">g[U]</span> whenever <span
+class="math inline">f</span> agrees with <span class="math inline">g\in
+G</span> on <span class="math inline">N</span>. This is well defined.
+Give it empty rows otherwise and bottom exit data. In particular,
+singleton tests separate whole entities.</p>
+<h2 id="failure-of-transversal">Failure of Transversal</h2>
+<p>Fix <span class="math inline">b</span> in one class. For each <span
+class="math inline">a\ne b</span> in the partition use the scalar <span
+class="math inline">p_a</span> testing whether <span
+class="math inline">f(a),f(b)</span> belong to a common class, empty on
+exits. Permutations alone distinguish the tests. The automorphisms
+fixing <span class="math inline">b</span> carry <span
+class="math inline">p_a</span> to <span
+class="math inline">p_{ga}</span>. For each class <span
+class="math inline">C</span> away from <span
+class="math inline">b</span>, the set <span
+class="math inline">U_C=\{p_a:a\in C\}</span> is a current extension by
+the preceding observation, pinning <span class="math inline">b</span>
+and one point of <span class="math inline">C</span>.</p>
+<p>Suppose a transversal has pin <span class="math inline">N</span>,
+enlarged by <span class="math inline">b</span> and by the fixed point if
+present. Choose <span class="math inline">C</span> disjoint from <span
+class="math inline">N</span>. Its selected spelling <span
+class="math inline">Y</span> is fixed as a whole by automorphisms fixing
+<span class="math inline">N</span> pointwise and <span
+class="math inline">C</span> setwise. Take a pin <span
+class="math inline">S</span> of <span class="math inline">Y</span>
+containing <span class="math inline">N</span>. Move the extra points
+within their classes off <span class="math inline">S</span>, giving a
+second pin <span class="math inline">S&#39;</span> of the same object
+with <span class="math inline">S\cap S&#39;=N</span>. Indeed if <span
+class="math inline">g</span> fixes <span class="math inline">Y</span>,
+then <span class="math inline">gS</span> pins it since maps agreeing on
+<span class="math inline">gS</span> agree on <span
+class="math inline">S</span> after right composition by <span
+class="math inline">g</span>.</p>
+<p>Choose another class <span class="math inline">C&#39;</span> disjoint
+from <span class="math inline">N</span>. A permutation <span
+class="math inline">f</span> can fix <span class="math inline">S</span>
+pointwise while sending <span class="math inline">S&#39;\setminus
+N</span> outside both classes, since the pins are small. Let <span
+class="math inline">g</span> exchange <span
+class="math inline">C,C&#39;</span> and fix all other points. Then <span
+class="math inline">f,gf</span> agree on <span
+class="math inline">S&#39;</span>. Yet at the identity index the row of
+<span class="math inline">Y</span> at <span class="math inline">f</span>
+is <span class="math inline">U_C</span> by the first pin, and the row at
+<span class="math inline">gf</span> is <span
+class="math inline">U_{C&#39;}</span> by equivariance. Thus Transversal
+fails on properties of propositions. The proof uses neither a least pin
+nor amalgamation of arbitrary maps.</p>
+<h2 id="exits-on-a-countable-partition">Exits on a countable
+partition</h2>
+<p>Use countably many countably infinite classes, finite pins, no extra
+indices and fixed individuals. Write <span class="math inline">R</span>
+for the ordinary site and <span class="math inline">M</span> for its
+loop monoid. The two variants differ in the ordinary loop monoid and the
+exit data.</p>
+<h2 id="permutation-loops-and-a-signature-exit">Permutation loops and a
+signature exit</h2>
+<p>Use permutations and the individuals of the <a
+href="coalesced-definable-root-signature.html">signature Possibility+
+root</a> K. Add an exit to K absorbing every root loop, with all its
+continuations. An exit datum is one independent K entity, unchanged by
+loops. Individual transport is identity and names have their required K
+projection with top root tables for relational names.</p>
+<p>The K component of an abstract is the K abstract on projected
+parameters. Thus these values are admitted and term formation commutes
+with every transport. Differences in the K component are detected along
+a K continuation. Together with the current check above this gives the
+action model of C. Every eligible Possibility+ tuple is eligible at K
+and has its possibility witness there. The scalar true on the loops and
+false throughout K gives Vicinity. From every loop its inverse returns
+to the original truth of any true scalar.</p>
+<h2 id="surjective-loops-and-returning-sites">Surjective loops and
+returning sites</h2>
+<p>Use all surjections, one individual and top relation names. Use just
+the ordinary side of <a
+href="principal-entrances-with-an-ultrafilter-return.html">Principal
+entrances with an ultrafilter return</a>.</p>
+<p>Take a fixed nonprincipal ultrafilter U on the positive integers. For
+a relation at R the exit data are arbitrary rows Q(u,w) of tuple sets at
+level |w|, for u in M and every finite word w of positive integers. As
+above the whole array has one finite pin in u. There is
+<strong>no</strong> postcomposition symmetry condition on Q. Only the
+current P row requires it. Write Q(w)=Q(1,w).</p>
+<p>At a site of level l take a tree of tuple sets at words w with
+arguments of level l+|w|, and an independent tag. Identify trees
+agreeing on all rows of a prefix-closed tree containing the root and
+retaining U-many children at each retained node. At level zero a tag is
+an ultrapower class of whole R entities of that type. At positive level
+it is a whole entity one level lower. At each type first form R and the
+tree factors using lower argument domains, then the site domains by
+level. The entrance <span class="math inline">h_w</span> reads the tree
+v ↦ Q(wv). Its tag is the image by the preceding prefix, or the constant
+class of the root entity at the empty word. After loop u the entrance
+thus acts on u-transformed parameters. Rising at a site reads a child
+subtree and keeps the whole parent as tag. The rise uses
+representatives. Individual children are not arrows on the quotient.</p>
+<p>Compute root abstracts at each exit row by their bodies on the
+corresponding entrance images of the transported parameters. This
+includes arbitrary fresh bound arguments and the whole-array pin follows
+from the pin on the outer parameters. At the sites use the same
+evaluation on shifted parameters in the tree, with the abstract on the
+returned parameters in the tag. At level zero use the ultrapower class
+of the R results on representatives of those parameters. This operation
+at the root has already been defined from the body at the preceding step
+of term induction. Changes of representatives leave a common broad tree
+on which whole shifted values agree, by agreement on the descendant
+subtrees and on the tags from all preceding prefixes. Thus the check is
+uniform over the bound variables. With the indicated entrance
+representatives, rising along v from <span
+class="math inline">h_w</span> gives <span
+class="math inline">h_{wv}</span>. The tags agree by prefix induction,
+starting with the constant class. These checks give substitution,
+conversion and the identity clauses. H-equivalent bodies agree at
+arbitrary tuples on all rows and then on tags, giving Logical
+Equivalence. This verifies C as in the forecast construction. In
+particular root inclusion tests all P and Q rows, and site inclusion
+tests the tree on a broad subtree and the tag. For a level-zero tag this
+uses R inclusion on a U-large set. No intersection of U-large sets
+indexed by bound variables is used.</p>
+<p><strong>Root Boolean Completeness.</strong> Let L be the actual
+family of relations of any one type selected by a property with pin N.
+Thus L is invariant under the symmetries fixing N pointwise. For a join
+at u take the union of the rows of all X in L at all v agreeing with u
+on N, separately for P and every Q word. This table has pin N and P
+respects postcomposition by G. It bounds L. For minimality suppose Z
+bounds L and has pin B containing N. Given X in L and v as above, choose
+g in G fixing N and moving the pin of X outside N off B. Choose a
+surjection r agreeing with u on B and with rg agreeing with v on the pin
+of X. These prescriptions are compatible on the overlap and all finite
+prescriptions extend. The row of X at v equals the row of gX at r. As gX
+belongs to L this is contained in the row of Z at r, equal to its row at
+u. This proves minimality simultaneously for both kinds of rows, so
+complements give the required meets.</p>
+<p><strong>Root finite bound.</strong> Suppose F is inextensible, with
+infinitely many distinct current tuples <span
+class="math inline">x_n</span>. At the empty-word site the current
+members of <span class="math inline">h_\varepsilon F</span> are all of
+the form <span class="math inline">h_\varepsilon y</span> for some root
+tuple y. Indeed take the root tester full except at <span
+class="math inline">Q(u,\varepsilon)</span>, where for every u it
+accepts exactly the entire image of root tuples by <span
+class="math inline">h_\varepsilon</span>. This tester necessarily
+accepts every root tuple at every loop and entrance, so the asserted
+inclusion follows by weak inextensibility.</p>
+<p>At that site take the tester with full tree and return tag
+represented by root tests <span class="math inline">Z_n</span>. Each
+test <span class="math inline">Z_n</span> has full exit rows. Its
+current row at u omits just <span class="math inline">u x_n</span> if u
+is injective on the union of the first n points of D and a pin of <span
+class="math inline">x_n</span>, and is full otherwise. This table has a
+finite pin and the required postcomposition symmetry. For every fixed y,
+for all sufficiently large n, <span class="math inline">Z_n</span>
+necessarily accepts y. Indeed the first n points then include a pin of y
+and y differs from <span class="math inline">x_n</span>. Under the
+injectivity guard u acts on both tuples exactly as a single permutation,
+hence cannot identify them. This guard is needed since arbitrary
+surjections can identify tuples.</p>
+<p>Consequently the site tester necessarily accepts every current member
+of <span class="math inline">h_\varepsilon F</span> by the constant
+return of each <span class="math inline">h_\varepsilon y</span>. But its
+tag does not contain the returned F since the identity row at every n
+omits <span class="math inline">x_n</span>. This contradicts weak
+inextensibility at that site. The extension must be finite. The
+distinction between the two comparisons matters here. A root row at a
+specified word is compulsory, even though the children in the
+corresponding site tree are compared only on a large set.</p>
+<p><strong>Finite bound throughout.</strong> At the sites use the child
+test of the forecast construction. For an inextensible relation with
+current extension E, at U-many children n the shifted relation is weakly
+inextensible. Each such child’s current extension projects by parent
+tags onto at least E. Otherwise use there a tester with full tree and
+parent tag omitting a missed tuple in the parent’s current row, full
+elsewhere. Each child member necessarily passes, but inclusion fails on
+return. For infinite E choose a child tuple <span
+class="math inline">y_n</span> at each good n with their parent
+projections distinct. At the parent take the tester full except for
+omitting <span class="math inline">y_n</span> at those one-letter words,
+with full tag. Every fixed tuple passes necessarily since a rise
+remembers its parent, so it can meet this omission at most once. Yet
+inclusion fails on every broad tree. This excludes infinite inextensible
+extensions at every level. Ordinary finite extensions are Frege finite
+by finite adjunction. The root bound and all level bounds give necessary
+Finite Inextensibility by the row and tag clauses, hence also necessary
+Finite Rigidity.</p>
+<p>GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 26 December
+2026.</p>
+<h2 id="paper-references">Paper references</h2>
+<ul>
+<li><strong>Background: Classicism.</strong> Bacon, Andrew, and Cian
+Dorr (2024). Classicism. In Peter Fritz and Nicholas K. Jones (eds),
+Higher-Order Metaphysics, Oxford University Press, pp. 109–190. The map
+was built from the draft dated 16 May 2023, 87 pages, which does not
+differ materially from the published version; all page, proposition and
+footnote locators in this map refer to that draft’s numbering. — §1.3,
+the definition of C</li>
+</ul>
+</body></html>

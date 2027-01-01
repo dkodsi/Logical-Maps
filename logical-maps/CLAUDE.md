@@ -58,18 +58,26 @@ and reports unless it is asked for by name.
   processes (`PMAP_JOBS=1` for serial), and reading the rankings back from
   `.cache/rankings/` when the records' logical content and `pmap.py` are unchanged
   since the last build; it also regenerates
-  `data.json`, write-ups, and downloadable topic files. The viewer's payload (the page and
-  `build/<topic>/data.json`) is size-encoded by `compact_viewer_payload` to stay under the
+  `data.json.gz`, write-ups, and downloadable topic files. The viewer's payload (the page and
+  `build/<topic>/data.json.gz`, which has every part of it inline) is size-encoded by `compact_viewer_payload` to stay under the
   host's 25 MiB per file, and `decodePayload` in `viewer/template.html` restores it exactly;
-  change the two together. The bundle's `data.json` is not encoded. When the encoded payload
-  would still exceed `VIEWER_PAYLOAD_TARGET` (20 MiB), `truncate_rankings` cuts the stored
-  rankings first, every report to one common rank: whole above it, and below it only the core
+  change the two together. Above `VIEWER_PAYLOAD_TARGET` (20 MiB) `share_repeats` also stores
+  every repeated value once (`restoreRepeats` in the page, `restore_repeats` in Python).
+  On these large maps, publish all generated `model-details-*.js` files alongside `index.html`.
+  A model or group page loads one of them. A full-text Changes search loads any remaining
+  files. Keep the order of general arguments and conditions in sync with `split_model_details`,
+  which refers to their text by index. Only the
+  unfiltered proved base uses the build's model verdicts. Both JSON downloads stay complete.
+  Run `node scripts/check_model_details_ui.cjs` to check loading, retry and links.
+  The rankings are a file of their own
+  (`PAGE_CHUNKS`), and when that would exceed the target, `truncate_rankings` cuts the stored
+  rankings, every report to one common rank: whole above it, and below it only the core
   questions, model checks, recorded conjectures and the first thirty rows among each category's
-  and each named view's principles. A cut report is marked `truncated`; a list in the viewer
+  and each named view's principles; the interesting questions are kept whole. A cut report is marked `truncated`; a list in the viewer
   that reaches below the cut ends with "Open questions truncated" and the number of open
   questions among the shown principles that the page does not store (`unstoredQuestions`,
-  counted from the status table, so the settled share and counts are unaffected). The
-  bundle's `data.json` keeps every row. `build` warns when a file it writes exceeds the host's
+  counted from the status table, so the settled share and counts are unaffected). `pmap.py
+  data` writes every row. `build` warns when a file it writes exceeds the host's
   limit. A topic's `verification/` directory (standalone replay packages) stays in the
   repository and is left out of `source.zip` and the bundle.
 - `python3 scripts/pmap.py status` — counts, open pairs, redundancies.
@@ -84,16 +92,18 @@ and reports unless it is asked for by name.
   an exclusion or a fitting model; a model check is scored the same way. A row that a
   recorded conjecture asks about carries that record (a bronze star and a details
   link; silver or gold when the record sets `tier`). The viewer's sections are
-  "High-Value Questions", "Core Questions" (no premise or one; A ∧ B ⇒ ⊥; A ∧ B ⇒ C
+  "Conjectures" (first), "Core Questions", "High-Value Questions", "Interesting Questions" (up to four premises about related
+  principles, `Lynchpins.interesting`, stored as each report's `interesting`; the `INTERESTING_*`
+  constants set its bars, weighting and variety; its share of open questions is each progress entry's
+  `interesting`, from `Lynchpins.interesting_progress`), and "Automatically Generated Conjectures"; core means (no premise or one; A ∧ B ⇒ ⊥; A ∧ B ⇒ C
   with C ⇒ A and C ⇒ B established; ranked by the geometric mean of the core
-  questions each answer settles, itself included, as `core_rank`, `core_yes`, `core_no` on the stored rows) and
-  "Conjectures". `Lynchpins`
+  questions each answer settles, itself included, as `core_rank`, `core_yes`, `core_no` on the stored rows). `Lynchpins`
   in `scripts/pmap.py` is the only implementation: `build` stores its full rankings and
-  settled share per background preset in `data.json` (also `derived.json` and the
+  settled share per background preset in `data.json.gz` (also the
   bundle's OPEN-QUESTIONS.md §2, which skip a sparse map with over three quarters of
   its questions open), and the viewer's Conjectures tab only looks them up, so an
   ad-hoc background shows none. The viewer filters by shown principles before
-  taking the top 30 high-value questions, core questions and automatic conjectures; recorded
+  taking the top 30 of each list of questions; recorded
   conjectures are uncapped. Premise combinations provably equivalent under the
   background, and consequents equivalent given those premises, share one ranked
   row, displayed with “or”. Hidden alternatives are omitted; a group remains if
@@ -114,7 +124,7 @@ and reports unless it is asked for by name.
   argument with verdicts on an older model ½, revisions nothing).
 - `python3 scripts/pmap.py published` — the publication ledger, `topics/<topic>/published.json`:
   the first day each record, change, argument and revision appeared in the published
-  `build/<topic>/data.json`, read from the last commit of each day of `origin/main`'s
+  `build/<topic>/data.json.gz` (plain `data.json` before late December 2026), read from the last commit of each day of `origin/main`'s
   first-parent history (`published_items` gives the keys; `--rebuild` rereads every day).
   `history` runs it too, so the step after a merge covers both ledgers. A build gives each of
   them that day as `published` (`apply_published`), or the build's own day when the ledger has
@@ -133,9 +143,12 @@ and reports unless it is asked for by name.
   `--python /path/to/venv/bin/python` tests a clean requirements-only environment.
 - `python3 scripts/pmap.py bundle` — writes `build/<topic>/<topic>-map.zip`, the
   self-contained working copy handed to a person or an AI (MAP.md, OPEN-QUESTIONS.md,
-  README/AGENTS rules, data.json, derived.json, the YAML tree, and the tooling).
+  README/AGENTS rules, the YAML tree, and the tooling).
   `build` runs it too. Regenerate it after changing records, and never hand-edit
   its generated Markdown — the generators live in `scripts/pmap.py`.
+- `python3 scripts/pmap.py data` — writes `<topic>-data.json` in the current directory: the
+  records, prose and full rankings as plain JSON, a shared argument's text given only on the
+  argument itself, as in `MAP.md`. It is too large to publish; the bundle's README points to it.
 - `python3 scripts/pmap.py lean` — regenerate `<lib>/Statements.lean` from the records.
   `build` runs it too. Never edit that file by hand.
 - `python3 scripts/pmap.py lean-check` — build the topic's Lean library and audit every
@@ -256,6 +269,10 @@ When you (an AI) add or edit a result or model:
   When a group generates variants, every argument (own or shared) applies to
   every variant unless its `when` limits it: give `when` to any argument that
   relies on a particular setting, and check the variants' verdicts.
+- When what is necessary at one model is true at another (an arrow leads there), record
+  it once under `sees` (README, "Models that see others") rather than arguing each
+  verdict. When you add a principle, add it to the right list of `visibility.yaml`:
+  `boxed` if its necessitation is a principle too, `impure` if it mentions Σ.
 - Mark a model argument (own, shared or general) `choice: free` once you have
   checked that it does not use the axiom of choice, and `choice: uses` when it
   does. Variants at a `choiceless` parameter value (README, "Model groups")
@@ -333,12 +350,9 @@ When you (an AI) add or edit a result or model:
 - A graph view may supply a Principles tab by listing
   `index_sections: [{name, categories: [id, ...]}, ...]` in that view. Its
   principles make up the optional overview. Other entries stay searchable
-  and available separately. Unlisted categories go into a final section. A matching
+  and available separately. Other categories keep their own headings. A matching
   `necessary-` record with a □ name has its own link on the same line.
   This display grouping has no effect on inference or assumptions.
-- The optional auxiliary_principles list omits the named families, including
-  their matching boxed forms, from the standard index and graph. The full
-  index and graph still offer every principle. Search includes auxiliaries.
 - Use `background_presets` for named viewer assumption packages, with `id`,
   `name`, `category`, `principles`, and optional `default: true`. Defaults are
   removable and overridden by explicit URL selections; do not promote them

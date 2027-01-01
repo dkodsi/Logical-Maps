@@ -379,8 +379,25 @@ sentence of the language of the fixed signature Sigma, if true, is
 necessary. A sentence schema, standing to No Pure Contingency as
 Possibility Maximalism (signature Σ) stands to Possibility Maximalism
 (pure).</li>
+<li><strong>¬ Intensional Choice.</strong> If a property is necessarily
+instantiated, then some property entailing it is necessarily uniquely
+instantiated.</li>
+<li><strong>¬ Relational Choice.</strong> Every serial binary relation
+has a functional subrelation.</li>
 <li><strong>¬ McKinsey.</strong> The McKinsey axiom: whatever is
 necessarily possible is possibly necessary.</li>
+<li><strong>¬ □Atomicity.</strong> Necessarily, every non-bottom entity
+of each relational type has an atom below it.</li>
+<li><strong>¬ □Atomicity (type t).</strong> Necessarily, every
+non-bottom proposition has an atom below it.</li>
+<li><strong>¬ □Finite Inextensibility.</strong> Necessarily, every
+inextensible relation, including a proposition, is finite.</li>
+<li><strong>¬ □Finite Rigidity.</strong> Necessarily, every rigid
+relation, including a proposition, is finite.</li>
+<li><strong>¬ □Finite Weak Inextensibility.</strong> Necessarily, every
+weakly inextensible relation, including a proposition, is finite.</li>
+<li><strong>¬ □Finite Weak Rigidity.</strong> Necessarily, every weakly
+rigid relation, including a proposition, is finite.</li>
 </ul>
 <h2 id="definition">Definition</h2>
 <p>A symmetric ideally-full model in the sense of Dorr’s draft
@@ -628,6 +645,162 @@ class="math inline">t</span>), denoting propositions <span
 class="math inline">p,q</span> that meet the conditions of
 independent-pair. Here: This is the interpretation. By Claude Opus 5.5
 (Anthropic), prompted by Cian Dorr, 2026-12-02.</em></p>
+<h3 id="fails-intensional-choice.">Fails Intensional Choice.</h3>
+<p>At the type of the condition’s <span class="math inline">F</span>.
+Suppose <span class="math inline">G</span> entails <span
+class="math inline">F</span> and is necessarily uniquely instantiated.
+Let <span class="math inline">h</span> be the world that the condition
+gives for <span class="math inline">G</span>, and let <span
+class="math inline">\{y\}</span> be the extension of <span
+class="math inline">G</span> at <span class="math inline">h</span>. Then
+<span class="math inline">y</span> is in the extension of <span
+class="math inline">F</span> at <span class="math inline">h</span>,
+since <span class="math inline">G</span> entails <span
+class="math inline">F</span>. By the condition a permutation moves <span
+class="math inline">y</span> and preserves the extension of <span
+class="math inline">G</span> at <span class="math inline">h</span>; so
+that extension also contains something other than <span
+class="math inline">y</span>, a contradiction. <span
+class="math inline">F</span> is necessarily instantiated, so Intensional
+Choice fails for it. In the usual case let the set <span
+class="math inline">N</span> pin <span class="math inline">G</span> down
+and take <span class="math inline">h</span> and <span
+class="math inline">g</span> as described there. Since <span
+class="math inline">g\circ h</span> agrees with <span
+class="math inline">h</span> on <span class="math inline">N</span>, the
+extension of <span class="math inline">G</span> at <span
+class="math inline">g\circ h</span> is the same as at <span
+class="math inline">h</span>; by symmetry it is also the image of that
+extension under <span class="math inline">g</span>. So <span
+class="math inline">g</span> preserves the extension of <span
+class="math inline">G</span> at <span class="math inline">h</span>. The
+condition collapse-onto-point describes the case in which <span
+class="math inline">h(N)</span> is a single point outside the extension
+of <span class="math inline">F</span> at <span
+class="math inline">h</span>.</p>
+<p><em>General argument
+<code>arguments/intensional-choice-moved-instances</code>. It requires
+that There is a necessarily instantiated entity <span
+class="math inline">F</span> of some type <span
+class="math inline">\sigma t</span> at the evaluation object such that,
+for every entity <span class="math inline">G</span> of that type there,
+some world <span class="math inline">h</span> that counts for necessity
+there has every member of <span class="math inline">F</span>’s extension
+at <span class="math inline">h</span> sent to something else by a
+permutation of the domain that preserves <span
+class="math inline">G</span>’s extension at <span
+class="math inline">h</span>. (The usual case: entities are
+<a class="xref" data-xref="symmetry-constraint" href="../index.html#background/models/symmetry-constraint">symmetric</a>
+and
+<a class="xref" data-xref="pinning" href="../index.html#background/models/pinning">pinned
+down</a> by small sets of points, and for every pinning set <span
+class="math inline">N</span> there is an arrow <span
+class="math inline">h</span> (where tables are compared by a filter, one
+in every large set of the arrows compared) such that each member of
+<span class="math inline">F</span>’s extension at <span
+class="math inline">h</span> is moved by a symmetry <span
+class="math inline">g</span> of <span class="math inline">h</span>’s
+target that fixes <span class="math inline">h(N)</span> pointwise, with
+<span class="math inline">g\circ h</span> again an arrow. If the model
+is obtained by compactness from models with the same true pure
+sentences, this is required of those.) The worlds that </em>count for
+necessity* at an object are such that a proposition is necessary there
+if and only if it is true at all of them; in an action model they are
+the arrows out of the object. Where tables are compared by a filter or
+on broad trees, no single arrow counts, and “some world that counts” may
+be read as some arrow in each large set. In a Boolean-valued model the
+worlds include all choices of the generic filter that reads the values.
+Here: Fix a point <span class="math inline">a</span>. At an arrow <span
+class="math inline">h</span> let <span class="math inline">F</span> hold
+of the propositions that <span class="math inline">h(a)</span> and <span
+class="math inline">y</span> have the same image, for <span
+class="math inline">y</span> outside the block of <span
+class="math inline">h(a)</span>. Given <span
+class="math inline">N</span>, let <span class="math inline">h</span>
+send all of <span class="math inline">N</span> and <span
+class="math inline">a</span> to one point <span
+class="math inline">p</span> of <span class="math inline">W</span>.
+Every <span class="math inline">y</span> outside the block of <span
+class="math inline">p</span> is moved by a permutation of the other
+blocks, and the propositions for different <span
+class="math inline">y</span> differ. By Claude Opus 5.5 (Anthropic),
+prompted by Cian Dorr, in a trawl for cheaply settled verdicts; checked
+by Claude Opus 5.5 (Anthropic), prompted by Cian Dorr; this formulation,
+Claude Opus 5.6 (Anthropic), prompted by Cian Dorr, 2026-10-29.*</p>
+<p><em>Revised 2026-12-26 by Claude Opus 5.6 (Anthropic), prompted by
+Cian Dorr:</em> Stated for permutations that preserve the extension of
+<span class="math inline">G</span>, with symmetry and pinning as the
+usual case, so that it no longer requires symmetric-domains and covers
+infinite pinning sets, sinks and symmetries that are not arrows.</p>
+<h3 id="fails-relational-choice.">Fails Relational Choice.</h3>
+<p>Suppose <span class="math inline">S</span> is a functional
+subrelation of <span class="math inline">U</span> at the evaluation
+object. Take the <span class="math inline">x</span> that the condition
+gives for <span class="math inline">S</span>. Since <span
+class="math inline">S</span> is functional, it relates <span
+class="math inline">x</span> to exactly one <span
+class="math inline">y</span>, and <span class="math inline">U</span>
+relates <span class="math inline">x</span> to <span
+class="math inline">y</span>, as <span class="math inline">S</span> is a
+subrelation of <span class="math inline">U</span>. Let <span
+class="math inline">\pi</span> be the permutation given for this <span
+class="math inline">y</span>. It preserves the extension of <span
+class="math inline">S</span> and fixes <span
+class="math inline">x</span>, so <span class="math inline">S</span> also
+relates <span class="math inline">x</span> to <span
+class="math inline">\pi y</span>, and <span class="math inline">\pi y\ne
+y</span>. So <span class="math inline">S</span> is not functional. But
+<span class="math inline">U</span> is serial, so Relational Choice fails
+at the evaluation object for <span class="math inline">U</span>. In the
+first usual case, <span class="math inline">U</span> is <span
+class="math inline">\lambda Xy\, .\,Xy\lor\neg\exists z\, .\,Xz</span>,
+a closed term, and <span class="math inline">x</span> is defined from
+<span class="math inline">a</span> and <span
+class="math inline">b</span>, so both are in the domains of any model;
+<span class="math inline">\pi</span> comes from a symmetry of the model
+and exchanges <span class="math inline">a</span> and <span
+class="math inline">b</span>, and so fixes <span
+class="math inline">x</span>.</p>
+<p><em>General argument
+<code>arguments/relational-choice-movable-outputs</code>. It requires
+that There is an entity <span class="math inline">U</span> of some type
+<span class="math inline">\sigma\tau t</span> at the evaluation object
+that relates everything there to something, such that for every entity
+<span class="math inline">S</span> of that type some <span
+class="math inline">x</span> of type <span
+class="math inline">\sigma</span> has the following property: each <span
+class="math inline">y</span> to which <span class="math inline">U</span>
+relates <span class="math inline">x</span> is sent to something else by
+some permutation <span class="math inline">\pi</span> of the domains
+that fixes <span class="math inline">x</span> and preserves the
+extension of <span class="math inline">S</span> there. (Two usual cases.
+If two distinct entities <span class="math inline">a</span> and <span
+class="math inline">b</span> of one type are exchanged by a symmetry of
+the model (an arrow, or a member of an external group) that preserves
+the extension of <span class="math inline">S</span>, let <span
+class="math inline">U</span> relate a property <span
+class="math inline">X</span> to its instances, or to everything if it
+has none, and let <span class="math inline">x</span> be <span
+class="math inline">\lambda z(z=a\lor z=b)</span>, which such a symmetry
+fixes because it is defined from <span class="math inline">a</span> and
+<span class="math inline">b</span> symmetrically. And if <span
+class="math inline">S</span> is always fixed by the symmetries that fix
+some small set, it is enough that some <span
+class="math inline">\pi</span> among these fixes <span
+class="math inline">x</span> and moves <span
+class="math inline">y</span>.) Here: Let the finite set <span
+class="math inline">N</span> pin <span class="math inline">S</span>
+down, let <span class="math inline">\{a,a&#39;\}</span> be a block
+disjoint from it and <span class="math inline">c</span> a point outside
+both, and exchange <span class="math inline">a</span> and <span
+class="math inline">a&#39;</span>. This moves the proposition that <span
+class="math inline">c</span> and <span class="math inline">a</span> have
+the same image to the one that <span class="math inline">c</span> and
+<span class="math inline">a&#39;</span> have; block-respecting functions
+separate the two. By Claude Fable 5.1 (Anthropic), prompted by Cian
+Dorr, after Cian Dorr’s observation that a choice over the individuals
+cannot be finitely pinned down; this formulation, Claude Opus 5.6
+(Anthropic), prompted by Cian Dorr, 2026-12-26.</em></p>
 <h3 id="fails-mckinsey.">Fails McKinsey.</h3>
 <p>Every world sees a <span class="math inline">p</span>-world and a
 <span class="math inline">\neg p</span>-world, so <span
@@ -647,6 +820,31 @@ block permutation: every world sees a constant map at <span
 class="math inline">\star</span> and one into <span
 class="math inline">W</span>. By Claude Opus 5.5 (Anthropic), prompted
 by Cian Dorr, 2026-12-09.</em></p>
+<h3
+id="fails-atomicity-atomicity-type-t-finite-inextensibility-finite-rigidity-finite-weak-inextensibility-finite-weak-rigidity.">Fails
+□Atomicity, □Atomicity (type t), □Finite Inextensibility, □Finite
+Rigidity, □Finite Weak Inextensibility, □Finite Weak Rigidity.</h3>
+<p><a class="xref" data-xref="symmetric-paired-sites-at-w" data-default="1" href="symmetric-paired-sites-at-w.html">Symmetric
+paired sites evaluated at W</a> is seen from this model: The two records
+evaluate the same model at different objects, and there are arrows from
+this one to the other. So every pure sentence necessary here is true
+there. Not necessary here, since they or their necessitations fail
+there:
+<a class="xref" data-xref="atomicity-r" data-default="1" href="../index.html#principle/atomicity-r">Atomicity</a>,
+<a class="xref" data-xref="atomicity-t" data-default="1" href="../index.html#principle/atomicity-t">Atomicity
+(type t)</a>,
+<a class="xref" data-xref="finite-inextensibility-r" data-default="1" href="../index.html#principle/finite-inextensibility-r">Finite
+Inextensibility</a>,
+<a class="xref" data-xref="finite-rigidity-r" data-default="1" href="../index.html#principle/finite-rigidity-r">Finite
+Rigidity</a>,
+<a class="xref" data-xref="finite-weak-inextensibility-r" data-default="1" href="../index.html#principle/finite-weak-inextensibility-r">Finite
+Weak Inextensibility</a>,
+<a class="xref" data-xref="finite-weak-rigidity-r" data-default="1" href="../index.html#principle/finite-weak-rigidity-r">Finite
+Weak Rigidity</a>.</p>
+<p><em>Address:
+<code>symmetric-paired-sites-at-v-sigma-independent-pair#sees-symmetric-paired-sites-at-w</code>.
+By Claude Opus 5.6 (Anthropic), prompted by Cian Dorr,
+2026-12-26.</em></p>
 <h2 id="sources">Sources</h2>
 <ul>
 <li><strong>Dorr, 29 Oct 2026</strong> — Cian Dorr’s two-object

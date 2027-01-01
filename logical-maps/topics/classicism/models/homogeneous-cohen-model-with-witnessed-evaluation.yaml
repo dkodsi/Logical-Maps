@@ -1,0 +1,78 @@
+id: homogeneous-cohen-model-with-witnessed-evaluation
+name: Homogeneous Cohen model with witnessed evaluation
+group: full-boolean-valued
+settings:
+  algebra: one-cohen-real
+  evaluation: ultrafilter
+  individuals: natural-numbers
+  signature: mixed
+certificate:
+  source_id: misc
+  produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  recorded_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  checked_by:
+    - >-
+      GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 25 December 2026
+  date: '2026-12-25'
+sources:
+  - >-
+    GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Homogeneous and mixed Boolean models for analytic
+    necessitism and the continuum hypothesis, 25 December 2026.
+source_names:
+  - Astra via Kodsi, 25 Dec
+references:
+  - paper: bacon-dorr-classicism
+    role: background
+    locator: §1.3, the definition of C
+purpose: >-
+  Varies [[mixed-boolean-model-with-infinitely-many-individuals]] by using the Cohen algebra by itself,
+  without a two-element factor. The symmetries of the Cohen algebra settle every closed sentence of the
+  signature, giving No Contingency(Σ), while the Cohen real makes Analytic Necessitism fail. Without the
+  two-element factor there is no designated atom at which to evaluate, so an ultrafilter chosen to supply
+  witnesses is used instead.
+sigma_scope: any Σ
+definition: >-
+  This is not literally an [[action-model|action model]].
+meets:
+  finite-extension-properties-everywhere: >-
+    The worlds are the ultrafilters that supply witnesses for existential statements. The property that
+    assigns to each entity the Boolean value with which its extension is finite is admitted. If that value
+    belongs to such an ultrafilter, so does the value with which the extension is some particular finite
+    set; and conversely.
+  infinitely-many-individuals-everywhere: The individuals are the natural numbers.
+  infinitely-many-propositions-everywhere: The propositions are the elements of an infinite Boolean algebra,
+    the same at every world.
+  no-atoms-anywhere: >-
+    The algebra of the Cohen forcing has no atoms, and this passes to the elementary substructure. Every
+    world sees every world, and entailment is the order of the algebra.
+  full-actual-extensions-everywhere: >-
+    All functions from tuples to the algebra are admitted, and identities have the value top or bottom.
+    So the relational entities are all the names for sets of tuples of members of the ground domains,
+    as the Boolean-valued universe has them.
+  uniform-well-orders: >-
+    Take the relation whose value is top or bottom according to a fixed well-order of the domain in the
+    ground universe. For any property $X$, the join of its values is below the join over $x$ of the meet
+    of $X(x)$ with the complements of the values of $X$ at earlier members, by induction along the order;
+    so the claim that $X$ has a least instance if it has any has value top.
+  pure-named-constant: Every relational constant denotes the top element of its type.
+  countable-family-without-join: >-
+    Let $a_0,a_1,\dots$ be infinitely many pairwise incompatible propositions, given by a sequence in
+    the ground, and let $c$ be an infinite set of numbers, with infinite complement, generic over the
+    ground, so that no infinite ground set is included in it or in its complement. Such a set is given
+    in the model by a function from numbers to Boolean values. Let the property hold of $a_n$ with the
+    value of "$n\in c$"; with the evaluation, its extension is $\{a_n:n\in c\}$, and pairing $a_n$ with
+    $n$ numbers it. If a proposition $z$ is entailed by all of these, the set of $n$ for which $a_n$ entails
+    $z$ is in the ground and includes $c$; so it contains some $n\notin c$, and $r$ may be $a_n$.
+arguments:
+  - id: construction
+    choice: uses
+    holds:
+      - necessary-distinctness-necessary-r
+      - no-contingency-signature-r
+      - potential-infinity-e
+    fails:
+      - analytic-necessitism
+    writeup: homogeneous-cohen-model-with-witnessed-evaluation
+    text: >-
+      Homogeneity makes every closed signature sentence modally settled, while the new Cohen real prevents
+      any rigid necessarily full real number structure.

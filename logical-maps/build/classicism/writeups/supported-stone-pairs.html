@@ -341,45 +341,21 @@ class="math inline">F\subseteq\mathbb N</span>. A set or element has
 finite support when some <span class="math inline">H_F</span> fixes it.
 The old individual domain <span class="math inline">J</span>, old point
 and all its carriers are chosen first.</p>
-<p>Choose a strong limit cardinal <span class="math inline">\mu</span>
-of uncountable cofinality exceeding the bound in the ordinal calculation
-below. For example iterate powersets above that bound for <span
-class="math inline">\omega_1</span> stages and take the limit. Form the
-following set of presentations: for each finite <span
-class="math inline">F</span> and nonzero cardinal <span
-class="math inline">\lambda&lt;\mu</span>, take all nontrivial Boolean
-algebras on <span class="math inline">\lambda</span> with an action of
-<span class="math inline">H_F</span> by automorphisms such that every
-element has finite support and every finitely supported subset has a
-supremum. For an <span class="math inline">H_F</span>-action, finite
-support means being fixed by some <span class="math inline">H_{F\cup
-E}</span> with <span class="math inline">E</span> finite. These
-conditions are conditions on ordinary sets and functions in ZFC.</p>
-<p>Write <span class="math inline">C_F=(C_2)^F</span>, so <span
-class="math inline">G=C_F\times H_F</span>. For each presentation <span
-class="math inline">A</span> include the algebra <span
-class="math inline">K_A=A^{C_F}</span> with its <span
-class="math inline">G</span>-action: <span
-class="math inline">C_F</span> translates coordinate indices and <span
-class="math inline">H_F</span> acts on their values. The product is
-finite. Every element is finitely supported. A supported family has a
-coordinatewise supremum, since each projected family is supported for
-the <span class="math inline">H_F</span>-action on <span
-class="math inline">A</span>. The factor at the identity of <span
-class="math inline">C_F</span> is a principal interval isomorphic to
-<span class="math inline">A</span> by an isomorphism equivariant under
-<span class="math inline">H_F</span>.</p>
-<p>Take <span class="math inline">L</span> to consist of the finitely
-supported elements in the product of all these <span
-class="math inline">K_A</span>, with the action in each coordinate just
-defined. Its finite Boolean operations are those of the product. For any
-finitely supported family in <span class="math inline">L</span>, each
-projection is a supported family, and the vector of coordinate suprema
-is fixed by every group element fixing the family. This vector belongs
-to <span class="math inline">L</span> and is its supremum. For each
-<span class="math inline">A</span> the unit concentrated on its identity
-coordinate, with all other components zero, has precisely <span
-class="math inline">A</span> as its lower interval.</p>
+<p>Apply <a
+href="diagonal-tails-with-maximalist-exits.html#supported-boolean-intervals">supported
+Boolean intervals</a> with these countably many subgroups and a strong
+limit <span class="math inline">\mu</span> of uncountable cofinality
+above the ordinal bound below. Intersections correspond to unions of
+finite pins and conjugation is trivial. Explicitly <span
+class="math inline">G=C_F\times H_F</span> with <span
+class="math inline">C_F=(C_2)^F</span>. The section algebra for an <span
+class="math inline">H_F</span>-presentation <span
+class="math inline">A</span> is just <span
+class="math inline">A^{C_F}</span>, with <span
+class="math inline">C_F</span> translating indices and <span
+class="math inline">H_F</span> acting on entries. Every such section is
+supported since the index is finite. Use the supported product <span
+class="math inline">L</span> of these algebras.</p>
 <p>Use the <strong>external</strong> Stone space <span
 class="math inline">X=\operatorname{Ult}(L)</span>. The group acts on
 ultrafilters by direct image. Every clopen is <span
@@ -392,31 +368,41 @@ below this upper bound and disjoint from every member would contradict
 leastness. This restricted closure fact supplies everything required
 below. Individual ultrafilters need not have finite support.</p>
 <h2 id="the-action-model">The action model</h2>
+<p>The <a href="supported-infinite-stone-terminals.html">version with
+infinite terminals</a> uses the same construction. There is one optional
+old component <span class="math inline">K</span>. Fix the root
+individuals <span class="math inline">J</span> with their labels and
+pairs before forming <span class="math inline">L</span>. Use the full
+hierarchy at each terminal, the same everywhere, and send the root
+individuals to a single distinguished individual there.</p>
 <p>Adjoin a root with its identity as sole loop, one entrance to <span
-class="math inline">K</span>, and one entrance to a full one-world,
-single-individual hierarchy for each <span class="math inline">x\in
-X</span>. The old entrance is the identity on individuals <span
-class="math inline">J</span>; every sink entrance maps individuals to
-its one individual. All proper arrows include their old postcomposites.
-At a root relational type take three independent coordinates:</p>
+class="math inline">K</span> if present, and one to each terminal <span
+class="math inline">x\in X</span>. In the descriptor example the
+entrance to <span class="math inline">K</span> is the identity on <span
+class="math inline">J</span> and the terminals have one individual. All
+proper arrows include their old postcomposites. At a root relational
+type choose independently:</p>
 <ul>
 <li>any finitely supported actual tuple extension;</li>
-<li>any whole entity at <span class="math inline">K</span>;</li>
+<li>any whole entity at <span class="math inline">K</span> if
+present;</li>
 <li>any locally constant map <span class="math inline">X\to D^{\rm
 leaf}_\tau</span>.</li>
 </ul>
-<p>Each fixed sink type is finite. A section into it therefore has
-finitely many clopen fibres, whose union of supports supports the whole
-section. The group action on old values is inherited from <span
-class="math inline">K</span>, and on the sink family it permutes the
-sink objects. Thus all root entities have finite support. Give the
-public names their old coordinates, invariant actual extensions and
-homogeneous sink values. Term closure at the current identity follows by
-equivariance. At the old entrance use full old evaluation. At a sink all
-parameters are constant on a common clopen neighbourhood, so the whole
-resulting section is locally constant even for abstraction and
-quantification. The construction is a C action model. The entrance
-preserving individuals transfers signature Possibility+ by
+<p>A locally constant section on the compact space <span
+class="math inline">X</span> has finite image even for an infinite
+discrete codomain. Its finitely many clopen fibres have a common finite
+support, which supports the section. The group action on old values is
+inherited from <span class="math inline">K</span>, and on the sink
+family it permutes the sink objects. Thus all root entities have finite
+support. Give the public names their old coordinates, invariant actual
+extensions and homogeneous sink values. Term closure at the current
+identity follows by equivariance. At the old entrance use full old
+evaluation. At a sink all parameters are constant on a common clopen
+neighbourhood, so the whole resulting section is locally constant even
+for abstraction and quantification. The construction is a C action
+model. When <span class="math inline">K</span> is present, its entrance
+preserves individuals and transfers signature Possibility+ by
 composition.</p>
 <h2 id="the-ordinal-bound-and-revised-smallness">The ordinal bound and
 revised smallness</h2>
@@ -447,7 +433,8 @@ Consequently <span class="math display">
 |H|\le 2^{|\mathcal P(J^2)\times\mathcal P(J)|}\cdot |D_\rho(K)|\cdot
 |D^{\rm leaf}_\rho|.
 </span> All factors were fixed before choosing <span
-class="math inline">\mu</span>.</p>
+class="math inline">\mu</span>. Omit the old factor here and in the
+proposition order when <span class="math inline">K</span> is absent.</p>
 <p>Every member of <span class="math inline">H</span> is also fixed by
 all of <span class="math inline">G</span>. The collection of globally
 fixed ordinal-type entities is an invariant actual extension. Zero is
@@ -462,50 +449,15 @@ conversely. Thus <span class="math inline">Y</span> is fixed, and so is
 its limit. Ordinal induction gives the assertion. This fixedness matters
 because the injection in the smallness definition must be an available
 graph.</p>
-<p>Now take a current carrier <span class="math inline">B</span> of
-external size at least <span class="math inline">\mu</span>. Its
-elements each have one of countably many finite supports. Since <span
-class="math inline">\operatorname{cf}(\mu)&gt;\omega</span>, there is a
-finite <span class="math inline">F</span> fixing every element of some
-<span class="math inline">Y\subseteq B</span> of size <span
-class="math inline">\mu</span> individually. Every subset of <span
-class="math inline">Y</span> and every graph on its finite powers is an
-available actual extension. Since <span class="math inline">H</span> is
-fixed pointwise and has size below <span class="math inline">\mu</span>,
-an external injection from <span class="math inline">H</span> to <span
-class="math inline">Y</span> has supported graph and there is no
-injection the other way. Thus <span class="math inline">H&lt;Y</span> in
-the required internal sense. For a subcollection <span
-class="math inline">A&lt;Y</span> its cardinality <span
-class="math inline">\kappa</span> is externally below <span
-class="math inline">\mu</span>: any external bijection of these
-pointwise-fixed sets would be supported. Choose <span
-class="math inline">2^\kappa&lt;\mu</span> members of <span
-class="math inline">Y</span> and code all the subsets of <span
-class="math inline">A</span> by an incidence graph on them. The graph
-and the code set are supported. This supplies PowerClosed<span
-class="math inline">(Y)</span> for the native arbitrary-subcollection
-definition. Hence every revised-small <span class="math inline">B</span>
-has cardinality below <span class="math inline">\mu</span>.</p>
-<p>For such a small current CBA, choose a finite <span
-class="math inline">F</span> fixing its carrier and order. Every subset
-of its extension with finite <span
-class="math inline">H_F</span>-support is an admitted current predicate,
-so its external order has a supremum for every such subset and is a
-Boolean algebra. Transport the carrier and its <span
-class="math inline">H_F</span> action by a bijection to its cardinal.
-The resulting presentation occurs in the construction of <span
-class="math inline">L</span>; the isomorphism back to the original
-carrier is <span class="math inline">H_F</span>-equivariant by
-construction. The root proposition algebra has order <span
-class="math inline">\mathbf2\times D_t(K)\times L</span>. With zero in
-the current and old coordinates, the unit of the chosen presentation’s
-identity coordinate therefore realizes exactly the desired interval. The
-graph of the isomorphism is supported by <span
-class="math inline">F</span> and is an admitted current relation. The
-trivial Boolean algebra is realized below bottom. This verifies
-Mathematical Possibilism at every carrier type.</p>
+<p>The root is fixed, all supported current relations are admitted, and
+the ordinal benchmark is pointwise fixed and smaller than <span
+class="math inline">\mu</span>. The proposition order is <span
+class="math inline">\mathbf 2\times D_t(K)\times L</span>. Thus the <a
+href="diagonal-tails-with-maximalist-exits.html#supported-boolean-intervals">supported
+interval argument</a> gives Mathematical Possibilism at every carrier
+type, including for algebras complete only for supported families.</p>
 <h2 id="rigidity-powers-and-choice">Rigidity, powers and choice</h2>
+<p>Here we use the descriptor component and singleton terminals.</p>
 <p>For a weakly rigid outer bound <span class="math inline">E</span>
 with current tuple set <span class="math inline">U</span>, its old
 coordinate <span class="math inline">f</span> is weakly rigid at <span

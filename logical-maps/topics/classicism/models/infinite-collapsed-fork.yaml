@@ -1,0 +1,101 @@
+id: infinite-collapsed-fork
+name: 'Full action model: a fork with infinitely many parallel arrows'
+group: full-action-models
+settings:
+  construction: >-
+    There are three objects, $W$, $V$ and $Z$. Besides the identities there are one arrow $h$ from $W$ to
+    $V$, arrows $j_0,j_1,\ldots$ from $V$ to $Z$, one for each natural number, and one arrow from $W$ to
+    $Z$, which is $j_n\circ h$ for every $n$. The model is evaluated at $W$.
+  individuals:
+    text: >-
+      The individuals at each object are the natural numbers, fixed by every arrow.
+  sigma:
+    text: >-
+      The constants of Σ may be interpreted in any way.
+    sigma_scope: any Σ
+certificate:
+  source_id: misc
+  produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  recorded_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  checked_by:
+    - GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
+  date: '2026-12-24'
+sources:
+  - GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Short consequences of counting, 24 December 2026.
+source_names:
+  - OpenAI via Kodsi, 24 Dec
+references:
+  - paper: bacon-dorr-classicism
+    role: background
+    locator: §1.3, the definition of C
+purpose: >-
+  Varies [[full-three-object-fork]] by putting infinitely many parallel arrows, in place of two, between
+  its later objects. They agree after the first arrow, so there are only eight propositions at the start,
+  but infinitely many at the next object. Possible Infinity (type t) thus holds where the Infinity Schema
+  (type t) fails, together with □Grz, □Self-Atomicity, □Boolean Completeness and the □Axiom of Infinity
+  (type e).
+sigma_scope: any Σ
+meets:
+  full-model: Every intension of relational type is admitted at every object.
+  full-action-model: It is an action model with every intension of relational type admitted at every object.
+  extensionally-full: Every intension is admitted, so every set of tuples is an extension at the identity.
+  codomain-intensions: Every intension is admitted, in particular those whose value depends only on the
+    target.
+  identity-singletons: Every proposition is admitted, in particular the singleton of each identity arrow.
+  rigid-haecceity-disjunctions: >-
+    In a full model the disjunction of the haecceities of any set of tuples is admitted, and the rigid
+    relations are exactly these.
+  finite-extension-properties-everywhere: >-
+    Every intension is admitted, in particular one that holds at the identity of just the entities with
+    finite extensions.
+  nonidentity-arrow: $h$.
+  unretracted-arrow: No arrow returns.
+  nonepic-arrow: $j_0\circ h=j_1\circ h$.
+  actual-world-isolated: $\{1_W\}$ is in the domain, and no arrow returns to $W$.
+  irreversible-arrow: No arrow returns to $W$.
+  unique-retractions-everywhere: Only identities have retractions.
+  retracted-arrows-invertible-everywhere: Only identities have retractions.
+  trivial-isomorphisms-everywhere: Only identities are invertible.
+  trivial-left-stabilisers-everywhere: The only loops are identities.
+  comparable-arrows: The arrows out of $W$ form the chain $1_W$, $h$, $j_n\circ h$.
+  incomparable-arrows-somewhere: 'At $V$: $j_0$ and $j_1$.'
+  directed-arrows: The arrows out of $W$ form a chain.
+  undirected-arrows-somewhere: 'At $V$: $j_0$ and $j_1$.'
+  dead-end-arrow: The arrow to $Z$.
+  dead-end-arrows-everywhere: An arrow to $Z$, or $1_Z$.
+  comparable-free-arrows: All arrows out of $W$ are comparable.
+  free-nonepic-composite: $j_0\circ h=j_1\circ h$, fixed only by $1_Z$.
+  fixed-infinite-individuals: The natural numbers at every object, fixed by every arrow.
+  infinitely-many-individuals: The natural numbers at every object, fixed by every arrow.
+  infinitely-many-individuals-everywhere: The natural numbers at every object, fixed by every arrow.
+  finitely-many-propositions: There are three arrows out of $W$, so eight propositions.
+  finitely-many-propositions-somewhere: 2 at $Z$.
+  boundedly-many-propositions-somewhere: 2 at $Z$.
+  maximal-partial-order: A chain of three arrows.
+  maximal-partial-order-everywhere: At $V$ the $j_n$ lie above $1_V$; at $Z$ there is only $1_Z$.
+  incomparable-free-arrows-somewhere: At $V$, the arrows $j_0$ and $j_1$ to $Z$, whose only loop is its
+    identity.
+  real-number-structure-of-propositions-possible: >-
+    At $V$ the domains are full and there are infinitely many arrows out, the $j_n$. So the sets of natural
+    numbers inject into the propositions there, and every set of tuples is an actual extension.
+arguments:
+  - id: construction
+    choice: uses
+    holds:
+      - necessary-axiom-of-infinity-e
+      - possible-infinity-t
+      - necessary-self-atomicity-r
+      - necessary-grz
+      - necessary-boolean-completeness-r
+    fails:
+      - infinity-t
+    text: >-
+      *Self-Atomicity* is necessary. As the domains are full, an atom of a relational type is true of a single
+      tuple at a single arrow and of nothing elsewhere. If, taken along an arrow $k$, it has an instance at the
+      target of $k$, then $k$ is that arrow. It is still an atom there, since an arrow that gives $k$ when it
+      follows $k$ is an identity, the arrows other than identities always leading to a later object. *Grz* is
+      necessary, because no arrow returns and every chain of arrows is finite. The *Axiom of Infinity* at $e$ and
+      *Boolean Completeness* are necessary because there are infinitely many individuals and the domains are full.
+      There are three arrows from $W$, hence eight propositions there, and the *Infinity Schema* at $t$ fails. There
+      are infinitely many arrows from $V$, hence infinitely many propositions there; so *Possible Infinity* at $t$
+      holds at $W$.

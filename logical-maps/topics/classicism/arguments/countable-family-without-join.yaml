@@ -1,0 +1,16 @@
+id: countable-family-without-join
+requires:
+- countable-family-without-join
+choice: free
+fails:
+- countable-boolean-completeness-t
+by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi; this formulation, Claude Opus 5.6 (Anthropic), prompted by
+  Cian Dorr
+date: '2026-12-26'
+text: >-
+  Let $F$ be the property whose actual extension is $\{p_0,p_1,\dots\}$. The relation given with
+  it maps its instances one to one into the numerals, so $F$ is countable. Let $z$ be any upper
+  bound of $F$, that is, a proposition entailed by every $p_n$, and let $r$ be a proposition
+  compatible with $z$ and incompatible with every $p_n$. Then every $p_n$ entails $z\wedge\neg r$,
+  which is therefore an upper bound; and $z$ does not entail it, since $z$ is compatible with $r$.
+  So no upper bound is least.

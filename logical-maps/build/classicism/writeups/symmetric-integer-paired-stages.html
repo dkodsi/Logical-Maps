@@ -335,9 +335,7 @@ for a purely relational signature. A second proposition is two-hat
 necessary and fails distinctness-preserving necessity.</p>
 <p>Use the stages, arrows and words of the <a
 href="integer-stages-paired-individuals-glued-constants.html">integer-stage
-model</a>. The additional symmetry on admissible profiles makes the <a
-href="symmetric-surjection-products.html">Boolean join argument for
-symmetric products</a> applicable.</p>
+model</a>.</p>
 <h2 id="the-domains">The domains</h2>
 <p>The stages and coordinate labels are integers. In coordinate <span
 class="math inline">i</span>, every stage has <span
@@ -381,53 +379,66 @@ establishes term closure for C. Equality of relational entities is
 agreement of their continuation extensions on all target tuples.</p>
 <h2 id="why-all-admitted-families-have-joins">Why all admitted families
 have joins</h2>
-<p>At <span class="math inline">n</span> let <span
-class="math inline">A</span> be an admitted family of relations of one
-type and put <span
-class="math inline">E=A_{\mathrm{id},\epsilon}</span>. Enlarge a pin
-<span class="math inline">N</span> for <span
-class="math inline">A</span> to contain every partner of its elements
-and every singleton block at <span class="math inline">n</span>. There
-are only countably many coordinates, so <span
-class="math inline">N</span> stays countable. If <span
-class="math inline">\pi\in G_n</span> fixes <span
-class="math inline">N</span> pointwise, then <span
-class="math inline">\pi[E]=E</span> by pinning and equivariance.</p>
-<p>For <span class="math inline">(f,w):n\to m</span> set <span
-class="math display">
-J_{f,w}=\bigcup\{X_{k,w}:X\in E,\ k:n\to m,\ k|_N=f|_N\}.
-</span> This profile has pin <span class="math inline">N</span>.
-Postcomposing by an automorphism of <span class="math inline">m</span>
-permutes the eligible maps bijectively and transports their extensions,
-giving equivariance. The choice <span class="math inline">k=f</span>
-shows that <span class="math inline">J</span> is an upper bound of <span
-class="math inline">E</span>.</p>
-<p>Let <span class="math inline">Z</span> be any upper bound, with pin
-<span class="math inline">T</span>, and consider a contribution <span
-class="math inline">X_{k,w}</span> in the displayed union, with pin
-<span class="math inline">L</span> for <span
-class="math inline">X</span>. Close <span class="math inline">T</span>
-and <span class="math inline">L</span> under partners. Choose <span
-class="math inline">\pi\in G_n</span> fixing <span
-class="math inline">N</span> pointwise and moving all doublets of <span
-class="math inline">L</span> outside <span class="math inline">N</span>
-off <span class="math inline">T</span>. There are <span
-class="math inline">\aleph_1</span> ordinary doublets in every
-coordinate, and only countably many to avoid. Prescribe <span
-class="math inline">r:n\to m</span> on <span
-class="math inline">T</span> as <span class="math inline">f</span>, and
-on <span class="math inline">\pi[L]</span> as <span
-class="math inline">k\pi^{-1}</span>. On the overlap these prescriptions
-agree, since the overlap lies in <span class="math inline">N</span> and
-<span class="math inline">k|_N=f|_N</span>. Their domains are unions of
-blocks, so extend them to a block-respecting map on the remaining
-blocks. Now <span class="math inline">\pi X\in E</span> and <span
-class="math display">
-X_{k,w}=X_{r\pi,w}=(\pi X)_{r,w}\subseteq Z_{r,w}=Z_{f,w}.
-</span> Hence <span class="math inline">J\le Z</span>. This argument
-applies at every stage and every relational type, including <span
-class="math inline">t</span>, and proves necessary Boolean
+<h3 id="joins-by-amalgamation-on-pins">Joins by amalgamation on
+pins</h3>
+<p>The <a href="symmetric-surjection-products.html">symmetric surjection
+proof</a> generalizes to other arrow systems as follows.</p>
+<p>Fix one site and one relational type, allowing the empty argument
+tuple at <span class="math inline">t</span>. Assume entailment is
+rowwise inclusion. On the arrows under consideration admit all pinned,
+target-equivariant profiles. Write <span class="math inline">k\equiv_S
+f</span> when the target, any auxiliary labels (here the word), and the
+restrictions to the source pin <span class="math inline">S</span> agree.
+Thus postcomposition by a target symmetry bijects the classes of arrows
+and acts on rows by direct image. Pins can be enlarged jointly.</p>
+<p>Let <span class="math inline">E</span> be the current extension of an
+admitted family with pin <span class="math inline">S</span>. The
+pointwise fixers of <span class="math inline">S</span> preserve <span
+class="math inline">E</span> by pinning and equivariance at the
+identity. For <span class="math inline">k\equiv_S f</span> and pins
+<span class="math inline">T,U</span> containing <span
+class="math inline">S</span>, require an arrow <span
+class="math inline">a</span> and a source symmetry <span
+class="math inline">\pi</span> fixing <span class="math inline">S</span>
+pointwise such that <span class="math display">
+a\equiv_T f,\qquad a\pi\equiv_U k.
+</span> Form the union <span class="math display">
+J_f=\bigcup\{X_k:X\in E,\ k\equiv_S f\}.
+</span> Allowing the whole class of <span class="math inline">f</span>
+ensures that <span class="math inline">S</span> pins <span
+class="math inline">J</span>. Target symmetries transport this union by
+the bijection above, so <span class="math inline">J</span> is
+equivariant. Taking <span class="math inline">k=f</span> shows that it
+bounds <span class="math inline">E</span> from above. Given any upper
+bound <span class="math inline">Z</span> and contribution <span
+class="math inline">X_k</span>, enlarge pins <span
+class="math inline">T</span> of <span class="math inline">Z</span> and
+<span class="math inline">U</span> of <span class="math inline">X</span>
+to contain <span class="math inline">S</span>. Amalgamation and
+transport by precomposition give <span class="math display">
+X_k=X_{a\pi}=(\pi X)_a\subseteq Z_a=Z_f,
+</span> since <span class="math inline">\pi X\in E</span>. This proves
+leastness. Intersections give greatest lower bounds by the same argument
+with reversed inclusions. Any independent component closed under
+arbitrary pointwise unions and intersections can be handled directly.
+Thus the calculation at every reachable site gives necessary Boolean
 Completeness.</p>
+<h3 id="countable-pins-at-integer-stages">Countable pins at integer
+stages</h3>
+<p>At <span class="math inline">n</span> enlarge each pin to whole
+blocks including all source singleton blocks. This keeps the pins
+countable since there are countably many coordinates. Choose <span
+class="math inline">\pi\in G_n</span> fixing <span
+class="math inline">S</span> and moving the doublets of <span
+class="math inline">U</span> outside <span class="math inline">S</span>
+off <span class="math inline">T</span>. Each coordinate has <span
+class="math inline">\aleph_1</span> ordinary doublets and only countably
+many to avoid. Prescribe <span class="math inline">a=f</span> on <span
+class="math inline">T</span> and <span
+class="math inline">a=k\pi^{-1}</span> on <span
+class="math inline">\pi[U]</span>, keeping the common word. The
+prescriptions agree on the overlap in <span class="math inline">S</span>
+and extend blockwise on all remaining doublets.</p>
 <h2 id="why-barcan-and-atomlessness-hold">Why Barcan and Atomlessness
 hold</h2>
 <p>Suppose a property has a witness at <span

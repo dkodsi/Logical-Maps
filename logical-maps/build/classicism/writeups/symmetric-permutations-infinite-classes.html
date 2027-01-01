@@ -925,16 +925,17 @@ and <span class="math inline">g\circ h</span> is an arrow, and is pinned
 down by a finite set of individuals, its extension at an arrow depending
 only on the arrow’s values there. Here: The relational domains hold
 exactly the symmetric intensions pinned down by a finite set (Dorr,
-draft, Definitions 15–18). It requires that Write <span
-class="math inline">G_U</span> for the symmetry group of an object <span
-class="math inline">U</span> (its identity alone in a model without
-symmetries), a group of arrows <span class="math inline">U\to U</span>
-acting on the domains at <span class="math inline">U</span> by
-transport. At every object reachable from the evaluation point the
-domain of each relational type holds every intension whose value at an
-arrow depends only on the arrow’s codomain <span
-class="math inline">U</span> and is a set of tuples of entities at <span
-class="math inline">U</span> closed under transport by <span
+draft, Definitions 15–18). It requires that The model is an action
+model, its domains perhaps restricted, with tables compared exactly (not
+only up to a filter). Write <span class="math inline">G_U</span> for the
+symmetry group of an object <span class="math inline">U</span> (its
+identity alone in a model without symmetries), a group of arrows <span
+class="math inline">U\to U</span> acting on the domains at <span
+class="math inline">U</span> by transport. At every object reachable
+from the evaluation point the domain of each relational type holds every
+intension whose value at an arrow depends only on the arrow’s codomain
+<span class="math inline">U</span> and is a set of tuples of entities at
+<span class="math inline">U</span> closed under transport by <span
 class="math inline">G_U</span>; and identity at every type is literal at
 the identity arrow of the evaluation object. Here: Every pinning ideal
 contains <span class="math inline">\varnothing</span>, and an intension
@@ -1146,64 +1147,74 @@ infinite. By Claude Opus 5.5 (Anthropic), prompted by Cian Dorr,
 2026-12-07.</em></p>
 <h3 id="fails-intensional-choice.">Fails Intensional Choice.</h3>
 <p>At the type of the condition’s <span class="math inline">F</span>.
-Suppose <span class="math inline">G\le F</span> is necessarily uniquely
-instantiated. <span class="math inline">G</span> is in the domain, so it
-is symmetric and pinned down by a finite set <span
-class="math inline">N</span>. Let <span class="math inline">h</span> be
-the arrow the condition gives for <span class="math inline">N</span> and
-<span class="math inline">\{y\}</span> the extension of <span
-class="math inline">G</span> at <span class="math inline">h</span>;
-<span class="math inline">y</span> is in <span
-class="math inline">F</span>’s extension at <span
-class="math inline">h</span>, since <span class="math inline">G\le
-F</span>. Let <span class="math inline">g</span> be the symmetry the
-condition gives, fixing <span class="math inline">h(N)</span> pointwise
-and moving <span class="math inline">y</span>. Then <span
+Suppose <span class="math inline">G</span> entails <span
+class="math inline">F</span> and is necessarily uniquely instantiated.
+Let <span class="math inline">h</span> be the world that the condition
+gives for <span class="math inline">G</span>, and let <span
+class="math inline">\{y\}</span> be the extension of <span
+class="math inline">G</span> at <span class="math inline">h</span>. Then
+<span class="math inline">y</span> is in the extension of <span
+class="math inline">F</span> at <span class="math inline">h</span>,
+since <span class="math inline">G</span> entails <span
+class="math inline">F</span>. By the condition a permutation moves <span
+class="math inline">y</span> and preserves the extension of <span
+class="math inline">G</span> at <span class="math inline">h</span>; so
+that extension also contains something other than <span
+class="math inline">y</span>, a contradiction. <span
+class="math inline">F</span> is necessarily instantiated, so Intensional
+Choice fails for it. In the usual case let the set <span
+class="math inline">N</span> pin <span class="math inline">G</span> down
+and take <span class="math inline">h</span> and <span
+class="math inline">g</span> as described there. Since <span
 class="math inline">g\circ h</span> agrees with <span
-class="math inline">h</span> on <span class="math inline">N</span>, so
-by pinning <span class="math inline">G</span>’s extension at <span
-class="math inline">g\circ h</span> is <span
-class="math inline">\{y\}</span>, while by symmetry it contains <span
-class="math inline">g\cdot y</span>. So <span class="math inline">g\cdot
-y=y</span>, a contradiction. <span
-class="math inline">\Box</span>Intensional Choice fails with it, by T.
-The condition collapse-onto-point is the case in which <span
-class="math inline">h(N)</span> is a single point outside <span
-class="math inline">F</span>’s extension at <span
-class="math inline">h</span>; with invertible arrows there are no
-collapses, but an arrow may still carry <span
-class="math inline">N</span> to a position where every instance of <span
-class="math inline">F</span> is moved by the symmetries fixing the image
-of <span class="math inline">N</span>.</p>
+class="math inline">h</span> on <span class="math inline">N</span>, the
+extension of <span class="math inline">G</span> at <span
+class="math inline">g\circ h</span> is the same as at <span
+class="math inline">h</span>; by symmetry it is also the image of that
+extension under <span class="math inline">g</span>. So <span
+class="math inline">g</span> preserves the extension of <span
+class="math inline">G</span> at <span class="math inline">h</span>. The
+condition collapse-onto-point describes the case in which <span
+class="math inline">h(N)</span> is a single point outside the extension
+of <span class="math inline">F</span> at <span
+class="math inline">h</span>.</p>
 <p><em>General argument
 <code>arguments/intensional-choice-moved-instances</code>. It requires
-that A group <span class="math inline">G</span> acts on the individuals
-at the evaluation object, and every element of a relational domain there
-is symmetric, meaning that <span class="math inline">\langle\bar
-x,h\rangle\in D</span> implies <span class="math inline">\langle
-g\cdot\bar x,g\circ h\rangle\in D</span> whenever <span
-class="math inline">g\in G</span> and <span class="math inline">g\circ
-h</span> is an arrow, and is pinned down by a finite set of individuals,
-its extension at an arrow depending only on the arrow’s values there.
-Here: The relational domains hold exactly the symmetric intensions
-pinned down by a finite set (Dorr, draft, Definitions 15–18). It
-requires that There is a necessarily instantiated entity <span
+that There is a necessarily instantiated entity <span
 class="math inline">F</span> of some type <span
-class="math inline">\sigma t</span> in the domain at the evaluation
-object such that, for every finite set <span
-class="math inline">N</span> of points of the pinning base there, some
-arrow <span class="math inline">h</span> out of the evaluation object
-has every member of <span class="math inline">F</span>’s extension at
-<span class="math inline">h</span> moved by a member <span
-class="math inline">g</span> of the symmetry group of <span
-class="math inline">h</span>’s codomain that fixes <span
-class="math inline">h(N)</span> pointwise, with <span
-class="math inline">g\circ h</span> again an arrow. Here: At type <span
-class="math inline">t</span>, so with either individuals. Write <span
-class="math inline">[u\sim v]</span> for the proposition <span
-class="math inline">\{k : ku\sim kv\}</span>, symmetric and pinned down
-by <span class="math inline">\{u,v\}</span>; a symmetry <span
-class="math inline">g</span> carries it to <span
+class="math inline">\sigma t</span> at the evaluation object such that,
+for every entity <span class="math inline">G</span> of that type there,
+some world <span class="math inline">h</span> that counts for necessity
+there has every member of <span class="math inline">F</span>’s extension
+at <span class="math inline">h</span> sent to something else by a
+permutation of the domain that preserves <span
+class="math inline">G</span>’s extension at <span
+class="math inline">h</span>. (The usual case: entities are
+<a class="xref" data-xref="symmetry-constraint" href="../index.html#background/models/symmetry-constraint">symmetric</a>
+and
+<a class="xref" data-xref="pinning" href="../index.html#background/models/pinning">pinned
+down</a> by small sets of points, and for every pinning set <span
+class="math inline">N</span> there is an arrow <span
+class="math inline">h</span> (where tables are compared by a filter, one
+in every large set of the arrows compared) such that each member of
+<span class="math inline">F</span>’s extension at <span
+class="math inline">h</span> is moved by a symmetry <span
+class="math inline">g</span> of <span class="math inline">h</span>’s
+target that fixes <span class="math inline">h(N)</span> pointwise, with
+<span class="math inline">g\circ h</span> again an arrow. If the model
+is obtained by compactness from models with the same true pure
+sentences, this is required of those.) The worlds that </em>count for
+necessity* at an object are such that a proposition is necessary there
+if and only if it is true at all of them; in an action model they are
+the arrows out of the object. Where tables are compared by a filter or
+on broad trees, no single arrow counts, and “some world that counts” may
+be read as some arrow in each large set. In a Boolean-valued model the
+worlds include all choices of the generic filter that reads the values.
+Here: At type <span class="math inline">t</span>, so with either
+individuals. Write <span class="math inline">[u\sim v]</span> for the
+proposition <span class="math inline">\{k : ku\sim kv\}</span>,
+symmetric and pinned down by <span class="math inline">\{u,v\}</span>; a
+symmetry <span class="math inline">g</span> carries it to <span
 class="math inline">[gu\sim gv]</span>, and <span
 class="math inline">[u\sim v]=[u&#39;\sim v&#39;]</span> only if <span
 class="math inline">\{u,v\}=\{u&#39;,v&#39;\}</span>. Fix a point <span
@@ -1234,7 +1245,13 @@ class="math inline">h</span> lies outside the class containing <span
 class="math inline">h(N)</span> and is moved by a transposition inside
 its own class. By Claude Opus 5.5 (Anthropic), prompted by Cian Dorr, in
 a trawl for cheaply settled verdicts; checked by Claude Opus 5.5
-(Anthropic), prompted by Cian Dorr, 2026-10-29.</em></p>
+(Anthropic), prompted by Cian Dorr; this formulation, Claude Opus 5.6
+(Anthropic), prompted by Cian Dorr, 2026-10-29.*</p>
+<p><em>Revised 2026-12-26 by Claude Opus 5.6 (Anthropic), prompted by
+Cian Dorr:</em> Stated for permutations that preserve the extension of
+<span class="math inline">G</span>, with symmetry and pinning as the
+usual case, so that it no longer requires symmetric-domains and covers
+infinite pinning sets, sinks and symmetries that are not arrows.</p>
 <h3 id="holds-axiom-of-infinity-type-e.-1">Holds □Axiom of Infinity
 (type e).</h3>
 <p>In an action model a closed sentence holds at an arrow out of the

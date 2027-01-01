@@ -1,0 +1,117 @@
+id: two-atomless-coordinates-without-new-reals
+name: Two atomless coordinates without new reals
+group: full-boolean-valued
+settings:
+  algebra:
+    text: >-
+      Write $\kappa$ for $2^{\aleph_0}$. Let $P$ add a surjection from $\omega_1$ to $\kappa$ by countable
+      partial functions, and let $Q$ add a subset of $\kappa^+$ by partial functions of size at most
+      $\kappa$. Neither adds reals; $P$ forces CH and $Q$ preserves its failure. Let $A$ be the product
+      of the complete Boolean algebras of regular open subsets of $P$ and $Q$.
+  evaluation: ultrafilter
+  individuals:
+    text: >-
+      There are $\kappa$ individuals.
+  signature:
+    text: >-
+      Constants of Σ may denote any entities of the substructure.
+  universe:
+    text: >-
+      The construction is carried out in a model of ZFC in which CH fails, obtained by adding Cohen
+      reals. The countable structure that is finally used can be found in the original universe.
+certificate:
+  source_id: misc
+  produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  recorded_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  checked_by:
+    - >-
+      GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 25 December 2026
+  date: '2026-12-25'
+sources:
+  - >-
+    GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Finiteness, atomlessness and the contingency of
+    CH, 25 December 2026.
+  - >-
+    GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, fixed real labels at every type and transfer of the
+    evaluation theory, 26 December 2026.
+source_names:
+  - Astra via Kodsi, 25 Dec
+  - Astra via Kodsi, 26 Dec
+references:
+  - paper: bacon-dorr-classicism
+    role: background
+    locator: §1.3, the definition of C
+  - paper: bacon-mathematical-contingency
+    role: background
+    locator: Online appendix §B.2, full Boolean-valued interpretation
+  - paper: barton-goodsell-continuum-contingency
+    role: background
+    locator: §§7–8, Theorem 20, collapse of the continuum
+purpose: >-
+  Varies [[boolean-valued-collapse-without-new-reals]], replacing its isolated ground world by a second
+  atomless forcing. Neither forcing adds reals, so Analytic Necessitism still holds, with rigid real number
+  structures at every type; but one forces CH and the other its negation, so CH is contingent,
+  and now propositions are necessarily atomless.
+sigma_scope: any Σ
+meets:
+  adds-no-countable-sequences: >-
+    $P$ and $Q$ are both closed under countable descending sequences of conditions, so for each factor, and
+    hence for the product, countably many partitions of an element can be decided below it at once.
+  infinitely-many-individuals: There are $\kappa$ individuals.
+  full-actual-extensions-everywhere: >-
+    All functions from tuples to the algebra are admitted, and identities have the value top or bottom.
+    So the relational entities are all the names for sets of tuples of members of the ground domains,
+    as the Boolean-valued universe has them.
+  uniform-well-orders: >-
+    Take the relation whose value is top or bottom according to a fixed well-order of the domain in the
+    ground universe. For any property $X$, the join of its values is below the join over $x$ of the meet
+    of $X(x)$ with the complements of the values of $X$ at earlier members, by induction along the order;
+    so the claim that $X$ has a least instance if it has any has value top.
+arguments:
+  - id: labels
+    choice: uses
+    holds:
+      - necessary-distinctness-necessary-r
+      - necessary-atomlessness
+      - necessary-potential-infinity-e
+    fails:
+      - non-contingency-of-ch
+    writeup: two-atomless-coordinates-without-new-reals
+    text: >-
+      Two entities of a type are identical with value top or bottom. In both forcings every condition has
+      incompatible extensions, so no element of $B$ is an atom. A finite set of individuals of each size is given in
+      the ground universe. Every type has at least $\kappa$ entities, enough to serve as the
+      numbers and reals of a real number structure. The functions from tuples to $B$ include, for each factor, names
+      for all the sets that CH speaks of. So CH fails with the value of the factor of $Q$ and
+      holds with that of $P$, and neither is top.
+  - id: fixed-reals
+    choice: uses
+    date: '2026-12-26'
+    holds:
+      - analytic-necessitism
+    writeup: two-atomless-coordinates-without-new-reals
+    text: >-
+      Neither forcing adds reals. So at each type a real number structure of the ground universe, its
+      relations having only the values top and bottom, is rigid, and has value top as a real number structure.
+  - id: entities-of-the-ground
+    choice: uses
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    fails:
+      - boolean-completeness-t
+    text: >-
+      Write $V$ for the universe of the construction. Take in $V$ a set $E$ of $\kappa^+$ pairwise incompatible nonzero members
+      of the algebra of $Q$, which exists since $Q$ has $2^\kappa$ incompatible conditions with domain
+      $\kappa$. Index $E$ by $\kappa^+$ and let $X$ have at the member with index $\alpha$, taken as
+      a proposition, the value that the generic subset of $\kappa^+$ contains $\alpha$. In the extension by
+      $Q$ the extension of $X$ is a subset of $E$ not in $V$. A proposition is a member of
+      $B$, and the set of members of $E$ below it is in $V$; so if it is entailed by every member of the
+      extension, it is entailed also by some $e$ in $E$ outside the
+      extension, and removing $e$ from it gives a smaller upper bound. So the claim that $X$ has a least upper
+      bound has a value disjoint from the factor of $Q$.
+    revisions:
+    - date: '2026-12-27'
+      by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+      note: >-
+        Restated for the revised construction. Modal Well-Ordering and necessary Countable Boolean Completeness
+        now follow from conditions the model meets.

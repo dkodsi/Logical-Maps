@@ -27,6 +27,19 @@ meets:
   finite-extension-properties-everywhere: All actual extensions and tuple singletons can be represented.
   infinitely-many-propositions: Distinct isolated truncation addresses yield distinct singleton propositions.
   no-actuality-anywhere: No true proposition at the one object is an atom.
+  truths-with-lasting-guards-everywhere: >-
+    Let $p$ be true, with pin $N$ of size less than $\lambda$, and let $\beta<\lambda$ be a
+    bound of $N$. Let $q$ be true at the arrows with empty word whose map fixes $\beta$: the
+    identity and the $g_\alpha$ with $\alpha\ge\beta$. It is pinned by $\{\beta\}$. Those maps
+    fix every member of $N$, so $q$ entails $p$. A composite of truncations is the lower one,
+    and words only grow, so once $q$ is false it stays false. There is one object.
+  later-witnesses-glued:
+    when: {sigma: glued}
+    text: >-
+      There is one object, so what is true of some entities at a reachable object is true of
+      some at the evaluation object. Each case has a last letter of its own, and the glued
+      profile is pinned by the union of the pins of its prescribed values, which is small
+      enough. There is one individual.
 # Revised 1 December 2026 (Claude Opus 5.5, prompted by Cian Dorr): made a member of
 # pinned-coefficients-with-free-words; its definition is the group's at these settings, and its arguments
 # that became the group's shared arguments are listed there, texts merged.

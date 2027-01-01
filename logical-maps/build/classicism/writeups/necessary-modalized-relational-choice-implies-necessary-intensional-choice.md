@@ -12,7 +12,7 @@
 
 ## Proof
 
-The argument of [[modalized-relational-choice-implies-intensional-choice]] is a C-proof of each instance of Intensional Choice from an instance of Modalized Relational Choice. Necessitate it and apply K.
+The necessitated version of [[modalized-relational-choice-implies-intensional-choice]].
 
 ## Sources
 

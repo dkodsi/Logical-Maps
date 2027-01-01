@@ -55,7 +55,7 @@ The worlds after the root are the root and the composites $n\circ h$ of the entr
 
 Projection and every group translation are onto. For a weakly rigid root bound, a tester may omit a single tuple at a single old address, so each later extension is exactly the image of the extension at the root. If a represented rigid subrelation is requested there, translate it back to the generating entrance and restrict the extension at the root to its inverse image. This lifts the whole subrelation. Giving an actual extension empty old coordinates gives an inextensible coextension.
 
-*Write-up: [one-nonstandard-arithmetic-terminal](one-nonstandard-arithmetic-terminal.html). From the group *Roots over hierarchies built inside countable set models*, shared argument `roots-over-internal-hierarchies#exact-images`. By OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi, 2026-11-27.*
+*Write-up: [one-nonstandard-arithmetic-terminal](one-nonstandard-arithmetic-terminal.html). From the group *Roots over hierarchies built inside countable set models*, shared argument `roots-over-internal-hierarchies#exact-images`. It requires that There is a single component, built inside one countable model M of Zermelo set theory with Choice. Here: There is one component, built inside M. By OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi, 2026-11-27.*
 
 ### Holds Modal Well-Ordering, □Strong Atomicity, □Atoms are strong atoms, □Self-atoms are strong atoms, □Strong Actuality, Truths are ND-necessary, Independence (signature Σ). Fails Weak Rigid Comprehension, Countable Boolean Completeness, Possibly Witnessed Possibility, B for pure sentences.
 

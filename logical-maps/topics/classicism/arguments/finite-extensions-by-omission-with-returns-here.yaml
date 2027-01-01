@@ -1,0 +1,34 @@
+id: finite-extensions-by-omission-with-returns-here
+requires:
+- omission-with-returns-here
+choice: uses
+holds:
+- finite-inextensibility-r
+- finite-weak-rigidity-r
+by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi; this formulation, Claude Opus 5.6 (Anthropic), prompted by
+  Cian Dorr
+date: '2026-12-26'
+text: >-
+  Let $F$ be a relation at the evaluation object $V$ that is weakly rigid or inextensible, and
+  suppose it has distinct instances $x_0,x_1,\dots$.
+
+
+  First, for each $m$, for almost all $i$ something that has $F$ after $h_i$ returns to $x_m$. If
+  $F$ is weakly rigid it is persistent ([[weakly-rigid-persistent]]), so for almost all $i$ it
+  holds of the image of $x_m$, which returns to $x_m$. If $F$ is inextensible, then for almost all
+  $i$ it is weakly inextensible after $h_i$. Suppose nothing that has it there returns to $x_m$.
+  By (3) some $T$ necessarily holds of everything that has $F$ there, so there $F\le T$; hence
+  whatever has $F$ after the return has $T$. But after the return $F$ holds of $x_m$ again, and
+  $T$ does not.
+
+
+  Let $B_m$ be a set in the filter, included in $D_m$, for whose members $i$ this is so for all of
+  $x_0,\dots,x_m$; we may take $B_0\supseteq B_1\supseteq\cdots$. For $i\in B_0$ let $k(i)$ be the
+  greatest $m$ with $i\in B_m$, which exists since the $D_m$ have empty intersection, and let
+  $b_i$ have $F$ after $h_i$ and return to $x_{k(i)}$. Each $x_m$ is returned to only at indices
+  outside $B_{m+1}$, which are negligible, and nothing else is returned to. So (2) gives an $X$
+  that necessarily holds of every tuple of $V$, and so of every present instance of $F$, while for
+  every $i\in B_0$ the tuple $b_i$ has $F$ and lacks $X$ after $h_i$. By (1) it is not necessary
+  that whatever has $F$ has $X$. So $F$ is not weakly inextensible, although weakly rigid
+  relations and inextensible relations are. So $F$ has only finitely many instances, and is
+  [[finite-relations|finite]].

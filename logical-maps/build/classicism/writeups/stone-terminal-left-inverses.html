@@ -350,21 +350,16 @@ parameters in the homogeneous finite structure. Use the identity
 individual entrance to the signature-definable component. All its
 Possibility+ witnesses remain available. A second pure Barcan-failing
 branch can be included as before.</p>
-<p>Require a member of the ordinal closure test Z to depend only on
-actual input extensions at <em>each</em> extension at the loop and to
-have a constant sink value. This is closed under every right
-translation. For rigid Y with actual extension E at the identity, its
-extension on loop m is precisely the direct image m[E]. Persistence
-gives inclusion from right to left. For the other inclusion take a test
-predicate with extension m[E] at m and top everywhere else. Every member
-of E necessarily satisfies the test. Weak inextensibility of Y therefore
-gives the desired inclusion at m, even when m lacks an inverse. Thus
-every member encountered by OrdLim in an extension at the loop still
-belongs to Z. The sink separator and successor arguments go through
-unchanged. The bound on the number of possible extensional extension
-assignments is the previous per-extension bound raised to the power |M|.
-This cardinal, and the size of the independent old coordinates, are
-fixed before choosing μ. Revised MP holds.</p>
+<p>Use <a
+href="stone-terminals-paired-sites.html#the-inexact-ordinal-bound">the
+ordinal bound by target tests</a>. With one core object and unrestricted
+loop tables the test of extensional dependence at every loop is
+admitted, stable under translation, and available as a constant tester
+for a rigid limit. Use a constant sink section as there. The independent
+old factors contribute just the product of their fixed sizes to the
+bound, and the exponent on the core-table bound is <span
+class="math inline">|M|</span>. All current graphs are admitted. This
+gives revised Mathematical Possibilism.</p>
 <p>Let a₀ be the whole proposition supported just at the actual
 extension. It is true and is below every true proposition in the root
 order. If p is any true proposition, the transport of p along s is true
@@ -372,38 +367,40 @@ at both l₀ and l₁. A proposition with a single extension at l₀ witnesses
 that this transport entails neither it nor its complement. Thus no
 currently true proposition is a strong atom, proving failure of Strong
 Actuality itself.</p>
-<p>For any root proposition p, the root truth of □≠p is equivalent to p
-holding on every left-invertible root loop. Indeed a₀ witnesses
-sufficiency in the definition ∃q(q ∧ □(◇q → p)): its transport can
-possibly be true after m precisely when some h satisfies hm=1, and no
-exterior component returns. Conversely any true q can return to truth
-after every such m. This characterization applies also to every
-transported parameter at the root object.</p>
 <h2 id="which-truths-are-two-hat-necessary">Which truths are two-hat
 necessary?</h2>
-<p>For any proposition <span class="math inline">p</span>, two-hat
-necessity tests exactly the unit loops. To see sufficiency, take the
-identity-only proposition <span class="math inline">a_0</span> for the
-true guard in <span class="math inline">\exists
-q\,(q\land\Box(\Diamond_{\ne}q\to p))</span>. At an arbitrary loop <span
-class="math inline">g</span>, the transported <span
-class="math inline">a_0</span> is <span
-class="math inline">\Diamond_{\ne}</span>-possible exactly when some
-left-invertible <span class="math inline">h</span> has <span
-class="math inline">hg=1</span>. This follows by dualizing the preceding
-characterization of <span class="math inline">\Box_{\ne}</span> at the
-root object. Such an <span class="math inline">h</span> has a left
-inverse and has <span class="math inline">g</span> as a right inverse,
-so <span class="math inline">h</span> and <span
-class="math inline">g</span> are units. The guard is impossible at every
-external exit. Thus the ordinary box in the displayed formula holds
-whenever <span class="math inline">p</span> is true on all units.
-Conversely, for any unit <span class="math inline">g</span> and any true
-guard <span class="math inline">q</span>, the inverse of <span
-class="math inline">g</span> is left-invertible and returns <span
-class="math inline">q</span> to truth. The displayed box therefore
-requires <span class="math inline">p</span> at <span
-class="math inline">g</span>.</p>
+<p>Here is the common test, also for <a
+href="stone-terminals-paired-sites.html">the two paired-site
+constructions</a>. At each core object <span
+class="math inline">u</span> use a basis of true guards <span
+class="math inline">N</span> supported on endomorphisms of <span
+class="math inline">u</span> alone. This means each guard is an
+available proposition, false at all exits, and every truth contains one
+of the guards. Treat guards as sets of loops. Exits cannot return.</p>
+<p>For either necessity one guard <span class="math inline">N</span>
+must work. It requires <span class="math inline">p</span> at exactly the
+following core arrows <span class="math inline">h:u\to v</span>.</p>
+<ul>
+<li>For ND, some <span class="math inline">k:v\to u</span> has <span
+class="math inline">kh\in N</span>.</li>
+<li>For two hats, for <strong>each</strong> target guard <span
+class="math inline">D</span> at <span class="math inline">v</span> there
+exist <span class="math inline">k:v\to u</span> and <span
+class="math inline">l:u\to v</span> with <span class="math inline">kh\in
+N</span> and <span class="math inline">lk\in D</span>.</li>
+</ul>
+<p>Indeed shrink the witness in <span class="math inline">\exists
+q\,(q\land\Box(\Diamond q\to p))</span> or <span
+class="math inline">\exists q\,(q\land\Box(\Diamond_{\ne}q\to p))</span>
+to a basic guard. For the latter dualize ND at the target, again testing
+just the basic guards. The second return may depend on <span
+class="math inline">D</span>, as may the first.</p>
+<p>Here the singleton <span class="math inline">\{1\}</span> is itself a
+basis at the root. Thus ND tests the left-invertible loops. Two hats
+test precisely the units, since <span class="math inline">kh=1</span>
+and <span class="math inline">lk=1</span> force <span
+class="math inline">l=h=k^{-1}</span>, and conversely an inverse
+supplies both returns.</p>
 <p>The monoid used here has only the identity unit. Cancel each
 occurrence of <span class="math inline">l_i s</span> in a generator
 word. The remaining word starts with a power of <span

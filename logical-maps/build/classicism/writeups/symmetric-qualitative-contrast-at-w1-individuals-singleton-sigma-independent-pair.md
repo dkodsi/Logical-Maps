@@ -26,6 +26,12 @@
 - **¬ Infinity Schema (type e).** There are arbitrarily many pairwise distinct entities of this fixed type; one sentence for each positive integer n.
 - **¬ Possible Infinity (type e).** Possibly there are not finitely many individuals: the Axiom of Infinity at this type, under a diamond.
 - **¬ Potential Infinity (type e).** For every natural number, there could be at least that many individuals: each number counted at type $e$ possibly holds of some property of individuals.
+- **¬ □Modalized Relational Choice.** Necessarily, every necessarily serial relation is entailed by a necessarily functional relation.
+- **¬ □Relational Choice.** Necessarily, every serial binary relation has a functional subrelation.
+- **¬ □Transversal Choice.** Necessarily, every equivalence relation, at any type including e, has a transversal, that is, a property with exactly one instance in each of its cells.
+- **¬ □Well-Ordering.** Necessarily, every type, including e, is well-ordered by some relation.
+- **¬ Modal Well-Ordering.** Every type, including e, has a relation that is necessarily a well-order of it.
+- **¬ No Pure Contingency.** Each closed sentence of the pure language, if true, is necessary. This is a sentence schema, not a quantifier over propositions.
 
 ## Definition
 
@@ -114,6 +120,12 @@ No two individuals are distinct, and the numeral $\operatorname{Suc}_e\mathbf{0}
 The numeral $\operatorname{Suc}_e\operatorname{Suc}_e\mathbf{0}_e$, a finite cardinality, holds of no property at any world: a property it holds of has two distinct instances, and no two individuals are distinct. So Potential Infinity (type $e$) fails, at that number. This is the strongest of the failures of infinity at type $e$ in such a model, the Axiom of Infinity and Possible Infinity each implying Potential Infinity.
 
 *General argument `arguments/potential-infinity-one-individual`. It requires that There is exactly one individual, at every world. Here: There is a single individual at every object. By Claude Fable 5.2 (Anthropic), prompted by Zachary Goodsell, 2026-11-24.*
+
+### Fails □Modalized Relational Choice, □Relational Choice, □Transversal Choice, □Well-Ordering, Modal Well-Ordering, No Pure Contingency.
+
+[[symmetric-qualitative-contrast-individuals-singleton]] is seen from this model: The two records evaluate the same model at different objects, and there are arrows from this one to the other. So every pure sentence necessary here is true there. Not necessary here, since they or their necessitations fail there: [[modalized-relational-choice-r]], [[relational-choice-r]], [[transversal-choice-r]], [[well-ordering-r]]. These fail there, and so fail here: [[modal-well-ordering-r]], [[no-pure-contingency-r]].
+
+*Address: `symmetric-qualitative-contrast-at-w1-individuals-singleton-sigma-independent-pair#sees-symmetric-qualitative-contrast-individuals-singleton`. By Claude Opus 5.6 (Anthropic), prompted by Cian Dorr, 2026-12-26.*
 
 
 ## Notes

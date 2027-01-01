@@ -1,0 +1,90 @@
+id: free-word-loops-with-stationary-ultrapower-germs
+name: Free-word loops with stationary ultrapower germs
+# Until 27 December 2026 this was a member of the group `growing-domains-along-elementary-extensions`.
+group: ultrafilters-on-well-founded-fronts
+settings: {}
+certificate:
+  source_id: misc
+  produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  recorded_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  checked_by:
+    - >-
+      GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 25 December 2026
+  date: '2026-12-25'
+sources:
+  - >-
+    GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Ultrapower countermodels for Arithmetic Necessitism,
+    25 December 2026.
+source_names:
+  - Astra via Kodsi, 25 Dec
+references:
+  - paper: bacon-dorr-classicism
+    role: background
+    locator: §1.3, the definition of C
+purpose: >-
+  The version of [[free-growth]] with a single individual and with ultrapowers in place of growing stages.
+  Conditions on the constants are satisfied after different first letters, which gives Logical Necessity.
+  Each word also has its own ultrapower, in which there are new numbers of propositions, so Arithmetic
+  Necessitism fails; joins of countably many propositions still exist.
+sigma_scope: any Σ
+definition: >-
+  There is one individual. The loops of each object are the words of a free monoid with infinitely many
+  letters. At a relational type an entity assigns to each word an extension and a
+  [[reduced-returns|germ]]: the class of a sequence of extensions modulo a free ultrafilter on the
+  natural numbers. The extension of the entity is its entry at the empty word, and the loop for a word
+  $w$ replaces the entry at $v$ by the entry at $wv$. After each word $w$ there is also an arrow into
+  the ultrapower of the whole construction. It takes the germ at $w$, reads it as an extension there,
+  and gives every word that same extension and that same germ. The constants are given values
+  satisfying the required conditions after different first letters. Evaluate at the empty word.
+
+
+  Put differently, there are letters $a$ and columns $z_n$, and an entity assigns an extension to every word, subject to
+  $z_nz_m=z_m$ and $z_na=z_n$: a letter after a column has no effect, and only the last column counts. The
+  germ at $w$ is that of the extensions at $wz_0,wz_1,\dots$. In [[reset-columns-with-independent-marker-entrances]] the equations are $z_nz_m=z_n$ and $z_na=a$, and the tables
+  of the entities at the starting point are the same.
+meets:
+  one-individual: There is one individual at every stage.
+  actual-world-isolated-everywhere: >-
+    At every object take the proposition with extension true at the empty word alone and with every germ
+    empty. After a nonempty word it is false for good, and at an arrow into the ultrapower it becomes
+    empty.
+  full-actual-extensions-everywhere: >-
+    The entries at the words are arbitrary sets of tuples, in the sense of the universe reached.
+  uniform-well-orders: >-
+    For each type, the constant table: at every arrow, one fixed well-order of the domain at the arrow's
+    target.
+  propositions-settle-everywhere: >-
+    After an arrow into the ultrapower a proposition has the same extension and the same germ at every
+    word, and that germ gives the same truth value again at almost every index.
+  truth-regained-after-losses: >-
+    Take the proposition true at the words of even length and false after every arrow into the ultrapower.
+    One more letter makes it false and makes the truth that there had been no more letters than there
+    were impossible; another makes it true again.
+  untransported-proposition: >-
+    After the arrow into the ultrapower at the empty word, the property of having the same truth value
+    after every word. The transport of a proposition always has it; a proposition with different values
+    at two words lacks it. Extensions are arbitrary, so the property is in the domain, holding of everything
+    at the other worlds.
+arguments:
+  - id: construction
+    choice: uses
+    holds:
+      - logical-necessity-r
+      - necessary-countable-boolean-completeness-t
+      - necessary-atomicity-r
+    writeup: a-compressed-terminal-ultrapower
+    text: >-
+      Words beginning with different letters are independent, so all the witnesses that Logical Necessity
+      requires can be put after different letters. A proposition is given by independent truth values
+      at the words and at their germs, which gives the completeness and atomicity of the algebras of propositions.
+  - id: independent-truth-values-at-words
+    choice: uses
+    holds:
+      - necessary-boolean-completeness-t
+    writeup: a-compressed-terminal-ultrapower
+    text: >-
+      A proposition consists of a truth value and a germ of truth values for each word. Since germs are
+      compared by an ultrafilter, each of them amounts to one more truth value. So the propositions form
+      the algebra of all subsets of two copies of the set of words, in the sense of the object at which
+      one is. Every family that is the extension of a property of propositions belongs to that object's
+      universe of sets, and so has a least upper bound.

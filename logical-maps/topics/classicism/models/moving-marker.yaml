@@ -1,0 +1,173 @@
+id: moving-marker
+name: Moving markers over three objects
+group: individuals-that-earlier-arrows-miss
+settings:
+  frame:
+    text: >-
+      A [[symmetry-constraint|symmetric ideally-full]] model in which the arrows carry digits as well as
+      functions, and the pinning sets settle finitely many of each: a relational entity's extensions are
+      determined, for each target, by the values of the function at finitely many points and by finitely
+      many digits. The relational domains hold exactly the symmetric entities [[pinning|pinned down]] in
+      this way.
+  category: >-
+    The objects are $W$, $V$ and $U$, in that order. Each has countably many ordinary points, one of them
+    called $0$, and $V$ has also a marked point $*$. An arrow consists of a function on points and an
+    infinite sequence of binary digits; functions are composed, and digits are added place by place
+    without carrying. From an object to itself the functions are the permutations that fix $0$ and, at
+    $V$, also $*$. From an object to a later one they are the injections that fix $0$ and send ordinary
+    points to ordinary ones; so $V\to U$ sends $*$ to an ordinary point, and $W\to V$ misses it. The
+    symmetries of an object are these permutations of it, with all digits $0$. Evaluate at $W$.
+  individuals:
+    text: >-
+      The individuals at each object are its points; the digits do not act on them.
+  sigma:
+    text: >-
+      Individual constants denote $0$, relational constants the top elements.
+certificate:
+  source_id: misc
+  produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  recorded_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  checked_by:
+    - GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
+  date: '2026-12-24'
+sources:
+  - >-
+    GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Scalar Barcan with .3, atomlessness and a moving marker, 24
+    December 2026.
+source_names:
+  - OpenAI via Kodsi, 24 Dec
+references:
+  - paper: bacon-dorr-classicism
+    role: background
+    locator: §1.3, the definition of C
+purpose: >-
+  Separates propositional from relational Barcan while Atomlessness and .3 are necessary. Arrows carry
+  binary digits, as in [[binary-shifts-with-a-new-individual]], which split every proposition and let
+  every later proposition be copied back. A property that tracks the new individual of the middle object
+  cannot be copied back, and Tame Rigidity fails for the same reason.
+sigma_scope: any Σ
+meets:
+  ideally-full-action-model: >-
+    By definition, the digits at the different places counting as further points, on which arrows act by
+    addition.
+  finite-extension-properties-everywhere: >-
+    The property that holds, at every arrow, of the properties with finite extension there depends only
+    on the target of the arrow, and the symmetries preserve finiteness; so it is admitted at every object.
+    Identity is literal.
+  finitely-pinned-domains: >-
+    Count as points the individuals and, for each place, the digit at that place, on which arrows act
+    by addition. By definition the domains hold exactly the symmetric entities pinned down by finitely
+    many of these; arrows agreeing on such a set transport the entity alike, since they still agree on
+    it after any further arrow.
+  infinitely-many-individuals: By definition.
+  infinitely-many-individuals-everywhere: By definition, at each of the three objects.
+  infinitely-many-propositions: The propositions that the digit at place $n$ is $1$, for the different
+    $n$.
+  infinitely-many-propositions-everywhere: The propositions that the digit at place $n$ is $1$, for the
+    different $n$.
+  split-proposition: >-
+    The proposition that the first digit is $1$. Any arrow can be followed by an identity function with
+    a digit $1$ or $0$ in the first place.
+  recurrent-proposition: >-
+    The proposition that the first digit is $0$. It is true at the identity, and an identity function
+    with first digit $1$, followed by itself, makes it false and then true again.
+  comparable-on-finite-sets-everywhere: >-
+    Let two arrows from one object be given, the target of the first not later than that of the second,
+    and a finite set of individuals and places. Some function from the first target to the second carries
+    the image of each of these individuals under the first arrow to its image under the second: both functions
+    are injections that fix $0$, and only a permutation of $V$ has $*$ as a value, and then it is the
+    image of $*$. Give it the sum of the two sequences of digits. The composite agrees with the second
+    arrow on the finite set and has the same digits.
+  no-real-number-structures-at-small-types: >-
+    Up to a symmetry of the target an arrow has finitely many patterns on a finite set of individuals
+    and digits; only finitely many sets of $m$-tuples of individuals are unchanged by the symmetries that
+    fix a given finite set of individuals; and only finitely many individuals are fixed by them. So at
+    each object there are countably many propositions and countably many entities of each type $e^mt$,
+    and the symmetries fixing a given finite set fix finitely many individuals. In a real number structure
+    at an object, whose parts have a common finite pin, zero and its successors, and so all the numbers,
+    are each fixed by the symmetries fixing the pin. This excludes type $e$. At types $t$ and $e^mt$ every
+    set of the numbers is the extension of an admitted property, being fixed by these symmetries, so there
+    would be continuum many reals, and there are only countably many entities.
+  orbit-sequences-of-propositions-within-reach: >-
+    At each object let $p_n$ be the proposition that the digit at place $n$ is $1$. The symmetries have
+    only digits $0$, so they fix each $p_n$.
+  full-continuum-everywhere: >-
+    For a set $S$ of natural numbers let $p_S$ be the property of properties of individuals that holds,
+    at every arrow to an object with infinitely many individuals, of those with exactly $n$ instances
+    for some $n$ in $S$, and at other arrows of nothing. Every finite set of individuals is the extension
+    of an admitted property, so at each object the $p_S$ are continuum many. Each depends only on the
+    target and is fixed by the symmetries, so every set of $k$-tuples of them is the extension of an admitted
+    relation.
+  isomorphism-changes-a-truth: >-
+    The loop at $W$ with the identity function and with first digit $1$, all others $0$, is its own inverse.
+    The proposition true at the loops whose first digit is $0$ is admitted and false there. The operator
+    has the same extension at every arrow to a given object, so it is admitted. It is also closed under
+    the permutations of the target, which are invertible arrows.
+  retractions-in-a-truth-everywhere: >-
+    At each object take the proposition true at every loop of it and at no other arrow. It is admitted,
+    since it depends only on the target, and every loop is invertible.
+  movable-outputs: >-
+    Let finitely many individuals and digits pin $S$ down and exchange two other ordinary individuals
+    of $W$.
+  spare-points: >-
+    $\kappa=\aleph_0$. Arrows with the same target are injections or permutations, so on a finite $N$
+    they agree up to a symmetry, once it is settled whether a member of $N$ goes to the marked individual
+    and which one. Let $N'$ be $N$ with $\lambda+1$ further individuals: at least $\lambda$ of them go
+    to unmarked individuals outside $f(N)$, and those can be exchanged for the unmarked members of $Q$
+    outside $f(N)$. The individuals $0$ and $*$ are fixed by all symmetries. The digits count as further
+    points, each with one of two values that the symmetries fix.
+  pure-named-constant: Every relational constant denotes the top element of its type.
+  countable-family-without-join: >-
+    Let $p_n$ be true at the arrows to $U$ whose sequence begins with exactly $2n$ zeros, and false elsewhere.
+    A proposition $z$ entailed by every $p_n$ depends on finitely many digits, say the first $m$, so it
+    is true at all of these whose sequence begins with $m$ zeros. Let $r$ be true at those whose sequence
+    begins with exactly $2m+1$ zeros. The symmetries and the restrictions on tables do not affect these
+    propositions, so the property that holds of just the $p$'s, and the pairing with numerals, continued
+    unchanged wherever those restrictions require, are admitted.
+  supported-extensions-in-agreeing-universes: >-
+    Take the universe itself at each object. At each object the group is that of the designated permutations,
+    with all digits zero, and the subgroups are those fixing finitely many individuals. A set $E$ fixed
+    by the permutations that fix each member of a finite $N$ is the actual extension of the entity whose
+    extension is $gE$ at an arrow to the same object whose function agrees on $N$ with a permutation $g$
+    of the group, whatever the digits, and is empty elsewhere.
+  well-founded-layers: >-
+    Give $W$, $V$ and $U$ the ranks 2, 1 and 0. The arrows from each object to itself are invertible.
+  pure-truth-lost-for-good: >-
+    That some truth is possibly impossible holds at $W$, where a proposition may be true at the arrows
+    to $W$ only. At $U$ every arrow is invertible, so there it is false for ever.
+arguments:
+  - id: construction
+    choice: uses
+    holds:
+      - necessary-barcan-t
+      - necessary-modal-dot-three
+      - necessary-atomlessness
+    fails:
+      - barcan-relational
+      - tame-rigidity-r
+    writeup: moving-marker
+    text: >-
+      *Propositions.* Two arrows with the same source, target and digits agree on any finite set of individuals
+      up to a permutation of the target. So a proposition is given, for each target, by a set of digit
+      sequences that depends on finitely many digits, and every such assignment is admitted. *Barcan at
+      t.* Let $q$ be a proposition of the target of an arrow $f$ with digits $a$. Let $p$ be true at an
+      arrow with digits $b$, to an object seen from that target, if $q$ is true at the arrows to it with
+      digits $a+b$, and false at other arrows. Since $a+a=0$, $p$ becomes $q$ after $f$. So every later
+      proposition is what a present one becomes. *Atomlessness.* A digit on which a possible proposition
+      does not depend divides it. *.3.* Of two arrows out of an object, the one with the earlier target
+      can be followed by one that ends at the other's target with the other's digits; so any two later
+      worlds are such that every proposition true at the one is possible at the other. *Tame Rigidity
+      fails.* Let $F$ hold at every arrow of the ordinary individuals. Its instances at $W$ necessarily
+      have it. If a property necessarily holds of every instance of $F$, take an arrow and an ordinary
+      individual $a$ of its target that is not the image of an ordinary individual. Another arrow with
+      the same digits that agrees with it on a finite pin of the property sends an individual outside
+      the pin to $a$, so the property holds of $a$ there. So $F$ is weakly rigid. But after an arrow to
+      $V$ the property of being distinct from $*$ necessarily holds of every instance of $F$, since arrows
+      are one-to-one, and $F$ does not entail it: arrows to $U$ send $*$ to an ordinary individual. So
+      $F$ is not rigid. *Barcan at relational types fails.* Let $M$ be the property at $V$ of being $*$.
+      Let $P$ be the property of properties that fails only of $M$, and only at the arrows to $V$; it
+      is admitted, as the permutations of $V$ leave $M$ unchanged. No property $Y$ of $W$ becomes $M$
+      after an arrow $h$ to $V$: the images under $h$ of the members of a pin of $Y$ would then, with
+      finitely many digits, be a pin of $M$; but these are ordinary, and two arrows from $V$ to $U$ with
+      the same digits that agree on all of them can send $*$ to different individuals. So every property
+      necessarily has $P$, but it is possible that some property lacks it.

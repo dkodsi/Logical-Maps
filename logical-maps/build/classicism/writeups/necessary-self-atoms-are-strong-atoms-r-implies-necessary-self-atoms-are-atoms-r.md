@@ -12,11 +12,7 @@
 
 ## Proof
 
-Necessitate the recorded [[self-atoms-are-strong-atoms-r-implies-self-atoms-are-atoms-r]], a theorem of C between closed instances of its principles, and distribute by K.
-
-## Notes
-
-The boxed form of [[self-atoms-are-strong-atoms-r-implies-self-atoms-are-atoms-r]].
+The necessitated version of [[self-atoms-are-strong-atoms-r-implies-self-atoms-are-atoms-r]].
 
 ## Sources
 

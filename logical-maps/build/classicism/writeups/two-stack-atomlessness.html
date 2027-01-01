@@ -1,0 +1,601 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>The original two-stack model is atomless</title><link rel="icon" type="image/png" href="../favicon.png">
+<style>/* Fixed forest palette, adapted from the supplied style example.
+   Semantic and source hues retain their meaning in both modes. */
+:root {
+  --bg: #f3f1e8;
+  --panel: #f8f7f0;
+  --panel-2: #e9ecdf;
+  --line: #d4d9c9;
+  --line-strong: #a2ae97;
+  --ink: #283c28;
+  --ink-2: #4f604b;
+  --ink-3: #5f6d58;
+  --accent: #356044;
+  --link-hover: #914b30;
+  --human: #3e7052;
+  --assisted: #746044;
+  --ai: #a35b36;
+  --derived: #7b8271;
+  --indep: #a0483a;
+  --open: #e2e5d9;
+  --open-ink: #65705f;
+  --conj: #896b27;
+  --star-new: #b07a12;
+  --star-lit: #3b67a0;
+  --node-fill: #f8f7f0;
+  --node-stroke: #98a68b;
+  --junction: #52634b;
+  --hl: #e0e7cd;
+  --focus: #914b30;
+  --badge-ink: #ffffff;
+  --warning-bg: #f4e6dc;
+  --source-forest: #3e7052;
+  --source-rust: #a25336;
+  --source-ochre: #896b27;
+  --source-slate: #4c7279;
+  --source-berry: #80556d;
+  --source-olive: #69753c;
+  --source-misc: #696d61;
+  --shadow: 0 4px 24px rgb(40 60 40 / 12%);
+  --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  --serif: var(--sans);
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --bg: #0e1912;
+  --panel: #142018;
+  --panel-2: #1d2b20;
+  --line: #304332;
+  --line-strong: #596e51;
+  --ink: #d7dfca;
+  --ink-2: #b3c1a7;
+  --ink-3: #96aa8d;
+  --accent: #a6c699;
+  --link-hover: #dfab89;
+  --human: #94bc95;
+  --assisted: #c1ad8d;
+  --ai: #dca17b;
+  --derived: #83937c;
+  --indep: #e09b86;
+  --open: #243327;
+  --open-ink: #a2b398;
+  --conj: #d0b36b;
+  --star-new: #e0b24e;
+  --star-lit: #93b6e2;
+  --node-fill: #19261c;
+  --node-stroke: #627957;
+  --junction: #b3c1a7;
+  --hl: #30422a;
+  --focus: #dfab89;
+  --badge-ink: #0e1912;
+  --warning-bg: #32251f;
+  --source-forest: #94bc95;
+  --source-rust: #dca17b;
+  --source-ochre: #d0b36b;
+  --source-slate: #95bcc1;
+  --source-berry: #c5a0b7;
+  --source-olive: #b6c383;
+  --source-misc: #a9b09c;
+  --shadow: 0 4px 24px rgb(0 0 0 / 25%);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); scrollbar-color: var(--line-strong) var(--bg); }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.6 var(--sans); }
+button, input, select { font: inherit; color: inherit; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { color: var(--link-hover); text-decoration: underline; text-underline-offset: 3px; }
+input[type="checkbox"] { accent-color: var(--accent); }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+::selection { background: var(--hl); color: var(--ink); }
+.theme-toggle { border: 0; padding: 6px 0; background: transparent; color: var(--ink-2); cursor: pointer; font: 13px var(--sans); white-space: nowrap; }
+.theme-toggle:hover { color: var(--link-hover); }
+.display-toggles { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 16px; }
+.theme-toggle[aria-pressed="true"] { color: var(--accent); }
+
+/* A prismatic name: one rainbow wheel around a point in the word, spinning;
+   --prism-x and --prism-y move that point off the middle.
+   Pure spectral stops, turned by a registered angle rather than a hue
+   filter, which would muddy them. */
+@property --prism { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+.prismatic { font-weight: 600; color: transparent; background: conic-gradient(from var(--prism) at var(--prism-x, 50%) var(--prism-y, 50%), #ff1a1a, #ff8a00, #ffd000, #22c33a, #00a8f0, #3d4bff, #b026ff, #ff1a1a); -webkit-background-clip: text; background-clip: text; animation: prism-spin 6s linear infinite; }
+/* As a link it keeps the gradient on hover, under an accent underline. */
+a.prismatic, a.prismatic:hover { color: transparent; }
+a.prismatic:hover { text-decoration-color: var(--accent); }
+@keyframes prism-spin { to { --prism: 360deg; } }
+@media (prefers-reduced-motion: reduce) { .prismatic { animation: none; } }
+
+/* Standalone write-ups use the same quiet, ruled typography as the map. */
+html:has(body.writeup-page) { background: var(--bg); }
+body.writeup-page { max-width: 82ch; margin: 3em auto; padding: 0 1.5em 3em; font: 16px/1.7 var(--sans); overflow-wrap: anywhere; }
+.writeup-nav { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 16px; border-bottom: 1px solid var(--line); padding-bottom: 12px; margin-bottom: 24px; font-size: 13px; }
+.writeup-page h1 { font-size: 1.4em; line-height: 1.4; margin: 0 0 20px; color: var(--ink); }
+.writeup-page h2 { font-size: 1.15em; line-height: 1.4; margin: 1.8em 0 .5em; padding-top: 14px; border-top: 1px solid var(--line); }
+.writeup-page h3 { font-size: 1em; }
+.writeup-page p { margin: 0 0 12px; }
+.writeup-page .cert { color: var(--ink-2); font-size: .85em; }
+.writeup-page code, .writeup-page pre { font: .85em/1.6 var(--mono); color: var(--ink); }
+.writeup-page pre { padding: 14px; background: var(--panel-2); overflow-x: auto; }
+.writeup-page blockquote { color: var(--ink-2); border-left: 2px solid var(--line-strong); margin-left: 0; padding-left: 20px; }
+.writeup-page math[display="block"] { display: block; overflow-x: auto; padding: 8px 0; }
+.writeup-page table { display: block; overflow-x: auto; border-collapse: collapse; }
+.writeup-page th, .writeup-page td { border-bottom: 1px solid var(--line); padding: 8px 12px; }
+@media (max-width: 600px) {
+  body.writeup-page { margin: 1.5em auto; padding: 0 1em 2em; }
+}
+@media print {
+  :root, :root[data-theme="dark"] { --bg: white; --ink: #283c28; --ink-2: #4f604b; --accent: #356044; --line: #d4d9c9; color-scheme: light; }
+  .writeup-nav { display: none; }
+  body.writeup-page { max-width: none; margin: 0; padding: 0; }
+}
+
+/* Teal-grey, muted rust, deep teal and warm stone. Screen-only overrides
+   preserve print styling. */
+@media screen {
+  :root {
+    --bg: #ebf1f1;
+    --panel: #e1eae9;
+    --panel-2: #d0dfde;
+    --line: #c0cecd;
+    --line-strong: #849997;
+    --ink: #303b3a;
+    --ink-2: #4a5a59;
+    --ink-3: #526160;
+    --accent: #884932;
+    --link-hover: #6f3827;
+    --derived: #6f8180;
+    --open: #d6e2e1;
+    --open-ink: #526160;
+    --node-fill: #f1f6f6;
+    --node-stroke: #7f9391;
+    --junction: #596b6a;
+    --human: #2f6b66;
+    --source-forest: #2f6b66;
+    --hl: #e6ddd0;
+    --focus: #884932;
+    --shadow: 0 4px 24px rgb(48 59 58 / 10%);
+  }
+
+  :root[data-theme="dark"] {
+    --bg: #171e1d;
+    --panel: #202a29;
+    --panel-2: #2b3736;
+    --line: #3d4b4a;
+    --line-strong: #6b817f;
+    --ink: #dbe8e7;
+    --ink-2: #b9cbca;
+    --ink-3: #a6bdbb;
+    --accent: #e2ad92;
+    --link-hover: #f0c3aa;
+    --derived: #87a09e;
+    --open: #303d3c;
+    --open-ink: #aec6c4;
+    --node-fill: #263130;
+    --node-stroke: #738d8b;
+    --junction: #b3cbc9;
+    --human: #86c0b6;
+    --source-forest: #86c0b6;
+    --hl: #463f37;
+    --focus: #e2ad92;
+    --badge-ink: #171e1a;
+    --shadow: 0 4px 24px rgb(0 0 0 / 24%);
+  }
+}
+
+/* Shared Okabe–Ito palette: https://jfly.uni-koeln.de/color/#pallet
+   Loaded after topic themes. Sky blue and orange distinguish positive and
+   negative relations; darker inks keep small labels readable in light mode.
+   Neutral surfaces are identical across maps. Print uses the shared theme. */
+@media screen {
+  :root[data-palette="colourblind"] {
+    --bg: #f4f5f6;
+    --panel: #ffffff;
+    --panel-2: #e9edf0;
+    --line: #d0d6da;
+    --line-strong: #87949d;
+    --ink: #202930;
+    --ink-2: #45535d;
+    --ink-3: #586670;
+    --accent: #0072b2;
+    --link-hover: #925f00;
+    --human: #0072b2;
+    --assisted: #80506a;
+    --ai: #a44500;
+    --derived: #687780;
+    --indep: #925f00;
+    --open: #e9edf0;
+    --open-ink: #586670;
+    --conj: #80506a;
+    --node-fill: #ffffff;
+    --node-stroke: #7a8b96;
+    --junction: #45535d;
+    --hl: #dce4ea;
+    --focus: #0072b2;
+    --badge-ink: #ffffff;
+    --warning-bg: #fff0ce;
+    --source-forest: #56b4e9;
+    --source-rust: #e69f00;
+    --source-ochre: #d55e00;
+    --source-slate: #0072b2;
+    --source-berry: #cc79a7;
+    --source-olive: #009e73;
+    --source-misc: #687780;
+    --rel-positive: #56b4e9;
+    --rel-negative: #e69f00;
+    --shadow: 0 4px 24px rgb(32 41 48 / 12%);
+  }
+  :root[data-palette="colourblind"][data-theme="dark"] {
+    --bg: #111820;
+    --panel: #18222b;
+    --panel-2: #23303b;
+    --line: #354550;
+    --line-strong: #718492;
+    --ink: #edf2f5;
+    --ink-2: #c1ced7;
+    --ink-3: #a5b5c1;
+    --accent: #56b4e9;
+    --link-hover: #e69f00;
+    --human: #56b4e9;
+    --assisted: #cc79a7;
+    --ai: #e69f00;
+    --derived: #91a1ad;
+    --indep: #e69f00;
+    --open: #23303b;
+    --open-ink: #a5b5c1;
+    --conj: #cc79a7;
+    --node-fill: #1c2933;
+    --node-stroke: #8094a3;
+    --junction: #c1ced7;
+    --hl: #354654;
+    --focus: #56b4e9;
+    --badge-ink: #111820;
+    --warning-bg: #352b18;
+    --source-misc: #91a1ad;
+    --shadow: 0 4px 24px rgb(0 0 0 / 25%);
+  }
+  /* Source swatches use the unmodified palette; outlined badges allow their
+     text to keep the normal contrast on both light and dark surfaces. */
+  :root[data-palette="colourblind"] .badge.source {
+    background: var(--panel);
+    color: var(--ink);
+    border: 1px solid var(--source-color);
+    border-left-width: 4px;
+  }
+}
+</style>
+<script>/* Apply before paint; share the preference between every map and write-up. */
+(() => {
+  const key = 'pmap-theme';
+  const paletteKey = 'pmap-palette';
+  const system = window.matchMedia?.('(prefers-color-scheme: dark)');
+  let preference;
+  let palette;
+  try { preference = localStorage.getItem(key); } catch (_) {}
+  try { palette = localStorage.getItem(paletteKey); } catch (_) {}
+  if (!['light', 'dark'].includes(preference)) preference = null;
+  if (palette !== 'colourblind') palette = 'default';
+  function apply(theme) {
+    document.documentElement.dataset.theme = theme;
+    document.querySelectorAll('[data-theme-toggle]').forEach(button => {
+      button.textContent = theme === 'dark' ? '[Light mode]' : '[Dark mode]';
+      button.setAttribute('aria-label', `Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`);
+    });
+  }
+  function applyPalette() {
+    document.documentElement.dataset.palette = palette;
+    document.querySelectorAll('[data-colourblind-toggle]').forEach(button => {
+      button.setAttribute('aria-pressed', String(palette === 'colourblind'));
+      button.textContent = `[Colourblind mode: ${palette === 'colourblind' ? 'on' : 'off'}]`;
+    });
+  }
+  const initial = () => preference || (system?.matches ? 'dark' : 'light');
+  apply(initial());
+  applyPalette();
+  document.addEventListener('DOMContentLoaded', () => {
+    apply(initial());
+    applyPalette();
+    document.querySelectorAll('[data-theme-toggle]').forEach(button => {
+      button.addEventListener('click', () => {
+        preference = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+        apply(preference);
+        try { localStorage.setItem(key, preference); } catch (_) {}
+      });
+    });
+    document.querySelectorAll('[data-colourblind-toggle]').forEach(button => {
+      button.addEventListener('click', () => {
+        palette = palette === 'colourblind' ? 'default' : 'colourblind';
+        applyPalette();
+        try { localStorage.setItem(paletteKey, palette); } catch (_) {}
+      });
+    });
+  });
+  system?.addEventListener('change', () => { if (!preference) apply(initial()); });
+  window.addEventListener('storage', event => {
+    if (event.key === key || event.key === null) {
+      preference = ['light', 'dark'].includes(event.newValue) ? event.newValue : null;
+      apply(initial());
+    }
+    if (event.key === paletteKey || event.key === null) {
+      palette = event.newValue === 'colourblind' ? 'colourblind' : 'default';
+      applyPalette();
+    }
+  });
+})();
+</script>
+<link rel="stylesheet" href="../math/katex.min.css">
+<script defer src="../math/katex.min.js"></script>
+<script defer src="../math/contrib/auto-render.min.js"></script>
+<script defer src="../math/math.js"></script></head><body class="writeup-page"><nav class="writeup-nav" aria-label="Write-up navigation"><a href="../index.html">← Back to map</a><div class="display-toggles"><button type="button" class="theme-toggle" data-theme-toggle>[Dark mode]</button><button type="button" class="theme-toggle" data-colourblind-toggle aria-label="Colourblind mode" aria-pressed="false">[Colourblind mode: off]</button></div></nav><header id="title-block-header"><h1>The original two-stack model is atomless</h1></header><p>GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December
+2026.</p>
+<p>Use the original machine, the standard programs and the notation of
+§§1–7 of <a href="realizability-two-stack-bottoms.html">Fitelson’s
+two-stack construction</a>. Work in ZFC.</p>
+<p><strong>Theorem.</strong> In every auxiliary model <span
+class="math inline">M</span> of the validity theory, every nonzero
+proposition in the resulting model of C splits into two nonzero
+propositions. The same holds necessarily, at every relational type. In
+particular no restriction whose scalar algebra is the interval below a
+nonzero proposition can give scalar Atomicity.</p>
+<p>Call an ordinal <em>accessible</em> if it satisfies the predicate
+<span class="math inline">O</span> defined below. We ask how precisely a
+proposition can locate an accessible ordinal. A single standard program
+that locates one in two disjoint ordered intervals already refutes the
+proposition. Countably many programs therefore leave a whole final
+segment in which no bounded interval can be forced to contain one. But
+an atom would decide every question about the least accessible ordinal
+in that segment. We give it one subset test per coordinate that would
+already locate this ordinal in a bounded interval.</p>
+<h2 id="parameters-and-transfer">Parameters and transfer</h2>
+<p>Write <span class="math inline">W=\omega_1+1</span>, <span
+class="math inline">P=\mathbf T(p)</span>, and <span
+class="math inline">O(x)=\neg\mathbf T(V(c_x))</span>, where <span
+class="math inline">V(u)</span> consists of the stacks <span
+class="math inline">[u]\pi</span>. In the ground, <span
+class="math inline">p</span> ranges over <strong>all</strong> subsets of
+the stack set. We first choose <span
+class="math inline">\beta(p)&lt;\omega_1</span>. Using this function we
+define the least ordinal test, then choose <span
+class="math inline">S(p)\subseteq\omega_1</span> and <span
+class="math inline">\delta(p)&lt;\omega_1</span>. All choices are made
+in the ground for all <span class="math inline">p</span>, so they give
+ground functions in the auxiliary language. When a subset or an interval
+varies with parameters we use its ground characteristic function with
+those parameters. We use the same symbols for the interpretations of
+those functions in <span class="math inline">M</span>. A bracketed
+ground condition denotes the value of its characteristic function in the
+Boolean sort <span class="math inline">D(2)</span>. A ground interval or
+subset is used through that function, so no new sort for sets of
+ordinals is required.</p>
+<p>By §6, in every <span class="math inline">M</span>, <span
+class="math display">
+\Box A\quad\longleftrightarrow\quad
+\exists n\,\bigl(N(n)\land [\theta_n\Vdash A]=1\bigr),
+\qquad N(n)=\neg\mathbf T(V(\theta_n)).
+</span> A pointwise ground implication about realizers gives an
+inequality between characteristic functions, which holds in <span
+class="math inline">M</span> by the ground equations. In particular it
+applies to a witness <span class="math inline">n</span> above even if
+<span class="math inline">n</span> is nonstandard. When changing the
+realizing program we must also transfer <span
+class="math inline">N</span>. We do this explicitly below.</p>
+<p>Every auxiliary formula with parameters gives a scalar by taking its
+tests as in §§2 and 7. The requirement on an atom represented by <span
+class="math inline">p</span> is that <span class="math inline">\Box\neg
+P</span> fails and that for every such formula <span
+class="math inline">D</span> one has <span class="math inline">\Box(P\to
+D)</span> or <span class="math inline">\Box(P\to\neg D)</span>. All
+representatives of scalars are admissible. It is enough to produce a
+splitting test separately for each <span class="math inline">p</span>,
+with no requirement that the test be independent of the
+representative.</p>
+<h2 id="a-program-can-locate-an-ordinal-only-so-far">A program can
+locate an ordinal only so far</h2>
+<p>The self-application of §4 gives a standard program <span
+class="math inline">C</span> with the following unfolding. <span
+class="math display">
+C\,a\,b \ \leadsto\
+\mathsf{lim}\,b\,
+  (\lambda b&#39;.\,\mathsf{lim}\,a\,(\lambda
+a&#39;.\,C\,a&#39;\,b&#39;)\,h_0)\,h_1 .
+</span> On any stack <span class="math inline">\pi</span>, <span
+class="math inline">C\,c_\alpha\,c_\eta</span> succeeds whenever <span
+class="math inline">h_0</span> succeeds on <span
+class="math inline">\pi</span> if <span
+class="math inline">\alpha&lt;\eta</span>, and whenever <span
+class="math inline">h_1</span> succeeds on <span
+class="math inline">\pi</span> otherwise. Only this implication is
+needed.</p>
+<p>Induct on <span class="math inline">\eta</span> with the assertion
+for all <span class="math inline">\alpha</span>. If <span
+class="math inline">\eta=0</span> the program runs <span
+class="math inline">h_1</span>. If <span
+class="math inline">\eta&gt;0</span> and <span
+class="math inline">\alpha=0</span> each outer premise runs <span
+class="math inline">h_0</span>. For <span
+class="math inline">0&lt;\alpha&lt;\eta</span> take the outer tail <span
+class="math inline">\eta&#39;\ge\alpha</span>. Then every inner <span
+class="math inline">\alpha&#39;&lt;\alpha</span> satisfies <span
+class="math inline">\alpha&#39;&lt;\eta&#39;</span>. For <span
+class="math inline">\alpha\ge\eta&gt;0</span>, for each <span
+class="math inline">\eta&#39;&lt;\eta</span> use the inner tail <span
+class="math inline">\alpha&#39;\ge\eta&#39;</span>. The induction
+hypothesis and the two limit rules give the result.</p>
+<p>For a ground interval <span
+class="math inline">I\subseteq\omega_1</span> let <span
+class="math display">
+G_I=\neg\mathbf T\left(\bigcup_{\alpha\in I}V(c_\alpha)\right).
+</span> The formula being negated has just the tests of <span
+class="math inline">\forall^c x\,([x\in I]\ne1)</span>. Thus by §4,
+<span class="math display">
+G_I\ \longleftrightarrow\ \exists x\,\bigl(O(x)\land [x\in I]=1\bigr)
+</span> validly, also for intervals given by ground functions of
+parameters.</p>
+<p>Suppose <span class="math inline">I&lt;J</span>, meaning every member
+of <span class="math inline">I</span> is below every member of <span
+class="math inline">J</span>. If the <strong>same</strong> <span
+class="math inline">w</span> realizes <span
+class="math inline">G_I</span> and <span class="math inline">G_J</span>,
+then <span class="math inline">B\,w</span> realizes <span
+class="math inline">\bot</span>, where <span class="math display">
+B=\lambda w.\,\mathsf{cc}\bigl(\lambda k.\,w(\lambda x.\,w(\lambda
+y.\,k(C\,x\,y)))\bigr).
+</span> Indeed take a stack <span class="math inline">\pi</span> with
+bottom <span class="math inline">b_0</span>. Use the outer <span
+class="math inline">w</span> as a realizer of <span
+class="math inline">G_I</span> and the inner one as a realizer of <span
+class="math inline">G_J</span>. For each <span
+class="math inline">x=c_\alpha</span> with <span
+class="math inline">\alpha\in I</span>, the inner lambda on every <span
+class="math inline">[c_\eta]\rho</span> with <span
+class="math inline">\eta\in J</span> runs <span
+class="math inline">C\,c_\alpha\,c_\eta</span> on the captured <span
+class="math inline">\pi</span>, which succeeds. Hence this lambda
+realizes the formula negated in <span class="math inline">G_J</span>,
+and the outer lambda realizes the formula negated in <span
+class="math inline">G_I</span>. On a stack with bottom <span
+class="math inline">b_1</span> interchange <span
+class="math inline">I,J</span>. The two uses of <span
+class="math inline">w</span> can exchange roles because the program is
+literally the same. Stacks containing both bottoms present no further
+test.</p>
+<p>Now fix <span class="math inline">p</span> in the ground. For every
+<span class="math inline">n</span> for which <span
+class="math inline">\theta_n</span> realizes <span
+class="math inline">P\to G_I</span> for some nonempty bounded open
+interval <span class="math inline">I</span> with endpoints below <span
+class="math inline">\omega_1</span>, choose one such interval. Take
+<span class="math inline">\beta(p)&lt;\omega_1</span> above all the
+chosen endpoints, possible by countability. If <span
+class="math inline">\beta(p)+1&lt;\delta&lt;\omega_1</span>, then <span
+class="math display">
+\theta_n\Vdash P\to G_{(\beta(p),\delta)}
+\quad\Longrightarrow\quad F\,\theta_n\Vdash\neg P,
+\qquad F=\lambda z\,u.\,B(z\,u).
+</span> Indeed for any realizer <span class="math inline">u</span> of
+<span class="math inline">P</span>, the program <span
+class="math inline">\theta_n\,u</span> realizes the assertion for the
+chosen interval and for the later interval.</p>
+<p>Let <span class="math inline">f(n)</span> index the literal unreduced
+application <span class="math inline">F\,\theta_n</span>. The
+implication <span class="math inline">N(n)\to N(f(n))</span> is valid,
+uniformly realized by <span class="math inline">\lambda h\,v.\,h(\lambda
+x.\,v(F\,x))</span>. For if <span class="math inline">v</span> realizes
+<span class="math inline">\mathbf T(V(F\,\theta_n))</span>, the lambda
+supplied to <span class="math inline">h</span> on <span
+class="math inline">[\theta_n]\pi</span> runs <span
+class="math inline">v</span> on <span
+class="math inline">[F\,\theta_n]\pi</span>. Thus for any ground
+function <span class="math inline">\delta(p)</span> satisfying the
+displayed bounds, transfer gives in every <span
+class="math inline">M</span> <span class="math display">
+\Box(P\to G_{(\beta(p),\delta(p))})\ \Longrightarrow\ \Box\neg P.
+\tag{1}
+</span></p>
+<h2 id="two-decisions-would-locate-the-ordinal">Two decisions would
+locate the ordinal</h2>
+<p>For every <span class="math inline">p</span> in every <span
+class="math inline">M</span> there is an <span
+class="math inline">x</span> satisfying <span class="math display">
+O(x)\land[\beta(p)&lt;x&lt;\omega_1]=1.
+</span> Apply the search of §4 to <span
+class="math inline">\mu=\omega_1</span> with lower bound <span
+class="math inline">\beta(p)+1</span>. The lower bound is strictly below
+<span class="math inline">\omega_1</span> at both coordinates. By Lemma
+1 choose the lexicographically least such <span
+class="math inline">x</span>. For each <span
+class="math inline">l=0,1</span>, write <span
+class="math inline">A_l(p,x,b)</span> for the formula saying that <span
+class="math inline">x</span> is this least ordinal and that <span
+class="math inline">b</span> is the auxiliary atom <span
+class="math inline">i</span> for <span class="math inline">l=0</span> or
+<span class="math inline">j</span> for <span
+class="math inline">l=1</span>, defined as in §3. These formulas specify
+a unique pair each, with the <strong>same</strong> <span
+class="math inline">x</span>, in every <span
+class="math inline">M</span>.</p>
+<p>For a ground subset <span
+class="math inline">S\subseteq\omega_1</span> define a test on the
+selected coordinate by <span class="math display">
+D_l(S)=\forall x\in W\,\forall b\in 2\,
+\bigl(A_l(p,x,b)\to (b\land[x\in S])\ne0\bigr).
+</span> Here <span class="math inline">\land</span> inside the
+parentheses is the ground Boolean operation. The quantifier sort
+annotations mean ordinary auxiliary quantification over the indicated
+sorts. In every <span class="math inline">M</span>, exactly one of <span
+class="math inline">D_l(S)</span> and <span
+class="math inline">D_l(\omega_1\setminus S)</span> holds, by
+uniqueness, the bound on <span class="math inline">x</span>, and
+atomicity of <span class="math inline">b</span> in the four-element
+auxiliary algebra. The assertion is valid by completeness.</p>
+<p>Return to ground <span class="math inline">p</span>. For each <span
+class="math inline">l</span> and standard index <span
+class="math inline">n</span> set <span class="math display">
+C_{l,n}=\{\alpha&lt;\omega_1:\theta_n\not\Vdash
+   P\to(A_l(p,\alpha,1)\to\bot)\}.
+</span> These are tests at the <strong>ground</strong> value <span
+class="math inline">b=1</span>. Only at this ground argument can the
+tests of the consequent change with <span class="math inline">S</span>.
+In the auxiliary model itself <span class="math inline">1</span> is the
+join of the two atoms.</p>
+<p>Choose one <span class="math inline">S(p)\subseteq\omega_1</span>
+splitting every infinite <span class="math inline">C_{l,n}</span>,
+meaning that both sides meet it. There are only countably many such
+sets, so choose two unused members at each finite stage, putting one in
+<span class="math inline">S(p)</span> and the other outside. Choose
+<span class="math inline">\delta(p)&lt;\omega_1</span> greater than
+<span class="math inline">\beta(p)+1</span> and above all members of the
+finite <span class="math inline">C_{l,n}</span> for both <span
+class="math inline">l</span>.</p>
+<p>For <span class="math inline">T=S(p)</span> or its complement
+relative to <span class="math inline">\omega_1</span>, we have the
+ground implication <span class="math display">
+\theta_n\Vdash P\to D_l(T)
+\quad\Longrightarrow\quad
+\theta_n\Vdash P\to D_l([0,\delta(p))).
+</span> Indeed the premise requires <span
+class="math inline">C_{l,n}\subseteq T</span>, so <span
+class="math inline">C_{l,n}</span> is finite and lies below <span
+class="math inline">\delta(p)</span>. At <span
+class="math inline">b=1</span>, the test for <span
+class="math inline">\alpha&lt;\omega_1</span> outside the new interval
+is therefore passed, and inside the interval the consequent has no
+tests. At <span class="math inline">b=0</span> all tests are unchanged.
+The top ordinal <span class="math inline">\omega_1</span> lies outside
+both sets and its tests too are unchanged. Thus the original program
+works unchanged. The ground implication gives the corresponding
+inequality of characteristic functions, so the same index, with its
+<span class="math inline">N(n)</span> condition intact, witnesses the
+transferred box in §6.</p>
+<p>If <span class="math inline">p</span> represents an atom, it decides
+<span class="math inline">D_l(S(p))</span> under the box for each <span
+class="math inline">l</span>. Since the complementary test is validly
+the negation, transfer gives <span class="math display">
+\Box(P\to D_l([0,\delta(p))))\qquad(l=0,1).
+</span> Together these tests put the least <span
+class="math inline">x</span> below <span
+class="math inline">\delta(p)</span> at both coordinates. By its
+definition <span class="math inline">x</span> is above <span
+class="math inline">\beta(p)</span> at both and satisfies <span
+class="math inline">O</span>. Thus the joint implication to <span
+class="math inline">G_{(\beta(p),\delta(p))}</span> is valid.
+Necessitation and distribution yield the antecedent of (1),
+contradicting nonzeroness. Equivalently at least one of our two subset
+tests splits every nonzero <span class="math inline">p</span>.</p>
+<h2 id="scope">Scope</h2>
+<p>The proof applies to every auxiliary model, so §7 gives necessity.
+For a nonzero relation <span class="math inline">R</span> the
+proposition <span class="math inline">p=\exists\bar x\,R[\bar x]</span>
+is nonzero by Intensionality, since <span class="math inline">\Box\neg
+p</span> would give <span class="math inline">R=\bot</span>. Take a
+scalar <span class="math inline">q</span> splitting <span
+class="math inline">p</span>. Intersect <span
+class="math inline">R</span> pointwise with <span
+class="math inline">q</span> and with <span class="math inline">\neg
+q</span>. The resulting disjoint relations have existential closures
+<span class="math inline">p\land q</span> and <span
+class="math inline">p\land\neg q</span>, respectively, both nonzero.
+This works for every auxiliary model and every relational type, so the
+relational assertion is necessary as well. Any interval below a nonzero
+scalar inherits the same splits.</p>
+</body></html>

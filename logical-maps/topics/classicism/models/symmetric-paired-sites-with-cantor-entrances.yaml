@@ -1,0 +1,78 @@
+id: symmetric-paired-sites-with-cantor-entrances
+name: Symmetric paired sites with entrances to interpretations of Σ
+certificate:
+  source_id: misc
+  produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  recorded_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  checked_by: []
+  date: '2026-12-25'
+sources:
+- GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Symmetric paired sites with Cantor entrances, 25 December 2026.
+source_names:
+- Astra via Kodsi, 25 Dec
+references:
+- paper: bacon-dorr-classicism
+  role: background
+  locator: Appendix D, action models
+- paper: bounds-of-possibility
+  role: background
+  locator: Appendix D, Barcan for 5-necessity
+sigma_scope: Any set-sized signature Σ.
+purpose: >-
+  Replaces the core of [[paired-sites-with-barcan]] by that of [[symmetric-paired-sites-at-w]],
+  a single system of paired points with symmetry required, and gives it
+  [[roots-and-entrances|entrances]] to a Cantor space of copies of
+  [[coalesced-pinned-interpretations-root]] in place of copies of
+  [[coalesced-pinned-substitutions-root]]. The entrances provide [[witnessed-possibility-r]] and
+  the finite pins provide [[barcan-r]], as before. The symmetry makes every truth 5-necessary,
+  while some truth is not two-hat necessary, so that 5-necessities need not be two-hat
+  necessary.
+group: paired-sites-with-absorbing-exits
+settings:
+  individuals: of-the-old-models
+  constants: kept
+  core: symmetric
+  old: interpretations
+  stone: none
+  extra: none
+arguments:
+- id: symmetric
+  choice: uses
+  by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  date: '2026-12-25'
+  text: A surviving pin extends to a permutation. Unused doublets give the two-hat counterexample and
+    prevent an invariant choice from all pairs.
+  writeup: paired-sites-with-barcan
+  holds:
+  - truth-implies-five-necessity
+  fails:
+  - five-implies-two-hat-necessity
+  - truth-implies-two-hat-necessity
+  - relational-choice-r
+- id: two-hat-guards-at-the-pairs
+  by: "Claude Opus 5.6 (Anthropic), prompted by Cian Dorr"
+  date: '2026-12-26'
+  choice: free
+  writeup: symmetric-paired-sites-and-truth-necessity
+  holds:
+  - two-hat-implies-nd-necessity
+  text: >-
+    The write-up proves this for the core without entrances. Let $p$ be two-hat necessary at $W$:
+    some true $q$ is such that necessarily, if $q$ is ND-possible then $p$. Let $N$ be a finite
+    union of blocks that is a pin of $q$, and let $r$ be true at the core arrows from $W$ to itself
+    that are injective on $N$, and false at every other core arrow and at every entrance. It is true
+    at $W$. It is enough that wherever $r$ is possible $q$ is ND-possible, since then $r$ is a truth
+    that makes $p$ ND-necessary. As $r$ is false at the entrances and ever after them, it is
+    possible only after a core arrow $h$ from $W$ to $B$ that is injective on $N$, and so sends the
+    pairs in $N$ onto different pairs of $B$. Let $s$ be any truth at $B$, with a finite union of
+    blocks $T$ as a pin at the core arrows. Let $k$ from $B$ to $W$ undo $h$ on $h[N]$, send the
+    other pairs in $T$ to different pairs outside $N$, and send the singleton block, if it is in
+    $T$, into yet another pair. Then $kh$ agrees with the identity on $N$, so $q$ is true at $kh$.
+    And some arrow $v$ from $W$ to $B$ undoes $k$ on $T$, collapsing the pair that received the
+    singleton; $vk$ agrees with the identity on $T$, so $s$ is true again after $v$. So for every
+    truth $s$ at $B$ there is a later arrow where $q$ is true and $s$ is possible: $q$ is
+    ND-possible at $h$. All the arrows used are core arrows, so the entrances make no difference.
+meets:
+  entrance-to-possibility-plus: >-
+    Each entrance to the old point, where Possibility+ (signature Σ) holds, is the identity on
+    individuals and preserves what every constant denotes.

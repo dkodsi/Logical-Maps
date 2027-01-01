@@ -1,0 +1,577 @@
+id: ultrafilter-retraction
+name: Retraction with an optional stack or Stone exit
+group: reduced-power-retractions
+settings:
+  construction: plain
+  ground:
+    text: >-
+      Work in the universe of sets.
+  stages: two
+  bound:
+    text: >-
+      The entrance indices are the natural numbers. A fixed free ultrafilter on them takes the place of
+      the filter of cofinite sets used in [[reduced-power-retraction]].
+  coordinates:
+    text: >-
+      An entity of relational type at the root is a pair. One part is its actual extension, a set of
+      tuples of root entities. The other is a sequence of extensions at the site, two sequences being
+      identified when they agree for almost all indices, in the sense of the ultrafilter
+      ([[reduced-returns]]).
+  loops:
+    text: >-
+      There are loops at the root in one version only.
+  return:
+    text: >-
+      An entity at the site is a pair too: an extension there together with a root entity, which the
+      return gives back.
+  entrances:
+    text: >-
+      The entrance at $n$ takes a root entity $x$ to the $n$th member of its sequence together with $x$.
+      This structure, with one root and one site, evaluated as it stands, is a [[large-set-model|large-set model]], not an [[action-model|action model]].
+  excursion: none
+  terminals:
+    text: >-
+      Nothing else is entered, except in the version with a Stone exit.
+  individuals:
+    text: >-
+      The individuals are the natural numbers at both stages, unaffected by all moves, unless the version
+      says otherwise.
+  names:
+    text: >-
+      Relational constants denote top.
+parameters:
+  construction:
+    text: The moves, the individuals, any restriction on entities, and any further model attached.
+    generate: true
+    values:
+      plain:
+        label: plain retraction
+        text: >-
+          Nothing is added to the retraction just described.
+      fixed:
+        label: stack with fixed individuals
+        text: >-
+          The site is given further moves: entrances $H_0,H_1,\dots$ and a return $J$ from the site to
+          itself, each $H_j$ being undone by $J$. Moving from the root to the site and then by $H_j$ or $J$
+          is the same as moving there directly, and moving by $H_j$ or $J$ and then to the root is the
+          same as returning at once.
+      growing:
+        label: stack with growing individuals
+        text: >-
+          The site is given further moves: entrances $H_0,H_1,\dots$ and a return $J$ from the site to
+          itself, each $H_j$ being undone by $J$. Moving from the root to the site and then by $H_j$ or $J$
+          is the same as moving there directly, and moving by $H_j$ or $J$ and then to the root is the
+          same as returning at once. The root has one individual, $0$; at the site the individuals are the natural numbers, unaffected by $H_j$ and $J$.
+      swaps:
+        label: stack with pair symmetries
+        text: >-
+          The site has the further moves $H_j$ and $J$ of the version `fixed`. The individuals, at both stages, are one unpaired point and infinitely
+          many pairs, unaffected by all moves. A relational entity is admitted when it has a finite support
+          under the group that exchanges the members of any of the pairs ([[external-support]]). Individual
+          constants denote the unpaired point.
+      reversible:
+        label: stack with reversible moves
+        text: >-
+          The site has the further moves $H_j$ and $J$ of the version `fixed`, and there is one individual at each stage. The root has additional loops
+          $a_{b,j,d}$, each its own inverse and otherwise unrelated, where $b$ ranges over an uncountable
+          set of blocks, $j$ over the order $(\omega_1^*+\omega_1)\times\mathbb Q$, and $d$ is 0 or 1.
+          The external symmetries act separately in each block, by order automorphisms on $j$ and by the
+          *flip*, which exchanges the two values of $d$. An entity is admitted when it is fixed by all
+          symmetries that fix some countable set of blocks pointwise ([[external-support]]), and moreover,
+          after any sequence of loops and in each block, it is fixed by the loops with $j$ high enough,
+          and the loops with $j$ low enough take it to something fixed by the flip of that block; and
+          all but countably many blocks have only loops that fix it.
+      stone-exit:
+        label: singleton individuals with a Stone exit
+        text: >-
+          There is one individual at each stage. In addition
+          every relational entity has a further independent component, an entity of the model [[stone-retract]]
+          at its root, which no entrance or return changes. A proposition is necessary when it is necessary
+          in the retraction and its component is top.
+      complete:
+        label: complete atomless algebra
+        text: >-
+          Nothing is added to the retraction, but there is one individual at each stage, and the ultrafilter is
+          replaced by a filter. Let $L$ be the algebra of regular open subsets of Cantor space, or any complete
+          Boolean algebra without atoms, and take as entrance indices the points of its Stone space. Some homomorphism
+          from the algebra of all sets of indices onto $L$ exists; the sets that it takes to the top element of $L$ form the
+          filter.
+certificate:
+  source_id: misc
+  produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026
+  recorded_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026
+  checked_by:
+    - GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
+  date: '2026-12-24'
+sources:
+  - >-
+    GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, retraction with an atomic forecast, 24 December 2026.
+  - >-
+    OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi, the reduced-power retraction, 26 November
+    2026.
+  - GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, An entrance that hides a stack, 25 December 2026.
+  - GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, unrestricted Stone exit, 25 December 2026.
+  - >-
+    GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Relational Choice, maximalist exits and tagged returns,
+    25 December 2026.
+  - >-
+    GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Symmetries of the stack and retraction, 25 December 2026.
+  - >-
+    GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Inverse images on the stack, 26 December 2026.
+  - GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Retraction with a complete atomless quotient, 26 December 2026.
+  - Roman Sikorski, homomorphism extension theorem, Annales de la Société Polonaise de Mathématique 21 (1948), 332–335.
+source_names:
+  - Astra via Kodsi, 24 Dec
+  - Codex via Kodsi, 26 Nov
+  - Astra via Kodsi, 25 Dec
+  - Astra via Kodsi, 25 Dec (Stone exit)
+  - Astra via Kodsi, 25 Dec
+  - Astra via Kodsi, 25 Dec
+  - New R-to-T via Kodsi, 26 Dec
+  - Astra via Kodsi, 26 Dec
+  - Sikorski
+references:
+  - paper: bacon-dorr-classicism
+    role: background
+    locator: §1.3, the definition of C
+purpose: >-
+  Varies [[reduced-power-retraction]] by using an ultrafilter, which gives Atomicity, and in some variants
+  by adding the moves of [[reduced-power-stack]] at the later stage, which makes Finite Inextensibility
+  and Finite Weak Rigidity necessary. The return recovers every root entity, so functions can be represented
+  even where, as in the variants with symmetries, no choice of values can be. With reversible moves distinctness
+  is also necessary, though no transversal for coextensive properties exists. The variant attached to
+  [[stone-retract]] tests Rigid Power. With a suitable filter in place of the ultrafilter Boolean
+  Completeness is still necessary at type $t$, but Atomicity fails there.
+sigma_scope: any Σ
+definition: >-
+  {{construction}}
+
+
+  Where a version has more moves, an entity has an extension after each finite sequence of moves, and two
+  tables are identified when they agree along a tree of such sequences in which each member is continued
+  by every return, every loop and almost every entrance. All entities of the kind described are admitted
+  unless a restriction is stated.
+meets:
+  one-individual:
+    when:
+      construction:
+        - reversible
+        - stone-exit
+        - complete
+    text: >-
+      In these versions there is one individual at each stage; in the version with a Stone exit this
+      includes the stages of [[stone-retract]].
+  dead-end-arrows-everywhere:
+    when:
+      construction: stone-exit
+    text: >-
+      The last stage $T$ of [[stone-retract]] sees only itself, and it can be reached from both stages
+      of the retraction, through the additional component, and from every stage of that model.
+  fewer-propositions-after:
+    when:
+      construction: stone-exit
+    text: >-
+      The root has infinitely many propositions, by way of the additional component. The last stage $T$
+      of [[stone-retract]] has two, and sees only itself.
+  boundedly-many-propositions-somewhere:
+    when:
+      construction: stone-exit
+    text: >-
+      The last stage $T$ of [[stone-retract]] has two propositions and sees only itself. Take $n=2$.
+  disjoint-persistent-propositions:
+    when:
+      construction: stone-exit
+    text: >-
+      In the additional component, the arrows to the last stage $T$ of [[stone-retract]] include isolated
+      points $w_1$ and $w_2$ outside the closed subspace $Z$, whose points are the arrows that pass through
+      $S$. Take the proposition true only after $w_1$ and the proposition true only after $w_2$. The stage
+      $T$ sees only itself.
+  finite-extension-properties-everywhere:
+    when:
+      construction:
+        - swaps
+        - reversible
+        - complete
+    text: >-
+      At every stage every set of tuples that has a finite support, or in the reversible version the kind
+      of support required there, is the actual extension of some entity, and identity is literal. The
+      set of the properties with finite extension is fixed by every symmetry, so some entity has it as
+      its extension.
+      In the version with a complete atomless algebra: every set of tuples is an actual extension, and identity is literal.
+  infinitely-many-individuals-everywhere:
+    when:
+      construction: swaps
+    text: The individuals at both stages are one unpaired point and infinitely many pairs.
+  infinitely-many-propositions-everywhere:
+    when:
+      construction:
+        - reversible
+        - complete
+    text: >-
+      At the later stage the extensions after the finite sequences of moves $H_j$ and $J$ are independent,
+      up to the filter, so for example the propositions true exactly after $k$ returns $J$, for different
+      $k$, are different. At the root, fix a block $b$. For each place $c$ in the order of its loops there
+      is a proposition false at present that some loops at places below $c$ make true and that every loop
+      at $c$ or above leaves unchanged. These are different for different $c$.
+      In the version with a complete atomless algebra: the propositions at the root
+      form the product of the two-element algebra and $L$, which is infinite, and at the site there are more.
+  full-actual-extensions-everywhere:
+    when:
+      construction:
+        - plain
+        - fixed
+        - growing
+        - complete
+    text: >-
+      The extensions at the root and at the later stage are arbitrary sets of tuples (in a growing construction,
+      of the domains of the size in question).
+  uniform-well-orders:
+    when:
+      construction:
+        - plain
+        - fixed
+        - growing
+        - complete
+    text: >-
+      For each type, the constant table: at every arrow, one fixed well-order of the domain at the arrow's
+      target.
+  omission-with-returns:
+    when:
+      construction:
+        - fixed
+        - growing
+    text: >-
+      At the root the entrances are compared modulo the ultrafilter and each is undone by the return.
+      At the sites the stack has entrances and returns of the same kind.
+  omission-with-returns-here:
+    when:
+      construction:
+        - plain
+        - stone-exit
+    text: >-
+      The entrances are compared modulo the ultrafilter, and each is undone by the return. $X$ omits $b_n$
+      at the $n$th site and $T$ omits $x$ after the return. When there is a Stone exit both are top there.
+  recovering-returns:
+    when:
+      construction:
+        - plain
+        - complete
+    text: >-
+      The root is that of [[reduced-power-retraction]] with a free ultrafilter in place of the filter
+      of cofinite sets. Any extensions are admitted, and nothing but the return leads from a site.
+      In the version with a complete atomless algebra: only the filter differs.
+  pure-named-constant: Every relational constant denotes the top element of its type.
+  pure-names:
+    when:
+      construction: complete
+    text: Every relational constant denotes the top element of its type, and there is one individual.
+  actual-world-regained-at-a-loss-everywhere:
+    when:
+      construction: complete
+    text: >-
+      At the root let $a$ be true there and false after every entrance. After an entrance the proposition true
+      there, with $\bot$ as its return coordinate, is impossible once the return has made $a$ true again. At the
+      site the proposition true there with $\bot$ as its return coordinate is false for good once it is false.
+  infinite-rigid-relation-somewhere:
+    when:
+      construction: complete
+    text: >-
+      At the site there are infinitely many properties of propositions with different extensions there and with
+      one and the same return coordinate $a$. Let $F$ hold of them at the site, and have as its return coordinate
+      the haecceity of $a$. Every move away from the site begins with the return, which takes each of its instances to
+      $a$. Every set of tuples at the site is an actual extension, among them the set of properties with a finite extension.
+  countable-family-without-join-somewhere:
+    when:
+      construction:
+        - fixed
+        - growing
+        - swaps
+        - reversible
+    text: >-
+      At the later stage, whose moves include the entrances $H_j$ and the return $J$, let $p_k$ be true
+      exactly after $k+2$ successive entrances $H_j$, with false entries at the root. Let $z$ be entailed
+      by every $p_k$. For each $n$ let $k(n)$ be the greatest $k\le n$ such that, beyond the entrance
+      numbered $n$, $z$ is true wherever $p_0,\dots,p_k$ are, as the model compares tables (if there is
+      none, let $r$ be false there); $k(n)$ exceeds any given number for almost all $n$. Let $r$ be true,
+      beyond the entrance numbered $n$, exactly where $p_{k(n)}$ is. Then $r$ is compatible with $z$,
+      being true after almost every entrance only where $z$ is, and incompatible with each $p_k$, since
+      $k(n)\ne k$ for almost all $n$. The symmetries and the restrictions on tables do not affect these
+      propositions, so the property that holds of just the $p$'s, and the pairing with numerals, continued
+      unchanged wherever those restrictions require, are admitted.
+  self-atoms-in-a-line:
+    when:
+      construction:
+        - plain
+        - fixed
+        - growing
+        - swaps
+        - complete
+    text: >-
+      The exact worlds are the stage itself and, at the later stage, the root reached by the return; with
+      further moves $H_j$ and $J$ the same holds, the exact worlds being those reached by returns, with
+      the root last. An entrance from the root is undone by the return to it. In the version `swaps`,
+      an entity with one tuple at one exact world has the support of that tuple.
+      In the version with a complete atomless algebra: as in the plain version; the reason does not depend on the filter.
+  supported-extensions-in-agreeing-universes:
+    when:
+      construction:
+        - plain
+        - fixed
+        - growing
+        - swaps
+        - complete
+    text: >-
+      All entities of the described kind are admitted, so at both stages every set of tuples is an actual
+      extension, and the group is trivial; in the setting with exchanged pairs the group is that of the
+      exchanges, with the subgroups fixing the members of finitely many pairs, and every set with such
+      a support is an actual extension. Take the universe itself, or its ultrapowers at the ultrapowers
+      to which entrances and returns lead; they have the same analytical truths.
+  finitely-many-actual-propositions:
+    when:
+      construction: swaps
+    text: >-
+      A proposition at the root is given by a truth value there and one after almost all entrances according
+      to an ultrafilter, so there are four.
+  nested-futures-everywhere:
+    when:
+      construction:
+        - plain
+        - fixed
+        - growing
+        - swaps
+        - reversible
+        - complete
+    text: >-
+      From the root every world seen can return, and any loops at the root are invertible. At the later
+      stage a world after $m$ unmatched returns $J$ (if there are any) sees almost all worlds after at
+      least $m$ of them, and every world there sees the root and what lies beyond it; two worlds beyond
+      the root see each other's futures by returning to it.
+      In the version with a complete atomless algebra: a proposition of the root that is necessary at the site
+      after a set of entrances that is not negligible is necessary after the return, and so is the top element.
+arguments:
+  - id: complete
+    when:
+      construction: complete
+    by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+    date: '2026-12-26'
+    choice: uses
+    holds:
+      - functional-choice-r
+      - necessary-boolean-completeness-t
+    fails:
+      - atomicity-t
+    writeup: ultrafilter-stack
+    text: >-
+      Functional Choice is proved as in the plain version: the return recovers each input, and the filter laws
+      suffice. A proposition of the root is given by a truth value there and the member of $L$ to which the set of entrances
+      after which it is true is taken; so the propositions form the product of the two-element algebra and $L$. At the site
+      there is one more truth value. These algebras are complete, and the one at the root has no atom among the propositions false at the root.
+  - id: return
+    when:
+      construction:
+        - plain
+        - fixed
+        - growing
+        - stone-exit
+    choice: uses
+    holds:
+      - finite-weak-rigidity-r
+      - finite-inextensibility-r
+    writeup: ultrafilter-stack
+    text: >-
+      The return sends the entrance extension onto a set containing each fixed current member on almost
+      all columns. In an infinite extension, omit one preimage per column with return indices tending
+      to infinity along the ultrafilter. Each fixed tuple passes necessarily. Both omission tests can
+      be full at any independent exit.
+  - id: retraction-alone
+    when:
+      construction:
+        - plain
+        - fixed
+        - growing
+    choice: uses
+    holds:
+      - necessary-atomicity-r
+      - functional-choice-r
+      - boolean-completeness-t
+    writeup: ultrafilter-stack
+    text: >-
+      The return recovers the original input to a selector. The root scalar product has four elements.
+      The ordinary stack and retraction factors are atomic.
+    fails:
+      - infinity-t
+      - finitude-r
+  - id: individuals
+    when:
+      construction:
+        - plain
+        - fixed
+    choice: uses
+    holds:
+      - necessary-axiom-of-infinity-e
+    writeup: ultrafilter-stack
+    text: All individual domains are the natural numbers with all actual extensions admitted.
+  - id: atomic-retraction
+    when:
+      construction: plain
+    choice: uses
+    holds:
+      - necessary-boolean-completeness-t
+    fails:
+      - potential-infinity-t
+    writeup: ultrafilter-stack
+    text: >-
+      There are only four propositions at the root and eight at the site, so all scalar joins exist but
+      no ninth count can be realized.
+  - id: infinite-rigid-site-property
+    when:
+      construction: plain
+    choice: free
+    fails:
+      - necessary-finite-rigidity-r
+    by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+    date: '2026-12-24'
+    writeup: ultrafilter-stack
+    text: >-
+      At the site take infinitely many individual properties with distinct singleton extensions and the
+      same return $a$. Their collection with return coordinate the haecceity of $a$ is rigid. Every proper
+      continuation factors through the return, where a single member suffices to test necessary inclusion.
+  - id: weakly-inextensible-individuals
+    when:
+      construction: plain
+    by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+    date: '2026-12-24'
+    choice: free
+    fails:
+      - finite-weak-inextensibility-r
+    text: >-
+      At $r$ take the individual property with full present extension $\omega$ and constantly empty forecast.
+      A tester necessarily accepting each original member already has full present extension. On the only
+      other reduced words $H_n$ the property has empty extension. Hence inclusion holds necessarily and
+      the property is weakly inextensible. It is infinite, since the set of standard iterates of successor
+      from zero is itself admitted as a current inductive predicate, and the $n$th iterate counts just
+      the extensions with $n$ elements.
+  - id: inverse-image-at-the-stack
+    when:
+      construction:
+        - fixed
+        - growing
+    by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+    date: '2026-12-26'
+    choice: uses
+    holds:
+      - gallin-extensional-comprehension-r
+    writeup: ultrafilter-stack
+    text: >-
+      On entering, test membership after return. Every stack move leaves the return unchanged, even on
+      arguments first available at the site.
+  - id: stack
+    when:
+      construction:
+        - fixed
+        - growing
+        - swaps
+        - reversible
+    choice: uses
+    holds:
+      - necessary-finite-weak-rigidity-r
+      - necessary-finite-inextensibility-r
+      - necessary-potential-infinity-t
+      - possible-infinity-t
+    writeup: ultrafilter-stack
+    text: >-
+      Each point has its own entrances and return, so the two finiteness tests apply everywhere. Iterated
+      returns inside the stack give arbitrarily many site propositions.
+  - id: growing
+    when:
+      construction: growing
+    choice: uses
+    holds:
+      - necessary-potential-infinity-e
+      - possible-infinity-e
+    writeup: ultrafilter-stack
+    text: >-
+      Every finite count of individuals occurs at the site. At the root even a pair is impossible to realize
+      locally.
+    fails:
+      - infinity-e
+  - id: stone-exit
+    when:
+      construction: stone-exit
+    choice: uses
+    by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+    date: '2026-12-25'
+    holds:
+      - atomicity-r
+      - modal-well-ordering-r
+      - necessary-boolean-completeness-t
+      - necessary-strong-actuality
+    fails:
+      - necessary-atomicity-t
+      - necessary-rigid-power-r
+      - necessary-tame-rigidity-r
+      - necessary-weakly-rigid-power-r
+    writeup: ultrafilter-retraction-with-stone-exit
+    text: >-
+      A truth confined to the actual extension stays atomic on return. The extra coordinate contributes an
+      atomic root factor with complete scalar joins. Its intermediate site has an atomless interval and
+      the Stone retraction obstructs lifting a rigid subrelation.
+  - id: swaps
+    when:
+      construction: swaps
+    choice: uses
+    by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+    date: '2026-12-25'
+    text: >-
+      Average representatives over their finite orbits to realize the values of any given function. No
+      finite support permits choosing from all pairs.
+    writeup: ultrafilter-stack
+    holds:
+      - plenitude-r
+    fails:
+      - relational-choice-r
+      - functional-choice-r
+      - transversal-choice-r
+  - id: reversible
+    when:
+      construction: reversible
+    choice: uses
+    by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+    date: '2026-12-25'
+    text: >-
+      Returns and inverse words recover distinctions. A selected name would have to respect the flip of
+      a block and distinguish its two colours.
+    writeup: ultrafilter-stack
+    holds:
+      - distinctness-necessary-r
+    fails:
+      - transversal-r
+  - id: four-propositions-with-swaps
+    when:
+      construction: swaps
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    choice: free
+    holds:
+      - boolean-completeness-t
+      - atomicity-t
+    fails:
+      - infinity-t
+    text: >-
+      The swaps do not affect truth values, so a proposition at the root is given by a truth value now
+      and one that holds at almost all entrances. There are four, and they form a Boolean algebra in which
+      every set has a least upper bound and every nonzero member has an atom below it. In particular there
+      are not five propositions.
+  - id: infinitely-many-stone-components
+    when:
+      construction: stone-exit
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    choice: free
+    holds:
+      - axiom-of-infinity-t
+    text: >-
+      The root has infinitely many propositions, by way of the component in [[stone-retract]]. Every set
+      of properties of propositions is the actual extension of some entity, in particular the set of those
+      with finite extension, and this separates every finite property of propositions from the property
+      of being one. So the propositions are not finite in number.

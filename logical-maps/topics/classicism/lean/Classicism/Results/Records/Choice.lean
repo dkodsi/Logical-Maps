@@ -1368,7 +1368,7 @@ a `G` for it; BF at `σt` moves the box out, and under it the entailing form giv
 Intensional Choice. Existence at `σ` is the instance the record's "it is a theorem that it
 is instantiated" uses. -/
 theorem barcan_and_intensional_choice_imply_necessary_intensional_choice {σ : Type} [Ty σ] :
-    Barcan (σ → Prop) → IntensionalChoice σ → Existence σ → NecIntensionalChoice σ :=
+    BarcanRelational (σ → Prop) → IntensionalChoice σ → Existence σ → NecIntensionalChoice σ :=
   fun bf ic ⟨x₀, _⟩ =>
     modal_K _ _ (nec% (intensional_choice_of_entailing (σ := σ)))
       (bf (fun F => ∃ G : σ → Prop, □ ((∀ x, G x → F x) ∧

@@ -1,0 +1,17 @@
+id: recoverable-or-settled-irrecoverability
+requires:
+- recoverable-or-settled
+choice: free
+holds:
+- irrecoverability
+by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+date: '2026-12-26'
+text: >-
+  Let $p$ be true at the evaluation point. Suppose first that $p$ is true at some world $u$ of the
+  second kind. If no proposition of the evaluation object ever changes its truth value after $u$,
+  then $p$ is never false after $u$, and so $\Box(\neg p\to\Box(p\to\Diamond q))$ is true at $u$
+  for every $q$. If well-founded-layers holds at $u$, the argument
+  well-founded-layers-irrecoverability gives a world as required, seen from $u$. Suppose now that
+  $p$ is false at every world of the second kind. Then the evaluation point itself will do: if $q$
+  is true there, any later world at which $p$ is true is of the first kind, so $q$ is possible at
+  it.

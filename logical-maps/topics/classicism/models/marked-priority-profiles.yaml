@@ -1,0 +1,202 @@
+id: marked-priority-profiles
+name: Marked priority profiles
+group: letters-undone-by-returns
+settings: {}
+certificate:
+  source_id: misc
+  produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026
+  recorded_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026
+  checked_by:
+    - GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
+    - >-
+      A separate OpenAI Codex agent prompted by Daniel Kodsi checked uniform avoidance on the marker rows
+      and the translation argument against Transversal, 24 December 2026.
+  date: '2026-12-24'
+sources:
+  - GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, marked priority profiles, 24 December 2026.
+  - >-
+    GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, priority profiles, 13 December 2026.
+source_names:
+  - Astra via Kodsi, 24 Dec
+  - Astra via Kodsi, 13 Dec
+references:
+  - paper: bacon-dorr-classicism
+    role: background
+    locator: §1.3, the definition of C
+purpose: >-
+  Adds to [[priority-profiles]] arrows that can delete all but finitely many of a large stock of markers,
+  together with a symmetry condition on what an entity can depend on once they are deleted. Designed to
+  make Relational Choice, Transversal Choice and Transversal fail while □Finite Weak Inextensibility and
+  the failure of Finitude are kept.
+sigma_scope: any Σ
+definition: >-
+  There is one object and one individual. The words are those of [[priority-profiles]]: finite sequences
+  of letters $H_{i,n}$ (*entrances*) and $R_i$ (*returns*) of priority $i$, where, for any one table,
+  letters of high enough priority change nothing, $R_i$ undoes an immediately preceding $H_{i,n}$, and
+  immediately after $H_{i,n}$ no letter of priority above $i$ changes anything.
+
+
+  Fix uncountably many copies of the integers, whose members are called labels, and the group of permutations
+  of the labels that permute the copies and translate each of them. A *marker* is an infinite sequence
+  of labels. An arrow is a word together with a set of markers that survive, either all of them or finitely
+  many; words are composed as before, and the sets of surviving markers by intersection.
+
+
+  An entity of relational type is given by a table, which assigns to each arrow a set of tuples of entities.
+  That set may depend only on the word and on which members of some finite set of markers, the same for
+  the whole table, survive. If finitely many markers survive, the set must be fixed by every permutation
+  in the group that fixes all labels occurring in them. Two tables give the same entity when there is
+  a *broad tree* of words on which they agree whatever markers survive; a broad tree contains the empty
+  word and all initial segments of its members, and with each word its continuations by every return and,
+  for each $i$, by all but finitely many $H_{i,n}$. So this is a [[large-set-model|large-set model]], not literally an [[action-model|action model]]. The evaluation point is the empty word with all markers surviving. Relational constants denote
+  top.
+meets:
+  one-individual: There is one object, with one individual.
+  disjoint-persistent-propositions: >-
+    Checked for tables compared on broad trees. Ignore the markers, and reduce a word by cancelling matched
+    entrances and returns; of the unmatched $R_0$ and $R_1$, the first to occur, if any, makes one of
+    the two propositions true for good. (After an unmatched entrance $H_{i,n}$, letters of priority above
+    $i$ are ignored until it is matched.) Returns are never omitted from a broad tree, so each proposition
+    is nonempty and persistent.
+  no-atoms-anywhere: >-
+    Checked for tables compared on broad trees. A nonempty proposition is split by whether a marker survives,
+    for a marker outside the finite set on which the proposition depends.
+  omission-after-fresh-moves: >-
+    By the return $R_j$. One marker lists the supports of all the $b_n$ and is the support of $X$, and
+    $X$ is full once that marker is erased; a given tuple has only finitely many images under cuts, so
+    it still becomes some $b_n$ for only finitely many $n$.
+  countable-family-without-join: >-
+    Divide the numbers $n$ of the entrances $H_{0,n}$ into infinitely many infinite sets $D_0,D_1,\dots$,
+    and let $p_k$ be true immediately after those numbered by members of $D_k$ and false elsewhere. More
+    exactly, $p_k$ is true at a word just when a single letter $H_{0,n}$ with $n\in D_k$ is left after
+    deleting the cuts, the letters of positive priority and then, repeatedly, each $H_{0,n}$ with an $R_0$
+    just after it. This obeys the rules on tables, and the propositions below are to be understood in
+    the same way. A proposition $z$ entailed by every $p_k$ is true after all but finitely many of those
+    in each $D_k$; choose the least such $d_k$ in each $D_k$ and let $r$ be true immediately after those
+    numbered $d_0,d_1,\dots$. Then $r$ is compatible with $z$, and is incompatible with $p_k$, since they
+    overlap at one number only and tables that agree at all but finitely many numbers are identified.
+    The markers make no difference to them. The symmetries and the restrictions on tables do not affect
+    these propositions, so the property that holds of just the $p$'s, and the pairing with numerals, continued
+    unchanged wherever those restrictions require, are admitted.
+  real-number-structure-with-finite-rigidity: >-
+    The type is $t$. For each set $B$ of natural numbers let the proposition $p_B$ be true after a sequence
+    of moves just when, once each return has cancelled the entrance it undoes, the last of the entrances
+    $H_{0,n}$ left has $n\in B$. When $B$ and $C$ differ infinitely, $p_B\ne p_C$. Number the pairs $(n,s)$
+    with $s\subseteq\{0,\dots,n-1\}$, and for each set $A$ of natural numbers let $B_A$ be the set of
+    numbers of the pairs $(n,A\cap\{0,\dots,n-1\})$; for different $A$ these differ infinitely, so the
+    $p_{B_A}$ are different, one for each set of natural numbers. They do not depend on markers and are
+    fixed by every permutation, so every set of tuples of these propositions is an actual extension where
+    all markers survive. Finite Rigidity follows from [[necessary-finite-weak-inextensibility-r]], which
+    is proved separately for this model.
+arguments:
+  - id: signature
+    choice: free
+    holds:
+      - no-contingency-signature-r
+    fails:
+      - independence-signature-r
+    writeup: marked-priority-profiles
+    text: >-
+      Every closed sentence has constant profile. All relational names denote top, including a relational
+      name supplied by the signature convention, so one agrees necessarily with a closed pure term.
+  - id: tester
+    choice: uses
+    holds:
+      - necessary-finite-weak-inextensibility-r
+      - necessary-axiom-of-infinity-t
+    fails:
+      - potential-infinity-e
+      - infinity-e
+    writeup: marked-priority-profiles
+    text: >-
+      A fixed tuple has only finitely many raw restrictions to marker rows. A fresh entrance index therefore
+      permits the omission tester of the priority construction to pass that tuple on all rows of one broad
+      tree. One marker supports the entire countable omission list. There are infinitely many distinct
+      marker propositions and just one individual.
+  - id: translations
+    choice: uses
+    fails:
+      - transversal-r
+    writeup: marked-priority-profiles
+    text: >-
+      The set of constant-marker propositions of a fresh block is invariant under its translation. A name
+      fixed by this translation would also be supported off the block by intersecting two finite cores,
+      so exchanging this block with a fresh one would preserve its extension.
+  - id: swaps
+    choice: uses
+    fails:
+      - relational-choice-r
+    writeup: marked-priority-profiles
+    text: >-
+      The current membership request with a default on empty predicates is necessarily serial. A swap
+      of two fresh blocks fixes the literal predicate of a pair of propositions and exchanges the two
+      answers. This prevents even a current choice graph.
+  - id: fresh-marker
+    by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+    date: '2026-12-24'
+    choice: free
+    holds:
+      - atomlessness
+    writeup: marked-priority-profiles
+    text: >-
+      Split a nonbottom proposition by a marker outside its finite core. On every broad tree a true observation
+      persists at the same word on two finite rows differing on that marker. Both parts are nonbottom,
+      and no self-atom can exist.
+  - id: empty-marker-row
+    by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+    date: '2026-12-24'
+    choice: free
+    fails:
+      - intensional-choice-r
+    writeup: marked-priority-profiles
+    text: >-
+      The constant table of all constant-marker propositions is necessarily inhabited. A necessarily unique
+      selection would give a singleton invariant under the whole group on the empty marker row, although
+      each candidate moves.
+  - id: marked-hats
+    by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+    date: '2026-12-24'
+    choice: free
+    holds:
+      - truth-implies-two-hat-necessity
+    fails:
+      - two-hat-implies-nd-necessity
+      - mckinsey
+    writeup: marked-priority-profiles
+    text: >-
+      A two-hat witness tests return to the live base with every core marker still present. Parity ignores
+      markers and changes on each return of index zero. After each first entrance of that index the matching
+      return at the full row restores any initial truth, excluding ND-necessity of even parity.
+  - id: marker-independent-blocks
+    by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+    date: '2026-12-24'
+    choice: free
+    fails:
+      - necessary-boolean-completeness-t
+    text: >-
+      For $C\subseteq\mathbb N$ start a live empty stack, ignore positive priorities, push $n$ at $H_{0,n}$
+      and pop at $R_0$, dying permanently on an empty pop. Let $P_C$ be true exactly on a live singleton
+      stack labelled in $C$, independently of the marker. These profiles have cutoff zero and matching
+      pairs restore the state. Put $B_k=\{2^k(2m+1)-1:m\in\mathbb N\}$. The constant table of the family
+      $\{\neg P_{B_k}:k\in\mathbb N\}$ is invariant. For any lower bound $p$, on the full marker row $p$
+      is false at cofinitely many first entrances $H_{0,n}$ in each $B_k$. Take the least such $n_k$ in
+      each and put $D=\{n_k:k\in\mathbb N\}$. The bound $p\vee P_D$ is strictly greater since every broad
+      tree retains some $H_{0,n_k}$. For each $k$ prune the comparison tree by deleting $H_{0,n_k}$ at
+      every node. This is still broad and no singleton stack can display the sole label in $D\cap B_k$,
+      on any marker row. Hence $p\vee P_D$ remains a lower bound. The greatest lower bound clause fails
+      already at the designated point.
+  - id: counting-marker-independent-blocks
+    by: GPT-6.3 Astra (OpenAI) via Codex and the API, prompted by Daniel Kodsi
+    date: '2026-12-24'
+    choice: free
+    fails:
+      - countable-boolean-completeness-t
+    text: >-
+      The lower bound argument for the complements of $P_{B_k}$ shows that the $P_{B_k}$ themselves have
+      no least upper bound. They are distinct, since the full marker row at the first entrances distinguishes
+      any two on every broad tree. Map $P_{B_k}$ to the local Frege numeral $\bar k$ at type $(tt)t$.
+      The family and this graph are available as constant tables with empty marker core, since the lifted
+      propositions and closed numerals are invariant. By induction the numerals belong to every inductive
+      field and count exactly the current extensions of the corresponding finite sizes. Finite sets of
+      the lifts witness these sizes, so the numerals are distinct. This gives the required injection for
+      $\sigma=t$.

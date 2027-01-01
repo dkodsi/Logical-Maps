@@ -39,7 +39,39 @@ meets:
   operator-name-or-recorded-cell:
     when: {component: integer-pairs}
     text: This is the component at which the model is recorded.
+  movable-outputs-somewhere: >-
+    At $w$: let the countable set $N$ of points pin $S$ down and swap the members of a pair
+    disjoint from it. The points are the individuals there.
+  moved-instances: >-
+    $F$ holds, at every stage, of the individuals in coordinate $1$ that have a partner, and at
+    the root of everything. Given a countable $N$ at $w$, let $h$ be the entrance followed by an
+    arrow to stage $1$ that sends every member of $N$ in coordinate $1$ to the single individual
+    there. Swapping an individual in coordinate $1$ with its partner then fixes the image of
+    $N$.
+  full-actual-extensions: >-
+    The actual extension of an entity at the root is an arbitrary set of tuples, whatever its
+    transport along the entrance.
+  isolated-free-root: >-
+    No arrow leads back to the root, whose only loop is its identity. The actual extension of an
+    entity at the root is an arbitrary function of the arguments, and its transport along the
+    entrance may be the bottom element.
+  nonidentity-arrow: >-
+    The entrance is such an arrow.
+  supported-extensions-in-agreeing-universes: >-
+    A root relation has an arbitrary actual extension. Take the universe itself at each object.
+    At a stage of the component the group is that of the block automorphisms preserving
+    coordinates, with the subgroups fixing countably many points, and a set $E$ fixed by the
+    automorphisms that fix each member of a countable $N$ is the actual extension of the profile
+    whose extension is $gE$ at an arrow to the same stage, with the empty word, that agrees on
+    $N$ with a block automorphism $g$, and is empty elsewhere.
 # Joined the group isolated-entrances-to-existing-components on 1 December 2026 (Claude Opus 5.5,
 # prompted by Cian Dorr). Its definition is the group's at these settings; its arguments are the
 # group's shared arguments integer-pairs-*, with their texts unchanged.
 arguments: []
+sees:
+- model: symmetric-integer-paired-stages
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  text: >-
+    The single entrance leads to the designated point of the component, which is
+    [[symmetric-integer-paired-stages]] at stage zero.

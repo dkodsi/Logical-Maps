@@ -1,0 +1,287 @@
+id: witness-tree-with-collapsed-periodic-leaves
+name: Periodic sites with collapsed entrances
+group: finite-witness-trees
+settings:
+  diagram: tree
+parameters:
+  diagram:
+    text: The other objects, the entrances, and what is admitted at the root.
+    generate: true
+    values:
+      tree:
+        label: witness tree
+        text: >-
+          For a finite list of requests for witnesses, take a sufficiently deep finite binary tree, a
+          single arrow leading from each vertex to each later one, and below each leaf one periodic object
+          with a collapsed entrance from every vertex above it. There is one individual throughout, and
+          at the vertices entities have arbitrary extensions. The model is an ultraproduct of these over
+          the finite lists of requests, and is therefore an action model again. In each factor the
+          constants take, on disjoint subtrees, the values of the witnesses requested. Evaluate at
+          the root.
+      chain:
+        label: alternating chain
+        text: >-
+          The objects are the natural numbers in order, the odd ones periodic with collapsed entrances
+          from every earlier object, and the even ones with only their identity as a loop and one arrow
+          from each earlier object. The individuals are the natural numbers, fixed by every arrow. At
+          the even objects entities have arbitrary extensions, subject to the condition on later periodic
+          objects. Relational constants denote top and individual constants zero, so all even objects
+          satisfy the same sentences. Evaluate at $0$.
+certificate:
+  source_id: misc
+  produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  recorded_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  checked_by:
+    - >-
+      GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
+  date: '2026-12-24'
+sources:
+  - >-
+    GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Weakly inextensible comprehension at periodic sites,
+    24 December 2026.
+source_names:
+  - Astra via Kodsi, 24 Dec
+references:
+  - paper: bacon-dorr-classicism
+    role: background
+    locator: §1.3, the definition of C
+purpose: >-
+  Varies [[ultraproduct-finite-binary-trees]] by adding a periodic object below each leaf. It shows that
+  Witnessed Possibility, Grz, Boolean Completeness (type t) and Second-Order Analytic Necessitism, holding
+  at the root, are compatible with the failure of □Weakly Inextensible Comprehension and of □Truths are
+  5-necessary. Separate branches of the trees supply the witnesses. The variant on an infinite chain,
+  alternating ordinary and periodic objects, has B for sentences of Σ in place of Witnessed Possibility.
+sigma_scope: any Σ
+definition: >-
+  An entity of relational type is given by an extension at each arrow out, and transport is precomposition.
+  At a *periodic* object the loops are the integers under addition, which fix the individuals, and an
+  entity is admitted when some positive integer $k$ is a period of the whole sequence of its extensions
+  at the loops, and likewise of its extensions at the arrows to any later periodic object, where those
+  are indexed by integers. An entrance to a periodic object is *free* when its composites with the loops
+  are all distinct, and *collapsed* when they are all equal to it; an entity's whole value at a collapsed
+  entrance must be fixed by every loop. {{diagram}}
+meets:
+  one-individual:
+    when:
+      diagram: tree
+    text: >-
+      Each factor of the ultraproduct has one individual at each object, so the ultraproduct has one at
+      each world.
+  extensionally-full:
+    when:
+      diagram: chain
+    text: >-
+      At each object every set of tuples is an actual extension: at a periodic object take the entity
+      with the same extension at every loop, which has period 1.
+  codomain-intensions:
+    when:
+      diagram: chain
+    text: >-
+      An entity whose extension at an arrow depends only on the target is unaffected by the loops of its
+      target, so its extensions have period 1 and its values along collapsed entrances are fixed by the
+      loops.
+  comparable-arrows:
+    when:
+      diagram: chain
+    text: >-
+      One arrow leads from each object to each later one, and it comes after all the loops of the first.
+      The loops at an odd object are integers under addition, each of which comes after every other.
+  comparable-arrows-everywhere:
+    when:
+      diagram: chain
+    text: >-
+      One arrow leads from each object to each later one, and it comes after all the loops of the first.
+      The loops at an odd object are integers under addition, each of which comes after every other.
+  infinitely-many-propositions:
+    when:
+      diagram: chain
+    text: >-
+      At an even object, the propositions true just at one arrow to a later even object; at an odd one
+      the same, these being unaffected by its loops.
+  infinitely-many-propositions-everywhere:
+    when:
+      diagram: chain
+    text: >-
+      At an even object, the propositions true just at one arrow to a later even object; at an odd one
+      the same, these being unaffected by its loops.
+  infinitely-many-individuals:
+    when:
+      diagram: chain
+    text: The natural numbers.
+  infinitely-many-individuals-everywhere:
+    when:
+      diagram: chain
+    text: The natural numbers.
+  finite-extension-properties-everywhere:
+    when:
+      diagram: chain
+    text: >-
+      By extensional fullness at every object: the property of having a finite extension there is the
+      actual extension of an entity, and the singleton of an entity is available, so identity is literal.
+  split-proposition:
+    when:
+      diagram: chain
+    text: >-
+      The target of the arrow is an even number. Both even and odd objects can be reached from every object.
+  recurrent-proposition:
+    when:
+      diagram: chain
+    text: >-
+      The target of the arrow is an even number. It is true at the identity of $0$, and can always be
+      lost and regained by moving to the next object and the one after.
+  recurrent-arrow-colouring:
+    when:
+      diagram: chain
+    text: >-
+      Colour the even objects so that each colour is given to infinitely many of them, give odd objects
+      the colour 0, and give an arrow the colour of its target. The extension at an arrow of an entity
+      carried by this colouring depends only on the target, so these entities are admitted by codomain-intensions.
+  individuals-settled-for-analysis:
+    when:
+      diagram: chain
+    text: >-
+      (a): every actual extension is available at each object, and the individuals are countable, so the
+      sets of natural numbers do not inject into them.
+  full-actual-extensions-everywhere: >-
+    In each factor the extension at a vertex is any set of tuples. At a periodic object any set of tuples
+    is the value, at every loop, of a sequence with period one.
+  uniform-well-orders: >-
+    In each factor, one well-order of the domain at each vertex, and at a periodic object the same well-order
+    at every loop: period one, and fixed by every loop at a collapsed entrance.
+  pure-named-constant:
+    when:
+      diagram: chain
+    text: Every relational constant denotes the top element of its type.
+  supported-extensions-in-agreeing-universes:
+    when:
+      diagram: chain
+    text: >-
+      At an even object the actual extension of an entity is arbitrary, and at an odd one the sequence
+      with the same extension at every loop has period $1$. So every set of tuples is an actual extension.
+      Take the universe itself, and a trivial group, at each object.
+  finite-extension-properties-at-evaluation:
+    when:
+      diagram: chain
+    text: >-
+      Every set of tuples is an actual extension at the evaluation object, and identity is literal there.
+  dedekind-infinite-individuals-everywhere:
+    when:
+      diagram: chain
+    text: >-
+      The individuals are the natural numbers. Every set of tuples is an actual extension at every object,
+      so successor is one.
+  periodic-loops-somewhere: >-
+    Any periodic object. Every entrance to a later object is unchanged when a
+    loop comes first; the extensions at the loops may form any sequence that has a period.
+  well-founded-layers:
+    when:
+      diagram: tree
+    text: >-
+      In each factor give each vertex its height above the leaves plus 1, and the periodic objects rank
+      0. The only arrow from a vertex to itself is its identity, and the loops at a periodic object are
+      invertible. The verdict passes to the ultraproduct.
+  truth-regained-after-losses:
+    when:
+      diagram: chain
+    text: >-
+      Take the proposition true at the objects divisible by 4 and false at the others. Moving to the next
+      object of the form $4k+2$ makes it false and makes the truth that one had come no further than one
+      had impossible; the next object divisible by 4 makes it true again.
+arguments:
+  - id: common
+    choice: uses
+    writeup: witness-tree-with-collapsed-periodic-leaves
+    text: >-
+      At the ordinary root every outgoing arrow has a separate bit. The identity bit witnesses Vanishing
+      Actuality, and invertible local loops give Vicinity throughout.
+    holds:
+      - atomicity-t
+      - necessary-vicinity
+      - vanishing-actuality
+  - id: tree
+    when:
+      diagram: tree
+    choice: uses
+    holds:
+      - boolean-completeness-t
+      - witnessed-possibility-r
+      - grz
+    writeup: witness-tree-with-collapsed-periodic-leaves
+    text: >-
+      At finite heights a last occurrence gives Grz. Repeated truth vectors on smaller subtrees allow
+      all the required witnesses to be copied at once. A periodic terminal separates truth and 5-necessity.
+    fails:
+      - necessary-truth-implies-five-necessity
+  - id: analysis-on-labels
+    when:
+      diagram: tree
+    by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+    date: '2026-12-25'
+    choice: uses
+    holds:
+      - second-order-analytic-necessitism
+    writeup: witness-tree-with-collapsed-periodic-leaves
+    text: >-
+      In each finite tree the low types are too small for a real structure. At the other types constant
+      tables at the periodic leaves give continuum many labels that stay distinct at every vertex. Their
+      direct images represent every power.
+  - id: chain
+    when:
+      diagram: chain
+    choice: uses
+    holds:
+      - signature-b-r
+    writeup: witness-tree-with-collapsed-periodic-leaves
+    text: >-
+      Every even site repeats the pointed signature structure, and every site can reach an even one.
+  - id: unrestricted-root
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    choice: uses
+    holds:
+      - rigid-comprehension-r
+    text: >-
+      Consider the evaluation object of the chain, or the root of one factor of the ultraproduct of trees.
+      Exactly one arrow leads from it to each later object, periodic or not, and it has no loops but the
+      identity. For any set of tuples there, take the relation whose extension at each arrow consists
+      of their transports. It is admitted: along the entrance to a periodic object it has just one extension,
+      and this is fixed by the loops because its members are, a value along a collapsed entrance being
+      fixed by every loop. It is rigid, because at each later object it holds, at every further arrow,
+      of just the transports of its members. In the ultraproduct Rigid Comprehension holds because each
+      instance is a sentence true in every factor (Łoś's theorem).
+  - id: choice-in-the-factors
+    when:
+      diagram: tree
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    choice: uses
+    holds:
+      - modal-well-ordering-r
+    text: >-
+      In each factor choose a well-order of the domain at each object, and take the relation at the root
+      whose extension at every arrow is the chosen order at its target. It is admitted, since its extension
+      depends only on the target: it has period 1 at the periodic objects and is fixed by their loops
+      along the collapsed entrances. It is necessarily a well-order. So each instance of Modal Well-Ordering
+      is a sentence true in every factor, and it is true in the ultraproduct by Łoś's theorem.
+  - id: finite-roots
+    when:
+      diagram: tree
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    choice: uses
+    holds:
+      - necessary-potential-infinity-t
+    fails:
+      - axiom-of-infinity-t
+      - necessary-mckinsey
+    text: >-
+      By Łoś's theorem a sentence is true in the ultraproduct if it is true in almost all factors. The
+      root of a factor has finitely many arrows out, since a collapsed entrance followed by a loop is
+      the same entrance; so it has finitely many propositions. The Axiom of Infinity therefore fails at
+      type $t$: the numeral for the number of propositions at the root is a finite cardinality that holds
+      of the universal property of propositions. But every object of a factor sees a periodic object,
+      where there are infinitely many propositions and every set of them is an actual extension. There
+      the Axiom of Infinity holds at type $t$, so Potential Infinity holds at type $t$ at every object
+      of the factor, by [[possible-infinity-t-implies-potential-infinity-t]]. McKinsey fails at a periodic
+      object, since after every loop the proposition true at the even integers can become true and can
+      become false; and the periodic objects are reached from the root.

@@ -1,0 +1,17 @@
+id: isolated-free-root-nonidentity
+requires:
+- isolated-free-root
+- nonidentity-arrow
+choice: free
+fails:
+- distinctness-necessary-t
+- plenitude-r
+by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+date: '2026-12-26'
+text: >-
+  Let $h$ be an arrow other than the identity, and $p$ the proposition true at the identity only.
+  Then $p\ne\bot$, but $h$ carries both to $\bot$. So Distinctness is Necessary (type t) fails.
+  Plenitude fails for the relation $U$, of type $ttt$, whose actual extension relates $p$ to
+  $\top$ and every other proposition to $\bot$; the condition provides it, and it is functional.
+  An operation $X$ of type $tt$ with $Xp=\top$ and $X\bot=\bot$ would give, applying its transport
+  along $h$ to $\bot$, both $\top$ and $\bot$, which are distinct at the target of $h$.

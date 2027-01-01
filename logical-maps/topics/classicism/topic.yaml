@@ -18,6 +18,7 @@ background_pages:
 - arithmetic
 - signatures
 - models
+- large-sets
 - maximalization
 - russell-myhill
 - lean
@@ -113,32 +114,6 @@ principle_categories:
   name: Background consequences
 default_tab: lattice
 abbreviate_results: false
-# An editorial filter. Each named principle and its □ counterpart remain
-# available for deductions, assumptions, searches and specialist views.
-auxiliary_principles:
-# Comparisons of atoms, self-atoms and strong atoms
-- atoms-are-self-atoms-r
-- atoms-are-self-atoms-t
-- atoms-are-strong-atoms-r
-- atoms-are-strong-atoms-t
-- self-atoms-are-atoms-r
-- self-atoms-are-atoms-t
-- self-atoms-are-strong-atoms-r
-- self-atoms-are-strong-atoms-t
-# Restricted rigidity and closure tests
-- finite-inextensibility-r
-- finite-weak-inextensibility-r
-- finite-weak-rigidity-r
-- weakly-rigid-weak-rigidity-r
-- weakly-rigid-power-r
-- inextensible-comprehension-r
-# Comparisons of necessity operators and components of Grz
-- five-implies-two-hat-necessity
-- two-hat-implies-nd-necessity
-- truth-implies-two-hat-necessity
-- everything-entails-its-nd-necessity
-- irrecoverability
-# Optional shorter view, independent of the auxiliary filter.
 views:
 - id: overview
   name: Overview
@@ -187,14 +162,9 @@ views:
   - distinctness-schema-r
   - strong-possibility-r
   - modal-freedom-signature-r
-# The top-level list of models (groups and models in no group). Set 1 December 2026 (Claude Opus 5.5,
-# prompted by Cian Dorr): first what was on the map before Daniel Kodsi's pull request #31, then what
-# it added; within each, roughly simple before complex and earlier before later, a model in no group
-# next to its nearest relatives.
+# Groups are ordered by construction, starting with unrestricted actions.
 model_order:
-# Before pull request #31, roughly in historical order (Cian Dorr, 3 December 2026): Henkin and full
-# models, then models with restricted domains and roots, forcing, the ultralimit fork, modalized
-# domains and ultraproducts.
+# Models live before December 2026, in their original order.
 - henkin
 - full-action-models
 - glued-free-monoid
@@ -205,42 +175,90 @@ model_order:
 - externally-supported-action-models
 - full-boolean-valued
 - stitched-forcing
-- ultralimit-fork
+- fans-with-a-limit-arrow
 - modalized-atomless-cloud
 - ultraproducts-and-hyperfinite-models
-# Added by pull request #31 (26-27 November 2026).
-# Free words and pinned coefficients.
+# Two or three objects and a simple pattern of arrows.
+- entrances-to-bicyclic-actions
+- invisible-involution-with-terminal-construction-components
+- continuations-that-agree-after-an-entrance
+- doubled-passages
+# Maps on points, with entities pinned down by small sets or symmetric.
+- individuals-that-earlier-arrows-miss
+- maps-on-a-set-divided-into-classes
+- overlapping-block-maps-construction-ranks
+- versions-of-sparse-injections-with-tail
+- points-with-labels-or-colours
+- erasures
+- cuts-with-a-fresh-point
+- later-objects-seen-only-up-to-symmetry
+- graded-maps-with-delayed-site-copies
+# Finite trees and words.
+- finite-witness-trees
 - pair-shift-with-an-ultrafilter-character
 - pinned-coefficients-with-free-words
-- homogeneous-forcing-with-free-words
-- roots-over-internal-hierarchies
+- invariance-conditions-on-words
+- settling-words
 # Partial injections and split returns.
+- forks-and-split-returns
+- double-retractions-with-a-movable-rational-cut
 - partial-embeddings-of-infinite-classes
 - partial-class-isomorphisms-with-maximalist-exits
 - atomic-partial-injection-and-multiset-returns
-# Integer stages.
+# Integer stages, and entrances that converge.
 - integer-stages
 - periodic-integer-entrances
 - sequence-covers
-# Isolated roots, paired sites and separate exits.
+- converging-entrances-and-shifts
+- versions-of-twisted-minimum-clock
+# Index points in pairs.
 - paired-sites-with-absorbing-exits
-# Retractions and entrances over ideals and ultrafilters.
+- paired-points-at-three-stages
+# Entities that depend on finitely many clopen sets.
+- locally-constant-families
+- entities-supported-by-clopen-partitions
+- syntactic-vectors-on-cantor-space
+# Models that supply many witnesses or possibilities at once.
+- roots-with-a-free-choice-of-parameters
+- exits-for-every-consistent-description
+- versions-of-independent-diagonal-witness-root
+- a-witnessed-strongly-atomic-cover-with-rigid-represented-powers
+- an-atomless-witnessed-tower-with-vicinity
+- strong-covers-with-finite-algebra-exits
+# Reduced powers and moves with priorities.
 - reduced-power-retractions
-- reduced-power-stack
-- priority-profiles
+- paired-observations-at-a-limit
+- returns-to-a-distinguished-site
+- reduced-power-stacks
+- front-stages-with-constant-forecasts
+- forests-returning-to-a-root
+- least-priority-wins
+- letters-undone-by-returns
+- priorities-with-maps-on-points
+- priority-models-with-an-exit
+- descending-ordinals
 - sequence-cover-reduced-retraction
 - principal-entrances
-- iterated-ultrafilter-fronts
+# Ultrapowers.
+- ultrafilters-on-well-founded-fronts
 - witnessed-diagonal-ultrapowers
 - diagonal-tails-with-maximalist-exits
 # Stone terminals.
 - stone-terminal-roots
-# Generic classes and contingent arithmetic.
+# Generic classes, forcing extensions and contingent arithmetic.
 - generic-labelled-classes
-- recurrent-worlds-with-disagreeing-arithmetic
-# Realizability.
-- realizability-two-stack-bottoms
-# Expansions and reinterpretations of other models.
+- homogeneous-forcing-with-free-words
+- a-ground-and-its-forcing-extension
+- cohen-blocks
+- versions-of-symmetric-cohen-hierarchies-with-an-arithmetic-exit
+- growing-domains-along-elementary-extensions
+- three-object-linear-terminus
+- roots-over-internal-hierarchies
+- recurrent-worlds-with-changing-arithmetic
+# Realizability, and hierarchies over earlier models.
+- two-stack-realizability
+- clopen-exits
+# Expansions of other models.
 - expansions-of-pure-reducts
 background_presets:
 - id: c5

@@ -52,6 +52,11 @@ meets:
     At $r$, as in split-proposition.
   recurrent-proposition: >-
     The paths of even length, which contain the identity, as in split-proposition.
+  later-witnesses-glued:
+    when: {sigma: glued}
+    text: >-
+      Each pure formula true of some entities at either site, with a list of constants, has a
+      generator of its own along which the constants are carried to such entities.
 arguments:
 - id: named-witnesses-and-pure-return
   holds: [possibly-witnessed-possibility-r, pure-b-r]

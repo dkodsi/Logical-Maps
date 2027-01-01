@@ -429,6 +429,18 @@ every reset ignores it. There is no restriction to check at <span
 class="math inline">v</span>. The same facts handle partial application.
 These computations give typed term closure and the standard
 extensional-separation clause for C action models.</p>
+<h2 id="common-parts-of-the-construction">Common parts of the
+construction</h2>
+<p>The following arguments use only the indicated components. For <a
+href="atomic-partial-injection-and-multiset-returns.html">atomic
+multiset sites</a> keep the partial-injection stages, add the multiset
+factor and drop <span class="math inline">u,v</span>. For the <a
+href="split-return-between-two-permutation-sites.html">two permutation
+stages</a> keep <span class="math inline">u,v</span> and replace the
+partial-injection stages by countably many trivial stages. An extra
+return at the first partial-injection stage just adds an independent
+copy of the return coordinate. At every root there is one unrestricted
+current row and one invariant row per stage.</p>
 <h2 id="choice-at-the-root-and-its-failure-at-the-site-stage">Choice at
 the root and its failure at the site stage</h2>
 <p>Given a serial relation at <span class="math inline">r</span>, choose
@@ -449,7 +461,14 @@ group, so these are admissible extensions even for an arbitrary original
 choice. Application now recovers the whole <span
 class="math inline">Y_a</span>, including every extension at the
 entrance. This proves Functional Choice for all allowed types.</p>
-<p>For a site <span class="math inline">a</span> let <span
+<p>Every direct entrance has a left inverse. Thus all distinctions
+persist. For each current field the spelling with empty entrance rows is
+unique, and an unrestricted current property selects precisely these
+spellings. This proves Transversal at the root.</p>
+<p>For the next argument use a partial-injection stage. Only partial
+identities and class automorphisms at infinite tag and empty word are
+needed, with zero multiset when present. Use bottom on every return. For
+a site <span class="math inline">a</span> let <span
 class="math inline">p_a</span> at <span class="math inline">s</span>
 have the ordinary extensions testing whether the partial injection is
 defined on <span class="math inline">a</span>, and bottom return
@@ -487,6 +506,18 @@ test of a fresh site. Thus Actuality also fails at <span
 class="math inline">s</span>.</p>
 <h2 id="an-accessible-failure-of-both-powers">An accessible failure of
 both powers</h2>
+<p>Here we need just <span class="math inline">u,v</span>. The exit also
+shows why Atomicity can distinguish these models from the multiset
+version. At <span class="math inline">u</span> take the scalar true just
+on <span class="math inline">ig</span> for all permutations <span
+class="math inline">g</span>, with empty return. Given any nonzero part
+pick <span class="math inline">ig</span> where it holds, a point <span
+class="math inline">a</span> outside its finite pin and another such
+point. Swapping these inputs leaves the part true but changes the value
+of <span class="math inline">g(a)</span>. The test that this value is
+the first prescribed one splits the part. It is admitted because the
+target group at <span class="math inline">v</span> is trivial. This
+scalar has no atom below it.</p>
 <p>Fix an auxiliary label <span class="math inline">d\in A</span>. For
 each <span class="math inline">a\in A</span> define a scalar <span
 class="math inline">p_a</span> at <span class="math inline">u</span>
@@ -550,15 +581,16 @@ inextensibility. The same witness is weakly rigid and refutes weak
 inextensibility for the property of weakly rigid subrelations of <span
 class="math inline">F</span>.</p>
 <h2 id="the-local-algebra">The local algebra</h2>
-<p>Entailment at <span class="math inline">r</span> is inclusion in each
-of its four extensions: the return equations account for every further
-observation. At each type the algebra is the powerset of the disjoint
-union of the root tuples and the sets of target orbits under their
-designated groups. All unions and intersections exist, and every
-nonempty element contains an atom. At propositional type this is <span
+<p>Entailment at <span class="math inline">r</span> is inclusion in the
+current extension and each of the stage extensions: the return equations
+account for every further observation. At each type the algebra is the
+powerset of the disjoint union of the root tuples and the sets of target
+orbits under their designated groups. All unions and intersections
+exist, and every nonempty element contains an atom. With all three kinds
+of stage present, at propositional type this is <span
 class="math inline">\mathcal
-P(\{r,u,v\}\sqcup\{s_n:n\in\omega\})</span>. The scalar with sole
-nonempty extension at <span class="math inline">r</span> is a true
+P(\{r,u,v\}\sqcup\{s_n:n\in\omega\})</span>. In each version the sole
+true atom has just its root bit. With one return at each stage it is a
 strong atom. After <span class="math inline">h_b</span> it holds only
 upon returning to <span class="math inline">r</span>, where it tests the
 same one bit of any other proposition. Hence it still entails or
@@ -566,44 +598,56 @@ excludes any proposition there. Every <span
 class="math inline">r</span>-truth is possible again after every arrow
 by <span class="math inline">j_b</span>; the root-only truth itself is
 false at <span class="math inline">h_b</span>. It is therefore a truth
-at <span class="math inline">r</span> which fails ND-necessity. Finally
-the scalar true only in the <span class="math inline">s</span> extension
-is a root atom. At <span class="math inline">h_s</span> it is true
-throughout the ordinary core and splits into the zero-tag part and its
-complement there, so it is not a self-atom.</p>
-<h2 id="rigid-subrelations-at-the-root">Rigid subrelations at the
-root</h2>
-<p>For any current tuple set <span class="math inline">E</span> take the
-profile <span class="math inline">H_E</span> with actual extension <span
-class="math inline">E</span> and extension <span
-class="math inline">h_b[E]</span> at every other object. These
-extensions are pointwise fixed by the designated symmetries, and each is
-the exact direct image along every further arrow. Thus <span
-class="math inline">H_E</span> is rigid. Any weakly rigid relation <span
-class="math inline">F</span> with actual extension <span
-class="math inline">E</span> must equal <span
-class="math inline">H_E</span>: test weak inextensibility with <span
-class="math inline">H_E</span> for one inclusion and use persistence for
-the other. This proves local Rigid Comprehension and Tame Rigidity.</p>
-<p>Given a weakly rigid subrelation <span class="math inline">Z</span>
-of <span class="math inline">h_bF</span>, pull its actual extension back
-to a subset <span class="math inline">D</span> of <span
-class="math inline">E</span> by the injection <span
-class="math inline">h_b</span>. The rigid property <span
-class="math inline">h_bH_D</span> has exactly that extension, so it
-equals <span class="math inline">Z</span>. Indeed two weakly rigid
-coextensions entail one another by persistence of each and weak
-inextensibility of the other. The same construction applies to rigid
-subrelations. Every such subrelation at any future point is therefore
-the transport of one at the root, and every transport from the root
-remains such a subrelation. This gives exact extensions for both power
-properties throughout the cone, proving both powers at the root. The
-failure at the finite-pin stage proved above distinguishes the local and
-necessary forms. <a
-href="#plenitude-and-subrelations-of-a-rigid-bound">Cutting a rigid
-relation using Plenitude</a></p>
+at <span class="math inline">r</span> which fails ND-necessity. Finally,
+when a partial-injection stage <span class="math inline">s</span> is
+present, the scalar true only in the <span class="math inline">s</span>
+extension is a root atom. At <span class="math inline">h_s</span> it is
+true throughout the ordinary core and splits into the zero-tag part and
+its complement there, so it is not a self-atom.</p>
+<h2 id="lifting-subrelations-by-their-current-extensions">Lifting
+subrelations by their current extensions</h2>
+<p>The following test also covers <a
+href="supported-source-with-two-projections.html">supported sources with
+two projections</a> and <a
+href="free-words-supported-pair-flips.html">free words with supported
+flips</a>. Use ordinary actions, with necessity tested at every outgoing
+arrow. For each admitted current field <span
+class="math inline">E</span> suppose the profile <span
+class="math inline">H_E</span> with extensions <span
+class="math inline">h[E]</span> is admitted. Then <span
+class="math inline">H_E</span> is rigid. Exact images compose, so at
+every observation persistence and inclusion in each accepting tester
+hold. A weakly rigid coextension is identical to it, by testing the two
+against each other. This gives Rigid Comprehension and Tame
+Rigidity.</p>
+<p>For the two powers it suffices that for every arrow <span
+class="math inline">h</span> and weakly rigid <span
+class="math inline">Z\le hH_E</span>, the current field <span
+class="math display">
+D=E\cap h^{-1}[Z_1]
+</span> is admitted <strong>at the source</strong>. Indeed <span
+class="math inline">h[D]=Z_1</span>, so <span
+class="math inline">hH_D=Z</span> by the same uniqueness. This lifts
+each eligible member at <span class="math inline">h</span> for either
+power. In the other direction every eligible source member is already
+rigid and stays eligible. Thus the power has exact images and is rigid.
+Injectivity of <span class="math inline">h</span> is unnecessary. Nor do
+we need arbitrary subsets of either domain.</p>
+<p>In our split roots each <span class="math inline">D</span> is
+admitted outright. The extensions <span
+class="math inline">h_b[E]</span> are fixed pointwise by the designated
+groups, so <span class="math inline">H_E</span> is admitted. These
+arguments work with either number of returns. See also <a
+href="#plenitude-and-subrelations-of-a-rigid-bound">cutting a rigid
+relation using Plenitude</a>.</p>
 <h2 id="mathematical-possibilism-arithmetic-and-analysis">Mathematical
 Possibilism, arithmetic and analysis</h2>
+<p>These arguments use the singleton individual, the unrestricted
+current rows at the root and countably many independent stage rows.
+Below, <span class="math inline">s_n</span> may also denote the trivial
+stages or the stages with multiset coefficients. Each stage admits
+constant ordinary rows of the invariant sets used here, with the
+remaining coordinates unrestricted.</p>
 <p>At ordinal type there are only finitely many truth tables on the
 extensional order and field of a singleton. For any one table use that
 same table on the actual order and field at every endpoint. This defines

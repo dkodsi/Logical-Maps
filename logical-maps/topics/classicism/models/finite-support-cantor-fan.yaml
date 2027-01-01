@@ -86,11 +86,10 @@ meets:
     when: {individuals: own}
     text: >-
       The individuals at $W_0$ are the natural numbers.
-  codomain-intensions:
-    when: {individuals: own}
-    text: >-
-      An intension depending only on the codomain is pinned down by $\varnothing$, and the model is
-      ideally full.
+  codomain-intensions: >-
+    An intension whose value at an arrow depends only on the arrow's codomain is pinned down by
+    the empty set, so it belongs to the domain at each object; and the domains are subject to no
+    symmetry condition. This is so whether or not the points are the individuals.
   infinitely-many-propositions:
     when: {individuals: own}
     text: The clopen subsets of Cantor space.
@@ -113,6 +112,17 @@ meets:
   actual-world-pinned: >-
     The identity is the only arrow from $W_0$ to itself, so its singleton is pinned down by
     $\varnothing$: pinning compares only arrows with the same codomain.
+  actual-world-isolated-everywhere: >-
+    The set of the identity of $W_0$ alone is a proposition, since extensions at the identity
+    and at the arrows to $V$ are independent. Nothing leads back from $V$, whose only arrow is
+    its identity.
+  countable-family-without-join: >-
+    Let $p_n$ be true at the arrows $k_u$ whose sequence $u$ begins with exactly $2n$ zeros; it
+    is pinned down by the numbers up to $2n$. A proposition $z$ entailed by every $p_n$ is
+    pinned down by a finite set, say by numbers below $m$, so it is true at every $k_u$ for
+    which $u$ begins with $m$ zeros. Let $r$ be true at the $k_u$ for which $u$ begins with
+    exactly $2m+1$ zeros. The identity is pinned apart from the other arrows, so any set of
+    propositions, and any pairing of them with numerals, is an actual extension.
 arguments:
 - when: {individuals: own}
   holds:

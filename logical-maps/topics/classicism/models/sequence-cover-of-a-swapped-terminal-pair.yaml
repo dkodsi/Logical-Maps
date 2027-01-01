@@ -18,6 +18,7 @@ references:
   locator: Appendix D, intensional action models.
 group: sequence-covers
 settings:
+  individuals: sequences
   base: >-
     The old model has an object $u$ with one individual and an entrance $h$ landing at the fixed
     point of the classical full type hierarchy on three individuals $\{*,0,1\}$, whose loops are
@@ -50,3 +51,35 @@ arguments:
     arbitrarily large finite root fields. Arbitrary actual extensions present the
     small regular-open algebra of Cantor space, whereas each nonzero scalar
     interval has an atom.
+meets:
+  actual-world-isolated: >-
+    At $r$ take the proposition with actual extension true, with empty entity along $a$ and with
+    empty entities along all the $b_n$. The actual extension is arbitrary, and nothing leads
+    back to $r$.
+  full-actual-extensions-everywhere: >-
+    The actual extension is arbitrary at the new root and at $u$, and the terminal is a full
+    hierarchy.
+  unattainable-images: >-
+    Write $b_n$ for the arrows to the last object. $E$ consists of $\bot$ and, for each even
+    $n$, the proposition true just at $b_n$ and its composite with the swap; $H$ is the set of
+    the $b_n$. The transports of $E$ along $b_n$ include $\top$ just when $n$ is even, while an
+    admitted extension at $b_n$ is, for all but finitely many $n$, the one it has at $h\circ a$.
+    At a single $b_n$ any extension is allowed; its image under the swap is then the extension
+    at the composite. So any tuple $\bar y$ can be left out at $b_n$, its image under the swap
+    being left out at the composite, where it is not a transport of a member of $E$ unless $\bar
+    y$ is one at $b_n$.
+  pure-named-constant: >-
+    Every relational constant denotes the top element of its type.
+  supported-extensions-in-agreeing-universes: >-
+    At the root, at $u$ and at the sink, whose domains are full, every set of tuples is an
+    actual extension: only extensions at the sink, of entities elsewhere, are restricted. Take
+    the universe itself, and a trivial group, at each object.
+  finite-types-somewhere: >-
+    The terminal of the old model has three individuals, two loops and full domains, so every
+    type is finite there.
+  finite-extension-properties-at-evaluation: >-
+    Every set of tuples is an actual extension at the evaluation object, and identity is literal
+    there.
+  infinitely-many-propositions: >-
+    A proposition at the root may be true at any finite number of the entrances $b_n$ and false
+    at the rest.

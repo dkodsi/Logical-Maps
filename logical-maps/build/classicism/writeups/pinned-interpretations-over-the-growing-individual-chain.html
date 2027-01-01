@@ -348,12 +348,54 @@ proposition or its negation.</li>
 a functional subrelation.</li>
 <li><strong>Actuality.</strong> There is a true proposition that entails
 every true proposition.</li>
+<li><strong>□Vanishing Actuality.</strong> Necessarily, there is an
+actual-world proposition that is, necessarily, impossible if false.</li>
+<li><strong>□Truths are ND-necessary.</strong> Necessarily, every truth
+is ND-necessary. In C this is the identity <span
+class="math inline">\Box_{\ne}=\lambda p\, .\,p</span>.</li>
+<li><strong>Arithmetic Necessitism.</strong> Given that necessarily zero
+is not a successor and successor is injective on numbers, the numbers at
+<span class="math inline">\sigma</span> form a rigid property. One
+sentence for each type <span class="math inline">\sigma</span>.</li>
+<li><strong>□Transversal Choice.</strong> Necessarily, every equivalence
+relation, at any type including e, has a transversal, that is, a
+property with exactly one instance in each of its cells.</li>
+<li><strong>□Relational Choice.</strong> Necessarily, every serial
+binary relation has a functional subrelation.</li>
+<li><strong>□Well-Ordering.</strong> Necessarily, every type, including
+e, is well-ordered by some relation.</li>
+<li><strong>Necessity of Arithmetic.</strong> Every arithmetical
+sentence is either necessarily true or necessarily false, given that
+possibly zero is not a successor and successor is injective on numbers,
+where the numbers are the finite cardinalities of properties of a type
+<span class="math inline">\sigma</span>. One sentence for each type
+<span class="math inline">\sigma</span> and each arithmetical sentence
+at <span class="math inline">\sigma</span>.</li>
+<li><strong>Necessity of Second-Order Analysis.</strong> Every
+second-order analytical sentence is either true in every real number
+structure in every possible world or false in every real number
+structure in every possible world. One sentence for each type <span
+class="math inline">\sigma</span> and each second-order analytical
+sentence.</li>
+<li><strong>Modal Well-Ordering.</strong> Every type, including e, has a
+relation that is necessarily a well-order of it.</li>
 <li><strong>Truths are ND-necessary.</strong> Every truth is
 ND-necessary, that is, necessary under the distinctness-preserving
 modality.</li>
+<li><strong>Vanishing Actuality.</strong> There is an actual-world
+proposition that is, necessarily, impossible if false: a true
+proposition that entails every true proposition and that is true at
+every world from which it is possible.</li>
 <li><strong>¬ □BF.</strong> Necessarily, the Barcan Formula holds at
 every type. The predicate formulation closes the formula schema using
 lambda abstraction.</li>
+<li><strong>¬ □Potential Infinity (type e).</strong> Necessarily, for
+every natural number there could be at least that many individuals.</li>
+<li><strong>¬ □Potential Infinity (type t).</strong> Necessarily, for
+every natural number there could be at least that many
+propositions.</li>
+<li><strong>¬ B for pure sentences.</strong> The B instance for every
+closed sentence in the pure language.</li>
 </ul>
 <h2 id="definition">Definition</h2>
 <p>Use the pure reduct of
@@ -430,17 +472,287 @@ the root (Classicism, Appendix E, p. 83, on the distinctness-preserving
 collapse). By Andrew Bacon and Cian Dorr, 2026-09-17.</em></p>
 <p><em>Revised 2026-10-02 by Claude Opus 5.5 (Anthropic), at Cian Dorr’s
 direction:</em> The three members’ versions stated once.</p>
-<h3 id="holds-truths-are-nd-necessary.">Holds Truths are
-ND-necessary.</h3>
-<p>For a true <span class="math inline">p</span>, <span
-class="math inline">a\le p</span>, since <span
-class="math inline">a</span> entails every truth. Take <span
-class="math inline">q:=a</span> in the definition of <span
-class="math inline">\Box_{\ne}p</span>: at a world in <span
-class="math inline">a</span>, <span class="math inline">p</span> holds;
-at a world outside <span class="math inline">a</span>, <span
-class="math inline">\Diamond a</span> fails. So every truth is <span
-class="math inline">\Box_{\ne}</span>-necessary.</p>
+<h3 id="holds-vanishing-actuality-truths-are-nd-necessary.">Holds
+□Vanishing Actuality, □Truths are ND-necessary.</h3>
+<p>At each object in question let <span class="math inline">a</span> be
+the proposition of the condition. It is true there and entails every
+truth. No world outside <span class="math inline">a</span> sees a world
+in <span class="math inline">a</span>, so <span
+class="math inline">\Box(\Diamond a\to a)</span>. That is Vanishing
+Actuality. If <span class="math inline">p</span> is true there, <span
+class="math inline">a</span> entails <span class="math inline">p</span>,
+so <span class="math inline">\Box(\Diamond a\to p)</span>, and <span
+class="math inline">a</span> witnesses that <span
+class="math inline">p</span> is ND-necessary. As this is so at the
+evaluation object and at the target of every arrow out of it, both
+principles are necessary.</p>
+<p><em>General argument
+<code>arguments/actual-world-isolated-everywhere</code>. It requires
+that At the evaluation object, and at the target of every arrow out of
+it, some proposition <span class="math inline">a</span> in the domain is
+true and entails every truth there, and no world outside <span
+class="math inline">a</span> sees a world in <span
+class="math inline">a</span>: once false, <span
+class="math inline">a</span> is false for good. (So it is when the
+proposition true at the identity alone is in the domain and no arrow but
+the identity has a left inverse.) In a model that is not literally an
+action model, the last clause says that, necessarily, <span
+class="math inline">a</span> is impossible if false; in a Boolean-valued
+model, that these claims have value one. Where a model is obtained by
+compactness, this is asked of the models it is obtained from: no
+constant of Σ occurs in the principles concerned. Here: At the root the
+actual extension is arbitrary, and the proposition true there and false
+at every entrance has an empty pin. The component is the full model on
+two objects with one arrow from the first to the second. Nothing leads
+back anywhere. By Claude Fable 5.1 (Anthropic), prompted by Cian Dorr,
+and GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi; this formulation,
+Claude Opus 5.6 (Anthropic), prompted by Cian Dorr, 2026-12-26.</em></p>
+<h3
+id="holds-arithmetic-necessitism.-fails-potential-infinity-type-e-potential-infinity-type-t.">Holds
+Arithmetic Necessitism. Fails □Potential Infinity (type e), □Potential
+Infinity (type t).</h3>
+<p>Arithmetic Necessitism holds, but vacuously, and at every type <span
+class="math inline">\sigma</span>. Let <span
+class="math inline">v</span> be the reachable object at which every type
+has finitely many entities. If <span
+class="math inline">I^*_\sigma</span> were true at <span
+class="math inline">v</span>, the operation <span
+class="math inline">\operatorname{Suc}_\sigma</span> would be one-to-one
+on the finite cardinalities at <span class="math inline">\sigma</span>,
+which it maps into themselves, and <span class="math inline">\mathbf
+0_\sigma</span> would not be one of its values; so there would be
+infinitely many finite cardinalities, different entities of the finite
+type <span class="math inline">(\sigma t)t</span> at <span
+class="math inline">v</span>. So <span
+class="math inline">I^*_\sigma</span> is false at <span
+class="math inline">v</span>, and <span class="math inline">\Box
+I^*_\sigma</span>, the antecedent of the instance at <span
+class="math inline">\sigma</span>, is false at the evaluation point.
+Potential Infinity at <span class="math inline">\sigma</span> is
+equivalent to <span class="math inline">I^*_\sigma</span> in C
+(<a class="xref" data-xref="potential-infinity-forms" data-default="1" href="../index.html#background/arithmetic/potential-infinity-forms">Lemma
+(the forms of Potential Infinity)</a>), so it is false at <span
+class="math inline">v</span> as well, and its necessitation is false at
+types <span class="math inline">e</span> and <span
+class="math inline">t</span>.</p>
+<p><em>General argument
+<code>arguments/arithmetic-necessitism-finite-types-somewhere</code>. It
+requires that At some object reachable from the evaluation point every
+type has finitely many entities: as when the object is an extensionalist
+sink with finitely many individuals, or when it and every object
+reachable from it have finitely many individuals and finitely many
+arrows out. What is true at that object is possible at the evaluation
+point. Here: The component is the full action model of a chain of two
+objects with one and two individuals, so every type is finite at each of
+its objects. By Claude Opus 5.6 (Anthropic), prompted by Cian Dorr,
+2026-12-26.</em></p>
+<h3 id="holds-transversal-choice-relational-choice-well-ordering.">Holds
+□Transversal Choice, □Relational Choice, □Well-Ordering.</h3>
+<p>Take any world that counts for necessity at the evaluation object.
+Let <span class="math inline">M</span> be the universe of the condition;
+it satisfies Choice, and the domains at the world are sets in it.
+Transversal Choice: the extension of an equivalence relation on a type
+is a set in <span class="math inline">M</span>, so <span
+class="math inline">M</span> has a set with exactly one member in each
+class. That set is the extension of some property, and this property is
+a transversal. Relational Choice: the extension of a serial relation is
+a set in <span class="math inline">M</span> in which every input has an
+output, so <span class="math inline">M</span> has a subset of it that is
+a function defined on every input, and this is the extension of some
+relation. Well-Ordering: <span class="math inline">M</span> has a
+well-order of the domain of the type, and this is the extension of some
+relation <span class="math inline">R</span>; the extension of any
+property is a set in <span class="math inline">M</span>, so it has an
+<span class="math inline">R</span>-least member if it is not empty. None
+of the three principles contains a modal operator, so extensions at the
+world are all that matters. The identity in the definition of a
+functional relation is genuine identity there: singletons are
+extensions, so distinct entities at the world differ in some property.
+In a Boolean-valued universe these are theorems of set theory about the
+sets of that universe, so they have value one. In an ultraproduct the
+principles hold because they hold in each factor. Since this holds at
+every world that counts for necessity, the principles hold necessarily.
+At different worlds different transversals, subrelations and well-orders
+may be used, and nothing is said about whether one relation serves at
+all of them; for that see modal-well-ordering-uniform-well-orders.</p>
+<p><em>General argument
+<code>arguments/choice-full-actual-extensions-everywhere</code>. It
+requires that What full-actual-extensions says of the evaluation object
+holds at every world that counts for necessity there, the universe of
+sets being allowed to vary with the world. (Unlike extensionally-full,
+the model need not be an action model.) The worlds that </em>count for
+necessity* at an object are such that a proposition is necessary there
+if and only if it is true at all of them; in an action model they are
+the arrows out of the object. Where tables are compared by a filter or
+on broad trees, no single arrow counts, and “every world that counts”
+may be read as every arrow of some large set. In a Boolean-valued model
+the worlds include all choices of the generic filter that reads the
+values. Here: The root has arbitrary actual extensions, and the
+component is a full action model. By Claude Opus 5.6 (Anthropic),
+prompted by Cian Dorr, 2026-12-26.*</p>
+<h3
+id="holds-necessity-of-arithmetic-necessity-of-second-order-analysis.">Holds
+Necessity of Arithmetic, Necessity of Second-Order Analysis.</h3>
+<p>Fix a reachable object <span class="math inline">v</span>, and argue
+in <span class="math inline">M_v</span>, where “set”, “finite” and
+“number” have the sense of <span class="math inline">M_v</span>. For any
+finite number of entities at <span class="math inline">v</span> some
+subgroup <span class="math inline">H</span> in the family fixes them
+all. If a relation is fixed by <span class="math inline">H</span> then
+so is its actual extension, and a set of tuples each of whose members is
+fixed by <span class="math inline">H</span> is an actual extension, as
+are all its subsets.</p>
+<p><em>Arithmetic.</em> Let <span class="math inline">H</span> fix the
+entities <span class="math inline">\mathbf 0_\sigma</span> and <span
+class="math inline">\lambda YZ\, .\,Z=\operatorname{Suc}_\sigma
+Y</span>. The second relates each <span class="math inline">Y</span> to
+<span class="math inline">\operatorname{Suc}_\sigma Y</span> alone,
+identity being literal, so if <span class="math inline">H</span> fixes
+<span class="math inline">Y</span> it fixes <span
+class="math inline">\operatorname{Suc}_\sigma Y</span>. The recursion
+<span class="math inline">s_0=\mathbf 0_\sigma</span>, <span
+class="math inline">s_{n+1}=\operatorname{Suc}_\sigma s_n</span> is
+carried out in <span class="math inline">M_v</span>, since the actual
+extension of that relation is a set of <span
+class="math inline">M_v</span>, and by induction <span
+class="math inline">H</span> fixes every <span
+class="math inline">s_n</span>. So the set of all <span
+class="math inline">s_n</span> is an actual extension; it contains <span
+class="math inline">\mathbf 0_\sigma</span> and is closed under <span
+class="math inline">\operatorname{Suc}_\sigma</span>, and it is included
+in every actual extension with these two properties. It is therefore the
+extension of <span class="math inline">\mathbb N_\sigma</span> at <span
+class="math inline">v</span>. All relations among the <span
+class="math inline">s_n</span> are actual extensions too, so <span
+class="math inline">\operatorname{Sum}_\sigma</span> and <span
+class="math inline">\operatorname{Prod}_\sigma</span> are given by the
+recursions of <span class="math inline">M_v</span>. If <span
+class="math inline">I_\sigma</span> is true at <span
+class="math inline">v</span>, then so is <span
+class="math inline">I^*_\sigma</span>
+(<a class="xref" data-xref="potential-infinity-forms" data-default="1" href="../index.html#background/arithmetic/potential-infinity-forms">Lemma
+(the forms of Potential Infinity)</a>), the <span
+class="math inline">s_n</span> are all different, and an arithmetical
+sentence at <span class="math inline">\sigma</span> is true at <span
+class="math inline">v</span> just in case it is true of the natural
+numbers of <span class="math inline">M_v</span>. An arithmetical
+sentence is in particular an analytical one, so all the <span
+class="math inline">M_v</span> agree about it. Hence it is true at every
+reachable object where <span class="math inline">I_\sigma</span> is
+true, or false at every such object, and the Necessity of Arithmetic
+holds.</p>
+<p><em>Analysis.</em> Let <span class="math inline">(N,0,S,X,E)</span>
+be a real number structure at type <span
+class="math inline">\sigma</span> at <span class="math inline">v</span>,
+and let <span class="math inline">H</span> fix its five members. Since
+<span class="math inline">S</span> gives each number one successor,
+<span class="math inline">H</span> fixes each term of the sequence that
+starts from <span class="math inline">0</span> and follows <span
+class="math inline">S</span>; the set of these terms is an actual
+extension, so by leastness it is all of <span
+class="math inline">N</span>. If <span class="math inline">x</span> is
+in <span class="math inline">X</span> and <span class="math inline">h\in
+H</span>, then <span class="math inline">hx</span> is in <span
+class="math inline">X</span> and has the same members as <span
+class="math inline">x</span>, so <span class="math inline">hx=x</span>
+by extensionality. Every set of numbers is an actual extension, so by
+fullness <span class="math inline">X</span> has exactly one member for
+each set, in <span class="math inline">M_v</span>, of its numbers. The
+structure is thus isomorphic to the natural numbers of <span
+class="math inline">M_v</span> with all their sets. And every set in
+<span class="math inline">M_v</span> of tuples from <span
+class="math inline">N</span> and <span class="math inline">X</span> is
+an actual extension, so the second-order quantifiers of an analytical
+sentence range over all relations among the elements of the structure
+that <span class="math inline">M_v</span> contains. So the sentence is
+true of the structure at <span class="math inline">v</span> just in case
+it is true of the real numbers of <span class="math inline">M_v</span>,
+whatever the structure and its type, and all the <span
+class="math inline">M_v</span> agree. So the Necessity of Second-Order
+Analysis holds. No choice is used, in the universe or in the <span
+class="math inline">M_v</span>.</p>
+<p><em>General argument
+<code>arguments/mathematics-fixed-by-supported-extensions</code>. It
+requires that For each object <span class="math inline">v</span>
+reachable from the evaluation point there is a model <span
+class="math inline">M_v</span> of Zermelo set theory, which may be the
+universe of sets itself or an internal, even nonstandard, one, such that
+identity is literal at <span class="math inline">v</span> and, for any
+finite number of types, the domains of those types at <span
+class="math inline">v</span> are sets of <span
+class="math inline">M_v</span> and <span class="math inline">M_v</span>
+contains a group acting on them, and a nonempty family of its subgroups
+any two of which include a third, for which: (a) application at <span
+class="math inline">v</span> is preserved, <span
+class="math inline">\bar x</span> being in the actual extension of <span
+class="math inline">R</span> just in case <span
+class="math inline">g\bar x</span> is in that of <span
+class="math inline">gR</span>; (b) every entity in these domains is
+fixed by all members of some subgroup in the family; (c) actual
+extensions are sets of <span class="math inline">M_v</span>, and every
+set in <span class="math inline">M_v</span> of tuples from the domains
+that is fixed by all members of some subgroup in the family is the
+actual extension of an entity at <span class="math inline">v</span>. Any
+two of the <span class="math inline">M_v</span> verify the same
+second-order analytical sentences of their own real numbers. The
+simplest case has the universe itself for every <span
+class="math inline">M_v</span> and a trivial group: every set of tuples
+is an actual extension at every reachable object. A closed sentence that
+is true at every reachable object is necessary at the evaluation point;
+in a model that is not literally an action model the reachable objects
+are to be so understood. Here: A root relation has an arbitrary actual
+extension, and the component is a full action model. Take the universe
+itself, and a trivial group, at each object. By Claude Opus 5.6
+(Anthropic), prompted by Cian Dorr, 2026-12-26.</em></p>
+<h3 id="holds-modal-well-ordering.">Holds Modal Well-Ordering.</h3>
+<p>Let <span class="math inline">R</span> be the entity that the
+condition gives for the type. At every world that counts for necessity
+its extension is a transitive, antisymmetric and total relation on the
+domain there, and the extension of any property there has a least
+element if it is not empty. This is what <span
+class="math inline">\operatorname{WO}(R)</span> says at that world, so
+<span class="math inline">\Box\operatorname{WO}(R)</span> is true at the
+evaluation object. Only one entity’s extensions are inspected, and
+“every world that counts for necessity” is whatever <span
+class="math inline">\Box</span> means in the model: every arrow in an
+action model, almost every arrow where tables are compared by a filter.
+In a Boolean-valued model <span
+class="math inline">\operatorname{WO}(R)</span> has value one at every
+such world. In an ultraproduct the principle holds because it holds in
+each factor.</p>
+<p><em>General argument
+<code>arguments/modal-well-ordering-uniform-well-orders</code>. It
+requires that For each type there is an entity <span
+class="math inline">R</span> at the evaluation object whose extension,
+at every world that counts for necessity there, is a well-order of the
+domain of that type at the world: every nonempty extension that a
+property has there contains a least element. (In a Boolean-valued model,
+all this has value one.) If the model is an ultraproduct or is obtained
+by compactness, this is required of each factor. The usual case: a table
+is admitted that has at every arrow one well-order, chosen outside the
+model, of the domain at the arrow’s target. The model need not be an
+action model. The worlds that </em>count for necessity* at an object are
+such that a proposition is necessary there if and only if it is true at
+all of them; in an action model they are the arrows out of the object.
+Where tables are compared by a filter or on broad trees, no single arrow
+counts, and “every world that counts” may be read as every arrow of some
+large set. In a Boolean-valued model the worlds include all choices of
+the generic filter that reads the values. Here: For each type, the
+constant table: at every arrow, one fixed well-order of the domain at
+the arrow’s target. At the root its pin is empty. By Claude Opus 5.6
+(Anthropic), prompted by Cian Dorr, 2026-12-26.*</p>
+<h3 id="holds-truths-are-nd-necessary-vanishing-actuality.">Holds Truths
+are ND-necessary, Vanishing Actuality.</h3>
+<p>Let <span class="math inline">a</span> be the proposition of the
+condition. It is true and entails every truth. No world outside <span
+class="math inline">a</span> sees a world in <span
+class="math inline">a</span>, so <span class="math inline">\Box(\Diamond
+a\to a)</span>. That is Vanishing Actuality. If <span
+class="math inline">p</span> is true, <span class="math inline">a</span>
+entails <span class="math inline">p</span>, so <span
+class="math inline">\Box(\Diamond a\to p)</span>, and <span
+class="math inline">a</span> witnesses that <span
+class="math inline">p</span> is ND-necessary.</p>
 <p><em>General argument
 <code>arguments/nd-necessity-isolated-actual-world</code>. It requires
 that The actual-world proposition <span class="math inline">a</span> is
@@ -450,13 +762,33 @@ class="math inline">a</span>. Here: The singleton root proposition, true
 at the root’s identity arrow and nowhere in a component, is in the
 domain and entails every truth; the components have no arrows back to
 the root (Classicism, Appendix E, p. 83, on the distinctness-preserving
-collapse). By Claude Fable 5.1 (Anthropic), prompted by Cian Dorr,
-2026-09-23.</em></p>
+collapse). By Claude Fable 5.1 (Anthropic), prompted by Cian Dorr;
+clause for Vanishing Actuality, Claude Opus 5.6 (Anthropic), prompted by
+Cian Dorr, 2026-09-23.</em></p>
 <p><em>Revised 2026-10-02 by Claude Opus 5.5 (Anthropic), at Cian Dorr’s
 direction:</em> The finite-support, symmetric and full action models’
 copies (eight records) stated once for the topic; what varied, why no
 world outside the actual world sees back into it, is each record’s
 reason for meeting actual-world-isolated.</p>
+<p><em>Revised 2026-12-26 by Claude Opus 5.6 (Anthropic), prompted by
+Cian Dorr:</em> Clause for Vanishing Actuality added, and the proof
+stated so as to give both. The Lean proof covers only the first
+clause.</p>
+<h3 id="fails-b-for-pure-sentences.">Fails B for pure sentences.</h3>
+<p><a class="xref" data-xref="full-two-object-chain-new-individual" data-default="1" href="full-two-object-chain-new-individual.html">Full
+action model: two-object chain, one individual becoming two</a> is seen
+from this model: The root has arrows to every object of its one
+component, and so to the evaluation point of
+<a class="xref" data-xref="full-two-object-chain-new-individual" data-default="1" href="full-two-object-chain-new-individual.html">Full
+action model: two-object chain, one individual becoming two</a>. So
+every pure sentence necessary here is true there. These fail there, and
+so fail here:
+<a class="xref" data-xref="pure-b-r" data-default="1" href="../index.html#principle/pure-b-r">B
+for pure sentences</a>.</p>
+<p><em>Address:
+<code>pinned-interpretations-over-the-growing-individual-chain#sees-full-two-object-chain-new-individual</code>.
+By Claude Opus 5.6 (Anthropic), prompted by Cian Dorr,
+2026-12-26.</em></p>
 <h2 id="sources">Sources</h2>
 <ul>
 <li><strong>Dorr 11 and 19 Oct</strong> — Cian Dorr’s full two-object

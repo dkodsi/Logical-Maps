@@ -1,0 +1,23 @@
+id: new-numbers-arithmetic-necessitism
+requires:
+- new-number-after-a-move
+choice: free
+fails:
+- arithmetic-necessitism
+by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi; this formulation, Claude Opus 5.6 (Anthropic), prompted by
+  Cian Dorr
+date: '2026-12-26'
+text: >-
+  The property of being a number is defined by a closed term, so it is the same property at every
+  object. At $V$ every present number necessarily has the property $X$ given by the condition. But
+  after a further move something is a number and lacks $X$, so being a number does not entail $X$
+  at $V$, and is not weakly inextensible there. A rigid property is weakly inextensible at every
+  object that can be reached. So the numbers of type $\sigma$ do not form a rigid property,
+  although the hypothesis of Arithmetic Necessitism holds for $\sigma$.
+
+
+  In the models to which this applies, the property is found by omission. After a move with index
+  $n$ (an entrance, or an increase to size $n$) it holds of everything except the number $n$. Any
+  number present at $V$ is then omitted at one index at most, and so necessarily has the property.
+  But the move that is given by the ultrafilter leads to a number that is not the image of any
+  number at $V$, the class of the sequence $0,1,2,\dots$, and this is omitted.

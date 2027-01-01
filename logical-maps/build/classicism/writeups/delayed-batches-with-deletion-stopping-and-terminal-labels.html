@@ -1,0 +1,644 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Delayed batches and weakly rigid power</title><link rel="icon" type="image/png" href="../favicon.png">
+<style>/* Fixed forest palette, adapted from the supplied style example.
+   Semantic and source hues retain their meaning in both modes. */
+:root {
+  --bg: #f3f1e8;
+  --panel: #f8f7f0;
+  --panel-2: #e9ecdf;
+  --line: #d4d9c9;
+  --line-strong: #a2ae97;
+  --ink: #283c28;
+  --ink-2: #4f604b;
+  --ink-3: #5f6d58;
+  --accent: #356044;
+  --link-hover: #914b30;
+  --human: #3e7052;
+  --assisted: #746044;
+  --ai: #a35b36;
+  --derived: #7b8271;
+  --indep: #a0483a;
+  --open: #e2e5d9;
+  --open-ink: #65705f;
+  --conj: #896b27;
+  --star-new: #b07a12;
+  --star-lit: #3b67a0;
+  --node-fill: #f8f7f0;
+  --node-stroke: #98a68b;
+  --junction: #52634b;
+  --hl: #e0e7cd;
+  --focus: #914b30;
+  --badge-ink: #ffffff;
+  --warning-bg: #f4e6dc;
+  --source-forest: #3e7052;
+  --source-rust: #a25336;
+  --source-ochre: #896b27;
+  --source-slate: #4c7279;
+  --source-berry: #80556d;
+  --source-olive: #69753c;
+  --source-misc: #696d61;
+  --shadow: 0 4px 24px rgb(40 60 40 / 12%);
+  --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  --serif: var(--sans);
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --bg: #0e1912;
+  --panel: #142018;
+  --panel-2: #1d2b20;
+  --line: #304332;
+  --line-strong: #596e51;
+  --ink: #d7dfca;
+  --ink-2: #b3c1a7;
+  --ink-3: #96aa8d;
+  --accent: #a6c699;
+  --link-hover: #dfab89;
+  --human: #94bc95;
+  --assisted: #c1ad8d;
+  --ai: #dca17b;
+  --derived: #83937c;
+  --indep: #e09b86;
+  --open: #243327;
+  --open-ink: #a2b398;
+  --conj: #d0b36b;
+  --star-new: #e0b24e;
+  --star-lit: #93b6e2;
+  --node-fill: #19261c;
+  --node-stroke: #627957;
+  --junction: #b3c1a7;
+  --hl: #30422a;
+  --focus: #dfab89;
+  --badge-ink: #0e1912;
+  --warning-bg: #32251f;
+  --source-forest: #94bc95;
+  --source-rust: #dca17b;
+  --source-ochre: #d0b36b;
+  --source-slate: #95bcc1;
+  --source-berry: #c5a0b7;
+  --source-olive: #b6c383;
+  --source-misc: #a9b09c;
+  --shadow: 0 4px 24px rgb(0 0 0 / 25%);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); scrollbar-color: var(--line-strong) var(--bg); }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.6 var(--sans); }
+button, input, select { font: inherit; color: inherit; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { color: var(--link-hover); text-decoration: underline; text-underline-offset: 3px; }
+input[type="checkbox"] { accent-color: var(--accent); }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+::selection { background: var(--hl); color: var(--ink); }
+.theme-toggle { border: 0; padding: 6px 0; background: transparent; color: var(--ink-2); cursor: pointer; font: 13px var(--sans); white-space: nowrap; }
+.theme-toggle:hover { color: var(--link-hover); }
+.display-toggles { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 16px; }
+.theme-toggle[aria-pressed="true"] { color: var(--accent); }
+
+/* A prismatic name: one rainbow wheel around a point in the word, spinning;
+   --prism-x and --prism-y move that point off the middle.
+   Pure spectral stops, turned by a registered angle rather than a hue
+   filter, which would muddy them. */
+@property --prism { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+.prismatic { font-weight: 600; color: transparent; background: conic-gradient(from var(--prism) at var(--prism-x, 50%) var(--prism-y, 50%), #ff1a1a, #ff8a00, #ffd000, #22c33a, #00a8f0, #3d4bff, #b026ff, #ff1a1a); -webkit-background-clip: text; background-clip: text; animation: prism-spin 6s linear infinite; }
+/* As a link it keeps the gradient on hover, under an accent underline. */
+a.prismatic, a.prismatic:hover { color: transparent; }
+a.prismatic:hover { text-decoration-color: var(--accent); }
+@keyframes prism-spin { to { --prism: 360deg; } }
+@media (prefers-reduced-motion: reduce) { .prismatic { animation: none; } }
+
+/* Standalone write-ups use the same quiet, ruled typography as the map. */
+html:has(body.writeup-page) { background: var(--bg); }
+body.writeup-page { max-width: 82ch; margin: 3em auto; padding: 0 1.5em 3em; font: 16px/1.7 var(--sans); overflow-wrap: anywhere; }
+.writeup-nav { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 16px; border-bottom: 1px solid var(--line); padding-bottom: 12px; margin-bottom: 24px; font-size: 13px; }
+.writeup-page h1 { font-size: 1.4em; line-height: 1.4; margin: 0 0 20px; color: var(--ink); }
+.writeup-page h2 { font-size: 1.15em; line-height: 1.4; margin: 1.8em 0 .5em; padding-top: 14px; border-top: 1px solid var(--line); }
+.writeup-page h3 { font-size: 1em; }
+.writeup-page p { margin: 0 0 12px; }
+.writeup-page .cert { color: var(--ink-2); font-size: .85em; }
+.writeup-page code, .writeup-page pre { font: .85em/1.6 var(--mono); color: var(--ink); }
+.writeup-page pre { padding: 14px; background: var(--panel-2); overflow-x: auto; }
+.writeup-page blockquote { color: var(--ink-2); border-left: 2px solid var(--line-strong); margin-left: 0; padding-left: 20px; }
+.writeup-page math[display="block"] { display: block; overflow-x: auto; padding: 8px 0; }
+.writeup-page table { display: block; overflow-x: auto; border-collapse: collapse; }
+.writeup-page th, .writeup-page td { border-bottom: 1px solid var(--line); padding: 8px 12px; }
+@media (max-width: 600px) {
+  body.writeup-page { margin: 1.5em auto; padding: 0 1em 2em; }
+}
+@media print {
+  :root, :root[data-theme="dark"] { --bg: white; --ink: #283c28; --ink-2: #4f604b; --accent: #356044; --line: #d4d9c9; color-scheme: light; }
+  .writeup-nav { display: none; }
+  body.writeup-page { max-width: none; margin: 0; padding: 0; }
+}
+
+/* Teal-grey, muted rust, deep teal and warm stone. Screen-only overrides
+   preserve print styling. */
+@media screen {
+  :root {
+    --bg: #ebf1f1;
+    --panel: #e1eae9;
+    --panel-2: #d0dfde;
+    --line: #c0cecd;
+    --line-strong: #849997;
+    --ink: #303b3a;
+    --ink-2: #4a5a59;
+    --ink-3: #526160;
+    --accent: #884932;
+    --link-hover: #6f3827;
+    --derived: #6f8180;
+    --open: #d6e2e1;
+    --open-ink: #526160;
+    --node-fill: #f1f6f6;
+    --node-stroke: #7f9391;
+    --junction: #596b6a;
+    --human: #2f6b66;
+    --source-forest: #2f6b66;
+    --hl: #e6ddd0;
+    --focus: #884932;
+    --shadow: 0 4px 24px rgb(48 59 58 / 10%);
+  }
+
+  :root[data-theme="dark"] {
+    --bg: #171e1d;
+    --panel: #202a29;
+    --panel-2: #2b3736;
+    --line: #3d4b4a;
+    --line-strong: #6b817f;
+    --ink: #dbe8e7;
+    --ink-2: #b9cbca;
+    --ink-3: #a6bdbb;
+    --accent: #e2ad92;
+    --link-hover: #f0c3aa;
+    --derived: #87a09e;
+    --open: #303d3c;
+    --open-ink: #aec6c4;
+    --node-fill: #263130;
+    --node-stroke: #738d8b;
+    --junction: #b3cbc9;
+    --human: #86c0b6;
+    --source-forest: #86c0b6;
+    --hl: #463f37;
+    --focus: #e2ad92;
+    --badge-ink: #171e1a;
+    --shadow: 0 4px 24px rgb(0 0 0 / 24%);
+  }
+}
+
+/* Shared Okabe–Ito palette: https://jfly.uni-koeln.de/color/#pallet
+   Loaded after topic themes. Sky blue and orange distinguish positive and
+   negative relations; darker inks keep small labels readable in light mode.
+   Neutral surfaces are identical across maps. Print uses the shared theme. */
+@media screen {
+  :root[data-palette="colourblind"] {
+    --bg: #f4f5f6;
+    --panel: #ffffff;
+    --panel-2: #e9edf0;
+    --line: #d0d6da;
+    --line-strong: #87949d;
+    --ink: #202930;
+    --ink-2: #45535d;
+    --ink-3: #586670;
+    --accent: #0072b2;
+    --link-hover: #925f00;
+    --human: #0072b2;
+    --assisted: #80506a;
+    --ai: #a44500;
+    --derived: #687780;
+    --indep: #925f00;
+    --open: #e9edf0;
+    --open-ink: #586670;
+    --conj: #80506a;
+    --node-fill: #ffffff;
+    --node-stroke: #7a8b96;
+    --junction: #45535d;
+    --hl: #dce4ea;
+    --focus: #0072b2;
+    --badge-ink: #ffffff;
+    --warning-bg: #fff0ce;
+    --source-forest: #56b4e9;
+    --source-rust: #e69f00;
+    --source-ochre: #d55e00;
+    --source-slate: #0072b2;
+    --source-berry: #cc79a7;
+    --source-olive: #009e73;
+    --source-misc: #687780;
+    --rel-positive: #56b4e9;
+    --rel-negative: #e69f00;
+    --shadow: 0 4px 24px rgb(32 41 48 / 12%);
+  }
+  :root[data-palette="colourblind"][data-theme="dark"] {
+    --bg: #111820;
+    --panel: #18222b;
+    --panel-2: #23303b;
+    --line: #354550;
+    --line-strong: #718492;
+    --ink: #edf2f5;
+    --ink-2: #c1ced7;
+    --ink-3: #a5b5c1;
+    --accent: #56b4e9;
+    --link-hover: #e69f00;
+    --human: #56b4e9;
+    --assisted: #cc79a7;
+    --ai: #e69f00;
+    --derived: #91a1ad;
+    --indep: #e69f00;
+    --open: #23303b;
+    --open-ink: #a5b5c1;
+    --conj: #cc79a7;
+    --node-fill: #1c2933;
+    --node-stroke: #8094a3;
+    --junction: #c1ced7;
+    --hl: #354654;
+    --focus: #56b4e9;
+    --badge-ink: #111820;
+    --warning-bg: #352b18;
+    --source-misc: #91a1ad;
+    --shadow: 0 4px 24px rgb(0 0 0 / 25%);
+  }
+  /* Source swatches use the unmodified palette; outlined badges allow their
+     text to keep the normal contrast on both light and dark surfaces. */
+  :root[data-palette="colourblind"] .badge.source {
+    background: var(--panel);
+    color: var(--ink);
+    border: 1px solid var(--source-color);
+    border-left-width: 4px;
+  }
+}
+</style>
+<script>/* Apply before paint; share the preference between every map and write-up. */
+(() => {
+  const key = 'pmap-theme';
+  const paletteKey = 'pmap-palette';
+  const system = window.matchMedia?.('(prefers-color-scheme: dark)');
+  let preference;
+  let palette;
+  try { preference = localStorage.getItem(key); } catch (_) {}
+  try { palette = localStorage.getItem(paletteKey); } catch (_) {}
+  if (!['light', 'dark'].includes(preference)) preference = null;
+  if (palette !== 'colourblind') palette = 'default';
+  function apply(theme) {
+    document.documentElement.dataset.theme = theme;
+    document.querySelectorAll('[data-theme-toggle]').forEach(button => {
+      button.textContent = theme === 'dark' ? '[Light mode]' : '[Dark mode]';
+      button.setAttribute('aria-label', `Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`);
+    });
+  }
+  function applyPalette() {
+    document.documentElement.dataset.palette = palette;
+    document.querySelectorAll('[data-colourblind-toggle]').forEach(button => {
+      button.setAttribute('aria-pressed', String(palette === 'colourblind'));
+      button.textContent = `[Colourblind mode: ${palette === 'colourblind' ? 'on' : 'off'}]`;
+    });
+  }
+  const initial = () => preference || (system?.matches ? 'dark' : 'light');
+  apply(initial());
+  applyPalette();
+  document.addEventListener('DOMContentLoaded', () => {
+    apply(initial());
+    applyPalette();
+    document.querySelectorAll('[data-theme-toggle]').forEach(button => {
+      button.addEventListener('click', () => {
+        preference = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+        apply(preference);
+        try { localStorage.setItem(key, preference); } catch (_) {}
+      });
+    });
+    document.querySelectorAll('[data-colourblind-toggle]').forEach(button => {
+      button.addEventListener('click', () => {
+        palette = palette === 'colourblind' ? 'default' : 'colourblind';
+        applyPalette();
+        try { localStorage.setItem(paletteKey, palette); } catch (_) {}
+      });
+    });
+  });
+  system?.addEventListener('change', () => { if (!preference) apply(initial()); });
+  window.addEventListener('storage', event => {
+    if (event.key === key || event.key === null) {
+      preference = ['light', 'dark'].includes(event.newValue) ? event.newValue : null;
+      apply(initial());
+    }
+    if (event.key === paletteKey || event.key === null) {
+      palette = event.newValue === 'colourblind' ? 'colourblind' : 'default';
+      applyPalette();
+    }
+  });
+})();
+</script>
+<link rel="stylesheet" href="../math/katex.min.css">
+<script defer src="../math/katex.min.js"></script>
+<script defer src="../math/contrib/auto-render.min.js"></script>
+<script defer src="../math/math.js"></script></head><body class="writeup-page"><nav class="writeup-nav" aria-label="Write-up navigation"><a href="../index.html">← Back to map</a><div class="display-toggles"><button type="button" class="theme-toggle" data-theme-toggle>[Dark mode]</button><button type="button" class="theme-toggle" data-colourblind-toggle aria-label="Colourblind mode" aria-pressed="false">[Colourblind mode: off]</button></div></nav><header id="title-block-header"><h1>Delayed batches and weakly rigid power</h1></header><p>We construct one action model in which Self-Atomicity at every
+relational type holds together with Weakly Rigid Power, both forms of
+Analytic Necessitism, and necessary .2, but necessary Strong Actuality
+fails.</p>
+<p>The two useful features of the construction are different. A stopping
+map permits an arbitrary source arrow to be recovered from an isolated
+arrow by a retraction. Disjoint alphabets permit two source arrows to be
+recorded together, continuously in either argument. The first feature
+establishes exact images for weakly rigid relations; the second supplies
+the lifting needed for their powers.</p>
+<h2 id="the-category">1. The category</h2>
+<p>There is a source <span class="math inline">O</span>, with no
+incoming arrows except its identity. The ordinary upper objects <span
+class="math inline">B</span> are the nonempty finite standard sets, with
+disjoint unions identified with standard sets by fixed bijections.</p>
+<p>An ordinary upper arrow <span class="math inline">f:B\to C</span>
+assigns each letter of <span class="math inline">B</span> a letter of
+<span class="math inline">C</span>, a deletion symbol <span
+class="math inline">d</span>, or a stop symbol <span
+class="math inline">s</span>. Extend it by fixing <span
+class="math inline">d,s</span>, and compose these extended maps. In
+particular deletion and stopping are distinct and irreversible.</p>
+<p>An arrow <span class="math inline">a:O\to B</span> is a sequence of
+finite ordered batches of letters of <span class="math inline">B</span>,
+indexed by <span class="math inline">\mathbb N</span>. Empty batches are
+allowed; no letter occurs twice anywhere in the sequence.</p>
+<p>Postcomposition by <span class="math inline">f</span> acts as
+follows:</p>
+<ul>
+<li>At the first batch containing a letter mapped to <span
+class="math inline">s</span>, discard that entire batch and all
+subsequent batches.</li>
+<li>In the preceding batches apply <span class="math inline">f</span>,
+remove deletions, and retain only the first occurrence of each output
+letter, preserving the order and the original batch positions.</li>
+</ul>
+<p>If no stop occurs, use the second rule throughout.</p>
+<p>This is an action. In a composite <span
+class="math inline">gf</span>, stopping occurs at the earlier of an
+<span class="math inline">f</span>-stop and a batch containing an <span
+class="math inline">f</span>-output on which <span
+class="math inline">g</span> stops. Suppressing repeated <span
+class="math inline">f</span>-outputs cannot change the first such batch,
+since its first occurrence was retained. Before stopping, deletion and
+first-occurrence suppression in two stages give exactly the first
+surviving occurrences for the composite. The identity acts
+unchanged.</p>
+<p>Add distinct objects <span class="math inline">D_n</span> for <span
+class="math inline">n\in\mathbb N</span>, with exactly one arrow from
+every object to each <span class="math inline">D_n</span>, and no arrows
+from them to ordinary objects or to <span class="math inline">O</span>.
+Composition into these objects is forced.</p>
+<h2 id="individuals-domains-and-interpretation">2. Individuals, domains
+and interpretation</h2>
+<p>At <span class="math inline">O</span> take individuals <span
+class="math inline">\mathbb N\sqcup\{*\}</span>. At <span
+class="math inline">B</span> take the disjoint union of <span
+class="math inline">B\sqcup\{d,s\}</span> and the finite set of
+histories over <span class="math inline">B</span>, where a history is an
+ordered sequence of nonempty batches without repeated letters. The empty
+history is the distinguished blank. Ordinary arrows act on the first
+summand by the extended letter map and on histories by the batch rule,
+omitting empty batches in the resulting history.</p>
+<p>A source arrow sends <span class="math inline">n</span> to the
+history through position <span class="math inline">n</span>, and <span
+class="math inline">*</span> to the empty history. These actions
+compose: the history of the transformed sequence through <span
+class="math inline">n</span> is precisely the transformed history
+through <span class="math inline">n</span>. The actions distinguish
+parallel arrows, since consecutive histories recover the batches and the
+letter summand records the ordinary maps. At each <span
+class="math inline">D_n</span> take one individual, with the unique
+possible actions.</p>
+<p>Use the ideally full action interpretation of <em>Classicism</em>,
+Appendix D, with finite pins. At <span class="math inline">A</span> an
+entity <span class="math inline">F</span> of relational type <span
+class="math inline">\bar\sigma t</span> assigns to each <span
+class="math inline">h:A\to B</span> a set <span
+class="math inline">F_h</span> of tuples from the indicated domains at
+<span class="math inline">B</span>. For propositions use the empty
+tuple. Admit exactly those assignments for which some finite set of
+individuals at <span class="math inline">A</span> pins the assignment:
+arrows to the same codomain agreeing there have equal assigned
+extensions. Transport is <span class="math display">(h\cdot
+F)_k=F_{kh}.</span> The image of a pin pins the transport. Every upper
+object has finite individual domain distinguishing parallel arrows, so
+every upper intension is admitted. At every object every set of local
+tuples is available as a current extension, by assigning it throughout
+the identity’s codomain and empty extensions at other codomains.</p>
+<p>These are the <a
+href="countably-pinned-one-hot-sections.html#pinning-by-observations">pin
+tests</a> of finite subsets of individuals. Postcomposition preserves
+agreement by the history calculation. The image of the finite test
+supplies the new pin. Thus closure follows from Appendix D, with
+entailment given by inclusion at all arrows.</p>
+<p>Interpret individual constants by the distinguished blanks and
+relational constants by bottom. These interpretations commute with every
+transport.</p>
+<h2 id="self-atoms-and-actuality">3. Self-atoms and actuality</h2>
+<p>Call an arrow out of <span class="math inline">O</span> good if it is
+the identity, goes to a terminal label, or displays every letter of its
+ordinary target. Each good arrow is isolated by a finite pin: in the
+ordinary case read the histories through its last nonempty batch. No
+further letter can occur. Each has trivial stabilizer. Indeed,
+preserving a full display requires fixing every letter in its displayed
+position, with neither stopping nor deletion.</p>
+<p>Good arrows are dense in the pin sense: given an arrow and a finite
+pin, append all missing letters in a batch beyond the pin and all
+existing nonempty batches. This preserves the required histories.</p>
+<p>If <span class="math inline">X</span> is nonbottom at <span
+class="math inline">O</span>, choose <span class="math inline">b\in
+X_h</span> and then a good <span class="math inline">a</span> agreeing
+with <span class="math inline">h</span> on a pin of <span
+class="math inline">X</span>, with the same codomain. The intension
+<span class="math inline">Q</span> supported just at <span
+class="math inline">a</span> with extension <span
+class="math inline">\{b\}</span> is admitted, is an atom by inclusion
+minimality, and entails <span class="math inline">X</span>. Its only
+instantiation arrow is <span class="math inline">a</span>, and <span
+class="math inline">a\cdot Q</span> is supported just at the identity by
+triviality of the stabilizer. It is an atom there as well. This proves
+Self-Atomicity, including the propositional instance. Applying the
+argument to an atom <span class="math inline">X</span> gives <span
+class="math inline">Q=X</span>, proving that all local atoms are
+self-atoms.</p>
+<p>Every two arrows with common source have equal composites to <span
+class="math inline">D_0</span>. A proposition necessary along the first
+arrow is therefore possible along the second. This proves .2 at every
+object.</p>
+<p>The proposition supported at <span class="math inline">1_O</span> is
+a true strong atom, since its other transports are bottom. But let <span
+class="math inline">i:B\to C</span> include an ordinary alphabet in one
+with an additional letter. There are distinct retractions <span
+class="math inline">r,u:C\to B</span>, sending the additional letter
+respectively to <span class="math inline">d,s</span>. For every true
+<span class="math inline">p</span> at <span
+class="math inline">B</span>, the proposition <span
+class="math inline">i\cdot p</span> is true at both <span
+class="math inline">r</span> and <span class="math inline">u</span>. The
+admitted proposition supported just at <span
+class="math inline">r</span> separates them. Hence <span
+class="math inline">B</span> has no true strong atom, refuting necessary
+Strong Actuality at <span class="math inline">O</span>.</p>
+<p>Also the atom at <span class="math inline">B</span> supported just at
+<span class="math inline">i</span> is not a self-atom: its transport
+along <span class="math inline">i</span> holds at both <span
+class="math inline">1_C</span> and <span class="math inline">ir</span>,
+and upper intensions are unrestricted. Thus the necessary form of Atoms
+Are Self-Atoms fails.</p>
+<h2 id="exact-images">4. Exact images</h2>
+<p>We use the weak rigidity criterion in <em>Paired-individuals
+two-object models: Barcan, rigidity and comprehension</em>. Write <span
+class="math inline">E=F_1</span> and <span
+class="math inline">hE=\{h\cdot x:x\in E\}</span>, using tuples when
+appropriate. Weak persistence requires <span
+class="math inline">hE\subseteq F_h</span>. Weak inextensibility
+requires <span class="math inline">F\le Z</span> for every admitted
+<span class="math inline">Z</span> satisfying <span
+class="math inline">hE\subseteq Z_h</span> throughout.</p>
+<p>Exact images <span class="math inline">F_h=hE</span> suffice for weak
+rigidity, and are preserved under transport. At upper objects they are
+necessary too, by testing with the unrestricted exact-image intension.
+At an isolated source arrow <span class="math inline">a</span> they are
+necessary by testing with the intension assigning <span
+class="math inline">aE</span> at <span class="math inline">a</span> and
+universal extensions elsewhere.</p>
+<p>Weak rigidity also implies persistence: the admitted test <span
+class="math inline">Z=\lambda x.\Box Fx</span> contains all transported
+members of <span class="math inline">E</span> by weak persistence, so
+<span class="math inline">F\le Z</span>. In particular <span
+class="math inline">kF_h\subseteq F_{kh}</span>.</p>
+<p><strong>Lemma.</strong> Every weakly rigid relation at <span
+class="math inline">O</span> has exact images at every arrow.</p>
+<p>Only an ordinary target <span class="math inline">B</span> needs
+consideration. Given <span class="math inline">h:O\to B</span>, enlarge
+<span class="math inline">B</span> by one fresh letter to <span
+class="math inline">C</span>, with inclusion <span
+class="math inline">l:B\to C</span>. Let <span
+class="math inline">k:C\to B</span> fix the old letters and send the
+fresh letter to <span class="math inline">s</span>, so <span
+class="math inline">kl=1_B</span>.</p>
+<p>Choose a pin of <span class="math inline">F</span> and extend <span
+class="math inline">lh</span> to a full display <span
+class="math inline">v:O\to C</span> by appending all missing letters,
+including the fresh letter, in <strong>one batch</strong> beyond that
+pin and all existing batches. Then <span
+class="math inline">F_v=F_{lh}</span>, and <span
+class="math inline">kv=h</span> because the entire appended batch is
+stopped. Since <span class="math inline">v</span> is isolated, <span
+class="math inline">F_v=vE</span>. Persistence now gives <span
+class="math display">F_h=klF_h\subseteq kF_{lh}=kF_v=kvE=hE.</span> The
+reverse inclusion is weak persistence. This uses no unrestricted image
+test at the source. <span class="math inline">\square</span></p>
+<h2 id="lifting-and-weakly-rigid-power">5. Lifting and Weakly Rigid
+Power</h2>
+<p>Let <span class="math inline">F</span> be weakly rigid at <span
+class="math inline">O</span> with extension <span
+class="math inline">E</span>. For any nonidentity arrow <span
+class="math inline">a:O\to B</span> and any subset <span
+class="math inline">L\subseteq aE</span>, put <span
+class="math display">E&#39; = \{x\in E:a\cdot x\in L\}.</span> We claim
+that the exact-image assignment <span
+class="math inline">Y_h=hE&#39;</span> is admitted. At the identity only
+the lifting of an already admitted weakly rigid subrelation is needed
+below.</p>
+<p>If <span class="math inline">B</span> is a terminal label, then for
+every ordinary <span class="math inline">h:O\to C</span>, writing <span
+class="math inline">j:C\to B</span> for the unique arrow, we have <span
+class="math display">hE&#39;=\{z\in F_h:j\cdot z\in L\}.</span> This is
+pinned by a pin of <span class="math inline">F</span>.</p>
+<p>Suppose instead that <span class="math inline">B</span> is ordinary.
+For ordinary <span class="math inline">h:O\to C</span>, form <span
+class="math inline">b:O\to B\sqcup C</span> by concatenating the <span
+class="math inline">a</span>-batch and the <span
+class="math inline">h</span>-batch at each position in their disjoint
+alphabets. The two projections <span class="math inline">p,q</span>
+delete the other summand, so <span class="math inline">pb=a</span> and
+<span class="math inline">qb=h</span>. Exactness gives <span
+class="math display">hE&#39;=q\{z\in F_b:p\cdot z\in L\}.</span> Indeed
+<span class="math inline">F_b=bE</span>, and both projections act on the
+same transported tuple. For fixed <span class="math inline">a</span>,
+histories of <span class="math inline">b</span> through any given
+position are determined by the histories of <span
+class="math inline">h</span> through that position together with their
+batch times. Consequently an initial segment containing a pin of <span
+class="math inline">F</span> pins the displayed assignment, uniformly
+over ordinary codomains. Arrows into terminal labels and the identity
+are unique to their codomains, imposing no further condition. This
+proves admissibility. In particular <span class="math inline">Y</span>
+is weakly rigid, <span class="math inline">Y\le F</span>, and <span
+class="math inline">Y_a=L</span>.</p>
+<p>Now form the admitted property <span class="math display">R=\lambda
+X.\operatorname{WeaklyRigid}(X)\land X\le F.</span> Every actual
+instance has exact images by the lemma, so every transport remains
+weakly rigid and below the corresponding transport of <span
+class="math inline">F</span>. Thus <span
+class="math inline">aR_1\subseteq R_a</span>.</p>
+<p>Conversely, for nonidentity <span class="math inline">a</span> take
+<span class="math inline">X\in R_a</span>. Its upper-object current
+extension <span class="math inline">L</span> is a subset of <span
+class="math inline">F_a=aE</span>. The lifting just proved gives <span
+class="math inline">Y\in R_1</span> with <span
+class="math inline">Y_a=L</span>. Both <span class="math inline">a\cdot
+Y</span> and <span class="math inline">X</span> have exact images from
+this same extension, so they are literally identical. Hence <span
+class="math inline">R_a=aR_1</span>, also trivially at the identity.
+Exact images prove the required weak rigidity of <span
+class="math inline">R</span> at every relational type.</p>
+<h2 id="analysis-and-represented-powers">6. Analysis and represented
+powers</h2>
+<p>For every relational type <span class="math inline">\sigma</span> and
+<span class="math inline">A\subseteq\mathbb N</span>, define <span
+class="math inline">y_A^B</span> at each object <span
+class="math inline">B</span> by universal extensions precisely at arrows
+into <span class="math inline">D_n</span> for <span
+class="math inline">n\in A</span>, and empty extensions elsewhere. These
+are empty-pin intensions, with <span class="math inline">h\cdot
+y_A^B=y_A^{\operatorname{cod}(h)}</span>. They are pairwise distinct at
+every object because every terminal label is reachable and all tuple
+domains are nonempty.</p>
+<p>Use these codes as reals, the singleton codes as numbers, and <span
+class="math inline">y_{\{0\}}</span> as zero. Assign the number and real
+predicates, successor, and membership their prescribed extensions at
+each codomain, with successor indexed by <span
+class="math inline">n\mapsto n+1</span> and membership by <span
+class="math inline">n\in A</span>. These assignments have empty pins and
+exact images throughout, including after every transport. They are
+rigid, and their instances remain distinct. At each object ordinary
+induction proves the leastness condition for the numbers; every property
+of the numbers determines a subset of <span class="math inline">\mathbb
+N</span> represented by its code. Extensionality and the successor
+conditions follow immediately from the indices.</p>
+<p>For every <span class="math inline">m\ge1</span> and <span
+class="math inline">T\subseteq\mathcal P(\mathbb N)^m</span>, assign at
+each codomain exactly the tuples of codes indexed by <span
+class="math inline">T</span>. These relations, and the property
+comprising all of them at each codomain, have empty pins and exact
+images throughout. Every relation agrees on the codes with the relation
+indexed by its current trace. This establishes the represented powers
+simultaneously for every finite bound.</p>
+<p>At type <span class="math inline">e</span> all individual domains are
+at most countable. Every local subset is available as a current
+extension, so a real structure would require continuum many individuals
+by its induction and fullness conditions. The antecedent is therefore
+impossible at this type. Both analysis schemas follow.</p>
+<h2 id="limits-of-the-construction">7. Limits of the construction</h2>
+<p>For an ordinary singleton alphabet let <span
+class="math inline">p_n</span> at <span class="math inline">O</span>
+hold exactly at arrows to that alphabet displaying its letter at
+position <span class="math inline">n</span>. These propositions are
+finitely pinned. The set <span class="math inline">E=\{p_n:n\in\mathbb
+N\}</span> is an available current extension. At the blank arrow to the
+singleton all its members transport to bottom, whereas at an arbitrarily
+late full display one transports to a nonbottom proposition. Thus the
+assignment <span class="math inline">h\mapsto hE</span> has no finite
+pin. By the lemma no weakly rigid property has extension <span
+class="math inline">E</span>, refuting both forms of Weak Rigid
+Comprehension.</p>
+<p>Finally a functional graph on propositions can assign top to the
+identity-supported proposition and bottom to every other proposition,
+since its current extension is unrestricted. An operation representing
+it would have to preserve these output identities under transport. But
+along an arrow to a terminal label the identity-supported proposition
+and bottom become identical, whereas top and bottom remain distinct.
+Thus Plenitude fails as well.</p>
+<h2 id="paper-references">Paper references</h2>
+<ul>
+<li><strong>Background: Classicism.</strong> Bacon, Andrew, and Cian
+Dorr (2024). Classicism. In Peter Fritz and Nicholas K. Jones (eds),
+Higher-Order Metaphysics, Oxford University Press, pp. 109–190. The map
+was built from the draft dated 16 May 2023, 87 pages, which does not
+differ materially from the published version; all page, proposition and
+footnote locators in this map refer to that draft’s numbering. — §1.3,
+the definition of C</li>
+</ul>
+</body></html>

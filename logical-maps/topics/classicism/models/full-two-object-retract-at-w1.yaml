@@ -74,6 +74,11 @@ meets:
     $x=1$; at $W_0$, $1=m\circ h$ forces $m=j$ and $1=m\circ1$ forces $m=1$.
   directed-arrows: Every arrow out of $W_1$ leads to $j$.
   directed-arrows-everywhere: Out of $W_1$ every arrow leads to $j$; out of $W_0$ every arrow leads to its identity.
+  arrows-back-fixing-names:
+    when: {sigma: top}
+    text: >-
+      From $W_0$ the arrow $h$ leads back to $W_1$, and from $W_1$ its identity does; every
+      constant is relational and denotes top, and top is carried to top by every arrow.
 arguments:
 - id: cluster-mckinsey
   fails: [mckinsey]
@@ -199,3 +204,24 @@ lean:
         # cloud/r3-sigma-interpretations (12 December 2026)
         actuality-contingent: 'Classicism.Meta.Intensional.R3.actualityContingent_of_full (A := Classicism.Meta.Intensional.SmallFull.retractW1NatModel) (Classicism.Meta.Intensional.SmallFull.fullModel_full _ _ _) (Classicism.Meta.Intensional.SmallFull.retractW1_nonidentity)'
         irreversible-arrow: 'Classicism.Meta.Intensional.R3.irreversibleArrow_of_full (A := Classicism.Meta.Intensional.SmallFull.retractW1NatModel) (Classicism.Meta.Intensional.SmallFull.fullModel_full _ _ _) (Classicism.Meta.Intensional.SmallFull.retractW1_unretracted)'
+sees:
+- model: full-two-object-retract
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  text: >-
+    The two records evaluate the same model at different objects, and there are arrows from this
+    one to the other.
+- model: full-two-object-retract-individuals-fixed-infinite
+  when: {individuals: fixed-infinite}
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  text: >-
+    The two records evaluate the same model at different objects, and there are arrows from this
+    one to the other.
+- model: full-two-object-retract-individuals-fixed-infinite-metatheory-socks
+  when: {individuals: fixed-infinite, metatheory: socks}
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  text: >-
+    The two records evaluate the same model at different objects, and there are arrows from this
+    one to the other.

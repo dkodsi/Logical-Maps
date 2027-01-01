@@ -40,6 +40,15 @@ meets:
   codomain-intensions: >-
     An intension at $r$ with the same value $V$ at every $h_n$ and at $b$ is admitted, with
     $d_n=d_\infty=(V,V)$, which $k$ fixes; $s$ is full.
+  full-actual-extensions: >-
+    The actual extension of an entity at the root is an arbitrary set of tuples; only its values
+    at the entrances are restricted.
+  isolated-free-root: >-
+    No arrow leads back to the root, whose only loop is its identity. The actual extension of an
+    entity at the root is an arbitrary function of the arguments, and the bottom element at
+    every entrance is eventually constant.
+  nonidentity-arrow: >-
+    The entrances are such arrows.
 # Revised 2 December 2026 (Claude Opus 5.5, prompted by Cian Dorr): moved with the group
 # restricted-entrances into coalesced-sums. The old group definition's common part ("Two objects, the
 # target $s$ and the entrance $r$ ... no arrow returns to $r$. Evaluation point: $1_r$") is in the
@@ -151,3 +160,9 @@ notes: >-
   Separates Strong Atomicity, with the Barcan Formula at every type and □Atomicity, from □Strong Atomicity
   (at $t$) and □BF (at $t$). The arrow $b$ is not onto, but no admitted predicate at $r$ can detect it,
   since each agrees with its transport along $b$ along all but finitely many of the onto arrows $h_n$.
+sees:
+- model: full-idempotent-monoid
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  text: >-
+    Each entrance $h_n$ leads to $s$, which is [[full-idempotent-monoid]].

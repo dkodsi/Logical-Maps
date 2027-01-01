@@ -367,6 +367,9 @@ steps from the empty property.</li>
 <li><strong>Infinity Schema (type t).</strong> There are arbitrarily
 many pairwise distinct entities of this fixed type; one sentence for
 each positive integer n.</li>
+<li><strong>□Truths are ND-necessary.</strong> Necessarily, every truth
+is ND-necessary. In C this is the identity <span
+class="math inline">\Box_{\ne}=\lambda p\, .\,p</span>.</li>
 <li><strong>Necessity of Arithmetic.</strong> Every arithmetical
 sentence is either necessarily true or necessarily false, given that
 possibly zero is not a successor and successor is injective on numbers,
@@ -391,6 +394,11 @@ sentence.</li>
 <li><strong>Transversal Choice.</strong> Every equivalence relation, at
 any type including e, has a transversal, that is, a property with
 exactly one instance in each of its cells.</li>
+<li><strong>□Transversal Choice.</strong> Necessarily, every equivalence
+relation, at any type including e, has a transversal, that is, a
+property with exactly one instance in each of its cells.</li>
+<li><strong>□Relational Choice.</strong> Necessarily, every serial
+binary relation has a functional subrelation.</li>
 <li><strong>No Contingency (signature Σ).</strong> Each closed sentence
 of the language of the fixed signature Sigma, if true, is necessary. A
 sentence schema, standing to No Pure Contingency as Possibility
@@ -624,12 +632,15 @@ class="math inline">\mathbb N_\sigma</span> is rigid, and Arithmetic
 Necessitism holds at every type. No choice is used.</p>
 <p><em>General argument
 <code>arguments/arithmetic-necessitism-extensionally-full</code>. It
-requires that The model is extensionally full at every object: every set
-of tuples from the domains at an object is the extension, at the
-identity arrow, of an element of the domain of the matching relational
-type there. Here: Each constant-extension profile has empty truncation
-pin. By Claude Fable 5.1 (Anthropic), prompted by Zachary Goodsell,
-2026-10-23.</em></p>
+requires that The model is an action model, its domains perhaps
+restricted, that is extensionally full at every object: every set of
+tuples from the domains at an object is the extension, at the identity
+arrow, of an element of the domain of the matching relational type
+there. (A model whose tables are compared only up to a filter is not an
+action model: what is necessary need not hold at any one arrow, and the
+arguments that use this condition can fail.) Here: Each
+constant-extension profile has empty truncation pin. By Claude Fable 5.1
+(Anthropic), prompted by Zachary Goodsell, 2026-10-23.</em></p>
 <h3 id="fails-.3.">Fails .3.</h3>
 <p>Let <span class="math inline">h\in p\setminus q</span> and <span
 class="math inline">h^{\prime}\in q\setminus p</span>. Since <span
@@ -714,14 +725,50 @@ cardinality, and excludes those holding of the universal property of
 propositions, whose extension is infinite.</p>
 <p><em>General argument
 <code>arguments/infinitely-many-propositions</code>. It requires that
-The model is extensionally full at every object: every set of tuples
-from the domains at an object is the extension, at the identity arrow,
-of an element of the domain of the matching relational type there. Here:
-Each constant-extension profile has empty truncation pin. It requires
-that There are infinitely many propositions at the evaluation world.
-Here: Distinct isolated truncation addresses yield distinct singleton
-propositions. By Claude Opus 5.5 (Anthropic), at Cian Dorr’s direction,
-2026-10-06.</em></p>
+The model is an action model, its domains perhaps restricted, that is
+extensionally full at every object: every set of tuples from the domains
+at an object is the extension, at the identity arrow, of an element of
+the domain of the matching relational type there. (A model whose tables
+are compared only up to a filter is not an action model: what is
+necessary need not hold at any one arrow, and the arguments that use
+this condition can fail.) Here: Each constant-extension profile has
+empty truncation pin. It requires that There are infinitely many
+propositions at the evaluation world. Here: Distinct isolated truncation
+addresses yield distinct singleton propositions. By Claude Opus 5.5
+(Anthropic), at Cian Dorr’s direction, 2026-10-06.</em></p>
+<h3 id="holds-truths-are-nd-necessary.">Holds □Truths are
+ND-necessary.</h3>
+<p>At any object in question let <span class="math inline">p</span> be
+true, and let <span class="math inline">q</span> be a true proposition
+that entails <span class="math inline">p</span> and that stays false
+once false. Wherever <span class="math inline">q</span> is possible it
+is true, and so <span class="math inline">p</span> is true: <span
+class="math inline">\Box(\Diamond q\to p)</span>. So every truth is
+ND-necessary there, and hence necessarily every truth is
+ND-necessary.</p>
+<p><em>General argument
+<code>arguments/lasting-guards-everywhere</code>. It requires that At
+the evaluation object, and at the target of every arrow out of it, every
+true proposition is entailed by a true proposition in the domain that,
+once false, is false at every later arrow. In a model that is not
+literally an action model, “arrow” means “world seen”, sets of worlds
+that necessity disregards are left out, and “false at every later arrow”
+means “impossible”. Here: Let <span class="math inline">p</span> be
+true, with pin <span class="math inline">N</span> of size less than
+<span class="math inline">\lambda</span>, and let <span
+class="math inline">\beta&lt;\lambda</span> be a bound of <span
+class="math inline">N</span>. Let <span class="math inline">q</span> be
+true at the arrows with empty word whose map fixes <span
+class="math inline">\beta</span>: the identity and the <span
+class="math inline">g_\alpha</span> with <span
+class="math inline">\alpha\ge\beta</span>. It is pinned by <span
+class="math inline">\{\beta\}</span>. Those maps fix every member of
+<span class="math inline">N</span>, so <span
+class="math inline">q</span> entails <span class="math inline">p</span>.
+A composite of truncations is the lower one, and words only grow, so
+once <span class="math inline">q</span> is false it stays false. There
+is one object. By Claude Opus 5.6 (Anthropic), prompted by Cian Dorr,
+2026-12-26.</em></p>
 <h3 id="holds-necessity-of-arithmetic.">Holds Necessity of
 Arithmetic.</h3>
 <p>At each type <span class="math inline">\sigma</span>. At any object
@@ -757,12 +804,15 @@ class="math inline">\Box(I_\sigma\to\neg A)</span> when it is false. No
 choice is used.</p>
 <p><em>General argument
 <code>arguments/necessity-of-arithmetic-extensionally-full</code>. It
-requires that The model is extensionally full at every object: every set
-of tuples from the domains at an object is the extension, at the
-identity arrow, of an element of the domain of the matching relational
-type there. Here: Each constant-extension profile has empty truncation
-pin. By Claude Opus 5.5 (Anthropic), prompted by Cian Dorr,
-2026-10-30.</em></p>
+requires that The model is an action model, its domains perhaps
+restricted, that is extensionally full at every object: every set of
+tuples from the domains at an object is the extension, at the identity
+arrow, of an element of the domain of the matching relational type
+there. (A model whose tables are compared only up to a filter is not an
+action model: what is necessary need not hold at any one arrow, and the
+arguments that use this condition can fail.) Here: Each
+constant-extension profile has empty truncation pin. By Claude Opus 5.5
+(Anthropic), prompted by Cian Dorr, 2026-10-30.</em></p>
 <p><em>Revised 2026-11-24 by Claude Fable 5.2 (Anthropic), prompted by
 Zachary Goodsell:</em> The case of a type with finitely many entities at
 <span class="math inline">v</span> had argued that two numerals then
@@ -902,12 +952,15 @@ the Non-contingency of the Continuum Hypothesis, as recorded. No choice
 is used.</p>
 <p><em>General argument
 <code>arguments/second-order-analysis-extensionally-full</code>. It
-requires that The model is extensionally full at every object: every set
-of tuples from the domains at an object is the extension, at the
-identity arrow, of an element of the domain of the matching relational
-type there. Here: Each constant-extension profile has empty truncation
-pin. By Claude Fable 5.1 (Anthropic), prompted by Zachary Goodsell,
-2026-10-23.</em></p>
+requires that The model is an action model, its domains perhaps
+restricted, that is extensionally full at every object: every set of
+tuples from the domains at an object is the extension, at the identity
+arrow, of an element of the domain of the matching relational type
+there. (A model whose tables are compared only up to a filter is not an
+action model: what is necessary need not hold at any one arrow, and the
+arguments that use this condition can fail.) Here: Each
+constant-extension profile has empty truncation pin. By Claude Fable 5.1
+(Anthropic), prompted by Zachary Goodsell, 2026-10-23.</em></p>
 <p><em>Revised 2026-11-26 by Claude Fable 5.2 (Anthropic), prompted by
 Zachary Goodsell:</em> Reworded for real number structures as numbers
 and reals with a membership relation (Background, Analysis), in place of
@@ -990,30 +1043,45 @@ its least upper bound.</p>
 <p><em>General argument <code>arguments/three-numbers</code>. It
 requires that There is exactly one individual, at every world. Here: The
 unique individual is fixed by every arrow. It requires that The model is
-extensionally full at every object: every set of tuples from the domains
-at an object is the extension, at the identity arrow, of an element of
-the domain of the matching relational type there. Here: Each
-constant-extension profile has empty truncation pin. By Claude Opus 5.5
-(Anthropic), on Cian Dorr’s question whether the failure of Boolean
-Completeness at type <span class="math inline">t</span> refutes its
-countable form here, 2026-10-02.</em></p>
+an action model, its domains perhaps restricted, that is extensionally
+full at every object: every set of tuples from the domains at an object
+is the extension, at the identity arrow, of an element of the domain of
+the matching relational type there. (A model whose tables are compared
+only up to a filter is not an action model: what is necessary need not
+hold at any one arrow, and the arguments that use this condition can
+fail.) Here: Each constant-extension profile has empty truncation pin.
+By Claude Opus 5.5 (Anthropic), on Cian Dorr’s question whether the
+failure of Boolean Completeness at type <span
+class="math inline">t</span> refutes its countable form here,
+2026-10-02.</em></p>
 <p><em>Revised 2026-10-02 by Claude Opus 5.5 (Anthropic), at Cian Dorr’s
 direction:</em> Moved from the group finite-support-one-object to the
 topic.</p>
-<h3 id="holds-transversal-choice.">Holds Transversal Choice.</h3>
-<p>For an equivalence relation at the evaluation point, a transversal of
-its extension there, chosen in the metatheory, is by extensional
-fullness the extension of an element of the domain; the equivalence and
-transversal conditions are unboxed.</p>
+<h3
+id="holds-transversal-choice-transversal-choice-relational-choice.">Holds
+Transversal Choice, □Transversal Choice, □Relational Choice.</h3>
+<p>Take any object reachable from the evaluation point. For an
+equivalence relation there, a transversal of its extension, chosen in
+the metatheory, is by extensional fullness the extension of an element
+of the domain. For a serial relation there, so is a function, chosen in
+the metatheory, that picks for each input one of its outputs. The
+equivalence, transversal, serial and functional conditions contain no
+modal operator, so extensions at the object are all that matters. The
+condition is about every object, so both principles hold
+necessarily.</p>
 <p><em>General argument
 <code>arguments/transversal-choice-extensionally-full</code>. It
-requires that The model is extensionally full at every object: every set
-of tuples from the domains at an object is the extension, at the
-identity arrow, of an element of the domain of the matching relational
-type there. Here: Each constant-extension profile has empty truncation
-pin. By Cian Dorr (observation); recorded by Claude Fable 5.1
-(Anthropic), on a question of Zachary Goodsell, after an observation of
-Christopher Sun, 2026-09-25.</em></p>
+requires that The model is an action model, its domains perhaps
+restricted, that is extensionally full at every object: every set of
+tuples from the domains at an object is the extension, at the identity
+arrow, of an element of the domain of the matching relational type
+there. (A model whose tables are compared only up to a filter is not an
+action model: what is necessary need not hold at any one arrow, and the
+arguments that use this condition can fail.) Here: Each
+constant-extension profile has empty truncation pin. By Cian Dorr
+(observation); recorded by Claude Fable 5.1 (Anthropic), on a question
+of Zachary Goodsell, after an observation of Christopher Sun,
+2026-09-25.</em></p>
 <p><em>Revised 2026-10-02 by Claude Opus 5.5 (Anthropic), at Cian Dorr’s
 direction:</em> The Relational Choice and Transversal Choice arguments
 merged into one, stated for every extensionally full model.</p>
@@ -1021,6 +1089,9 @@ merged into one, stated for every extensionally full model.</p>
 direction:</em> Moved from the group finite-support-one-object to the
 topic. Its first sentence, deriving extensional fullness from ideal
 fullness, is now the group’s reason for meeting extensionally-full.</p>
+<p><em>Revised 2026-12-26 by Claude Opus 5.6 (Anthropic), prompted by
+Cian Dorr:</em> The necessary forms added: the condition is about every
+object, and so is the argument.</p>
 <h3 id="holds-no-contingency-signature-σ-b-for-sentences-of-σ.">Holds No
 Contingency (signature Σ), B for sentences of Σ.</h3>
 <p>Each constant of Σ denotes what the closed pure term <span

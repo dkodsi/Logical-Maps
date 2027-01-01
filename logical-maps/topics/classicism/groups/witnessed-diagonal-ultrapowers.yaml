@@ -1,5 +1,5 @@
 id: witnessed-diagonal-ultrapowers
-name: Diagonal ultrapowers after a base and its middle points
+name: Chains ending in an ultrapower, with diagonal values at the start
 
 # Revised 1 December 2026 (Claude Opus 5.5, prompted by Cian Dorr): joined by
 # three-object-diagonal-ultrapower, the height-zero case of the tree construction (new shape value
@@ -16,34 +16,61 @@ name: Diagonal ultrapowers after a base and its middle points
 # reduced-power-retractions (no return leads back from the ultrapower) and from the standalone
 # iterated-ultrafilter-fronts (ultrapowers along trees of ultrafilters, no diagonal restriction),
 # both cross-referenced in `about`. The generated `ground` stays confined to the witness bases.
+# Widened 26 December 2026 (Claude Opus 5.6, prompted by Cian Dorr) by the last two members. The fixed sentences
+# on the ultrapower at the end and the entities in front of it became the value `one-world-end` of the new
+# parameter `stages`; the earlier members' definitions are unchanged. The value `full` of `ground` requires that
+# end, so that the new members generate no variants.
 about: >-
-  These models end in a single ultrapower. A one-world [[terminals|terminal]] carries the
-  ultrapower ${}^*H$ of a classical type hierarchy $H$ over a free ultrafilter on the naturals. In
-  front of it, each object of a base (a *position*) has a *middle point*, whose entities may take
-  any value in ${}^*H$ at the terminal, while entities at the position itself may only take
-  *diagonal* values there, images of entities of $H$ under the diagonal embedding. Restricting the
-  base in this way keeps what a base entity does at the terminal standard, while one step later,
-  at a middle point, nonstandard entities of the ultrapower become available.
+  In these models the arrows lead towards a single ultrapower, and nothing returns from it. In the first
+  three members a one-world [[terminals|sink]] carries the ultrapower ${}^*H$ of a classical type
+  hierarchy $H$ over a free ultrafilter on the naturals. In front of it, each object of a base (a
+  *position*) has a *middle point*, whose entities may take any value in ${}^*H$ at the terminal, while
+  entities at the position itself may only take *diagonal* values there, images of entities of $H$ under
+  the diagonal embedding. Restricting the base in this way keeps what a base entity does at the terminal
+  standard, while one step later, at a middle point, nonstandard entities of the ultrapower become
+  available.
 
 
-  The members differ in the base: a single position, giving the thin chain
+  These three differ in the base: a single position, giving the thin chain
   [[three-object-diagonal-ultrapower]]; a finite binary tree; or free words, the last two carrying
-  [[gluing|named witnesses]] for the signature. For the witness bases the ground hierarchy is
-  generated: the full hierarchy over the standard naturals, or the internal hierarchy of a
-  countable model of Zermelo set theory with Choice, with the actual or the opposite sign of CH.
-  All are by OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi. Related: [[reduced-power-retractions]]
-  also pass through ultrapowers, but return from them; [[iterated-ultrafilter-fronts]] takes
-  ultrapowers along whole trees of ultrafilters.
+  [[gluing|named witnesses]] for the signature. For the witness bases the ground hierarchy is generated:
+  the full hierarchy over the standard naturals, or the internal hierarchy of a countable model of Zermelo
+  set theory with Choice, with the actual or the opposite sign of CH. These are by OpenAI Codex (GPT-6.2
+  Astra), prompted by Daniel Kodsi.
+
+
+  The other two members change the chain [[three-object-diagonal-ultrapower]] and keep its main feature:
+  the first object admits only diagonal values at the end, the next object admits others as well. In
+  [[atomless-substitution-tables-with-terminal-compression]], by GPT-6.3 Astra (OpenAI), prompted by
+  Daniel Kodsi, each of the three objects has a loop for every substitution on a countable set of indices,
+  which removes the atoms. In [[diagonal-return-and-boolean-terminals]], by GPT-6.3 Astra (OpenAI),
+  prompted by Daniel Kodsi, an ultrapower of the old model [[coalesced-definable-root-signature]] stands
+  at the end, so that more worlds follow, and the first object has a second branch into the
+  [[terminals|sinks]] of a Boolean-valued hierarchy.
+
+
+  Related: [[reduced-power-retractions]] also pass through ultrapowers, but return from them;
+  [[iterated-ultrafilter-fronts]] takes ultrapowers along whole trees of ultrafilters.
 definition: >-
-  Form the external ultrapower ${}^*H$ of the ground classical hierarchy $H$ over a free ultrafilter
-  on the naturals, and make it a one-world [[terminals|terminal]]; its *diagonal* entities are the
-  images of entities of $H$ under the diagonal embedding. Each object of the base (a *position*)
-  has an attached *middle point*, an object between it and the terminal, at which a relational
-  entity has an unrestricted actual extension and an unrestricted whole value at the terminal (any
-  entity of ${}^*H$). At a position, give a relational entity independent unrestricted current and
-  middle-point extensions and a diagonal whole value at the terminal. Individuals at positions and
-  middle points agree and transport diagonally to the terminal. {{shape}} {{ground}}
+  {{stages}} {{shape}} {{ground}}
 parameters:
+  stages:
+    text: >-
+      What stands at the end of the construction, and what an entity is in front of it.
+    values:
+      one-world-end:
+        text: >-
+          Form the external ultrapower ${}^*H$ of the ground classical hierarchy $H$ over a free
+          ultrafilter on the naturals, and make it a one-world [[terminals|terminal]]; its *diagonal*
+          entities are the images of entities of $H$ under the diagonal embedding. Each object of the base
+          (a *position*) has an attached *middle point*, an object between it and the terminal, at which a
+          relational entity has an unrestricted actual extension and an unrestricted whole value at the
+          terminal (any entity of ${}^*H$). At a position, give a relational entity independent
+          unrestricted current and middle-point extensions and a diagonal whole value at the terminal.
+          Individuals at positions and middle points agree and transport diagonally to the terminal.
+        brief: a one-world ultrapower of a classical hierarchy, behind middle points
+        meets:
+          one-world-end: The last object is the ultrapower of the ground classical hierarchy, a single world.
   shape:
     text: The base and the signature.
     values:
@@ -74,6 +101,7 @@ parameters:
       full:
         text: Use the full classical hierarchy over the standard naturals.
         label: full ground
+        requires: [one-world-end]
       fixed-ch:
         text: Use the internal hierarchy on the naturals of a countable model of Zermelo set theory with Choice, the ambient CH sign and an internal proof of contradiction in that theory.
         label: nonstandard arithmetic and fixed CH
@@ -85,6 +113,8 @@ parameters:
 conditions:
 - id: witness-base
   text: The base is a tree or word base carrying named scalar witnesses.
+- id: one-world-end
+  text: The construction ends in the ultrapower of a classical type hierarchy, as a single world.
 
 # Ordered 1 December 2026: none is from the literature. The chain first, as the height-zero case
 # the other two build on; then the finite trees, then the free words.
@@ -92,6 +122,8 @@ order:
 - three-object-diagonal-ultrapower
 - finite-witness-trees-over-diagonal-ultrapowers
 - free-witness-words-over-diagonal-ultrapowers
+- atomless-substitution-tables-with-terminal-compression
+- diagonal-return-and-boolean-terminals
 arguments:
 - id: witnesses-and-extensions
   when: {shape: [tree, words]}

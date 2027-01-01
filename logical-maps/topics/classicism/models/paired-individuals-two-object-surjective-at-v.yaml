@@ -118,6 +118,23 @@ meets:
   individuals-settled-for-analysis: >-
     (a): the model is ideally full and holds every intension depending only on the codomain, so it is
     extensionally full at every object, and the individuals at each object are countable (one, in the variant with one individual).
+  isomorphism-changes-a-truth: >-
+    The map that exchanges the two members of one pair and fixes all else is an arrow from $V$
+    to itself that is its own inverse. The proposition true at the arrows to $V$ that fix one of
+    the two is pinned by it, and is false there. No symmetry is required. The operator has the
+    same extension at every arrow to a given object, so it is admitted.
+  some-truth-lost-within-every-truth: >-
+    Domains are finitely pinned. For any finite set $N$ of points some arrow agrees with the
+    identity on $N$ and merges the two members of a pair outside $N$ while mapping the other
+    points outside $N$ onto all the points outside $N$. That these were sent to different points
+    is a truth with a finite pin, impossible afterwards.
+  arrows-back-fixing-names:
+    when: {sigma: top}
+    text: >-
+      There are arrows both ways between the two objects; every constant is relational and
+      denotes top, and top is carried to top by every arrow.
+  pure-truths-recur: >-
+    There are surjective block-respecting maps from $W_0$ to $V$.
 arguments:
 - when: {individuals: own}
   id: necessary-barcan
@@ -253,3 +270,17 @@ arguments:
 notes: The surjective paired-individuals model with its other object as the evaluation point. Necessary
   BF holds at every type, yet Two-hat necessities are ND-necessary fails here, so BF at no type, boxed
   or not, yields that collapse. Built in the conversation of 14 October 2026.
+sees:
+- model: paired-individuals-two-object-surjective
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  text: >-
+    The two records evaluate the same model at different objects, and there are arrows from this
+    one to the other.
+- model: paired-individuals-two-object-surjective-individuals-singleton
+  when: {individuals: singleton}
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  text: >-
+    The two records evaluate the same model at different objects, and there are arrows from this
+    one to the other.

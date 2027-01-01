@@ -1,0 +1,848 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Exact forests returning to a root</title><link rel="icon" type="image/png" href="../favicon.png">
+<style>/* Fixed forest palette, adapted from the supplied style example.
+   Semantic and source hues retain their meaning in both modes. */
+:root {
+  --bg: #f3f1e8;
+  --panel: #f8f7f0;
+  --panel-2: #e9ecdf;
+  --line: #d4d9c9;
+  --line-strong: #a2ae97;
+  --ink: #283c28;
+  --ink-2: #4f604b;
+  --ink-3: #5f6d58;
+  --accent: #356044;
+  --link-hover: #914b30;
+  --human: #3e7052;
+  --assisted: #746044;
+  --ai: #a35b36;
+  --derived: #7b8271;
+  --indep: #a0483a;
+  --open: #e2e5d9;
+  --open-ink: #65705f;
+  --conj: #896b27;
+  --star-new: #b07a12;
+  --star-lit: #3b67a0;
+  --node-fill: #f8f7f0;
+  --node-stroke: #98a68b;
+  --junction: #52634b;
+  --hl: #e0e7cd;
+  --focus: #914b30;
+  --badge-ink: #ffffff;
+  --warning-bg: #f4e6dc;
+  --source-forest: #3e7052;
+  --source-rust: #a25336;
+  --source-ochre: #896b27;
+  --source-slate: #4c7279;
+  --source-berry: #80556d;
+  --source-olive: #69753c;
+  --source-misc: #696d61;
+  --shadow: 0 4px 24px rgb(40 60 40 / 12%);
+  --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  --serif: var(--sans);
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --bg: #0e1912;
+  --panel: #142018;
+  --panel-2: #1d2b20;
+  --line: #304332;
+  --line-strong: #596e51;
+  --ink: #d7dfca;
+  --ink-2: #b3c1a7;
+  --ink-3: #96aa8d;
+  --accent: #a6c699;
+  --link-hover: #dfab89;
+  --human: #94bc95;
+  --assisted: #c1ad8d;
+  --ai: #dca17b;
+  --derived: #83937c;
+  --indep: #e09b86;
+  --open: #243327;
+  --open-ink: #a2b398;
+  --conj: #d0b36b;
+  --star-new: #e0b24e;
+  --star-lit: #93b6e2;
+  --node-fill: #19261c;
+  --node-stroke: #627957;
+  --junction: #b3c1a7;
+  --hl: #30422a;
+  --focus: #dfab89;
+  --badge-ink: #0e1912;
+  --warning-bg: #32251f;
+  --source-forest: #94bc95;
+  --source-rust: #dca17b;
+  --source-ochre: #d0b36b;
+  --source-slate: #95bcc1;
+  --source-berry: #c5a0b7;
+  --source-olive: #b6c383;
+  --source-misc: #a9b09c;
+  --shadow: 0 4px 24px rgb(0 0 0 / 25%);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); scrollbar-color: var(--line-strong) var(--bg); }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.6 var(--sans); }
+button, input, select { font: inherit; color: inherit; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { color: var(--link-hover); text-decoration: underline; text-underline-offset: 3px; }
+input[type="checkbox"] { accent-color: var(--accent); }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+::selection { background: var(--hl); color: var(--ink); }
+.theme-toggle { border: 0; padding: 6px 0; background: transparent; color: var(--ink-2); cursor: pointer; font: 13px var(--sans); white-space: nowrap; }
+.theme-toggle:hover { color: var(--link-hover); }
+.display-toggles { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 16px; }
+.theme-toggle[aria-pressed="true"] { color: var(--accent); }
+
+/* A prismatic name: one rainbow wheel around a point in the word, spinning;
+   --prism-x and --prism-y move that point off the middle.
+   Pure spectral stops, turned by a registered angle rather than a hue
+   filter, which would muddy them. */
+@property --prism { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+.prismatic { font-weight: 600; color: transparent; background: conic-gradient(from var(--prism) at var(--prism-x, 50%) var(--prism-y, 50%), #ff1a1a, #ff8a00, #ffd000, #22c33a, #00a8f0, #3d4bff, #b026ff, #ff1a1a); -webkit-background-clip: text; background-clip: text; animation: prism-spin 6s linear infinite; }
+/* As a link it keeps the gradient on hover, under an accent underline. */
+a.prismatic, a.prismatic:hover { color: transparent; }
+a.prismatic:hover { text-decoration-color: var(--accent); }
+@keyframes prism-spin { to { --prism: 360deg; } }
+@media (prefers-reduced-motion: reduce) { .prismatic { animation: none; } }
+
+/* Standalone write-ups use the same quiet, ruled typography as the map. */
+html:has(body.writeup-page) { background: var(--bg); }
+body.writeup-page { max-width: 82ch; margin: 3em auto; padding: 0 1.5em 3em; font: 16px/1.7 var(--sans); overflow-wrap: anywhere; }
+.writeup-nav { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 16px; border-bottom: 1px solid var(--line); padding-bottom: 12px; margin-bottom: 24px; font-size: 13px; }
+.writeup-page h1 { font-size: 1.4em; line-height: 1.4; margin: 0 0 20px; color: var(--ink); }
+.writeup-page h2 { font-size: 1.15em; line-height: 1.4; margin: 1.8em 0 .5em; padding-top: 14px; border-top: 1px solid var(--line); }
+.writeup-page h3 { font-size: 1em; }
+.writeup-page p { margin: 0 0 12px; }
+.writeup-page .cert { color: var(--ink-2); font-size: .85em; }
+.writeup-page code, .writeup-page pre { font: .85em/1.6 var(--mono); color: var(--ink); }
+.writeup-page pre { padding: 14px; background: var(--panel-2); overflow-x: auto; }
+.writeup-page blockquote { color: var(--ink-2); border-left: 2px solid var(--line-strong); margin-left: 0; padding-left: 20px; }
+.writeup-page math[display="block"] { display: block; overflow-x: auto; padding: 8px 0; }
+.writeup-page table { display: block; overflow-x: auto; border-collapse: collapse; }
+.writeup-page th, .writeup-page td { border-bottom: 1px solid var(--line); padding: 8px 12px; }
+@media (max-width: 600px) {
+  body.writeup-page { margin: 1.5em auto; padding: 0 1em 2em; }
+}
+@media print {
+  :root, :root[data-theme="dark"] { --bg: white; --ink: #283c28; --ink-2: #4f604b; --accent: #356044; --line: #d4d9c9; color-scheme: light; }
+  .writeup-nav { display: none; }
+  body.writeup-page { max-width: none; margin: 0; padding: 0; }
+}
+
+/* Teal-grey, muted rust, deep teal and warm stone. Screen-only overrides
+   preserve print styling. */
+@media screen {
+  :root {
+    --bg: #ebf1f1;
+    --panel: #e1eae9;
+    --panel-2: #d0dfde;
+    --line: #c0cecd;
+    --line-strong: #849997;
+    --ink: #303b3a;
+    --ink-2: #4a5a59;
+    --ink-3: #526160;
+    --accent: #884932;
+    --link-hover: #6f3827;
+    --derived: #6f8180;
+    --open: #d6e2e1;
+    --open-ink: #526160;
+    --node-fill: #f1f6f6;
+    --node-stroke: #7f9391;
+    --junction: #596b6a;
+    --human: #2f6b66;
+    --source-forest: #2f6b66;
+    --hl: #e6ddd0;
+    --focus: #884932;
+    --shadow: 0 4px 24px rgb(48 59 58 / 10%);
+  }
+
+  :root[data-theme="dark"] {
+    --bg: #171e1d;
+    --panel: #202a29;
+    --panel-2: #2b3736;
+    --line: #3d4b4a;
+    --line-strong: #6b817f;
+    --ink: #dbe8e7;
+    --ink-2: #b9cbca;
+    --ink-3: #a6bdbb;
+    --accent: #e2ad92;
+    --link-hover: #f0c3aa;
+    --derived: #87a09e;
+    --open: #303d3c;
+    --open-ink: #aec6c4;
+    --node-fill: #263130;
+    --node-stroke: #738d8b;
+    --junction: #b3cbc9;
+    --human: #86c0b6;
+    --source-forest: #86c0b6;
+    --hl: #463f37;
+    --focus: #e2ad92;
+    --badge-ink: #171e1a;
+    --shadow: 0 4px 24px rgb(0 0 0 / 24%);
+  }
+}
+
+/* Shared Okabe–Ito palette: https://jfly.uni-koeln.de/color/#pallet
+   Loaded after topic themes. Sky blue and orange distinguish positive and
+   negative relations; darker inks keep small labels readable in light mode.
+   Neutral surfaces are identical across maps. Print uses the shared theme. */
+@media screen {
+  :root[data-palette="colourblind"] {
+    --bg: #f4f5f6;
+    --panel: #ffffff;
+    --panel-2: #e9edf0;
+    --line: #d0d6da;
+    --line-strong: #87949d;
+    --ink: #202930;
+    --ink-2: #45535d;
+    --ink-3: #586670;
+    --accent: #0072b2;
+    --link-hover: #925f00;
+    --human: #0072b2;
+    --assisted: #80506a;
+    --ai: #a44500;
+    --derived: #687780;
+    --indep: #925f00;
+    --open: #e9edf0;
+    --open-ink: #586670;
+    --conj: #80506a;
+    --node-fill: #ffffff;
+    --node-stroke: #7a8b96;
+    --junction: #45535d;
+    --hl: #dce4ea;
+    --focus: #0072b2;
+    --badge-ink: #ffffff;
+    --warning-bg: #fff0ce;
+    --source-forest: #56b4e9;
+    --source-rust: #e69f00;
+    --source-ochre: #d55e00;
+    --source-slate: #0072b2;
+    --source-berry: #cc79a7;
+    --source-olive: #009e73;
+    --source-misc: #687780;
+    --rel-positive: #56b4e9;
+    --rel-negative: #e69f00;
+    --shadow: 0 4px 24px rgb(32 41 48 / 12%);
+  }
+  :root[data-palette="colourblind"][data-theme="dark"] {
+    --bg: #111820;
+    --panel: #18222b;
+    --panel-2: #23303b;
+    --line: #354550;
+    --line-strong: #718492;
+    --ink: #edf2f5;
+    --ink-2: #c1ced7;
+    --ink-3: #a5b5c1;
+    --accent: #56b4e9;
+    --link-hover: #e69f00;
+    --human: #56b4e9;
+    --assisted: #cc79a7;
+    --ai: #e69f00;
+    --derived: #91a1ad;
+    --indep: #e69f00;
+    --open: #23303b;
+    --open-ink: #a5b5c1;
+    --conj: #cc79a7;
+    --node-fill: #1c2933;
+    --node-stroke: #8094a3;
+    --junction: #c1ced7;
+    --hl: #354654;
+    --focus: #56b4e9;
+    --badge-ink: #111820;
+    --warning-bg: #352b18;
+    --source-misc: #91a1ad;
+    --shadow: 0 4px 24px rgb(0 0 0 / 25%);
+  }
+  /* Source swatches use the unmodified palette; outlined badges allow their
+     text to keep the normal contrast on both light and dark surfaces. */
+  :root[data-palette="colourblind"] .badge.source {
+    background: var(--panel);
+    color: var(--ink);
+    border: 1px solid var(--source-color);
+    border-left-width: 4px;
+  }
+}
+</style>
+<script>/* Apply before paint; share the preference between every map and write-up. */
+(() => {
+  const key = 'pmap-theme';
+  const paletteKey = 'pmap-palette';
+  const system = window.matchMedia?.('(prefers-color-scheme: dark)');
+  let preference;
+  let palette;
+  try { preference = localStorage.getItem(key); } catch (_) {}
+  try { palette = localStorage.getItem(paletteKey); } catch (_) {}
+  if (!['light', 'dark'].includes(preference)) preference = null;
+  if (palette !== 'colourblind') palette = 'default';
+  function apply(theme) {
+    document.documentElement.dataset.theme = theme;
+    document.querySelectorAll('[data-theme-toggle]').forEach(button => {
+      button.textContent = theme === 'dark' ? '[Light mode]' : '[Dark mode]';
+      button.setAttribute('aria-label', `Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`);
+    });
+  }
+  function applyPalette() {
+    document.documentElement.dataset.palette = palette;
+    document.querySelectorAll('[data-colourblind-toggle]').forEach(button => {
+      button.setAttribute('aria-pressed', String(palette === 'colourblind'));
+      button.textContent = `[Colourblind mode: ${palette === 'colourblind' ? 'on' : 'off'}]`;
+    });
+  }
+  const initial = () => preference || (system?.matches ? 'dark' : 'light');
+  apply(initial());
+  applyPalette();
+  document.addEventListener('DOMContentLoaded', () => {
+    apply(initial());
+    applyPalette();
+    document.querySelectorAll('[data-theme-toggle]').forEach(button => {
+      button.addEventListener('click', () => {
+        preference = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+        apply(preference);
+        try { localStorage.setItem(key, preference); } catch (_) {}
+      });
+    });
+    document.querySelectorAll('[data-colourblind-toggle]').forEach(button => {
+      button.addEventListener('click', () => {
+        palette = palette === 'colourblind' ? 'default' : 'colourblind';
+        applyPalette();
+        try { localStorage.setItem(paletteKey, palette); } catch (_) {}
+      });
+    });
+  });
+  system?.addEventListener('change', () => { if (!preference) apply(initial()); });
+  window.addEventListener('storage', event => {
+    if (event.key === key || event.key === null) {
+      preference = ['light', 'dark'].includes(event.newValue) ? event.newValue : null;
+      apply(initial());
+    }
+    if (event.key === paletteKey || event.key === null) {
+      palette = event.newValue === 'colourblind' ? 'colourblind' : 'default';
+      applyPalette();
+    }
+  });
+})();
+</script>
+<link rel="stylesheet" href="../math/katex.min.css">
+<script defer src="../math/katex.min.js"></script>
+<script defer src="../math/contrib/auto-render.min.js"></script>
+<script defer src="../math/math.js"></script></head><body class="writeup-page"><nav class="writeup-nav" aria-label="Write-up navigation"><a href="../index.html">← Back to map</a><div class="display-toggles"><button type="button" class="theme-toggle" data-theme-toggle>[Dark mode]</button><button type="button" class="theme-toggle" data-colourblind-toggle aria-label="Colourblind mode" aria-pressed="false">[Colourblind mode: off]</button></div></nav><header id="title-block-header"><h1>Exact forests returning to a root</h1></header><p>GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December
+2026.</p>
+<p>This is a model of Barcan at every type, necessary Finite
+Inextensibility and the Axiom of Infinity at <span
+class="math inline">t</span>, all at the same root. In particular even
+necessary Finite Rigidity together with local BF fails to give
+Finitude.</p>
+<p>The two ingredients are the exact sequence cover of the reduced-power
+retraction and the broad forecasts of the map’s <em>Reduced-power
+stack</em>. Each finite forecast history is exposed as a separate exact
+coordinate at the new root. A return from that exact coordinate need not
+be the identity. Instead, for each entity separately, cocountably many
+of the immediate returns fix it.</p>
+<h2 id="exact-observations">Exact observations</h2>
+<p>Here and in <a href="ordered-returns.html">ordered returns</a> take
+at the root an exact current row <span class="math inline">E(w)</span>
+at every word <span class="math inline">w</span>, and an exact block of
+rows <span class="math inline">U(w,i,-)</span> for the step from <span
+class="math inline">w</span> to <span class="math inline">wi</span>.
+Prefix words for transport, writing <span class="math inline">x_w</span>
+for the result. The first forecast in that block has parent <span
+class="math inline">x_{wi}</span>. At every <span
+class="math inline">w</span> require <span class="math display">
+x_{wi}=x_w\quad\text{for all sufficiently high letters }i.
+</span> The equality is of entire residual tables. This passes to terms
+since their free parameters satisfy it simultaneously on a final
+segment, independently of the bound arguments.</p>
+<p>In the forest concatenate freely and take a tree of numerical
+addresses for each block. On the line erase the larger final letters
+before appending <span class="math inline">i</span> and index the block
+by the <strong>resulting</strong> word. The addresses are one forecast
+and the suffixes of one sequence. In either case the root keeps the
+actual rows even at addresses ignored by a forecast comparison.</p>
+<p>Two facts explain this choice. First, if every exact observation maps
+onto the local domain, Barcan holds at the root. Indeed any argument at
+that observation lifts, so necessary acceptance of every original
+argument gives the universal there. This test also works for one exact
+block without a parent. Second, if every inextensible field at a first
+forecast is finite, so is every inextensible root field <span
+class="math inline">F</span>. Pick <span class="math inline">i</span>
+fixing <span class="math inline">F</span>. Its first forecast is
+inextensible, since its observations are among the root tests and <span
+class="math inline">\Box\operatorname{WI}(F)</span> persists. By weak
+inextensibility the forecast is contained in the finite disjunction of
+its members’ haecceities, also on return. Its return is <span
+class="math inline">F</span>, now bounded by the images of those
+finitely many tuples. This second fact does not require surjectivity.
+Nor does it give a bound at the exact suffixes on a line.</p>
+<h2 id="carriers">Carriers</h2>
+<p>Use one individual at all sites. Sites have heights <span
+class="math inline">m=0,1,\ldots</span>, with root <span
+class="math inline">R</span> of height zero. For any relation type <span
+class="math inline">\tau=\sigma_1\cdots\sigma_k t</span> let <span
+class="math inline">A_m</span> be the product of the already constructed
+lower argument domains at height <span class="math inline">m</span>. For
+<span class="math inline">t</span> this is the singleton empty tuple,
+and an extension is just a bit. All the following constructions are
+simultaneous over heights at each type.</p>
+<p>Let <span class="math inline">\kappa=\omega_1</span>. Write <span
+class="math inline">w</span> for a finite word over <span
+class="math inline">\kappa</span>, <span class="math inline">i</span>
+for one letter, <span class="math inline">s,u</span> for finite
+numerical words including the empty word <span
+class="math inline">\epsilon</span>. Use juxtaposition for
+concatenation. At <span class="math inline">R</span> an entity <span
+class="math inline">x</span> is given by ordinary exact data <span
+class="math display">
+E^x(w)\subseteq A_0,\qquad
+U^x(w,i,s)\subseteq A_{1+|s|}.
+</span> The restriction <span class="math inline">x_w</span> is the same
+table with <span class="math inline">w</span> prefixed to the ordinal
+word argument. Impose just <span class="math display">
+\text{for every }w,\qquad x_{wi}=x_w\quad\text{for all but countably
+many }i.
+</span> This is equality of the two <strong>whole</strong> tables. It is
+a condition on a set of functions, with no recursion on the carrier
+being defined. The current extension is <span
+class="math inline">E^x(\epsilon)</span> and <span
+class="math inline">g_i x=x_i</span>.</p>
+<p>At height <span class="math inline">m&gt;0</span> an entity consists
+of a parent at height <span class="math inline">m-1</span> and one more
+layer. The parent projection is <span class="math inline">j</span>. The
+layer has a current extension in <span class="math inline">\mathcal
+P(A_m)</span> and a forecast <span class="math inline">[G]</span> with
+<span class="math inline">G(u)\subseteq A_{m+|u|}</span> for nonempty
+numerical words <span class="math inline">u</span>. Identify two
+forecasts when they agree in whole extensions on the nonempty members of
+a broad tree. A broad tree is prefix-closed, contains the empty word and
+contains cofinitely many children of each member. Finite intersections
+are broad.</p>
+<p>For a positive-height entity <span class="math inline">z</span> and a
+representative <span class="math inline">G</span>, write <span
+class="math inline">h_s z</span> for the entity with <span
+class="math inline">|s|</span> layers added successively. At every
+nonempty prefix <span class="math inline">v</span> of <span
+class="math inline">s</span> the new layer is <span
+class="math inline">(G(v),[u\mapsto G(vu)])</span>. Two representatives
+yield identical <strong>whole stacks</strong> on a broad tree, since
+every subtree above a member is broad. Use coherent representatives for
+suffix transports, so <span class="math inline">h_u h_s z=h_{su}z</span>
+and <span class="math inline">j h_n z=z</span>. These identities with
+prescribed representatives are used only modulo broad agreement when the
+entering forecast is a quotient.</p>
+<p>The exact observation <span class="math inline">a_{i,s}x</span> from
+the root has height <span class="math inline">1+|s|</span>. Its bottom
+is <span class="math inline">x_i</span>. In order, give it the layers
+<span class="math display">
+\left(U^x(\epsilon,i,v),\ [u\mapsto U^x(\epsilon,i,vu)]\right)
+\qquad (v\text{ a prefix of }s,\ \text{including }\epsilon).
+</span> Thus <span class="math inline">j a_{i,\epsilon}=g_i</span>, and
+further returns from an observation just delete final letters of <span
+class="math inline">s</span> before deleting that first layer. In
+particular the root observes actual layer extensions even at exceptional
+numerical words. Its data do not identify forecasts modulo anything
+there. All maps act pointwise on tuples of parameters.</p>
+<h2 id="terms-and-c">Terms and C</h2>
+<p>Use uniform signature names, the unique individual and top relations.
+Every extension at every site is admitted. At the root use any fixed
+current extension on every ordinal word with all the exact tree data
+empty. Positive layers have an unrestricted current coordinate.</p>
+<p>Here are the observations used in interpreting a term.</p>
+<ul>
+<li>At the root use <span class="math inline">x_w</span> and <span
+class="math inline">a_{i,s}x_w</span> for <strong>every</strong> <span
+class="math inline">w,i,s</span>.</li>
+<li>At height <span class="math inline">m&gt;0</span> use each positive
+ancestor <span class="math inline">j^r x</span> including <span
+class="math inline">x</span> itself, and its <span
+class="math inline">h_s</span> observations modulo broad trees. Also
+take all root observations of <span class="math inline">j^m
+x</span>.</li>
+</ul>
+<p>Apply the current semantic clause at the corresponding target to the
+observed tuple. For example, application slices the extension of the
+operator at the observed argument, and abstraction uses the extension of
+its body over <strong>all</strong> target bound values at that observed
+assignment. Truth, the Boolean operators, equality and quantification
+have their ordinary current clauses. These rules specify the entire
+output by the extension data above, using a forecast class for each
+positive layer. In particular an abstract retains every bound assignment
+in the target, even if different images of free parameters agree there.
+Variables retain their given entities. They agree with this prescription
+by construction. Individuals require no choices.</p>
+<p>Here are details ensuring that the prescription is well defined and
+commutes with transport.</p>
+<ol type="1">
+<li>At any root word <span class="math inline">w</span>, for all but
+countably many <span class="math inline">i</span> the parameter
+restrictions at <span class="math inline">wi</span> and <span
+class="math inline">w</span> are identical as whole tables. Hence
+<strong>all</strong> resulting coordinates below these words agree,
+including the exact data of every abstract. The resulting root value
+belongs to the carrier. At positive layers alternative representatives
+for a finite tuple agree in the observed whole stacks on a common broad
+tree. That agreement gives identical output extensions there even for an
+entire abstraction.</li>
+<li>Commutation with restriction to a root word and with <span
+class="math inline">j</span> is immediate by deleting data. Commutation
+with <span class="math inline">a_{i,s}</span> is exact. On returning to
+the root the parameters are <span class="math inline">g_i x</span>. At
+each prefix <span class="math inline">v</span> of <span
+class="math inline">s</span> the output extension specified at the root
+is the one computed on <span class="math inline">a_{i,v}x</span>. For
+that layer’s output forecast, choose for each input the particular
+representative <span class="math inline">u\mapsto
+U^x(\epsilon,i,vu)</span>. Adding layers along <span
+class="math inline">u</span> to the tuple at <span
+class="math inline">v</span> then gives exactly the tuple observed at
+<span class="math inline">vu</span>. This proves equality of the
+resulting forecast <strong>class</strong> and the forecast in the
+observed output. No genericity of <span class="math inline">v</span> or
+of <span class="math inline">s</span> has been used.</li>
+<li>Commutation with <span class="math inline">h_s</span> holds on a
+broad tree. Use the forecast on the output computed from the chosen
+input representatives. Its entries at every prefix are the prescribed
+current results and the suffixes compute the forecasts there, by the
+same concatenation calculation. Changing this output representative or
+any input representatives requires only finitely many broad-tree
+intersections. The entire old parent stack is retained.</li>
+</ol>
+<p>These checks apply inductively to terms, since the current rule at a
+fixed height is a function of the finite tuple of assigned entities at
+that height. For substitution under a binder, first transport the
+substituted free term to the observation in question. The shifted free
+assignments agree there independently of any newly bound argument. For
+beta, the resulting extension after application to an argument is the
+body extension on that observed argument. Eta follows by slicing the
+given extensions at all arguments. Thus these equalities hold on all
+exact coordinates and as equalities of whole forecast classes. Current
+singletons give Leibniz separation. This yields H. Every H-equivalence
+holds at each height on every shifted assignment and every bound tuple,
+so its abstracts have identical data, giving Logical Equivalence and
+C.</p>
+<p>In particular necessity, equality with top, tests exactly the
+indicated observations, with broad-tree agreement at the positive
+forecasts. Inclusion of relations compares the corresponding extensions
+in the same way. Frege finiteness is ordinary finiteness since current
+subsets and graphs are unrestricted, and the ordinary numerals form an
+admitted inductive family.</p>
+<h2 id="root-barcan">Root Barcan</h2>
+<p>All root observations are onto the full domains at their targets. For
+<span class="math inline">g_i</span> specify an arbitrary desired
+subtree at that one exceptional <span class="math inline">i</span>. Use
+the given subtree after an ordinal word first reaches <span
+class="math inline">i</span>, ignoring all preceding letters, and repeat
+a fixed root record until then. At nonexceptional first letters the
+whole restriction is unchanged. This is an allowed table. Thus the maps
+<span class="math inline">x\mapsto x_w</span> are onto by finite
+composition.</p>
+<p>To prescribe <span class="math inline">a_{i,s}x</span>, prescribe its
+root ancestor as <span class="math inline">x_i</span> by the preceding
+construction. Prescribe the <strong>one</strong> tree <span
+class="math inline">U^x(\epsilon,i,-)</span> to give the exact current
+extensions and the specified forecast classes along the prefixes of
+<span class="math inline">s</span>. At the empty prefix start with a
+representative of its required forecast. At each next letter replace the
+entire subtree there, using the required current extension and a
+representative of the next forecast. This changes each earlier forecast
+only in the subtree of a single immediate child, which does not change
+that class. Continue down the finite path. Use those same root data
+until the exceptional ordinal letter <span class="math inline">i</span>
+occurs, as above. This proves surjectivity, including on nongeneric
+numerical paths. Products of these maps are onto. Hence so are all <span
+class="math inline">a_{i,s}x_w</span>.</p>
+<p>This verifies the exact lifting condition above, with no surjectivity
+assumption on entrances at positive heights.</p>
+<h2 id="necessary-finite-inextensibility">Necessary Finite
+Inextensibility</h2>
+<p>At a positive height use the <a
+href="descending-star-returns.html">two return tests</a> for the
+cofinite filter on first letters. On coherent representatives <span
+class="math inline">jh_nF=F</span> and the same holds for all argument
+tuples. For a missing lift, take the child tester full except at the
+parent’s current row, where it omits the missed tuple. All current
+members upstairs necessarily pass, as the projected tuple is different
+at that row and every other tested row is full. In the parent tester
+omit the chosen child tuple only in its direct first-letter row, with
+all deeper rows and all lower data full. Each original tuple passes on a
+broad tree obtained by deleting just the exceptional first letters for
+that tuple. All required omissions are admissible even under countable
+support, since one can take the union of the supports of the countable
+list. This proves Finite Inextensibility and Finite Weak Rigidity at
+positive heights. The latter bound need not pass to the root.</p>
+<p>Apply the second observation above. Every first forecast has positive
+height, so the finite bound transfers to the root. Hence Finite
+Inextensibility holds necessarily.</p>
+<p>The scalar domain is infinite, for instance by varying just the first
+exact tree at the root and repeating this record at every ordinal word.
+All positive sites project onto it as well. Thus Finitude fails. At the
+root the full scalar property is weakly rigid by BF, so Finite Weak
+Rigidity fails. At positive sites the same property is inextensible if
+BF is necessary there, so necessary BF at the root cannot follow from
+the construction.</p>
+<h2 id="further-consequences-and-a-symmetric-variant">Further
+consequences and a symmetric variant</h2>
+<p>The preceding model will be called <strong>full</strong>. For the
+second version use countable supports and delayed permissions as
+follows. This argument needs only countable initial segments, so here
+the first indices are <span class="math inline">I=\omega_1\times\mathbb
+Q</span> in lexicographic order. Every open final segment is transitive
+under the automorphisms fixing all earlier points, including the lower
+endpoint. Indeed for two points above the endpoint choose an upper bound
+for both. The interval between these outer bounds is countable dense
+without endpoints, and back-and-forth gives the required automorphism,
+extended by identity. Replace the ordinal letters by <span
+class="math inline">(b,d)</span> with <span class="math inline">b\in
+I</span> and <span class="math inline">d=0,1</span>. Use order
+automorphisms carrying the doublets along, and independent flips of the
+two colors at finitely many indices. Write <span
+class="math inline">\pi_b</span> for the flip at <span
+class="math inline">b</span>. The group acts by reindexing root words
+and tree labels and relabeling arguments in their extensions. At
+positive sites it acts on the parent and on arguments of current and
+forecast extensions, leaving the numerical indices fixed. A support is a
+countable set of first indices fixed pointwise, including fixation of
+both colors there.</p>
+<p>Use countably supported entities throughout. At positive sites
+require supported current extensions and representatives with supported
+entries. This costs at most countably many supports, as numerical words
+form a countable set. At <span class="math inline">R</span> require the
+whole exact table supported. In addition require at every node <span
+class="math inline">w</span>, for every <span
+class="math inline">b</span>, some <span
+class="math inline">v&gt;b</span> such that <span class="math display">
+\pi_b x_{wi}=x_{wi}
+\quad\text{for every letter } i=(j,d)\text{ with } b&lt;j\le v .
+</span> This is invariance of the whole residual table. The witnesses
+need not be chosen equivariantly. Root suffix stabilization is
+unchanged.</p>
+<p>Every supported current extension can still be used. Put it at the
+root with empty numerical trees, sending all letters at or below a bound
+strictly above its support to bottom, and repeating the root for the
+remaining letters. At most countably many letters are exceptional. The
+permission condition holds below the bound by using the bound as
+endpoint, and above it by invariance. Positive sites retain arbitrary
+supported current extensions. All countable sets are supported. All the
+term operations are equivariant. For a particular <span
+class="math inline">w,b</span> intersect the finitely many protection
+intervals for the free parameters. On this interval they all have <span
+class="math inline">\pi_b</span>-fixed residuals, so the transported
+output has fixed residuals, including on abstracts by equivariance over
+the full admitted target domains. This verifies the extra condition in
+the preceding proof of C.</p>
+<p>For surjectivity, still specify any desired subtree at a single
+exceptional letter <span class="math inline">i</span>. Use empty current
+data and the desired attached tree at that letter, with other attached
+trees empty. The record consisting of these data, <span
+class="math inline">i</span> and the desired subtree has countable
+support. Take a bound strictly above that support. Below and at the
+bound, letters other than <span class="math inline">i</span> lead to
+bottom. Above the bound repeat the record. For any <span
+class="math inline">b</span> below the bound take the protection
+interval short enough to avoid <span class="math inline">i</span> if its
+first index strictly exceeds <span class="math inline">b</span>. For
+<span class="math inline">b</span> at or above the bound use invariance.
+This works also for the prescribed finite grafts for <span
+class="math inline">a_{i,s}</span>. Thus full local BF still holds. The
+Finite Inextensibility proof uses only countably many additional
+supports and the full lower data, so it proves the same necessary
+sign.</p>
+<p><strong>Shared calculations.</strong></p>
+<ul>
+<li>Both structures have standard Frege numbers. As in <a
+href="delayed-labels.html">delayed labels</a>, current full availability
+on countable fields makes all admitted Peano structures standard. The
+stabilizer fixing the structure fixes every number, then every real by
+extensionality. All finite-arity relations on those numbers and reals
+are admitted. Copies of the real field at <span
+class="math inline">t</span> are available by varying bits on a single
+numerical tree of some fixed letter at <span
+class="math inline">R</span>, using an initial bound as for surjectivity
+if needed, and using the resulting root values as parents at higher
+sites. This proves Necessity of Second-Order Analysis. Analytic
+Necessitism fails by Finite Inextensibility.</li>
+<li>Positive-height BF at <span class="math inline">t</span> actually
+fails. Use distinct scalar arguments <span
+class="math inline">p_n</span> there, and the tester with current
+extension full, lower data top, whose forecast on <span
+class="math inline">nu</span> deletes exactly those arguments returning
+in <span class="math inline">1+|u|</span> steps to <span
+class="math inline">p_n</span>. Every fixed original argument
+necessarily passes, yet a failure exists at every first letter. This
+gives failure of necessary BF. Uniform signature B holds. Every height
+has access to every height via a return to <span
+class="math inline">R</span> and an exact observation, and closed
+uniform sentences depend only on the height.</li>
+<li>Every nonzero root relation splits. Choose any occupied coordinate
+with ordinal word <span class="math inline">w</span>. With <span
+class="math inline">i</span> fresh so that <span
+class="math inline">x_{wi}=x_w</span>, the corresponding coordinate at
+<span class="math inline">wi</span> is also occupied. Intersect with the
+scalar testing occurrence of <span class="math inline">i</span> in the
+ordinal word of a coordinate, and with its complement. This scalar is
+admitted. Its two states are unaffected by every color flip except
+possibly at the index of <span class="math inline">i</span>, and at that
+index the test would still mention <span class="math inline">i</span>
+after a low letter. For the symmetric model use the
+<strong>color-blind</strong> test of occurrence of either letter with
+that first index, choosing the index fresh from both the word and the
+exceptional set. Both resulting pieces are nonzero. Thus Atomlessness
+holds at the root. Yet a scalar self-atom exists. Take one fixed letter
+<span class="math inline">i</span> in the full model, or its whole
+doublet in the symmetric one. Put the only ones at <span
+class="math inline">U(w,i,\epsilon)</span> for those selected letters
+whenever <span class="math inline">w</span> has avoided the selected
+letters. After occupation the height-one image is true only in its
+current bit, with bottom parent and empty forecast, so an atom. This
+refutes Self-atoms are atoms at <span class="math inline">t</span>.</li>
+<li>Boolean Completeness fails at <span class="math inline">t</span>.
+Color the uncountable index order in two cofinal colors (use <span
+class="math inline">\omega_1</span> in the full case). For each index of
+the first color take the scalar testing that the minimum index occurring
+in the nonempty ordinal word of a coordinate is that index, ignoring all
+doublet labels. These are allowed since only countably many letters can
+change the current state at each word. The family is admitted since its
+current predicate may be arbitrary in the full case. In the symmetric
+case use instead a countable family as shown below. For the full case
+every upper bound is true at the empty word, since it must repeat at
+cocountably many one-letter words and thus at one of the first color. It
+is then true also at a one-letter word of the opposite color. Subtract
+that minimum-index event, preserving every comparison.</li>
+<li>For failure of Weakly Inextensible Comprehension, let <span
+class="math inline">x_i</span> be the scalar initially top that becomes
+bottom forever as soon as the ordinal word contains the index <span
+class="math inline">i</span>, ignoring doublet labels. Thus at every
+exact coordinate it tests avoidance in the ordinal word, independently
+of the numerical tree. The whole family <span
+class="math inline">D</span> is admitted, invariant in the symmetric
+version. If <span class="math inline">F</span> names <span
+class="math inline">D</span>, take a letter with fresh first index <span
+class="math inline">i</span> such that <span
+class="math inline">g_{(i,d)}F=F</span> (write <span
+class="math inline">g_i</span> in the full model). The tester with
+current extension omitting just <span class="math inline">x_i</span>
+after the first occurrence of index <span class="math inline">i</span>
+in the ordinal word, otherwise full, and with all exact positive
+extensions full, is admitted. For each fixed member of <span
+class="math inline">D</span> its image after that occurrence is bottom
+or another <span class="math inline">x_j</span>, never <span
+class="math inline">x_i</span>. Thus all members necessarily pass. But
+the image of <span class="math inline">F</span> at the selected
+single-letter word still contains <span class="math inline">x_i</span>.
+This rules out weak inextensibility.</li>
+<li>Functional Choice fails. Use two scalars <span
+class="math inline">x_i,\bot</span> with identical images after the
+corresponding single letter. A current serial graph may prescribe top on
+<span class="math inline">x_i</span> and bottom elsewhere. Transport of
+application prevents any operation realizing these outputs.</li>
+</ul>
+<p><strong>Modal signs at the root.</strong> The arguments use only
+countably supported color-blind tests.</p>
+<ul>
+<li>Every truth <span class="math inline">p</span> is two-hat necessary.
+Take as <span class="math inline">q</span> the scalar true at root words
+avoiding all the countably many indices that can change the whole table
+of <span class="math inline">p</span> at the first step. Put it false
+throughout the positive coordinates. In the symmetric variant this
+scalar is color-blind, and unrestricted except for those countably many
+exceptional labels. If <span
+class="math inline">Dq=\Diamond_{\ne}q</span> holds, then <span
+class="math inline">q</span> is possible. At any root word at which
+<span class="math inline">q</span> is possible, no excluded index has
+occurred, so <span class="math inline">p</span> holds. At a positive
+site <span class="math inline">Dq</span> fails. Take the fresh truth
+with just its current bit set, top extension there and all lower and
+forecast data bottom. Whenever the transported <span
+class="math inline">q</span> holds, the move must have returned all the
+way to the root, permanently losing this fresh truth. This proves <span
+class="math inline">\Box(Dq\to p)</span>.</li>
+<li>The scalar true precisely at root words is not ND-necessary. For any
+guard true at the root choose <span class="math inline">i</span> fixing
+it under <span class="math inline">g_i</span>. Then <span
+class="math inline">a_{i,\epsilon}</span> loses the scalar, but the
+return restores the guard. Hence two hats do not imply
+ND-necessity.</li>
+<li>A scalar testing even parity of the occurrences of one specified
+first index at root words, false at positive coordinates, refutes
+McKinsey. From any observation one may return and attain either parity.
+It also refutes Irrecoverability. At each true occurrence take the fresh
+truth testing avoidance of that index in the future ordinal word, and
+take two successive steps at that index. The first loses parity and the
+second regains it, with the fresh truth permanently lost. For failure of
+.2 take the two permanent outcomes according as the first hit on two
+specified indices is one or the other. Each has a permanently true
+occurrence and they are disjoint. All these tests are finite-state
+changes with a finite exceptional alphabet.</li>
+</ul>
+<p><strong>Full version.</strong> Take one well-order at each height,
+read at every coordinate of that height. This gives Modal Well-Ordering
+and all ordinary current choices throughout. The pointwise union of
+countably many root tables is admissible by taking the union of
+countably many exceptional sets at each word. This proves Countable
+Boolean Completeness for all root relations.</p>
+<p><strong>Symmetric version.</strong> For <span
+class="math inline">d=0,1</span> at <span class="math inline">b</span>
+and <span class="math inline">c&gt;b</span>, take the scalar <span
+class="math inline">q_{c,b,d}</span> with only bits <span
+class="math inline">U(w,(b,d),\epsilon)</span> set when all first
+indices in <span class="math inline">w</span> exceed <span
+class="math inline">c</span>. It is supported by <span
+class="math inline">b,c</span>, stabilizes except for a countable
+initial segment and satisfies the permission condition by using <span
+class="math inline">c</span> at <span class="math inline">b</span>. The
+admitted current set of all <span class="math inline">q_{c,b,d}</span>
+for <span class="math inline">c&gt;b</span> with <span
+class="math inline">b,d</span> fixed has no equivariant choice of name
+at a fresh <span class="math inline">b</span>. Indeed a transversal
+would name that set by <span class="math inline">Z</span> fixed by all
+order automorphisms fixing the initial segment through <span
+class="math inline">b</span>, because both the set and the transversal’s
+extension are fixed. For a high index <span class="math inline">j</span>
+we have <span class="math inline">g_{(j,0)}Z=Z</span>. Move <span
+class="math inline">j</span> into the open protection interval above
+<span class="math inline">b</span> by such an automorphism. The moved
+letter still fixes <span class="math inline">Z</span>, so <span
+class="math inline">Z</span> itself is <span
+class="math inline">\pi_b</span>-invariant, contradicting its current
+extension.</p>
+<p>For Intensional Choice take a necessarily inhabited predicate with
+constant root-word extension <span
+class="math inline">\{q_{c,b,0},q_{c,b,1}\}</span> for fixed <span
+class="math inline">c&gt;b</span> and with the singleton top at every
+positive observation. It is admitted and color-blind. A selecting
+predicate has a residual fixed by <span class="math inline">\pi_b</span>
+just above <span class="math inline">b</span>, hence cannot give a
+singleton subextension there. For Relational Choice use all
+root-word-constant predicates of this form with positive rows empty.
+Their membership relation is supported. A simultaneous selector on these
+inputs is defeated by a flip at a fresh <span
+class="math inline">b</span>.</p>
+<p>Finally, take <span class="math inline">c_n\downarrow b</span> with
+<span class="math inline">c_n&gt;b</span> and the countable family <span
+class="math inline">q_{c_n,b,0}</span>. Any upper bound <span
+class="math inline">Z</span> is fixed after a letter <span
+class="math inline">(j,0)</span> in the following sense: the residual
+after this letter is invariant under <span
+class="math inline">\pi_b</span> for some <span
+class="math inline">j&gt;b</span>. Choose <span
+class="math inline">n</span> with <span
+class="math inline">c_n&lt;j</span>. Then <span
+class="math inline">g_{(j,0)}Z</span> dominates <span
+class="math inline">q_{c_n,b,0}</span> and by this invariance also <span
+class="math inline">q_{c_n,b,1}</span>. Hence the original bound has bit
+one at <span class="math inline">U((j,0),(b,1),\epsilon)</span>. Delete
+the subevent of <span class="math inline">q_{c_n,b,1}</span> requiring
+at least one occurrence of first index <span
+class="math inline">j</span> in the ordinal word. It is admissible,
+removes this bit and never affects any comparison. Thus even Countable
+Boolean Completeness at <span class="math inline">t</span> fails.</p>
+<h2 id="paper-references">Paper references</h2>
+<ul>
+<li><strong>Background: Classicism.</strong> Bacon, Andrew, and Cian
+Dorr (2024). Classicism. In Peter Fritz and Nicholas K. Jones (eds),
+Higher-Order Metaphysics, Oxford University Press, pp. 109–190. The map
+was built from the draft dated 16 May 2023, 87 pages, which does not
+differ materially from the published version; all page, proposition and
+footnote locators in this map refer to that draft’s numbering. — §1.3,
+the definition of C</li>
+</ul>
+</body></html>

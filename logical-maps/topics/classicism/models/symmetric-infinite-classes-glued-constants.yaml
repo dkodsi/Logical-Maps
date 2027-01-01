@@ -33,7 +33,7 @@ references:
 group: symmetric-ideally-full
 settings:
   frame: surjection-product
-  construction: >-
+  category: >-
     $K$ is the free monoid $W$ of finite words on an alphabet of size $\kappa$, with empty word $\varepsilon$; $U$ is partitioned into $\kappa^+$ classes, each of size $\kappa^+$, and $G$ is the group of
     automorphisms of the partition, the permutations that map classes onto classes.
   individuals: base
@@ -64,6 +64,14 @@ meets:
   moving-individuals:
     when: {individuals: base}
     text: The individuals are the members of $U$, moved by the surjections.
+  later-witnesses-glued:
+    when: {sigma: own}
+    text: >-
+      There is one object, so what is true of some entities at a reachable object is true of
+      some at the evaluation object. Each case has a last letter of its own, with a surjection
+      sending the individuals denoted by constants to their prescribed values; the relational
+      values are lifted along it and glued, and the result is symmetric with a small enough
+      pin.
 definition: >-
   [[symmetric-surjections-free-words-glued]] with individuals $U$, its symmetries cut down to the
   automorphisms of the class partition of Dorr's rich individual structure, as in

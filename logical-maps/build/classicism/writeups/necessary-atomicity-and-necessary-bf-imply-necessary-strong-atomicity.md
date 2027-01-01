@@ -13,13 +13,7 @@
 
 ## Proof
 
-Necessitate the recorded implication from Atomicity and BF to Strong Atomicity, a theorem of C, and distribute the box over the conjunction of premises with K.
-
-## Notes
-
-The boxed form of [[atomicity-and-bf-imply-strong-atomicity]].
-
-Now derived through the boxed bridge results [[necessary-barcan-relational-implies-necessary-atoms-are-strong-atoms-r]] and [[necessary-atomicity-r-and-necessary-atoms-are-strong-atoms-r-imply-necessary-strong-atomicity-r]].
+The necessitated version of [[atomicity-and-bf-imply-strong-atomicity]].
 
 ## Revisions
 

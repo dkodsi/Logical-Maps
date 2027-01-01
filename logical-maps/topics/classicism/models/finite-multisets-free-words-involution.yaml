@@ -24,6 +24,13 @@ meets:
   identity-isolated: >-
     The empty multiset is the only one of size zero, so the empty pin isolates the identity among the arrows
     of size zero, empty word and bit zero.
+  later-witnesses-glued:
+    when: {sigma: glued}
+    text: >-
+      There is one object, so what is true of some entities at a reachable object is true of
+      some at the evaluation object. Each case has a last letter of its own, and the glued
+      profile is pinned by the union of the pins of its prescribed values, which is small
+      enough. There is one individual.
 definition: >-
   The arrow monoid of [[finite-multisets-free-words]] multiplied by the two-element group; the signature's
   assignments are glued along one-letter arrows with zero multiset and bit zero.

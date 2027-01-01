@@ -1,0 +1,168 @@
+id: cocountable-entrances-with-ultrapower-return
+name: Cocountable entrances with an ultrapower return
+group: reduced-power-retractions
+settings:
+  ground:
+    text: >-
+      Work in the universe of sets.
+  stages:
+    text: >-
+      Two kinds of [[core-and-stages|stage]] alternate: from the root $R$
+      [[roots-and-entrances|entrances]] lead to the site $S$, and from $S$ a [[loops-and-returns|return]]
+      leads into an ultrapower of $R$.
+  bound:
+    text: >-
+      The entrance indices are the members of a fixed uncountable set $I$, and countable sets of them are
+      negligible.
+  coordinates:
+    text: >-
+      At a relational type an entity of $R$ is a pair $(A,[B])$: any extension at $R$, and a family $B$ of
+      extensions at $S$ indexed by $I$, where two families are identified if they differ at only countably
+      many indices.
+  loops: none
+  return:
+    text: >-
+      An entity of $S$ is any extension at $S$ together with an element of the
+      [[reduced-returns|ultrapower]] of the domain of $R$ by a fixed free ultrafilter on the natural
+      numbers. The return from $S$ reads the second part and so leads into the ultrapower.
+  entrances:
+    text: >-
+      The $i$-th entrance sends $x=(A,[B])$ to $B_i$ paired with the diagonal image of $x$. Entrances are
+      used only up to countably many exceptions, so this is a [[large-set-model|large-set model]], not literally an [[action-model|action model]].
+  excursion: none
+  terminals: none
+  individuals:
+    text: >-
+      The individuals are the natural numbers at both kinds of stage, and are transported identically or
+      diagonally.
+  names:
+    text: >-
+      The constants may be interpreted in any way; the recorded verdicts do not depend on it.
+certificate:
+  source_id: misc
+  produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  recorded_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  checked_by:
+    - >-
+      GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
+  date: '2026-12-24'
+sources:
+  - >-
+    GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Strong atomhood without Tame Rigidity, 24 December
+    2026.
+source_names:
+  - Astra via Kodsi, 24 Dec
+references:
+  - paper: bacon-dorr-classicism
+    role: background
+    locator: §1.3, the definition of C
+purpose: >-
+  A relative of [[countable-entrances-with-finite-ideal-returns]]. Because entrances are compared outside
+  countable sets, countably many individuals can be treated together, and the property of being an individual
+  is weakly rigid at the root. The return is through an ultrapower, where some individual can be omitted
+  at each index; so that property is not weakly inextensible later and is not rigid. Hence Functional
+  Choice does not imply Tame Rigidity.
+sigma_scope: any Σ
+meets:
+  actual-world-regained-at-a-loss-everywhere: >-
+    At the root let $a$ be true there and empty at every site. At a site let $v$ be true in every part
+    that belongs to the site and empty in the part that is an entity of the root. The return is the only
+    way in which $a$ becomes true again, and there $v$ has become empty. At a site take the proposition
+    true there and empty in the part read by the return; once false, it stays false.
+  undivided-actual-world-everywhere: >-
+    At the root let $a$ be true there and empty at every site. After an entrance it is true again only
+    after a return, and every return gives back the same root entity, so no proposition is true after
+    one and false after another. At a site take the proposition true there and empty in the part read
+    by the return; after any move it is false for good.
+  every-move-undone: >-
+    From every site a return leads to the root and gives back the entity one started from, or its diagonal
+    image in an ultrapower.
+  full-actual-extensions-everywhere: >-
+    The extensions at $R$ and at $S$ are arbitrary sets of tuples; after a return the domains and extensions
+    are those of an ultrapower of the universe.
+  uniform-well-orders: >-
+    For each type, the constant table: at every arrow, one fixed well-order of the domain at the arrow's
+    target.
+  new-number-after-a-move: >-
+    Take individuals to be counted; there are infinitely many at every object, and every set (at the ultrapower,
+    every internal set) is an extension, so the numbers at $R$ and $S$ are the ordinary numerals, and
+    zero is never a successor and successor is always injective on them. Take $V=S$. Let $X$ be full at
+    $S$ and have as its part in the ultrapower of $R$ the class of the sequence whose $n$th term is full
+    except that at $R$ it omits the $n$th numeral. Each numeral at $S$ necessarily has $X$; but after
+    the return the class of the sequence of all the numerals is a number and lacks $X$.
+  recovering-returns: >-
+    Any extension is admitted at $R$ and any family of extensions at the sites $S$. The return leads into
+    the ultrapower of $R$ and takes the image of $x$ to its diagonal image.
+  supported-extensions-in-agreeing-universes: >-
+    An entity of $R$ has any extension at $R$, and an entity of $S$ any extension at $S$, so the group
+    is trivial. The entrances, used up to countably many exceptions, and the return lead to these sites
+    or to ultrapowers of them, where every set of tuples in the ultrapower of the universe is an actual
+    extension; ultrapowers of the universe have the same analytical truths.
+  finite-extension-properties-at-evaluation: >-
+    Every set of tuples is an actual extension at the evaluation object, and identity is literal there.
+  infinitely-many-individuals: The individuals at the evaluation object include the natural numbers.
+  infinitely-many-propositions: >-
+    A proposition at $R$ includes a set of indices in the uncountable set $I$, up to countably many, and
+    there are infinitely many classes of these.
+  dedekind-infinite-individuals-everywhere: >-
+    The individuals are the natural numbers, or those of an ultrapower. Successor on them is an extension,
+    any set of tuples being one (in the ultrapower, any internal set).
+  nested-futures-everywhere: >-
+    From the root every world seen can return. From a site one sees the site itself and, by the return,
+    the root and what lies beyond it, where any two worlds see each other's futures by returning.
+  infinite-rigid-relation-somewhere: >-
+    At a site fix an entity $x$ of the root of a type at which the site has infinitely many extensions.
+    The relation holds there, and after any loop, of the entities of the site with root value $x$; at
+    the root and beyond, of the images of $x$ alone. Extensions at the site are arbitrary.
+arguments:
+  - id: construction
+    choice: uses
+    holds:
+      - functional-choice-r
+      - necessary-atoms-are-strong-atoms-r
+    fails:
+      - tame-rigidity-r
+    writeup: random-graph-embeddings-with-marker
+    text: >-
+      For Functional Choice, choose for each entity $x$ of $R$ one entity to which the given relation
+      relates it. Let the operation have at $R$ the extension of the chosen entity as its section at $x$,
+      and at the $i$th entrance, on an argument whose return is the diagonal image of $x$, the extension
+      given at $i$ by the chosen entity. Since the return from $S$ gives back the diagonal image of $x$,
+      applying the operation to $x$ gives the chosen entity. Next, an entity of $R$ with nonzero second
+      part can be divided, by dividing the uncountably many indices at which it has an instance. So an
+      atom at $R$ is a single tuple in the actual extension. After an entrance it has empty extension
+      and the same return, and is still an atom. An atom at $S$ is a single tuple in the actual extension,
+      or its second part is given by an atom of $R$ at almost every index. Each of these decides every
+      relation, now and later. So every atom is necessarily a strong atom. Finally, the property $F$ of
+      being an individual is weakly rigid at $R$: a property necessarily had by each number $n$ holds
+      of $n$ at all but countably many entrances, and so of all numbers together at all but countably
+      many. At $S$ take the property that holds of every individual now and whose return is given at index
+      $n$ by the property of being an individual other than $n$. Every individual necessarily has it,
+      being left out at one index only, but $F$ does not entail it. So $F$ is not weakly inextensible
+      at $S$, and is not rigid.
+  - id: countable-unions-of-exceptions
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    choice: uses
+    holds:
+      - countable-boolean-completeness-r
+    text: >-
+      At $R$ take a countable family of relations and choose a representative $(A,B)$ of each. Take the
+      intersection of the first components, and the intersection of the $B_i$ at each index $i$. If a
+      relation entails every member of the family, then at each index outside a countable union of countable
+      sets its extension is included in all the $B_i$, so it entails the intersection. So the family has
+      a greatest lower bound, and by taking complements a least upper bound. A family that is countable
+      in the sense of the object language is countable, since the numbers at $R$ are the standard ones.
+  - id: uncountable-families-of-index-sets
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    choice: uses
+    fails:
+      - boolean-completeness-t
+    text: >-
+      Let $A_\alpha$, for $\alpha<\omega_1$, be disjoint uncountable sets of indices, and let $p_\alpha$
+      be the proposition of $R$ false now and true at the indices in $A_\alpha$. Let $z$ be an upper bound
+      of all the $p_\alpha$. It is true at all but countably many members of each $A_\alpha$. Choose one
+      such member from each, and make $z$ false at all of these. This changes $z$ at uncountably many
+      indices, but at only one in each $A_\alpha$. The result is a smaller upper bound. So the $p_\alpha$
+      have no least upper bound.

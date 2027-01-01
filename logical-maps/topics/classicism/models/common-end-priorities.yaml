@@ -1,0 +1,143 @@
+id: common-end-priorities
+name: Profile priorities with a common finite end
+group: two-stack-realizability
+settings: {}
+certificate:
+  source_id: misc
+  produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  recorded_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  checked_by:
+    - GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
+  date: '2026-12-24'
+sources:
+  - >-
+    GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Profile priorities with a common finite end, 24 December 2026.
+source_names:
+  - OpenAI via Kodsi, 24 Dec
+references:
+  - paper: bacon-dorr-classicism
+    role: background
+    locator: §1.3, the definition of C
+  - paper: fitelson-rc-without-tc
+    role: background
+    locator: Theorem 1
+purpose: >-
+  Combines [[realizability-two-stack-bottoms]] with the priorities of [[ordinal-priority-cofinite-full]],
+  and adds one sink with finitely many entities of each type. □Modalized Relational Choice holds and Transversal
+  fails, as in the first; □Finite Weak Inextensibility comes from the priorities, and □.2 and □McKinsey
+  from the sink, which every world sees.
+sigma_scope: any Σ
+definition: >-
+  Start from the realizability model $M$ of [[realizability-two-stack-bottoms]]; its individuals, the
+  codes for bounded sets, are kept. An entity of relational type has an actual extension and an extension
+  at each *move* $(j,L)$, where the priority $j$ is an element of $M$'s version of $\omega_2$ and the
+  column $L$ is a finite list of *profiles*, a profile being a sequence of truth tests. Above some priority
+  all these extensions equal the actual one. Two entities are the same if necessarily, in the sense of
+  $M$, their actual extensions agree on related arguments and, for each $j$, so do their extensions at
+  $(j,L)$ for every $L$ that includes a certain finite list. The move $(j,L)$ makes the extension there
+  the actual one and the one at every priority from $j$ on.
+
+
+  Each entity also has a value in the full one-world model on one individual. This is a [[terminals|sink]]
+  seen from every world, and the moves do not change the value there. Relational constants denote top,
+  and individual constants one fixed individual. The final model is an ultraproduct of such models, in
+  which necessity is restricted by more and more sentences of analysis, so that each is settled. Since entities are compared only at almost all moves, as in a [[large-set-model|large-set model]],
+  this is not literally an [[action-model|action model]].
+meets:
+  pure-named-constant: Every relational constant denotes the top element of its type.
+  finite-types-somewhere: >-
+    From every world there is an exit to the full one-world model on one individual, where every type
+    is finite; a proposition that is necessary is true there.
+  pure-truth-lost-for-good: There are at least three propositions; at the sink there are two.
+arguments:
+  - id: construction
+    choice: uses
+    holds:
+      - necessary-modalized-relational-choice-r
+    fails:
+      - transversal-r
+    writeup: common-end-priorities
+    text: >-
+      Whether two tables represent the same entity is expressed by a single necessity of the realizability
+      model $M$, as in [[realizability-two-stack-bottoms]]. So every entity has a definable least representative,
+      and there is a definable way of selecting an instance of any instantiated property. Give it by a
+      table with the same extension at every move, with some selection of the same kind as its value at
+      the sink. It is changed by no move and works at every world. Intersecting it with a necessarily
+      serial relation gives a necessarily functional one, so Modalized Relational Choice holds, and holds
+      necessarily.
+
+      Transversal Choice fails at type $e$: the relation between codes for bounded sets that is used for
+      this in [[realizability-two-stack-bottoms]] is given by a table of the same kind, and a transversal
+      for it would give a definable transversal in $M$, which there cannot be. As Relational Choice holds,
+      Transversal fails at type $e$ too ([[transversal-and-relational-choice-imply-transversal-choice]]).
+  - id: omission
+    choice: uses
+    holds:
+      - necessary-finite-weak-inextensibility-r
+    writeup: common-end-priorities
+    text: >-
+      Suppose that $F$ is not finite. By the selector there is a sequence of distinct instances $x_n$
+      of $F$, indexed by the natural numbers of $M$. Let $b$ be a priority above which neither $F$ nor
+      any $x_n$ is changed by any move, and put $k=b+1$ and $j=b+2$. For each tuple $y$ take the profile
+      whose $n$th test says that some move of priority $j$ takes $y$ to $x_n$. At most one of these tests
+      is passed: if $y$ goes to $x_n$ and to $x_m$, follow both moves by a move of priority $k$ whose
+      column requests what both comparisons need. This has the same effect on $y$ in both cases, and leaves
+      $x_n$ and $x_m$ as they are, so they are the same.
+
+      Let $X$ hold of everything, at the sink too, except that after the move $(j,L)$ it does not hold
+      of $x_n$, for the least $n$ that is not the only test passed by some profile listed in $L$. There
+      is such an $n$, since $L$ is finite in the sense of $M$. If $L$ lists the profile of $y$, then $y$
+      has $X$ after $(j,L)$. So each $y$ necessarily has $X$. But after each move $(j,L)$ the unchanged
+      $F$ holds of a tuple of which $X$ does not hold. So $F$ is not weakly inextensible. At the sink
+      every relation is finite.
+  - id: common-sink
+    choice: uses
+    holds:
+      - necessary-modal-dot-two
+      - necessary-mckinsey
+      - arithmetic-necessitism
+    writeup: common-end-priorities
+    text: >-
+      There is one sink, seen from every world, with the same value for a proposition however it is reached;
+      and it sees only itself. If a proposition could be necessary, it is true at the sink, and so is
+      possible from every world. This is .2. If it is necessarily possible, it is true at the sink and
+      necessary there, and so could be necessary. This is the McKinsey axiom. Both arguments apply at
+      every world.
+
+      Every type is finite at the sink, so the numbers counted at a given type cannot be made to satisfy
+      the Peano axioms there. So the antecedent of Arithmetic Necessitism is false at every type, and
+      the principle holds vacuously.
+  - id: analysis
+    choice: uses
+    holds:
+      - necessity-of-second-order-analysis
+    writeup: common-end-priorities
+    text: >-
+      For a type $\sigma$ and a second-order analytical sentence, consider the sentence about $M$ that
+      says that every real number structure among the raw tables of type $\sigma$ satisfies the analytical
+      sentence. The raw tables do not depend on how necessity is restricted, and any two such structures
+      in $M$ are definably isomorphic. So if necessity is restricted to models agreeing with $M$ on this
+      sentence, all real number structures at type $\sigma$, at every world, agree about the analytical
+      sentence; at the sink there are none. Do this for finitely many instances at a time and take an
+      ultraproduct.
+  - id: infinity-and-atoms
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    choice: free
+    holds:
+      - infinity-e
+      - infinity-t
+    fails:
+      - atomlessness
+    text: >-
+      For each $n$ there are $n$ distinct codes for bounded sets in the real universe, and they remain
+      distinct individuals of the model. Likewise take $n$ distinct ordinals below $\omega_2$. For each
+      of them there is a proposition true at the priority it denotes, in every column, and nowhere else,
+      with the bottom value at the sink. These are distinct, since entities whose extensions at some priority
+      differ in every column are distinct. So each instance of the Infinity schemata holds in the models
+      from which the ultraproduct is formed, and hence in the ultraproduct.
+
+
+      The proposition that is false at every priority and actually false, with top as its value at the
+      sink, is not bottom. A proposition that entails it is false everywhere else too, and is true or
+      false at the sink; so it is that proposition or bottom. So it is an atom, and Atomlessness fails.

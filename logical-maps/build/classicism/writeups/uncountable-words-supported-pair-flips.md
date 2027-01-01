@@ -7,6 +7,7 @@
 - **Logical Necessity.** The Logical Necessity schema: necessity at distinct matching constants is equivalent to universal truth of the pure-formula. Preserve the side conditions of Witnessed Possibility.
 - **□Rigid Comprehension.** Necessarily, every relation, including a proposition, is coextensive with a rigid one.
 - **□Rigid Power.** Necessarily, if a relation is rigid, so is the property of being a rigid relation that entails it.
+- **□Weakly Rigid Power.** Necessarily, if a relation is weakly rigid, so is the property of being a weakly rigid relation that entails it.
 - **□BF.** Necessarily, the Barcan Formula holds at every type. The predicate formulation closes the formula schema using lambda abstraction.
 - **□Strong Atomicity.** Necessarily, at each relational type, every possible entity (one distinct from bottom) is entailed by a strong atom: a possible entity that necessarily entails every entity of the type or its negation.
 - **□Strong Actuality.** Necessarily, there is a true strong atom: a true proposition that necessarily entails every proposition or its negation.
@@ -14,6 +15,10 @@
 - **□Axiom of Infinity (type t).** Necessarily, there are not finitely many propositions.
 - **□Boolean Completeness.** Necessarily, every property of entities of a relational type has a greatest lower bound in that type.
 - **Second-Order Analytic Necessitism.** If there could be a real number structure, there is a rigid one, necessarily a real number structure, together with represented powers of every arity up to $n$: rigid properties of rigid relations among the structure's numbers and reals that necessarily represent every relation on them. One sentence for each type $\sigma$ and each $n\ge1$.
+- **□Vanishing Actuality.** Necessarily, there is an actual-world proposition that is, necessarily, impossible if false.
+- **□Truths are ND-necessary.** Necessarily, every truth is ND-necessary. In C this is the identity $\Box_{\ne}=\lambda p\, .\,p$.
+- **Possibly Witnessed Possibility.** For pure formulas P with free variables among a finite tuple x and distinct matching constants c, a possible witness to P entails that P at those constants is possible. Equivalently, P necessary at the constants is necessary universally.
+- **Witnessed Possibility.** For pure-formulas P with free variables among a finite tuple x, and distinct matching nonlogical constants c, a witness to P entails that P at those constants is possible.
 - **¬ Relational Choice.** Every serial binary relation has a functional subrelation.
 - **¬ Transversal Choice.** Every equivalence relation, at any type including e, has a transversal, that is, a property with exactly one instance in each of its cells.
 - **¬ Well-Ordering.** Every type, including e, is well-ordered by some relation.
@@ -28,7 +33,7 @@
 
 ## Definition
 
-Each member is a full action model cut down by support under a group $G$ that acts on it from outside its category. $G$ acts on the individuals at each object, and on the objects and arrows (in most members trivially), commuting with composition and with the arrows' action on the individuals; so a symmetry changes no accessibility. $G$ then acts on the entities of the full action model, type by type, commuting with transport. An entity is supported by a set $P$ of support points if every member of $G$ that fixes $P$ pointwise fixes it. The domains hold the entities with a small support (finite unless the member says otherwise), the support being required in some members only of an entity's extensions at certain arrows, subject to any further restriction the member gives. Unlike the [[symmetric-ideally-full|symmetric ideally-full models]], where a symmetry $g$ is itself an arrow and sends a tagged tuple $\langle\bar x,h\rangle$ to $\langle g\bar x,g\circ h\rangle$, here a symmetry that fixes the objects moves a tuple without moving the arrow it is tagged at.
+Each member is built from a full action model by cutting down its domains by support under a group $G$ that acts on it from outside its category. $G$ acts on the individuals at each object, and on the objects and arrows (in most members trivially), commuting with composition and with the arrows' action on the individuals; so a symmetry changes no accessibility. $G$ then acts on the entities of the full action model, type by type, commuting with transport. An entity is supported by a set $P$ of support points if every member of $G$ that fixes $P$ pointwise fixes it. The domains hold the entities with a small support (finite unless the member says otherwise), the support being required in some members only of an entity's extensions at certain arrows, subject to any further restriction the member gives. In a few members $G$, or what counts as a small support, varies from object to object. Unlike the [[symmetric-ideally-full|symmetric ideally-full models]], where a symmetry $g$ is itself an arrow and sends a tagged tuple $\langle\bar x,h\rangle$ to $\langle g\bar x,g\circ h\rangle$, here a symmetry that fixes the objects moves a tuple without moving the arrow it is tagged at.
 
 Individuals form $\omega_1$ disjoint pairs. The one-object arrow monoid is a free monoid of words and acts trivially on individuals. Separately let the group of all independent pair flips act on the individuals and fix every word. A relational entity assigns each word an arbitrary extension on admitted tuples, subject to the whole profile having a countable atom support under the flips. Arrow transport is suffix precomposition, commuting with the group. At the empty word interpret the relational constants by gluing chosen tuples of pure witnesses at distinct final letters. Every purely relational signature is allowed, and one individual name can be added. One propositional constant already witnesses the separation; that version works with ordinary finite supports and countably many individual pairs. The member fixes the cardinality of the word alphabet.
 
@@ -55,6 +60,12 @@ For the actual extension $E$ of a relation, take the profile whose extension at 
 Every rigid relation equals the direct-image profile of its actual extension by uniqueness of rigid coextensions. A rigid subrelation with extension $U\subseteq h[E]$ at $h$ lifts to the rigid profile on the supported extension $E\cap h^{-1}[U]$. Its entire transport at $h$ is the original rigid subrelation. Thus the power property itself is generated by direct images.
 
 *Write-up: [free-words-supported-pair-flips](free-words-supported-pair-flips.html). From the group *Action models supported under an external group*, shared argument `externally-supported-action-models#rigid-power`. By OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi, 2026-11-26.*
+
+### Holds □Weakly Rigid Power.
+
+The direct image and supported inverse image arguments for rigid subrelations also work for weakly rigid ones. At each word uniqueness identifies each such subrelation with the exact profile of its extension.
+
+*Write-up: [free-words-supported-pair-flips](free-words-supported-pair-flips.html). From the group *Action models supported under an external group*, shared argument `externally-supported-action-models#weak-subrelations-at-words`. By GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 2026-12-25.*
 
 ### Holds □BF.
 
@@ -104,6 +115,12 @@ At each relational type encode numbers and reals by group-fixed labels testing t
 
 *Write-up: [mathematics-in-the-pair-flip-word-models](mathematics-in-the-pair-flip-word-models.html). From the group *Action models supported under an external group*, shared argument `externally-supported-action-models#necessary-rigid-powers-of-real-structures`. By OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi, 2026-11-27.*
 
+### Holds □Vanishing Actuality, □Truths are ND-necessary.
+
+At each object in question let $a$ be the proposition of the condition. It is true there and entails every truth. No world outside $a$ sees a world in $a$, so $\Box(\Diamond a\to a)$. That is Vanishing Actuality. If $p$ is true there, $a$ entails $p$, so $\Box(\Diamond a\to p)$, and $a$ witnesses that $p$ is ND-necessary. As this is so at the evaluation object and at the target of every arrow out of it, both principles are necessary.
+
+*General argument `arguments/actual-world-isolated-everywhere`. It requires that At the evaluation object, and at the target of every arrow out of it, some proposition $a$ in the domain is true and entails every truth there, and no world outside $a$ sees a world in $a$: once false, $a$ is false for good. (So it is when the proposition true at the identity alone is in the domain and no arrow but the identity has a left inverse.) In a model that is not literally an action model, the last clause says that, necessarily, $a$ is impossible if false; in a Boolean-valued model, that these claims have value one. Where a model is obtained by compactness, this is asked of the models it is obtained from: no constant of Σ occurs in the principles concerned. Here: The set of the empty word alone is a proposition, since the flips fix every word; and no nonempty word can be continued to the empty one. There is one object. By Claude Fable 5.1 (Anthropic), prompted by Cian Dorr, and GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi; this formulation, Claude Opus 5.6 (Anthropic), prompted by Cian Dorr, 2026-12-26.*
+
 ### Fails .3.
 
 Let $h\in p\setminus q$ and $h^{\prime}\in q\setminus p$. Since $p$ is persistent, every world after $h$ is in $p$, so $\Box p\land\neg q$ holds at $h$; symmetrically $\Box q\land\neg p$ holds at $h^{\prime}$. So $\Diamond(\Box p\land\neg q)\land\Diamond(\Box q\land\neg p)$ holds at the evaluation point, against .3. This is incomparable-dot-three without fullness: in a full model the sets of worlds after two incomparable arrows are such propositions, and in a restricted model it is enough that some persistent propositions cross, such as the sets of arrows identifying two given points.
@@ -127,6 +144,12 @@ At a world $h$ in $p$ every later world is in $p$, so $\Box p$ holds there; at a
 The argument disjoint-persistent-dot-two at the identity of that object refutes .2 there; an arrow into it is a world at which .2 fails.
 
 *General argument `arguments/disjoint-persistent-necessary-dot-two`. It requires that At some object reachable from the evaluation point, two nonempty disjoint persistent propositions, as in disjoint-persistent-propositions. Here: At the sole object, as in disjoint-persistent-propositions. By Claude Opus 5.5 (Anthropic), prompted by Cian Dorr, 2026-12-11.*
+
+### Holds Possibly Witnessed Possibility, Witnessed Possibility.
+
+Suppose $\Diamond\exists\bar x\, .\,P$ is true at the evaluation point, with $P$ pure, and let $\bar c$ be distinct matching constants. Then $P$ is true of some entities at the target of some arrow out of the evaluation object. Take $f$ and the entities $\bar a$ as in the condition. A formula is true of entities at $f$ just when it is true of their transports at the identity of the target of $f$; so $P[\bar c/\bar x]$ is true at $f$, and $\Diamond P[\bar c/\bar x]$ is true. Witnessed Possibility is the special case in which $\exists\bar x\, .\,P$ is true. An interpretation of the relational constants that meets the condition can be found, given a choice of witnesses, whenever a different arrow $f$ can be chosen for each case so that these arrows have no continuation in common and each is right-cancellable, $j\circ f=j'\circ f'$ holding only when $f=f'$ and $j=j'$: a relational constant's transports along them may then be prescribed one by one, and it remains only to see that the resulting entity is in the domain. Individual constants are another matter: $f$ must itself carry the individuals they denote to the prescribed ones, as it does trivially when each object has one individual.
+
+*General argument `arguments/later-witnesses-glued`. It requires that The model is an action model, its domains perhaps restricted, and the constants of Σ are [[gluing|glued]]. For every pure formula $P$ true of some entities at any object reachable from the evaluation object, and every matching list of distinct constants of Σ, an arrow $f$ out of the evaluation object has been chosen, together with entities at its target of which $P$ is true there, and the constants are so interpreted that $f$ carries each of them to the corresponding one of these entities. Here: There is one object, so what is true of some entities at a reachable object is true of some at the evaluation object. Each case has a final letter of its own; stripping that letter gives the prescribed witnesses, and a union of countably many countable supports is countable. By Claude Opus 5.6 (Anthropic), prompted by Cian Dorr, 2026-12-26.*
 
 ### Fails McKinsey.
 

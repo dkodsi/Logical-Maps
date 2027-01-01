@@ -1,0 +1,21 @@
+id: arithmetic-necessitism-finite-types-somewhere
+requires:
+- finite-types-somewhere
+choice: free
+holds:
+- arithmetic-necessitism
+fails:
+- necessary-potential-infinity-e
+- necessary-potential-infinity-t
+by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+date: '2026-12-26'
+text: >-
+  Arithmetic Necessitism holds, but vacuously, and at every type $\sigma$. Let $v$ be the
+  reachable object at which every type has finitely many entities. If $I^*_\sigma$ were true at
+  $v$, the operation $\operatorname{Suc}_\sigma$ would be one-to-one on the finite cardinalities
+  at $\sigma$, which it maps into themselves, and $\mathbf 0_\sigma$ would not be one of its
+  values; so there would be infinitely many finite cardinalities, different entities of the finite
+  type $(\sigma t)t$ at $v$. So $I^*_\sigma$ is false at $v$, and $\Box I^*_\sigma$, the
+  antecedent of the instance at $\sigma$, is false at the evaluation point. Potential Infinity at
+  $\sigma$ is equivalent to $I^*_\sigma$ in C ([[potential-infinity-forms]]), so it is false at
+  $v$ as well, and its necessitation is false at types $e$ and $t$.

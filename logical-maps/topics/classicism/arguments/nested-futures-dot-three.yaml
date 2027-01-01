@@ -1,0 +1,12 @@
+id: nested-futures-dot-three
+requires:
+- nested-futures
+choice: free
+holds:
+- modal-dot-three
+by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+date: '2026-12-26'
+text: >-
+  Suppose .3 fails for $p$ and $q$: some world seen has $\Box p\land\neg q$ and some world seen
+  has $\Box q\land\neg p$. Then $p$ is necessary at the first and $q$ at the second, but $p$ is
+  false at the second and $q$ at the first, against the condition.

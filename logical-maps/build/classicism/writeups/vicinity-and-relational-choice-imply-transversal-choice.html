@@ -359,18 +359,20 @@ are settled too, and they are.</p>
 <p>Let <span class="math inline">v</span> witness Vicinity, so that
 <span class="math inline">v</span> is true and <span
 class="math inline">\forall q\, .\,q\to v\le\Diamond q</span>. Put</p>
-<p><span class="math display">A:=\forall r\, .\,r\to v\le\Diamond
-r,\qquad s:=v\land A .</span></p>
+<p><span class="math display">
+A:=\forall r\, .\,r\to v\le\Diamond r,\qquad s:=v\land A .
+</span></p>
 <p>Both conjuncts are true, so <span class="math inline">s</span> is
 true. Call a proposition <span class="math inline">p</span>
 <em>settled</em> if <span class="math inline">s\le p</span> or <span
 class="math inline">s\le\neg p</span>, and a property <span
 class="math inline">Y^{\tau t}</span> <em>settled</em> if each of its
 instances is:</p>
-<p><span class="math display">\operatorname{Settled}(p):=s\le p\lor
-s\le\neg p,\qquad
+<p><span class="math display">
+\operatorname{Settled}(p):=s\le p\lor s\le\neg p,\qquad
 \operatorname{Settled}(Y):=\forall b^\tau\,
-.\,\operatorname{Settled}(Yb).</span></p>
+.\,\operatorname{Settled}(Yb).
+</span></p>
 <p>Because <span class="math inline">s</span> is true, a settled
 proposition is true if and only if <span class="math inline">s\le
 p</span>. Call this fact (∗).</p>
@@ -440,8 +442,9 @@ class="math inline">\exists Y_i\,
 other variables are unrestricted. Then it is a theorem of C, universally
 closed over the free variables, that if <span
 class="math inline">v</span> witnesses Vicinity, then</p>
-<p><span
-class="math display">\operatorname{Settled}(Y_1)\land\cdots\land\operatorname{Settled}(Y_n)\to\operatorname{Settled}(\varphi).</span></p>
+<p><span class="math display">
+\operatorname{Settled}(Y_1)\land\cdots\land\operatorname{Settled}(Y_n)\to\operatorname{Settled}(\varphi).
+</span></p>
 <p><em>Proof.</em> By induction on <span
 class="math inline">\varphi</span>, for all lists <span
 class="math inline">Y_1,\dots,Y_n</span> at once. Identities are settled
@@ -481,12 +484,15 @@ relation <span class="math inline">R^{\sigma\sigma t}</span>, which need
 only be an equivalence relation actually. The variables <span
 class="math inline">B,D,\dots</span> range over properties of type <span
 class="math inline">\sigma t</span>. Put</p>
-<p><span class="math display">(Qx)y:=\forall z\,
-.\,(Rx)z\leftrightarrow(Ry)z,\qquad
-\overline B:=\lambda x\, .\,\exists y\, .\,(Qx)y\land By,</span></p>
-<p><span class="math display">\operatorname{PT}(B):=\forall x\,y\,
-.\,Bx\land By\land(Qx)y\to x=y,\qquad
-\operatorname{Full}(B):=\forall x\, .\,\overline Bx .</span></p>
+<p><span class="math display">
+(Qx)y:=\forall z\, .\,(Rx)z\leftrightarrow(Ry)z,\qquad
+\overline B:=\lambda x\, .\,\exists y\, .\,(Qx)y\land By,
+</span></p>
+<p><span class="math display">
+\operatorname{PT}(B):=\forall x\,y\, .\,Bx\land By\land(Qx)y\to
+x=y,\qquad
+\operatorname{Full}(B):=\forall x\, .\,\overline Bx .
+</span></p>
 <p><span class="math inline">Q</span> is an equivalence relation by pure
 logic, hence necessarily, and it is actually coextensive with <span
 class="math inline">R</span>, since <span class="math inline">R</span>
@@ -513,10 +519,12 @@ class="math inline">\overline B</span>. Relational Choice gives a
 functional <span class="math inline">K^{(\sigma t)\sigma t}</span> with
 <span class="math inline">K\subseteq U</span>. For each <span
 class="math inline">B</span> put</p>
-<p><span class="math display">D_B:=\lambda x\,
-.\,s\land(KB)x\land\bigl(\forall y\, .\,(KB)y\land(Qx)y\to y=x\bigr)
+<p><span class="math display">
+D_B:=\lambda x\, .\,s\land(KB)x\land\bigl(\forall y\,
+.\,(KB)y\land(Qx)y\to y=x\bigr)
 \land\neg\overline Bx,\qquad
-fB:=\lambda x\, .\,Bx\lor D_Bx .</span></p>
+fB:=\lambda x\, .\,Bx\lor D_Bx .
+</span></p>
 <p>The uniqueness clause in <span class="math inline">D_B</span> is
 needed because <span class="math inline">K</span> is functional only
 actually, while candidates must be partial transversals necessarily.
@@ -585,8 +593,9 @@ the <span class="math inline">B</span> with <span
 class="math inline">ZB</span> true, or equivalently, by (∗), the <span
 class="math inline">B</span> with <span class="math inline">s\le
 ZB</span>. Put</p>
-<p><span class="math display">J:=\lambda x\, .\,s\land\exists B\,
-.\,ZB\land Bx .</span></p>
+<p><span class="math display">
+J:=\lambda x\, .\,s\land\exists B\, .\,ZB\land Bx .
+</span></p>
 <p><em><span class="math inline">J</span> bounds the members.</em> If
 <span class="math inline">ZB</span> is true, then <span
 class="math inline">s\le ZB</span>, and this identity is <span
@@ -603,8 +612,9 @@ class="math inline">s</span>, <span class="math inline">\neg
 s\to\operatorname{PT}(J)</span> is a theorem. By Lemma 2, applied to
 each of the four quantifiers, it suffices to show, for all <span
 class="math inline">x,y,B,B&#39;</span>,</p>
-<p><span class="math display">s\le\bigl(ZB\land ZB&#39;\land Bx\land
-B&#39;y\land(Qx)y\to x=y\bigr).</span></p>
+<p><span class="math display">
+s\le\bigl(ZB\land ZB&#39;\land Bx\land B&#39;y\land(Qx)y\to x=y\bigr).
+</span></p>
 <p>If <span class="math inline">B</span> or <span
 class="math inline">B&#39;</span> is not a member, this holds because
 <span class="math inline">s\le\neg ZB</span> or <span
@@ -621,8 +631,9 @@ bounding the members.</em> Let <span class="math inline">D</span> be a
 candidate with <span class="math inline">B\le D</span> for every member
 <span class="math inline">B</span>. For each <span
 class="math inline">B</span>,</p>
-<p><span class="math display">s\le\bigl(ZB\to\forall x\, .\,Bx\to
-Dx\bigr):</span></p>
+<p><span class="math display">
+s\le\bigl(ZB\to\forall x\, .\,Bx\to Dx\bigr):
+</span></p>
 <p>for a member because <span class="math inline">B\le D</span>, and for
 a non-member because <span class="math inline">s\le\neg ZB</span>. Lemma
 2 gives <span class="math inline">s\le\forall B\, .\,ZB\to\forall x\,

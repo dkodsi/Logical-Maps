@@ -338,9 +338,10 @@ class="math inline">t</span>) is inconsistent.</p>
 <p><strong>Overview.</strong> For a closed term <span
 class="math inline">F</span> of type <span class="math inline">tt</span>
 put</p>
-<p><span class="math display">S_F:=\forall p\,
-.\,p\ne\bot\to\bigl(p\land Fp\ne\bot\ \land\ p\land\neg
-Fp\ne\bot\bigr),</span></p>
+<p><span class="math display">
+S_F:=\forall p\, .\,p\ne\bot\to\bigl(p\land Fp\ne\bot\ \land\ p\land\neg
+Fp\ne\bot\bigr),
+</span></p>
 <p>“<span class="math inline">F</span> splits every non-bottom
 proposition”. Lemma 1 shows that C + Atomicity<span
 class="math inline">(t)</span> proves <span
@@ -388,41 +389,51 @@ Then <span class="math inline">\neg(S_F\le\neg S_F)</span> by (C3), so
 the instance of Atomicity<span class="math inline">(t)</span> at <span
 class="math inline">p:=S_F</span> gives <span
 class="math inline">w</span> with</p>
-<p><span class="math display">\operatorname{Atom}_t(w)\land w\le S_F.
-\tag{1}</span></p>
+<p><span class="math display">
+\operatorname{Atom}_t(w)\land w\le S_F. \tag{1}
+</span></p>
 <p>The instances <span class="math inline">z:=\bot</span> and <span
 class="math inline">z:=w\land Fw</span> of <span
 class="math inline">\operatorname{Atom}_t(w)</span> are</p>
-<p><span class="math display">(\bot\le w\land\bot\ne
-w)\leftrightarrow\bot\le\neg\bot,\qquad
+<p><span class="math display">
+(\bot\le w\land\bot\ne w)\leftrightarrow\bot\le\neg\bot,\qquad
 (w\land Fw\le w\land w\land Fw\ne w)\leftrightarrow w\land
-Fw\le\neg(w\land Fw).</span></p>
+Fw\le\neg(w\land Fw).
+</span></p>
 <p>The first gives <span class="math inline">w\ne\bot</span>, that
 is,</p>
-<p><span class="math display">\Diamond w. \tag{2}</span></p>
+<p><span class="math display">
+\Diamond w. \tag{2}
+</span></p>
 <p>By the second, either <span class="math inline">w\land Fw=w</span>,
 whence <span class="math inline">w\land\neg Fw=w\land Fw\land\neg
 Fw=\bot</span>, or <span class="math inline">w\land Fw\le\neg(w\land
 Fw)</span>, whence <span class="math inline">w\land Fw=\bot</span> by
 (C3):</p>
-<p><span class="math display">w\land Fw=\bot\ \lor\ w\land\neg Fw=\bot.
-\tag{3}</span></p>
+<p><span class="math display">
+w\land Fw=\bot\ \lor\ w\land\neg Fw=\bot. \tag{3}
+</span></p>
 <p>From (1) and (C3), <span class="math inline">\Box(w\to S_F)</span>.
 By (C1) applied to instantiation of the universal <span
 class="math inline">S_F</span> at <span class="math inline">w</span>,
 and to <span class="math inline">w\to w\ne\bot</span>,</p>
-<p><span class="math display">\Box\bigl(S_F\to(w\ne\bot\to(w\land
-Fw\ne\bot\land w\land\neg Fw\ne\bot))\bigr),\qquad
-\Box(w\to w\ne\bot),</span></p>
+<p><span class="math display">
+\Box\bigl(S_F\to(w\ne\bot\to(w\land Fw\ne\bot\land w\land\neg
+Fw\ne\bot))\bigr),\qquad
+\Box(w\to w\ne\bot),
+</span></p>
 <p>so</p>
-<p><span class="math display">\Box\bigl(w\to(w\land Fw\ne\bot\ \land\
-w\land\neg Fw\ne\bot)\bigr).</span></p>
+<p><span class="math display">
+\Box\bigl(w\to(w\land Fw\ne\bot\ \land\ w\land\neg Fw\ne\bot)\bigr).
+</span></p>
 <p>With (2) and (C1),</p>
-<p><span class="math display">\Diamond(w\land Fw\ne\bot)\ \land\
-\Diamond(w\land\neg Fw\ne\bot),</span></p>
+<p><span class="math display">
+\Diamond(w\land Fw\ne\bot)\ \land\ \Diamond(w\land\neg Fw\ne\bot),
+</span></p>
 <p>and by (C2)</p>
-<p><span class="math display">w\land Fw\ne\bot\ \land\ w\land\neg
-Fw\ne\bot,</span></p>
+<p><span class="math display">
+w\land Fw\ne\bot\ \land\ w\land\neg Fw\ne\bot,
+</span></p>
 <p>contradicting (3). Hence <span class="math inline">S_F=\bot</span>.
 <span class="math inline">\square</span></p>
 <p>Atomicity is used once, unboxed, as a premise; everything
@@ -431,17 +442,18 @@ necessitated is a theorem of C.</p>
 <p>Let <span class="math inline">B</span> be a complete Boolean algebra.
 The <strong>full model</strong> over <span class="math inline">B</span>
 has</p>
-<p><span class="math display">D_e=\{*\},\qquad D_t=B,\qquad
-D_{\sigma\tau}=D_\tau^{D_\sigma},</span></p>
+<p><span class="math display">
+D_e=\{*\},\qquad D_t=B,\qquad D_{\sigma\tau}=D_\tau^{D_\sigma},
+</span></p>
 <p>ordinary application and abstraction, Boolean operations for the
 connectives, meets and joins over <span
 class="math inline">D_\sigma</span> for <span
 class="math inline">\forall x^\sigma</span> and <span
 class="math inline">\exists x^\sigma</span>, and</p>
-<p><span class="math display">\llbracket
-a=b\rrbracket=\begin{cases}1&amp;\text{if }\llbracket
-a\rrbracket=\llbracket b\rrbracket,\\
-0&amp;\text{otherwise.}\end{cases}</span></p>
+<p><span class="math display">
+\llbracket a=b\rrbracket=\begin{cases}1&amp;\text{if }\llbracket
+a\rrbracket=\llbracket b\rrbracket,\\ 0&amp;\text{otherwise.}\end{cases}
+</span></p>
 <p><strong>Lemma 2 (soundness).</strong> Every theorem of C has value
 <span class="math inline">1</span> in the full model over <span
 class="math inline">B</span>, under every assignment.</p>
@@ -481,9 +493,10 @@ class="math inline">1</span>. <span
 class="math inline">\square</span></p>
 <p>For <span class="math inline">X</span> of type <span
 class="math inline">\sigma t</span> write</p>
-<p><span class="math display">x\mathrel{\varepsilon}X\ :=\
-Xx=\top,\qquad \operatorname{ext}(X):=\{d\in
-D_\sigma:X(d)=1\}.</span></p>
+<p><span class="math display">
+x\mathrel{\varepsilon}X\ :=\ Xx=\top,\qquad
+\operatorname{ext}(X):=\{d\in D_\sigma:X(d)=1\}.
+</span></p>
 <p>Every subset of <span class="math inline">D_\sigma</span> is <span
 class="math inline">\operatorname{ext}(X)</span> for some <span
 class="math inline">X\in D_{\sigma t}</span>, namely its <span
@@ -496,8 +509,9 @@ class="math inline">D_\sigma</span> is represented.</p>
 <p>The following is from T. Jech and S. Shelah, “A complete Boolean
 algebra that has no proper atomless complete subalgebra”, <em>Journal of
 Algebra</em> 182 (1996), 748–755, pp. 749–750. Let</p>
-<p><span class="math display">P_0=N_0=1,\qquad P_k=N_0\cdots
-N_{k-1},\qquad N_k=2^{P_k}\quad(k\ge1).</span></p>
+<p><span class="math display">
+P_0=N_0=1,\qquad P_k=N_0\cdots N_{k-1},\qquad N_k=2^{P_k}\quad(k\ge1).
+</span></p>
 <p>The <strong>master tree</strong> <span class="math inline">\mathbb
 T\subseteq\omega^{&lt;\omega}</span> and the bijection <span
 class="math inline">\operatorname{ind}:\mathbb T\to\omega</span> are
@@ -517,9 +531,10 @@ recursive.</p>
 <p><span class="math inline">\mathbb P</span> is the set of non-empty,
 prefix-closed <span class="math inline">T\subseteq\mathbb T</span> such
 that</p>
-<p><span class="math display">\forall s\in T\ \forall m\ \exists t\in
-T\, .\ t\supsetneq s\ \land\ |\{i:t^\frown i\in T\}|\ge
-P_{\operatorname{ind}(t)}^m, \tag{4}</span></p>
+<p><span class="math display">
+\forall s\in T\ \forall m\ \exists t\in T\, .\ t\supsetneq s\ \land\
+|\{i:t^\frown i\in T\}|\ge P_{\operatorname{ind}(t)}^m, \tag{4}
+</span></p>
 <p>ordered by inclusion. For <span class="math inline">T\in\mathbb
 P</span> and <span class="math inline">a\in T</span> put <span
 class="math inline">(T)_a:=\{s\in T:s\subseteq a\lor a\subseteq
@@ -529,13 +544,15 @@ class="math inline">T\in\mathbb P</span> has nodes of every length.</p>
 <p><span class="math inline">\operatorname{RO}(\mathbb P)</span> is the
 set of <span class="math inline">U\subseteq\mathbb P</span> such
 that</p>
-<p><span class="math display">\begin{aligned}
+<p><span class="math display">
+\begin{aligned}
 &amp;T\in U\land T&#39;\in\mathbb P\land T&#39;\subseteq T\ \Rightarrow\
 T&#39;\in U,\\
 &amp;T\in\mathbb P\land\forall T&#39;\in\mathbb P\,(T&#39;\subseteq
 T\Rightarrow\exists T&#39;&#39;\in U\, .\,T&#39;&#39;\subseteq T&#39;)\
 \Rightarrow\ T\in U,
-\end{aligned}</span></p>
+\end{aligned}
+</span></p>
 <p>ordered by inclusion. It is a complete Boolean algebra, Jech’s <span
 class="math inline">B(\mathbb P)</span>, in which <span
 class="math inline">U\land V=U\cap V</span>, <span
@@ -550,18 +567,20 @@ its only automorphism is the identity.</p>
 minimality of the generic real nor the absence of proper atomless
 complete subalgebras.</p>
 <p>For <span class="math inline">a\in\mathbb T</span> let</p>
-<p><span class="math display">\operatorname{Cyl}_a:=\{T\in\mathbb
-P:\text{every node of }T\text{ is }\subseteq\text{-comparable with
-}a\}.</span></p>
+<p><span class="math display">
+\operatorname{Cyl}_a:=\{T\in\mathbb P:\text{every node of }T\text{ is
+}\subseteq\text{-comparable with }a\}.
+</span></p>
 <p><strong>Lemma 4.</strong> (i) <span
 class="math inline">\operatorname{Cyl}_a\in\operatorname{RO}(\mathbb
 P)</span>. (ii) For every <span
 class="math inline">U\in\operatorname{RO}(\mathbb P)</span> with <span
 class="math inline">U\ne\varnothing</span> there is <span
 class="math inline">a\in\mathbb T</span> with</p>
-<p><span
-class="math display">U\cap\operatorname{Cyl}_a\ne\varnothing\quad\text{and}\quad
-U\not\subseteq\operatorname{Cyl}_a,</span></p>
+<p><span class="math display">
+U\cap\operatorname{Cyl}_a\ne\varnothing\quad\text{and}\quad
+U\not\subseteq\operatorname{Cyl}_a,
+</span></p>
 <p>that is, <span
 class="math inline">U\land\operatorname{Cyl}_a\ne0</span> and <span
 class="math inline">U\land\neg\operatorname{Cyl}_a\ne0</span>.</p>
@@ -612,8 +631,10 @@ class="math inline">\operatorname{ind}[T]\subseteq\omega</span>, so that
 <span class="math inline">\mathbb P\subseteq\mathcal P(\omega)</span>
 and <span class="math inline">\operatorname{RO}(\mathbb
 P)\subseteq\mathcal P(\mathcal P(\omega))</span>, and let</p>
-<p><span class="math display">B:=\operatorname{RO}(\mathbb P),\qquad
-\mathfrak D:=\text{the full model over }B.</span></p>
+<p><span class="math display">
+B:=\operatorname{RO}(\mathbb P),\qquad \mathfrak D:=\text{the full model
+over }B.
+</span></p>
 <h2 id="third-order-arithmetic-inside-the-full-model">4. Third-order
 arithmetic inside the full model</h2>
 <p>Let <span class="math inline">\mathcal L^3</span> be the language of
@@ -658,7 +679,8 @@ class="math inline">\mathfrak A</span>:</p>
 <li><span class="math inline">x&lt;y</span> is the usual order.</li>
 </ul>
 <p>Define further</p>
-<p><span class="math display">\begin{aligned}
+<p><span class="math display">
+\begin{aligned}
 \operatorname{RegOpen}(\mathcal U)&amp;:=\forall X\,(X\in\mathcal
 U\to\operatorname{Cond}(X))\\
 &amp;\quad\land\forall X\,\forall Y\,\bigl(X\in\mathcal
@@ -673,7 +695,8 @@ U\leftrightarrow\operatorname{InCyl}(x,X)),\\
 \operatorname{SplitsAt}(\mathcal U,x)&amp;:=\exists X\,(X\in\mathcal
 U\land\operatorname{InCyl}(x,X))\land\exists X\,(X\in\mathcal
 U\land\neg\operatorname{InCyl}(x,X)).
-\end{aligned}</span></p>
+\end{aligned}
+</span></p>
 <p>In <span class="math inline">\mathfrak A</span>, <span
 class="math inline">\operatorname{RegOpen}</span> defines <span
 class="math inline">B</span>, <span
@@ -691,7 +714,8 @@ U\land\neg\operatorname{Cyl}_{s_x}\ne0</span>.</p>
 class="math inline">N,\mathrm S</span> have type <span
 class="math inline">tt</span> and <span class="math inline">z</span>
 type <span class="math inline">t</span>, and put</p>
-<p><span class="math display">\begin{aligned}
+<p><span class="math display">
+\begin{aligned}
 \operatorname{Nat}(N,z,\mathrm
 S)&amp;:=z\mathrel{\varepsilon}N\land\forall
 x\,(x\mathrel{\varepsilon}N\to\mathrm
@@ -708,7 +732,8 @@ Xx=\bot\bigr),\\
 \operatorname{Class}_N(\mathcal U^{(tt)t})&amp;:=\forall
 X\,\bigl((\operatorname{Real}_N(X)\land X\mathrel{\varepsilon}\mathcal
 U)\lor\mathcal UX=\bot\bigr).
-\end{aligned}</span></p>
+\end{aligned}
+</span></p>
 <p>For <span class="math inline">W=(N,z,\mathrm S)</span>, the
 translation <span class="math inline">\varphi\mapsto\varphi^W</span> of
 <span class="math inline">\mathcal L^3</span> replaces <span
@@ -734,12 +759,13 @@ nonlogical constants.</p>
 <p><strong>Lemma 6 (transport).</strong> Suppose <span
 class="math inline">\mathfrak D\models\operatorname{Nat}(N,z,\mathrm
 S)</span>. Then there are bijections</p>
-<p><span
-class="math display">\theta:\operatorname{ext}(N)\to\omega,\qquad
+<p><span class="math display">
+\theta:\operatorname{ext}(N)\to\omega,\qquad
 \theta:\{X:\mathfrak D\models\operatorname{Real}_N(X)\}\to\mathcal
 P(\omega),\qquad
 \theta:\{\mathcal U:\mathfrak D\models\operatorname{Class}_N(\mathcal
-U)\}\to\mathcal P(\mathcal P(\omega)),</span></p>
+U)\}\to\mathcal P(\mathcal P(\omega)),
+</span></p>
 <p>and surjections <span class="math inline">\theta</span> from <span
 class="math inline">D_{t\cdots tt}</span> onto the <span
 class="math inline">k</span>-ary relations on <span
@@ -747,9 +773,10 @@ class="math inline">\omega</span>, such that for every <span
 class="math inline">\mathcal L^3</span> formula <span
 class="math inline">\varphi</span> and every assignment <span
 class="math inline">g</span> of such arguments,</p>
-<p><span class="math display">\mathfrak
-D\models\varphi^W[g]\iff\mathfrak A\models\varphi[\theta\circ
-g].</span></p>
+<p><span class="math display">
+\mathfrak D\models\varphi^W[g]\iff\mathfrak A\models\varphi[\theta\circ
+g].
+</span></p>
 <p>Moreover such <span class="math inline">N,z,\mathrm S</span>
 exist.</p>
 <p><em>Proof.</em> On numbers, <span class="math inline">\theta</span>
@@ -791,7 +818,8 @@ class="math inline">h</span> of type <span
 class="math inline">t((tt)t)</span>, and <span
 class="math inline">p,q,n,m</span> of type <span
 class="math inline">t</span>, define</p>
-<p><span class="math display">\begin{aligned}
+<p><span class="math display">
+\begin{aligned}
 \operatorname{Iso}_W(h)&amp;:=\forall
 p\,\bigl(\operatorname{Class}_N(hp)\land\operatorname{RegOpen}^W(hp)\bigr)\\
 &amp;\quad\land\forall\mathcal U\,\bigl(\operatorname{Class}_N(\mathcal
@@ -806,7 +834,8 @@ n\mathrel{\varepsilon}N\land\operatorname{IsCyl}^W(hq,n)\\
 &amp;\qquad\land\operatorname{SplitsAt}^W(hp,n)\land\forall
 m\,\bigl(m\mathrel{\varepsilon}N\land(m&lt;n)^W\to\neg\operatorname{SplitsAt}^W(hp,m)\bigr),\\[4pt]
 F&amp;:=\lambda p\, .\,\exists q\, .\,\operatorname{Sel}(p,q)\land q.
-\end{aligned}</span></p>
+\end{aligned}
+</span></p>
 <p><span class="math inline">F</span> is a closed term of type <span
 class="math inline">tt</span> containing no nonlogical constants. All
 its types end in <span class="math inline">t</span>, so it belongs to
@@ -833,17 +862,19 @@ class="math inline">\theta\circ h:B\to B</span> maps <span
 class="math inline">B</span> into <span
 class="math inline">\operatorname{RO}(\mathbb P)=B</span> and onto it,
 and</p>
-<p><span class="math display">p\le
-q\iff\theta(hp)\subseteq\theta(hq).</span></p>
+<p><span class="math display">
+p\le q\iff\theta(hp)\subseteq\theta(hq).
+</span></p>
 <p>So <span class="math inline">\theta\circ h</span> is an order
 automorphism of <span class="math inline">B</span>, hence a Boolean
 automorphism, hence the identity by the Jech–Shelah theorem. Therefore,
 by Lemma 6,</p>
-<p><span class="math display">\mathfrak
-D\models\operatorname{Sel}(p,q)\iff\exists n\in\omega\, .\
+<p><span class="math display">
+\mathfrak D\models\operatorname{Sel}(p,q)\iff\exists n\in\omega\, .\
 q=\operatorname{Cyl}_{s_n}\land n\text{ is least with
 }p\land\operatorname{Cyl}_{s_n}\ne0\land
-p\land\neg\operatorname{Cyl}_{s_n}\ne0,</span></p>
+p\land\neg\operatorname{Cyl}_{s_n}\ne0,
+</span></p>
 <p>provided some <span class="math inline">N,z,\mathrm S,h</span>
 satisfy <span
 class="math inline">\operatorname{Nat}\land\operatorname{Iso}_W</span>.
@@ -855,9 +886,11 @@ class="math inline">p\ne0</span>, <span
 class="math inline">\llbracket\operatorname{Sel}(p,q)\rrbracket=1</span>
 if <span class="math inline">q=\operatorname{Cyl}_{s_{n(p)}}</span> and
 <span class="math inline">=0</span> otherwise, by Lemma 3, and</p>
-<p><span class="math display">\llbracket F\rrbracket(p)=\bigvee_{q\in
+<p><span class="math display">
+\llbracket F\rrbracket(p)=\bigvee_{q\in
 B}\bigl(\llbracket\operatorname{Sel}(p,q)\rrbracket\land
-q\bigr)=\operatorname{Cyl}_{s_{n(p)}}.\qquad\square</span></p>
+q\bigr)=\operatorname{Cyl}_{s_{n(p)}}.\qquad\square
+</span></p>
 <p>Without rigidity the argument fails at exactly one point. Different
 witnesses <span class="math inline">h</span> could select different
 <span class="math inline">q</span>, and <span
@@ -875,12 +908,16 @@ class="math inline">1</span> because the antecedent has value <span
 class="math inline">0</span>. For <span
 class="math inline">p\ne0</span>, Lemma 7 and the definition of <span
 class="math inline">n(p)</span> give</p>
-<p><span class="math display">p\land\llbracket F\rrbracket(p)\ne0,\qquad
-p\land\neg\llbracket F\rrbracket(p)\ne0.</span></p>
+<p><span class="math display">
+p\land\llbracket F\rrbracket(p)\ne0,\qquad p\land\neg\llbracket
+F\rrbracket(p)\ne0.
+</span></p>
 <p>So by Lemma 3, <span class="math inline">\llbracket
 S_F\rrbracket=1</span> and <span class="math inline">\llbracket
 S_F=\bot\rrbracket=0\ne1</span>. By Lemma 2,</p>
-<p><span class="math display">C\nvdash S_F=\bot.</span></p>
+<p><span class="math display">
+C\nvdash S_F=\bot.
+</span></p>
 <p>As <span class="math inline">S_F=\bot</span> is a closed pure
 identity, Maximalism (pure) gives <span
 class="math inline">S_F\ne\bot</span>, while Lemma 1 gives <span

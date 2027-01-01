@@ -1,0 +1,624 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Atomic entrances, rigidity and recovery</title><link rel="icon" type="image/png" href="../favicon.png">
+<style>/* Fixed forest palette, adapted from the supplied style example.
+   Semantic and source hues retain their meaning in both modes. */
+:root {
+  --bg: #f3f1e8;
+  --panel: #f8f7f0;
+  --panel-2: #e9ecdf;
+  --line: #d4d9c9;
+  --line-strong: #a2ae97;
+  --ink: #283c28;
+  --ink-2: #4f604b;
+  --ink-3: #5f6d58;
+  --accent: #356044;
+  --link-hover: #914b30;
+  --human: #3e7052;
+  --assisted: #746044;
+  --ai: #a35b36;
+  --derived: #7b8271;
+  --indep: #a0483a;
+  --open: #e2e5d9;
+  --open-ink: #65705f;
+  --conj: #896b27;
+  --star-new: #b07a12;
+  --star-lit: #3b67a0;
+  --node-fill: #f8f7f0;
+  --node-stroke: #98a68b;
+  --junction: #52634b;
+  --hl: #e0e7cd;
+  --focus: #914b30;
+  --badge-ink: #ffffff;
+  --warning-bg: #f4e6dc;
+  --source-forest: #3e7052;
+  --source-rust: #a25336;
+  --source-ochre: #896b27;
+  --source-slate: #4c7279;
+  --source-berry: #80556d;
+  --source-olive: #69753c;
+  --source-misc: #696d61;
+  --shadow: 0 4px 24px rgb(40 60 40 / 12%);
+  --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  --serif: var(--sans);
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --bg: #0e1912;
+  --panel: #142018;
+  --panel-2: #1d2b20;
+  --line: #304332;
+  --line-strong: #596e51;
+  --ink: #d7dfca;
+  --ink-2: #b3c1a7;
+  --ink-3: #96aa8d;
+  --accent: #a6c699;
+  --link-hover: #dfab89;
+  --human: #94bc95;
+  --assisted: #c1ad8d;
+  --ai: #dca17b;
+  --derived: #83937c;
+  --indep: #e09b86;
+  --open: #243327;
+  --open-ink: #a2b398;
+  --conj: #d0b36b;
+  --star-new: #e0b24e;
+  --star-lit: #93b6e2;
+  --node-fill: #19261c;
+  --node-stroke: #627957;
+  --junction: #b3c1a7;
+  --hl: #30422a;
+  --focus: #dfab89;
+  --badge-ink: #0e1912;
+  --warning-bg: #32251f;
+  --source-forest: #94bc95;
+  --source-rust: #dca17b;
+  --source-ochre: #d0b36b;
+  --source-slate: #95bcc1;
+  --source-berry: #c5a0b7;
+  --source-olive: #b6c383;
+  --source-misc: #a9b09c;
+  --shadow: 0 4px 24px rgb(0 0 0 / 25%);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); scrollbar-color: var(--line-strong) var(--bg); }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.6 var(--sans); }
+button, input, select { font: inherit; color: inherit; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { color: var(--link-hover); text-decoration: underline; text-underline-offset: 3px; }
+input[type="checkbox"] { accent-color: var(--accent); }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+::selection { background: var(--hl); color: var(--ink); }
+.theme-toggle { border: 0; padding: 6px 0; background: transparent; color: var(--ink-2); cursor: pointer; font: 13px var(--sans); white-space: nowrap; }
+.theme-toggle:hover { color: var(--link-hover); }
+.display-toggles { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 16px; }
+.theme-toggle[aria-pressed="true"] { color: var(--accent); }
+
+/* A prismatic name: one rainbow wheel around a point in the word, spinning;
+   --prism-x and --prism-y move that point off the middle.
+   Pure spectral stops, turned by a registered angle rather than a hue
+   filter, which would muddy them. */
+@property --prism { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+.prismatic { font-weight: 600; color: transparent; background: conic-gradient(from var(--prism) at var(--prism-x, 50%) var(--prism-y, 50%), #ff1a1a, #ff8a00, #ffd000, #22c33a, #00a8f0, #3d4bff, #b026ff, #ff1a1a); -webkit-background-clip: text; background-clip: text; animation: prism-spin 6s linear infinite; }
+/* As a link it keeps the gradient on hover, under an accent underline. */
+a.prismatic, a.prismatic:hover { color: transparent; }
+a.prismatic:hover { text-decoration-color: var(--accent); }
+@keyframes prism-spin { to { --prism: 360deg; } }
+@media (prefers-reduced-motion: reduce) { .prismatic { animation: none; } }
+
+/* Standalone write-ups use the same quiet, ruled typography as the map. */
+html:has(body.writeup-page) { background: var(--bg); }
+body.writeup-page { max-width: 82ch; margin: 3em auto; padding: 0 1.5em 3em; font: 16px/1.7 var(--sans); overflow-wrap: anywhere; }
+.writeup-nav { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 16px; border-bottom: 1px solid var(--line); padding-bottom: 12px; margin-bottom: 24px; font-size: 13px; }
+.writeup-page h1 { font-size: 1.4em; line-height: 1.4; margin: 0 0 20px; color: var(--ink); }
+.writeup-page h2 { font-size: 1.15em; line-height: 1.4; margin: 1.8em 0 .5em; padding-top: 14px; border-top: 1px solid var(--line); }
+.writeup-page h3 { font-size: 1em; }
+.writeup-page p { margin: 0 0 12px; }
+.writeup-page .cert { color: var(--ink-2); font-size: .85em; }
+.writeup-page code, .writeup-page pre { font: .85em/1.6 var(--mono); color: var(--ink); }
+.writeup-page pre { padding: 14px; background: var(--panel-2); overflow-x: auto; }
+.writeup-page blockquote { color: var(--ink-2); border-left: 2px solid var(--line-strong); margin-left: 0; padding-left: 20px; }
+.writeup-page math[display="block"] { display: block; overflow-x: auto; padding: 8px 0; }
+.writeup-page table { display: block; overflow-x: auto; border-collapse: collapse; }
+.writeup-page th, .writeup-page td { border-bottom: 1px solid var(--line); padding: 8px 12px; }
+@media (max-width: 600px) {
+  body.writeup-page { margin: 1.5em auto; padding: 0 1em 2em; }
+}
+@media print {
+  :root, :root[data-theme="dark"] { --bg: white; --ink: #283c28; --ink-2: #4f604b; --accent: #356044; --line: #d4d9c9; color-scheme: light; }
+  .writeup-nav { display: none; }
+  body.writeup-page { max-width: none; margin: 0; padding: 0; }
+}
+
+/* Teal-grey, muted rust, deep teal and warm stone. Screen-only overrides
+   preserve print styling. */
+@media screen {
+  :root {
+    --bg: #ebf1f1;
+    --panel: #e1eae9;
+    --panel-2: #d0dfde;
+    --line: #c0cecd;
+    --line-strong: #849997;
+    --ink: #303b3a;
+    --ink-2: #4a5a59;
+    --ink-3: #526160;
+    --accent: #884932;
+    --link-hover: #6f3827;
+    --derived: #6f8180;
+    --open: #d6e2e1;
+    --open-ink: #526160;
+    --node-fill: #f1f6f6;
+    --node-stroke: #7f9391;
+    --junction: #596b6a;
+    --human: #2f6b66;
+    --source-forest: #2f6b66;
+    --hl: #e6ddd0;
+    --focus: #884932;
+    --shadow: 0 4px 24px rgb(48 59 58 / 10%);
+  }
+
+  :root[data-theme="dark"] {
+    --bg: #171e1d;
+    --panel: #202a29;
+    --panel-2: #2b3736;
+    --line: #3d4b4a;
+    --line-strong: #6b817f;
+    --ink: #dbe8e7;
+    --ink-2: #b9cbca;
+    --ink-3: #a6bdbb;
+    --accent: #e2ad92;
+    --link-hover: #f0c3aa;
+    --derived: #87a09e;
+    --open: #303d3c;
+    --open-ink: #aec6c4;
+    --node-fill: #263130;
+    --node-stroke: #738d8b;
+    --junction: #b3cbc9;
+    --human: #86c0b6;
+    --source-forest: #86c0b6;
+    --hl: #463f37;
+    --focus: #e2ad92;
+    --badge-ink: #171e1a;
+    --shadow: 0 4px 24px rgb(0 0 0 / 24%);
+  }
+}
+
+/* Shared Okabe–Ito palette: https://jfly.uni-koeln.de/color/#pallet
+   Loaded after topic themes. Sky blue and orange distinguish positive and
+   negative relations; darker inks keep small labels readable in light mode.
+   Neutral surfaces are identical across maps. Print uses the shared theme. */
+@media screen {
+  :root[data-palette="colourblind"] {
+    --bg: #f4f5f6;
+    --panel: #ffffff;
+    --panel-2: #e9edf0;
+    --line: #d0d6da;
+    --line-strong: #87949d;
+    --ink: #202930;
+    --ink-2: #45535d;
+    --ink-3: #586670;
+    --accent: #0072b2;
+    --link-hover: #925f00;
+    --human: #0072b2;
+    --assisted: #80506a;
+    --ai: #a44500;
+    --derived: #687780;
+    --indep: #925f00;
+    --open: #e9edf0;
+    --open-ink: #586670;
+    --conj: #80506a;
+    --node-fill: #ffffff;
+    --node-stroke: #7a8b96;
+    --junction: #45535d;
+    --hl: #dce4ea;
+    --focus: #0072b2;
+    --badge-ink: #ffffff;
+    --warning-bg: #fff0ce;
+    --source-forest: #56b4e9;
+    --source-rust: #e69f00;
+    --source-ochre: #d55e00;
+    --source-slate: #0072b2;
+    --source-berry: #cc79a7;
+    --source-olive: #009e73;
+    --source-misc: #687780;
+    --rel-positive: #56b4e9;
+    --rel-negative: #e69f00;
+    --shadow: 0 4px 24px rgb(32 41 48 / 12%);
+  }
+  :root[data-palette="colourblind"][data-theme="dark"] {
+    --bg: #111820;
+    --panel: #18222b;
+    --panel-2: #23303b;
+    --line: #354550;
+    --line-strong: #718492;
+    --ink: #edf2f5;
+    --ink-2: #c1ced7;
+    --ink-3: #a5b5c1;
+    --accent: #56b4e9;
+    --link-hover: #e69f00;
+    --human: #56b4e9;
+    --assisted: #cc79a7;
+    --ai: #e69f00;
+    --derived: #91a1ad;
+    --indep: #e69f00;
+    --open: #23303b;
+    --open-ink: #a5b5c1;
+    --conj: #cc79a7;
+    --node-fill: #1c2933;
+    --node-stroke: #8094a3;
+    --junction: #c1ced7;
+    --hl: #354654;
+    --focus: #56b4e9;
+    --badge-ink: #111820;
+    --warning-bg: #352b18;
+    --source-misc: #91a1ad;
+    --shadow: 0 4px 24px rgb(0 0 0 / 25%);
+  }
+  /* Source swatches use the unmodified palette; outlined badges allow their
+     text to keep the normal contrast on both light and dark surfaces. */
+  :root[data-palette="colourblind"] .badge.source {
+    background: var(--panel);
+    color: var(--ink);
+    border: 1px solid var(--source-color);
+    border-left-width: 4px;
+  }
+}
+</style>
+<script>/* Apply before paint; share the preference between every map and write-up. */
+(() => {
+  const key = 'pmap-theme';
+  const paletteKey = 'pmap-palette';
+  const system = window.matchMedia?.('(prefers-color-scheme: dark)');
+  let preference;
+  let palette;
+  try { preference = localStorage.getItem(key); } catch (_) {}
+  try { palette = localStorage.getItem(paletteKey); } catch (_) {}
+  if (!['light', 'dark'].includes(preference)) preference = null;
+  if (palette !== 'colourblind') palette = 'default';
+  function apply(theme) {
+    document.documentElement.dataset.theme = theme;
+    document.querySelectorAll('[data-theme-toggle]').forEach(button => {
+      button.textContent = theme === 'dark' ? '[Light mode]' : '[Dark mode]';
+      button.setAttribute('aria-label', `Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`);
+    });
+  }
+  function applyPalette() {
+    document.documentElement.dataset.palette = palette;
+    document.querySelectorAll('[data-colourblind-toggle]').forEach(button => {
+      button.setAttribute('aria-pressed', String(palette === 'colourblind'));
+      button.textContent = `[Colourblind mode: ${palette === 'colourblind' ? 'on' : 'off'}]`;
+    });
+  }
+  const initial = () => preference || (system?.matches ? 'dark' : 'light');
+  apply(initial());
+  applyPalette();
+  document.addEventListener('DOMContentLoaded', () => {
+    apply(initial());
+    applyPalette();
+    document.querySelectorAll('[data-theme-toggle]').forEach(button => {
+      button.addEventListener('click', () => {
+        preference = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+        apply(preference);
+        try { localStorage.setItem(key, preference); } catch (_) {}
+      });
+    });
+    document.querySelectorAll('[data-colourblind-toggle]').forEach(button => {
+      button.addEventListener('click', () => {
+        palette = palette === 'colourblind' ? 'default' : 'colourblind';
+        applyPalette();
+        try { localStorage.setItem(paletteKey, palette); } catch (_) {}
+      });
+    });
+  });
+  system?.addEventListener('change', () => { if (!preference) apply(initial()); });
+  window.addEventListener('storage', event => {
+    if (event.key === key || event.key === null) {
+      preference = ['light', 'dark'].includes(event.newValue) ? event.newValue : null;
+      apply(initial());
+    }
+    if (event.key === paletteKey || event.key === null) {
+      palette = event.newValue === 'colourblind' ? 'colourblind' : 'default';
+      applyPalette();
+    }
+  });
+})();
+</script>
+<link rel="stylesheet" href="../math/katex.min.css">
+<script defer src="../math/katex.min.js"></script>
+<script defer src="../math/contrib/auto-render.min.js"></script>
+<script defer src="../math/math.js"></script></head><body class="writeup-page"><nav class="writeup-nav" aria-label="Write-up navigation"><a href="../index.html">← Back to map</a><div class="display-toggles"><button type="button" class="theme-toggle" data-theme-toggle>[Dark mode]</button><button type="button" class="theme-toggle" data-colourblind-toggle aria-label="Colourblind mode" aria-pressed="false">[Colourblind mode: off]</button></div></nav><header id="title-block-header"><h1>Atomic entrances, rigidity and recovery</h1></header><h2 id="the-tower">The tower</h2>
+<p>We use action tables as in <em>Two returns with a common image on all
+parameters from the entrance</em>. Two changes are important: continuity
+is imposed on <strong>whole transports</strong>, and every level has a
+further split retraction.</p>
+<p>Put <span class="math inline">C=2^{\mathbb N}</span>. Take objects
+<span class="math inline">n\in\mathbb N</span> with arrows <span
+class="math display">h_{n,c}:n\longrightarrow n+1,\qquad
+j_{n,b}:n+1\longrightarrow n,\qquad j_{n,b}h_{n,c}=1_n</span> for <span
+class="math inline">c\in C</span> and <span
+class="math inline">b=0,1</span>. Composition is right to left. Add an
+object <span class="math inline">d</span> with endomorphism group <span
+class="math inline">(\mathbb Z,+)</span> and exits <span
+class="math inline">u_{n,k}:n\to d</span>. Precomposing an exit with any
+tower generator preserves its integer index, and postcomposing by <span
+class="math inline">l</span> adds <span
+class="math inline">l</span>.</p>
+<p>The entrance <span class="math inline">Z</span> has an arrow <span
+class="math inline">w</span> to level zero. Recursively, for each arrow
+<span class="math inline">a:Z\to n</span>, its children to level <span
+class="math inline">n+1</span> are the ordinary composites <span
+class="math inline">h_{n,c}a</span> and new arrows <span
+class="math inline">e_{a,c,i}</span>, <span
+class="math inline">i\in\mathbb N</span>, subject to <span
+class="math display">j_{n,b}e_{a,c,i}=a.</span> All exits after an
+entrance arrow agree for each fixed index. There are no other generators
+or equations.</p>
+<p>Indeed, tower arrows other than exits have unique forms consisting of
+a descending string followed by an ascending string, by cancellation of
+adjacent down-after-up pairs. Entrance arrows to the tower are precisely
+the nodes of the indicated tree: an up step takes the ordinary child and
+a down step takes the parent. These rules respect the tower equations
+and distinguish all the nodes. Exit composition is compatible with every
+reduction.</p>
+<h2 id="admission-and-comprehension">Admission and comprehension</h2>
+<p>There is one individual, transported identically. Recursively in
+type, a relational table at an object has at each outgoing arrow an
+extension on the entire argument-tuple domain of its target. Its current
+extension is its identity row. Transport is restriction by composition:
+<span class="math inline">(aX)_b=X_{ba}</span>. Equality is equality of
+whole tables. Use full tables at <span class="math inline">d</span>.</p>
+<p>At a tower object require, for every outgoing <span
+class="math inline">a</span> to a level <span
+class="math inline">n</span>, that <span
+class="math display">c\longmapsto h_{n,c}aX</span> be locally constant
+as a map into the discrete set of whole raw tables. At <span
+class="math inline">Z</span> impose the same condition and also require,
+for every <span class="math inline">a:Z\to n</span> and <span
+class="math inline">c\in C</span>, <span
+class="math display">e_{a,c,i}X=h_{n,c}aX\quad\text{for all sufficiently
+large }i.</span> No restriction is imposed on the current extension at
+<span class="math inline">Z</span>. These definitions use raw tables
+before testing admission, so involve no recursion at the same type. They
+give admitted transports: the tower condition after restriction is an
+instance of the original condition, and exits have full domains.</p>
+<p>For clarity, the usual rowwise interpretation of an abstract at <span
+class="math inline">a</span> evaluates its body at the target, with
+transported parameters and arbitrary arguments there. Consequently its
+transport is the abstract evaluated on the transported parameters, by
+associativity. Wherever the whole transports of the finite parameter
+list agree, these resulting whole tables agree, including at every
+continuation and every bound argument. This proves both admission
+conditions by structural induction, including abstracts using identity,
+modality and quantification over the full admitted domains at the
+target. Application is evaluation on the relevant tuple; the same
+composition rule gives substitution and the conversions. Necessarily
+coextensive abstracts agree at all rows, giving the H-equivalences of C.
+Constants can be interpreted by the individual and the full tables. In
+particular no support or continuity assumption on a single argument
+extension is needed.</p>
+<p>We record some elementary row modifications. In a tower table one may
+prescribe a fixed extension on a fixed descending string followed by a
+fixed positive number of up steps whose indices range over a clopen
+rectangle, leaving all other rows empty. One may also prescribe a single
+pure descending row, including the identity, or a single exit row. These
+tables are admitted: in testing an up step, continuations starting with
+a down step cancel it, and the others either test membership of its
+index in a fixed clopen factor or are independent of that index. At
+<span class="math inline">Z</span> a single row at the identity, <span
+class="math inline">w</span>, any extra child <span
+class="math inline">e_{a,c,i}</span>, or an exit is likewise admissible.
+For an extra child, a comparison of two children of the same parent
+agrees on continuations starting down, and on purely ascending
+continuations the exceptional row can occur only at that extra child
+itself. Thus it affects at most one index of the relevant approximating
+sequence. The same observations apply to complements of these
+tables.</p>
+<h2 id="atoms-and-the-modal-verdicts">Atoms and the modal verdicts</h2>
+<p>At a tower object an occupied row involving an up step cannot support
+an atom. For a fixed descending string, the whole transport along a
+finite ascending string is locally constant jointly in its indices:
+first hold the whole transport after the first step fixed on a
+neighborhood, then repeat. An occupied tuple therefore persists on a
+clopen rectangle. Splitting a factor of that rectangle gives two
+disjoint nonzero subentities by the row modifications above. The
+remaining atoms are precisely single tuples on single pure descending
+rows or exit rows. At their realizations they transport to current-only
+singletons: a nonempty continuation cannot return a pure descending
+string to itself, and the exit group acts freely. At <span
+class="math inline">d</span> the same claim follows from full tables and
+translation.</p>
+<p>At <span class="math inline">Z</span> any occupied ordinary child
+forces occupancy at an extra child by eventual equality. Every nonzero
+table thus contains a single-tuple table at one of the allowed
+exceptional rows listed above. Each is an atom and a self-atom, since no
+nonidentity continuation fixes such an arrow. This proves local
+Self-Atomicity at all relational types, ordinary propositional
+Atomicity, and the boxed schema that atoms are self-atoms.</p>
+<p>At level zero the only true propositional atom is the identity
+singleton. Its transport along <span class="math inline">h_{0,c}</span>
+is true at both <span class="math inline">j_{0,0}</span> and <span
+class="math inline">j_{0,1}</span>, distinguished by an admitted
+single-row proposition. Hence it is not strong, and no other true
+proposition is strong since strength implies atomicity when true.</p>
+<p>Every arrow from any object has continuations to every exit index of
+that object. Thus if a proposition is possibly necessary it holds at all
+those exits and is possible after every arrow. This proves necessary .2,
+including at <span class="math inline">d</span>.</p>
+<h2 id="rigidity">Rigidity</h2>
+<p>We show at every object that a weakly rigid relation <span
+class="math inline">F</span> has at each arrow <span
+class="math inline">a</span> exactly the direct image of its current
+extension <span class="math inline">S</span> under tuple transport:
+<span class="math display">F_a=a[S].</span> Weak persistence gives the
+inclusion from right to left. Moreover weak inextensibility applied to
+the admitted tester <span class="math inline">\lambda\bar x.\Box F\bar
+x</span> gives persistence throughout the cone. We use also its direct
+consequence that any admitted tester necessarily accepting every current
+member bounds <span class="math inline">F</span> at every row.</p>
+<p>At a tower object, suppose <span class="math inline">y\notin
+a[S]</span>. For a pure descending arrow or an exit, omit just <span
+class="math inline">y</span> at that row from the full tester. For a
+descending string <span class="math inline">v</span> followed by an
+ascending string <span class="math inline">H</span> of positive length,
+take a fixed string of left inverses <span class="math inline">J</span>
+of the latter steps, so <span class="math inline">JH&#39;=1</span> for
+all choices of the indices in <span class="math inline">H&#39;</span>.
+If <span class="math inline">y=H&#39;vx</span> for some <span
+class="math inline">x\in S</span>, then <span
+class="math inline">vx=Jy</span>, and therefore <span
+class="math inline">y=H&#39;Jy</span>. If <span
+class="math inline">Jy\notin v[S]</span>, no indices work. Otherwise
+<span class="math inline">HJy\ne y</span>, and by local constancy of
+whole tuple transports this inequality holds throughout a clopen
+rectangle around the given indices. Omit <span
+class="math inline">y</span> throughout that rectangle on the specified
+string. In either case we obtain an admitted tester accepting every
+transported member but excluding <span class="math inline">y</span> at
+<span class="math inline">a</span>. This proves the equality. At <span
+class="math inline">d</span> use the unrestricted single-row test.</p>
+<p>At <span class="math inline">Z</span> the same single-row test gives
+equality at the identity, <span class="math inline">w</span>, exits and
+every extra child. Now let <span class="math inline">a:Z\to n</span> be
+arbitrary and <span class="math inline">y\in F_a</span>. Fix <span
+class="math inline">c</span>. Persistence gives <span
+class="math inline">h_{n,c}y\in F_{h_{n,c}a}</span>. For sufficiently
+large <span class="math inline">i</span> this extension equals <span
+class="math inline">F_{e_{a,c,i}}</span>, which is exactly <span
+class="math inline">e_{a,c,i}[S]</span>. Choose <span
+class="math inline">x\in S</span> with <span
+class="math inline">e_{a,c,i}x=h_{n,c}y</span>. Applying either return
+gives <span class="math inline">ax=y</span>. This proves equality even
+at ordinary children. It is here that the absence of a last tower level
+matters.</p>
+<p>The direct-image equations persist under every restriction, since
+<span class="math inline">(ba)[S]=b[a[S]]</span>. They imply both
+persistence and inextensibility there: every future member is the
+transport of a current member and hence passes any tester necessarily
+accepting those members. Thus <span class="math inline">F</span> is
+rigid. This proves necessary Tame Rigidity, not merely the local
+instance.</p>
+<h2 id="cardinal-principles">Cardinal principles</h2>
+<p>At every object arbitrary current extensions are available, by
+current-only tables. There are infinitely many propositions, already
+from the distinct exit singletons. The predicate picking the standard
+Frege numeral denotations counted at <span class="math inline">t</span>
+at each target is admitted: its rows depend only on the target, so all
+the whole-table comparisons required for admission agree. It is an
+inductive test, since the numerals are closed terms and all their
+standard finite sizes are realized by current extensions. It excludes
+any other members of the inductively defined natural numbers. Each such
+numeral therefore has a current witness, proving necessary Potential
+Infinity at <span class="math inline">t</span>.</p>
+<p>For Mathematical Possibilism we use the singleton-individual ordinal
+calculation in <em>An actual S5 point with Rigid Comprehension and no
+necessary Transversal</em>. Its bound uses the three closed well-order
+thresholds on the empty and singleton individual fields: zero, successor
+and limits of rigid subcollections stay within those thresholds. The
+same inductive bound applies here: the individual field is identically
+singleton, the closed thresholds transport as closed terms, and rigid
+subcollections of them have exactly their transported members, by the
+direct-image argument above. The test for membership among the three
+closed thresholds is itself admitted by abstraction. Thus the inexact
+ordinal benchmark at <span class="math inline">Z</span> is finite.</p>
+<p>At <span class="math inline">Z</span> every external subset and graph
+on current entities is an admitted current extension. If a carrier were
+infinite, a countably infinite subset <span class="math inline">Y</span>
+would strictly exceed the benchmark. Its strictly smaller subsets are
+finite, since all external injections are available. For each finite
+<span class="math inline">A\subseteq Y</span> choose <span
+class="math inline">2^{|A|}</span> elements of <span
+class="math inline">Y</span> and use the actual extension of a relation
+coding each subcollection of <span class="math inline">A</span> by its
+extension, assigning the same code to all coextensive predicates. This
+covers nonrigid predicates too. Hence <span class="math inline">Y</span>
+is power-closed, contradicting smallness. Every small complete Boolean
+algebra is therefore finite, with its ordinary Boolean order. For an
+algebra with <span class="math inline">m</span> atoms take the union of
+<span class="math inline">m</span> distinct exit singleton propositions.
+Its principal interval is exactly the powerset of those rows, with all
+subsets admitted. The usual representation by sets of atoms has an
+admitted current graph; the trivial algebra uses bottom. This works
+independently of the carrier type.</p>
+<h2 id="irrecoverability-and-strong-atoms">Irrecoverability and strong
+atoms</h2>
+<p>We now work in C without the model assumptions. Write <span
+class="math display">S(p)=\exists x\,[\Diamond(p\land
+x)\land\Diamond(p\land\neg x)].</span> Not splitting is exactly deciding
+every proposition by entailment. A true atom does not split.
+Self-Atomicity at <span class="math inline">t</span> implies necessary
+existence of a true atom: otherwise a self-atom below the possible
+absence of a true atom contradicts that absence at its realization. Also
+every current atom is a self-atom, by applying Self-Atomicity below
+it.</p>
+<p>Let <span class="math inline">a</span> be a current true atom. If
+<span class="math inline">S(a)</span> were possible, choose a self-atom
+<span class="math inline">b\le S(a)</span> and realize it. A splitting
+test <span class="math inline">x</span> there gives two possibilities
+<span class="math inline">\Diamond(a\land x)</span> and <span
+class="math inline">\Diamond(a\land\neg x)</span>, both entailed there
+by the true atom <span class="math inline">b</span>. Originally <span
+class="math inline">a\le\Diamond b</span>. At a realization of <span
+class="math inline">a\land x</span>, the true atom <span
+class="math inline">a</span> entails <span class="math inline">x</span>,
+persistently excluding <span class="math inline">a\land\neg x</span>.
+This makes <span class="math inline">b</span> impossible, a
+contradiction. Thus <span class="math inline">a</span> is strong.</p>
+<p>Suppose now that failure of Strong Actuality is possible. Choose a
+self-atom <span class="math inline">p</span> below that failure and put
+<span class="math inline">T=S(p)</span>. Wherever <span
+class="math inline">p</span> holds it is a true atom but not strong.
+Hence <span class="math display">p\le\Diamond T,\qquad p\le\neg T,\qquad
+p\le\neg a.</span> The last entailment uses the persistence of the
+strength of <span class="math inline">a</span>.</p>
+<p>At any realization of <span class="math inline">T</span> choose a
+local splitting test <span class="math inline">x</span> and let <span
+class="math display">U=\Diamond(p\land x)\land\Diamond(p\land\neg
+x).</span> At either indicated realization of <span
+class="math inline">p</span>, the true atom <span
+class="math inline">p</span> entails the corresponding side of <span
+class="math inline">x</span>, making <span class="math inline">U</span>
+permanently impossible. Moreover at least one of those two realizations
+makes <span class="math inline">a</span> impossible. Otherwise continue
+each to a realization of <span class="math inline">a</span>. Originally
+<span class="math inline">a\le\Diamond p</span>, since <span
+class="math inline">p</span> is possible. Consequently at the first
+continuation <span class="math inline">\Diamond(p\land x)</span> holds,
+whereas at the second it fails by the persistent entailment <span
+class="math inline">p\le\neg x</span>. This splits <span
+class="math inline">a</span> at the site of the test, contrary to its
+strength.</p>
+<p>Apply Irrecoverability to the original truth <span
+class="math inline">P=a\lor T</span>. At a proposed witness satisfying
+<span class="math inline">T</span>, use the truth <span
+class="math inline">U</span> there. Pass to one of the indicated <span
+class="math inline">p</span>-realizations, where <span
+class="math inline">P</span> is false, and then to a realization of
+<span class="math inline">T</span>, where <span
+class="math inline">P</span> is regained but <span
+class="math inline">U</span> remains impossible.</p>
+<p>For the other case, <span class="math inline">T</span> is originally
+possible since <span class="math inline">p</span> is possible and
+entails <span class="math inline">\Diamond T</span>. At a realization of
+<span class="math inline">T</span> take the side making <span
+class="math inline">a</span> impossible, then regain <span
+class="math inline">T</span> after that <span
+class="math inline">p</span>-realization. This establishes the original
+truth <span class="math display">\Diamond(\neg
+P\land\Diamond(P\land\neg\Diamond a)).</span> The original true atom
+<span class="math inline">a</span> entails this truth. Thus every
+proposed witness satisfying <span class="math inline">a</span> violates
+the recovery requirement for <span class="math inline">a</span> itself.
+Both cases are impossible, proving necessary Strong Actuality. All
+splitting tests in this argument are chosen at their respective sites;
+no identification of different quantifier domains is required.</p>
+<h2 id="paper-references">Paper references</h2>
+<ul>
+<li><strong>Background: Classicism.</strong> Bacon, Andrew, and Cian
+Dorr (2024). Classicism. In Peter Fritz and Nicholas K. Jones (eds),
+Higher-Order Metaphysics, Oxford University Press, pp. 109–190. The map
+was built from the draft dated 16 May 2023, 87 pages, which does not
+differ materially from the published version; all page, proposition and
+footnote locators in this map refer to that draft’s numbering. — §1.3,
+the definition of C</li>
+</ul>
+</body></html>

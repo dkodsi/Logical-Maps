@@ -1,0 +1,107 @@
+id: descending-ordinals
+name: Moves that lower an ordinal
+about: >-
+  These are [[large-set-model|large-set models]], not literally [[action-model|action models]].
+
+
+  What a relation can still do is governed here by a countable ordinal, its *height*, and a move that
+  changes the relation leaves it a height no greater than the move's own index. As in [[ordinal-priority-cofinite-full]],
+  relations are compared at almost all of the moves $H_{i,0},H_{i,1},\dots$ with a given index $i$, so
+  that a property can omit the members of an infinite relation one at a time, and no infinite relation
+  is weakly inextensible at an object of this kind. The new element is a further kind of move, the *reset*,
+  one for each index and each sentence of the signature, which can be used to give the constants new extensions.
+
+
+  [[ordinal-resets]] is the basic model. It also has markers that a move can erase, whose symmetries defeat
+  the choice principles; with one object, it has □Finite Weak Inextensibility, Logical Necessity and □Grz
+  together. The others add arrows to further objects. [[ordinal-exits-finite]] has infinitely many exits
+  at every world, compared at almost all exits only. [[ordinal-portal-3]] drops the markers and has a
+  single exit, to a model chosen so that Finite Rigidity, Tame Rigidity or Rigid Power, true at the source,
+  is not necessary. In [[recurrent-ordinal-double]] *switches* lead back and forth between objects, so
+  that B holds for the sentences of the signature.
+definition: >-
+  At an object of the kind called $R$ there are moves $H_{i,n}$, for a countable ordinal $i$, the *index*,
+  and $n\in\mathbb N$, and a *reset* $J_{i,B}$ for each index $i$ and each closed sentence $B$ of the
+  signature. An entity of relational type is given there by a table, which assigns an extension to each
+  finite word of moves, and which is produced by a system of *states*. Each state has an extension and
+  a countable ordinal *height*, besides any further data mentioned below. Moves of index at least the
+  height change nothing; the others lead to a state whose height is at most their index. After $H_{i,n}$
+  and then $H_{k,m}$ with $k<i$, the state no longer depends on $n$.
+
+
+  Two tables give the same entity if they agree on a tree that at each of its words keeps, for each $i$,
+  all but finitely many $H_{i,n}$, and keeps every reset and every arrow of any other kind described below.
+  What is true throughout such a tree is necessary, except that exits, where there are any, impose a further
+  condition. So a single $H_{i,n}$ acts on tables but not on entities, and this is not literally an [[action-model|action
+  model]].
+parameters: {}
+order:
+  - ordinal-resets
+  - ordinal-exits-finite
+  - ordinal-portal-3
+  - recurrent-ordinal-double
+conditions:
+  - id: two-index-test
+    text: >-
+      Evaluation is at an object of the kind $R$. For any relation $F$ and distinct tuples $b_0,b_1,\dots$ in its extension there is a
+      relation that omits just $b_n$ after $H_{j,n}$, until the next move of lower index, for some $j$ greater
+      than the heights of all of these, and that is full after any exit or switch.
+  - id: two-index-test-everywhere
+    text: >-
+      The same is so at every object of the kind $R$ that can be reached, and at every other object that can be reached all
+      types are finite.
+  - id: markers-and-cuts
+    text: >-
+      There are markers and cuts, with the symmetries of [[ordinal-resets]], and values at any exits may be chosen
+      empty throughout, or full throughout.
+arguments:
+  - id: ordinal-omissions
+    requires:
+      - two-index-test
+    choice: uses
+    by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+    date: '2026-12-24'
+    holds:
+      - finite-weak-inextensibility-r
+    writeup: ordinal-resets
+    text: >-
+      Suppose the extension of $F$ is infinite, and let $b_0,b_1,\dots$ be distinct members of it. Choose countable
+      ordinals $k<j$ greater than the heights of $F$ and of all the $b_n$, and use the relation that omits $b_n$ after $H_{j,n}$. After such a move $F$ still holds
+      of $b_n$, so $F$ does not entail the relation. But a given tuple becomes $b_n$ after $H_{j,n}$ for at most one $n$, or for finitely many when there are cuts: what
+      it becomes after a further move of index $k$ does not depend on $n$, whereas that move leaves each $b_n$ as it was. So every
+      member of the extension of $F$ necessarily has the relation, and $F$ is not weakly inextensible.
+  - id: ordinal-omissions-everywhere
+    requires:
+      - two-index-test-everywhere
+    choice: uses
+    by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+    date: '2026-12-24'
+    holds:
+      - necessary-finite-weak-inextensibility-r
+    writeup: ordinal-resets
+    text: >-
+      The same proof applies at every object of the kind $R$, and at any other object every extension is finite.
+  - id: marker-tests
+    requires:
+      - markers-and-cuts
+      - two-index-test
+    choice: uses
+    by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026
+    date: '2026-12-24'
+    fails:
+      - relational-choice-r
+      - intensional-choice-r
+      - transversal-r
+      - modal-dot-two
+      - countable-boolean-completeness-t
+      - analytic-necessitism
+    writeup: ordinal-resets
+    text: >-
+      *.2* fails since some proposition is made necessary by one reset and impossible by another. *Countable Boolean Completeness*: let
+      infinitely many propositions be true after just the moves $H_{0,n}$ with $n$ in one of infinitely many disjoint infinite sets, one set for each. From any upper bound
+      one can remove one $n$ from each set. *Choice*: the propositions that say that the constant marker $(b,k)$ survives
+      are distinguished by cuts, but once all markers are erased no symmetry can be broken. So the
+      property of being one of them has no instance that can be singled out by an intension, and no admitted relation chooses between the two markers $(b,0)$ and $(b',0)$ from the
+      property of being one or the other. For *Transversal* use the property that holds of the survival of $(b,k)$ for each $k$ with $b$ fixed: a relation with the same
+      extension that is fixed by the translations of $b$ would do without markers for $b$ altogether. *Analytic Necessitism*: the sets of numbers are all represented, so there is a real number structure, but
+      by Finite Weak Inextensibility no infinite property is rigid.

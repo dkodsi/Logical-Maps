@@ -1,0 +1,94 @@
+id: the-repeating-tree-model-with-an-atomic-terminal-object
+name: The repeating-tree model with an atomic sink
+group: invariance-conditions-on-words
+settings: {}
+certificate:
+  source_id: misc
+  produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  recorded_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  checked_by:
+    - >-
+      GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 25 December 2026
+  date: '2026-12-25'
+sources:
+  - >-
+    GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Boolean completeness on a repeating tree, 25 December
+    2026.
+source_names:
+  - Astra via Kodsi, 25 Dec
+references:
+  - paper: bacon-dorr-classicism
+    role: background
+    locator: §1.3, the definition of C
+purpose: >-
+  A new two-object construction, whose root combines a finite-support condition with the requirement that
+  almost all letters repeat what came before. It is designed to combine Atomlessness, □Boolean Completeness,
+  □Inextensible Comprehension and Second-Order Analytic Necessitism with the failure of Self-atoms are
+  atoms and of □Atoms are self-atoms (type t). The proposition true just at the arrows $(w,1_H)$ to the
+  sink becomes an atom wherever it is true, but splits at the root.
+definition: >-
+  Let $I$ be a countably infinite alphabet. The root $A$ has the finite words over $I$ as loops. The
+  other object, $B$, has as loops the monoid $H=(\mathbb R,+)\times\{1,d\}$ with $d^2=d$. The arrows
+  $A\to B$ are the pairs $(w,h)$ of a word, traversed first, and an element of $H$; nothing returns.
+  There is one individual at each object. At $B$ every assignment of extensions to the arrows out is
+  admitted. At $A$ admission is governed by a *template*, a function $T$ assigning to each word a
+  finite set of letters, such that the values of $T$ after $wi$ are the same as after $w$ whenever
+  $i\notin T(w)$. An entity is admitted when some template $T$ satisfies two conditions: its
+  transports along $wi$ and along $w$ are the same whenever $i\notin T(w)$; and it is fixed by every
+  automorphism $g$ of the tree of words that, at each word $w$, fixes the letters in $T(w)$ and, for
+  all but finitely many letters $i$, acts below $wi$ as it does below $w$. (Automorphisms act on
+  words, hence on arrows and on tuples in extensions, leaving $h$ in $(w,h)$ unchanged.) Relational
+  constants have empty extensions, and individual constants denote the one individual. Evaluate at
+  the identity of $A$.
+sigma_scope: any Σ
+meets:
+  one-individual: By construction.
+  infinitely-many-propositions: >-
+    At $A$, for each letter $i$, the proposition that $i$ occurs in the word, whether at a loop or at
+    an arrow to $B$; as template take $\{i\}$ until $i$ occurs and the empty set afterwards. At $B$ every
+    set of loops is a proposition.
+  infinitely-many-propositions-everywhere: >-
+    At $A$, for each letter $i$, the proposition that $i$ occurs in the word, whether at a loop or at
+    an arrow to $B$; as template take $\{i\}$ until $i$ occurs and the empty set afterwards. At $B$ every
+    set of loops is a proposition.
+  split-proposition: >-
+    At the loops, the number of occurrences of a fixed letter $i$ is even; at the arrows $(w,h)$ to $B$,
+    the integer part of the real coordinate of $h$ is even. As template take $\{i\}$ at every word. One
+    more $i$, or one more loop of $B$, changes its truth value.
+  recurrent-proposition: >-
+    At the loops, the number of occurrences of a fixed letter $i$ is even; at the arrows $(w,h)$ to $B$,
+    the integer part of the real coordinate of $h$ is even. As template take $\{i\}$ at every word. It
+    is true at the identity, and one more $i$, or one more loop of $B$, changes its truth value; another
+    changes it back.
+  disjoint-persistent-propositions: >-
+    For two letters $i_0,i_1$: the propositions that the first of them to occur in the word is $i_0$,
+    and that it is $i_1$, at the loops and at the arrows to $B$ alike. As template take $\{i_0,i_1\}$
+    until one of them occurs and the empty set afterwards. What is true at an arrow stays true, since
+    the word is only extended, or no longer changes.
+  crossing-persistent-propositions: >-
+    For two letters $i_0,i_1$: the propositions that the first of them to occur in the word is $i_0$,
+    and that it is $i_1$, at the loops and at the arrows to $B$ alike. As template take $\{i_0,i_1\}$
+    until one of them occurs and the empty set afterwards. What is true at an arrow stays true, since
+    the word is only extended, or no longer changes.
+  pure-named-constant: >-
+    Every relational constant denotes the bottom element of its type, true of nothing at any world.
+  truth-regained-after-losses: >-
+    Fix a letter $i$. Take the proposition true at the words with an even number of $i$s and false at
+    $B$; the template with the constant value $\{i\}$ admits it. Another $i$ makes it false and makes
+    the truth that there had been no more $i$s than there were impossible; one more makes it true again.
+arguments:
+  - id: construction
+    choice: uses
+    holds:
+      - atomlessness
+      - necessary-boolean-completeness-r
+      - necessary-inextensible-comprehension-r
+      - second-order-analytic-necessitism
+    fails:
+      - self-atoms-are-atoms-r
+      - necessary-atoms-are-self-atoms-t
+    writeup: the-repeating-tree-model-with-an-atomic-terminal-object
+    text: >-
+      Hereditary tree symmetries give necessary Boolean completeness and inextensible comprehension without
+      root atoms, while terminal arrows supply both a divisible self-atom and a failure of preservation
+      of atoms.

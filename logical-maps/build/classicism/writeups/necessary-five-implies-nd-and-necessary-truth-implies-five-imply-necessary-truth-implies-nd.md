@@ -13,13 +13,7 @@
 
 ## Proof
 
-Necessitate the composition $p\to\Box_5p\to\Box_{\ne}p$ and distribute the box over the conjunction of the two premises.
-
-## Notes
-
-The boxed form of [[five-implies-nd-and-truth-implies-five-imply-truth-implies-nd]].
-
-Boxed form of a composition or decomposition fact for the chain of necessity operators.
+The necessitated version of [[five-implies-nd-and-truth-implies-five-imply-truth-implies-nd]].
 
 ## Sources
 

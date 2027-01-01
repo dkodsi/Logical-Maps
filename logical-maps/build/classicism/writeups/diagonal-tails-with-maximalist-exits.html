@@ -447,9 +447,9 @@ just the constants 0 and 1. There are at most sixteen such polynomial
 functions. Every member of <span class="math inline">Z</span> is fixed
 by the entire group, including in its core table: the action on
 individuals is trivial and the same function of the two extensions is
-used at every site. Thus <span class="math display">|Z|\ \le\
-2^{|\mathcal P(I^2)\times\mathcal P(I)|}\,|D_\rho(v)|\,16.</span> At
-<span class="math inline">\star</span> membership in <span
+used at every site. Thus <span class="math display">
+|Z|\ \le\ 2^{|\mathcal P(I^2)\times\mathcal P(I)|}\,|D_\rho(v)|\,16.
+</span> At <span class="math inline">\star</span> membership in <span
 class="math inline">Z</span> is an admitted current test by its constant
 extension at core arrows.</p>
 <p>Zero belongs to <span class="math inline">Z</span>. Every subset of
@@ -489,93 +489,87 @@ impredicative ordinal predicate at <span
 class="math inline">\star</span> consequently has its entire extension
 <span class="math inline">H</span> in <span
 class="math inline">Z</span>.</p>
-<h2 id="the-boolean-algebra-of-the-extra-component">The Boolean algebra
-of the extra component</h2>
-<p>Choose a strong limit cardinal <span class="math inline">\mu</span>
-of uncountable cofinality above this bound, for example by iterating the
-power-set cardinal operation for <span
-class="math inline">\omega_1</span> stages above the bound. For each
-<span class="math inline">n</span> and up to isomorphism take all
-nontrivial Boolean algebras <span class="math inline">B</span> of
-cardinality below <span class="math inline">\mu</span> with a <span
-class="math inline">K_n</span>-action by automorphisms for which the
-following hold.</p>
-<ol type="1">
-<li>Each element is fixed by some <span class="math inline">K_m</span>
-for <span class="math inline">m\ge n</span>.</li>
-<li>Every subset invariant under some such <span
-class="math inline">K_m</span> has a supremum in <span
-class="math inline">B</span>.</li>
-</ol>
-<p>These algebras and actions can be chosen from a set. Extend <span
-class="math inline">B</span> to an algebra over the coset set <span
-class="math inline">\Gamma/K_n</span> by taking sections of the copies
-of <span class="math inline">B</span> in <span
-class="math inline">\Gamma\times_{K_n}B</span> with pointwise Boolean
-operations and the induced action on sections. Use its smooth elements.
-For a smooth family of sections, meaning a family invariant as a set
-under a common <span class="math inline">K_j</span>, its projected value
-set in the coset <span class="math inline">gK_n</span> is invariant
-under a sufficiently deep <span class="math inline">K_l</span> after
-identification with <span class="math inline">B</span>: take <span
-class="math inline">l\ge n,j</span> and larger than the prefix level
-where <span class="math inline">g</span> acts. That subgroup fixes the
-coset and commutes with <span class="math inline">g</span>, and the
-second condition supplies a supremum. Coordinatewise suprema give a
-supremum section. It is fixed by <span class="math inline">K_j</span> by
-uniqueness, and is therefore smooth. The section equal to one just at
-<span class="math inline">K_n</span> and zero elsewhere is fixed by
-<span class="math inline">K_n</span>. Its entire lower interval consists
-of the sections on this one coset with arbitrary value in <span
-class="math inline">B</span>, and the identification with <span
-class="math inline">B</span> commutes with <span
-class="math inline">K_n</span>. Take <span class="math inline">L</span>
-to be the smooth elements in the product of all these section algebras,
-acting diagonally. The same coordinatewise proof gives the required
-suprema of all supported families in <span class="math inline">L</span>.
-Each distinguished interval remains an interval by using bottom in the
-other factors.</p>
-<p>Now consider a Boolean algebra admitted as complete and small at
-<span class="math inline">\star</span>. Its carrier and order in actual
-extension are invariant under some <span class="math inline">K_n</span>.
-Every <span class="math inline">K_m</span>-invariant subset of the
-carrier for <span class="math inline">m\ge n</span> has a constant core
-membership table, hence is an admitted family. Completeness supplies its
-actual supremum. All elements are smooth, so the carrier is the
-countable union of its sets of elements fixed by the <span
-class="math inline">K_m</span> for <span class="math inline">m\ge
-n</span>. If its size were at least <span
-class="math inline">\mu</span>, one of those sets would contain a set
-<span class="math inline">Y</span> of size <span
-class="math inline">\mu</span>, because <span
-class="math inline">\mu</span> has uncountable cofinality. All subsets
-of that <span class="math inline">Y</span> and all comparison graphs
-between <span class="math inline">Y</span> and <span
-class="math inline">H</span> are supported, since <span
-class="math inline">Y</span> is pointwise fixed by one <span
-class="math inline">K_m</span> and <span class="math inline">H</span>
-pointwise fixed by <span class="math inline">\Gamma</span>. The current
-comparison therefore puts <span class="math inline">H</span> strictly
-below <span class="math inline">Y</span>. Every <span
-class="math inline">A\subseteq Y</span> of smaller cardinality has <span
-class="math inline">2^{|A|}&lt;\mu</span>, and that many elements of
-<span class="math inline">Y</span> can code its subsets using a
-supported membership graph. These external cardinal comparisons also
-give the internal comparisons on subcollections of this pointwise fixed
-<span class="math inline">Y</span>. This contradicts smallness.</p>
-<p>The algebra thus has cardinality below <span
-class="math inline">\mu</span> and its transferred <span
-class="math inline">K_n</span>-action appears in the list defining <span
-class="math inline">L</span>. At the core take the proposition whose
-core and old values are bottom and whose sink value is the distinguished
-unit for this factor and coset. Propositional entailment below it is
-exactly the ground order on that sink interval, because the sink box
-tests equality with top. Its interval is the given algebra. The
-isomorphism graph in actual extension is <span
-class="math inline">K_n</span>-invariant and so is represented by a
-constant core table. Bottom covers the trivial algebra. This proves
-revised Mathematical Possibilism at <span
-class="math inline">\star</span>.</p>
+<h2 id="supported-boolean-intervals">Supported Boolean intervals</h2>
+<p>Here is a common construction for the fixed point and the <a
+href="supported-stone-pairs.html">supported Stone pairs</a>. It applies
+to a group <span class="math inline">G</span> with a countable family of
+support subgroups <span class="math inline">U</span>. Finite
+intersections and conjugates of support subgroups must each contain a
+support subgroup. An element or a family is <em>supported</em> if some
+such subgroup fixes it, in the latter case as a set. Here <span
+class="math inline">G=\Gamma</span> and the subgroups are <span
+class="math inline">K_n</span>. For conjugation by <span
+class="math inline">g</span> acting on prefixes of length <span
+class="math inline">r</span>, every <span class="math inline">K_m</span>
+with <span class="math inline">m\ge n,r</span> lies in <span
+class="math inline">gK_ng^{-1}</span> by commutation.</p>
+<p>Choose a strong limit <span class="math inline">\mu</span> of
+uncountable cofinality above the ordinal bound, for example by iterating
+power sets for <span class="math inline">\omega_1</span> steps. For each
+<span class="math inline">U</span> take all presentations on cardinals
+below <span class="math inline">\mu</span> of nontrivial Boolean
+algebras <span class="math inline">A</span> with a <span
+class="math inline">U</span>-action by automorphisms. Require each
+element supported and each supported subset to have a supremum, using
+support subgroups contained in <span class="math inline">U</span>.</p>
+<p>Over <span class="math inline">G/U</span> take the copies of <span
+class="math inline">A</span> in <span class="math inline">G\times_U
+A</span>, with <span class="math inline">(gu,a)</span> identified with
+<span class="math inline">(g,ua)</span>. Form the product of the section
+algebras for all presentations, retaining the supported elements under
+the induced <span class="math inline">G</span>-action. This is a Boolean
+algebra <span class="math inline">L</span> by the intersection
+condition. For a family fixed by <span class="math inline">V</span> the
+values in the copy at <span class="math inline">gU</span>, identified
+with <span class="math inline">A</span> using <span
+class="math inline">g</span>, form a set invariant under <span
+class="math inline">U\cap g^{-1}Vg</span>. This contains a support
+subgroup. Take the supremum there and do this at every coordinate. The
+result is fixed by <span class="math inline">V</span> by uniqueness, so
+belongs to <span class="math inline">L</span> and is the supremum. The
+unit concentrated at the identity coset of a single presentation is
+fixed by <span class="math inline">U</span>. The interval below it is
+<span class="math inline">U</span>-equivariantly isomorphic to <span
+class="math inline">A</span>, since each value supported in <span
+class="math inline">A</span> gives a supported section concentrated
+there.</p>
+<p>To use this at a <strong>fixed</strong> evaluation, assume every
+entity is supported, every supported current relation is admitted and
+the ordinal benchmark <span class="math inline">H</span> is pointwise
+fixed with <span class="math inline">|H|&lt;\mu</span>. If a carrier has
+size at least <span class="math inline">\mu</span>, countably many
+supports and <span
+class="math inline">\operatorname{cf}(\mu)&gt;\omega</span> give a
+subset <span class="math inline">Y</span> of size <span
+class="math inline">\mu</span> fixed pointwise by a common subgroup. All
+subsets of <span class="math inline">Y</span> and all comparison graphs
+with <span class="math inline">H</span> are admitted, so <span
+class="math inline">H&lt;Y</span> internally. Every internally smaller
+<span class="math inline">A\subseteq Y</span> has external size below
+<span class="math inline">\mu</span>, since any external bijection would
+be supported. We can code its subsets by <span
+class="math inline">2^{|A|}&lt;\mu</span> members of <span
+class="math inline">Y</span> using a supported membership graph. This
+makes <span class="math inline">Y</span> power-closed and contradicts
+revised smallness.</p>
+<p>Thus every revised-small complete Boolean algebra has size below
+<span class="math inline">\mu</span>. Some <span
+class="math inline">U</span> fixes its carrier and order, and every
+supported subfamily has a supremum by admitted completeness. Transfer
+this <span class="math inline">U</span>-action and order to the
+carrier’s cardinal. The resulting presentation occurs above, with an
+isomorphism to the indicated interval whose graph is supported by <span
+class="math inline">U</span>. So whenever <span
+class="math inline">L</span> occurs as an independent factor of the
+proposition order, take bottom in the other factors to obtain the
+required principal interval. Bottom itself represents the trivial
+algebra.</p>
+<p>At <span class="math inline">\star</span> all these hypotheses hold.
+A supported current relation has its constant core table. The benchmark
+lies in <span class="math inline">Z</span>, pointwise fixed. The sink
+order is exactly the order of <span class="math inline">L</span> since
+its box tests equality with top. This proves revised Mathematical
+Possibilism there.</p>
 <h2 id="the-choice-failures">The choice failures</h2>
 <p>At <span class="math inline">\star</span> the proposition true only
 there and bottom in both other coordinates is a true strong atom. To
@@ -611,39 +605,14 @@ long nonzero tail prefix can be permuted to any other while fixing the
 all-zero prefix. Consequently its only invariant clopen parts are the
 empty set and the whole cylinder. This contradicts the requirement on
 <span class="math inline">q</span>.</p>
-<p>Transversal itself fails at <span class="math inline">u</span>. For a
-finite-prefix permutation <span class="math inline">g</span>, let the
-property <span class="math inline">F_g</span> of propositions have core
-value at site <span class="math inline">x\in C</span> equal to the test
-that <span class="math inline">g(x)</span> belongs to the argument’s
-core clopen. Give it empty extension at <span
-class="math inline">\star</span> and bottom elsewhere. This is supported
-by every sufficiently deep tail group. If a selector of coextension
-classes is fixed by <span class="math inline">K_n</span>, take <span
-class="math inline">g</span> to flip bit <span
-class="math inline">n+1</span> and <span
-class="math inline">z=g(u)</span>. Its unique selected representative
-<span class="math inline">Y</span> for <span
-class="math inline">F_g</span> at <span class="math inline">u</span>
-satisfies <span class="math inline">Y(p)</span> there iff <span
-class="math inline">z</span> belongs to the core clopen of <span
-class="math inline">p</span>. Every element of <span
-class="math inline">K_n</span> fixing <span class="math inline">u</span>
-and <span class="math inline">z</span> fixes <span
-class="math inline">Y</span> as a whole entity, by uniqueness. Choose
-<span class="math inline">m&gt;n</span> with <span
-class="math inline">K_m</span> fixing <span
-class="math inline">Y</span>. Let <span class="math inline">k</span>
-flip bit <span class="math inline">m+1</span>, and let <span
-class="math inline">l\in K_n</span> exchange two sufficiently long tail
-prefixes, fixing <span class="math inline">u,z,k(u)</span> and moving
-<span class="math inline">k(z)</span>. These four tail prefixes can be
-distinguished using bits <span class="math inline">n+1,m+1</span>. Then
-<span class="math inline">k^{-1}lk</span> fixes <span
-class="math inline">u,Y</span> and moves <span
-class="math inline">z</span>, contrary to the characterization of <span
-class="math inline">Y</span> on Cantor clopens with bottom other
-coordinates. This is the conjugation argument of the <a
-href="supported-diagonal-tail-permutations.html">original diagonal-tail
-example</a>, applied to the enlarged typed domains.</p>
+<p>For Transversal apply the <a
+href="supported-diagonal-tail-permutations.html">diagonal tail
+argument</a> at <span class="math inline">u</span> to the core traces on
+<span class="math inline">C</span>. All Cantor clopens occur with bottom
+in the other coordinates. The shifted evaluation table uses the whole
+proposition domain as input, reads just its Cantor trace, and is empty
+at <span class="math inline">\star</span> with both projections bottom.
+These values are preserved by the action, so the tail group beyond the
+flipped bit supports the entire property. Uniqueness of a selected
+representative would fix all three of its coordinates.</p>
 </body></html>

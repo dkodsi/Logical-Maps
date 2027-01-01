@@ -1,0 +1,108 @@
+id: reverse-cohen-entrances
+name: From a Cohen extension back to its ground
+certificate:
+  source_id: misc
+  produced_by: GPT-6.3 Astra (OpenAI) in New R-to-T, prompted by Daniel Kodsi
+  recorded_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  checked_by:
+  - GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent checks of the ground sequence restriction and Functional Choice, and of the term equations, finite histories and change in analysis, 26 December 2026
+  date: '2026-12-26'
+sources:
+- GPT-6.3 Astra (OpenAI) in New R-to-T, prompted by Daniel Kodsi, From the Cohen extension back to its ground, 26 December 2026.
+source_names: ["Astra via Kodsi, 26 Dec"]
+references:
+- paper: bacon-dorr-classicism
+  role: background
+  locator: Appendices D and E, action models and intensional extensionality.
+group: reduced-power-retractions
+settings:
+  ground:
+    text: >-
+      Start in the constructible universe, the *ground*, and add $\aleph_2$ Cohen reals. The first root is built in the extension and
+      the sites are built in the ground.
+  stages: two
+  bound:
+    text: >-
+      There is an entrance index $p$ for each forcing condition. The sets that count as negligible are those outside an ultrafilter
+      $U$ of the extension, which contains, for each condition $q$ in the generic filter, the set
+      of the conditions at least as strong as $q$.
+  coordinates:
+    text: >-
+      At a root an entity of relational type has two coordinates. One is its actual extension, any set of
+      tuples of root arguments in the extension. The other is the [[reduced-returns|germ]], modulo $U$, of a sequence of sets
+      of tuples of site arguments, one set for each index; the whole sequence must belong to the
+      ground.
+  loops: none
+  return:
+    text: >-
+      At the site with index $p$ a relational entity also has two coordinates: an actual extension, which is any set of tuples in the
+      ground, and a return coordinate. The return coordinate is an entity of the Boolean-valued root taken modulo an ultrafilter $K_p$ that belongs to
+      the ground and contains $p$: that is, a name for a root entity, two names being identified when the Boolean value of their
+      equality belongs to $K_p$. The return projects to it.
+  entrances:
+    text: >-
+      An entrance gives a root entity, at almost every site, the set that its sequence has there and a
+      fixed name of the entity as return coordinate. It leads to the ultraproduct of the sites modulo $U$. Later stages alternate
+      ultraproducts of this kind and Boolean ultrapowers by the $K_p$, along chains of every finite length.
+  excursion:
+    text: There are no other entrances.
+  terminals: none
+  individuals:
+    text: The individuals are the natural numbers at the first root and at each site, unaffected by the moves.
+  names: zero-top
+purpose: >-
+  Reverses the direction of the forcing step in [[cardinal-ideal-retraction-with-cohen-returns]]. Shows that
+  analysis, second-order analysis and CH can be contingent although Functional Choice holds and Atomicity is necessary, with only four propositions at each root
+  and eight at each site.
+sigma_scope: any Σ
+meets:
+  pure-named-constant: Every relational constant denotes the top element of its type.
+  actual-world-regained-at-a-loss-everywhere: >-
+    At a root let $a$ be true there and false after every entrance. After an entrance the proposition true
+    there, with $\bot$ as its return coordinate, is impossible once the return has made $a$ true again. At a site
+    the proposition true there with $\bot$ as its return coordinate is false for good once it is false.
+  nested-futures-everywhere: >-
+    A proposition of a root that is necessary at some world seen from there becomes necessary at the next root, so it was
+    the top element already. A proposition of a site that is necessary at some later world returns
+    to the top element, so it is true at every later world.
+arguments:
+- id: prediction
+  holds: [functional-choice-r]
+  choice: uses
+  writeup: reverse-cohen-entrances
+  text: >-
+    Let $F$ select an output for each input at the root; it may be new in the extension. For each input $x$ let $b$ be the sequence
+    of $F(x)$. Some condition in the generic filter decides which sequence of the ground $b$ is. At a site
+    whose index is at least as strong a condition, the return coordinate of $x$ determines $b$, and so the set that
+    is wanted there. This one rule serves for all inputs and all sites and belongs to the ground, so there is a function that has the values of $F$.
+- id: coordinate-orders
+  holds: [necessary-atomicity-r, necessary-boolean-completeness-t, necessary-actuality, modal-well-ordering-r]
+  choice: uses
+  writeup: reverse-cohen-entrances
+  text: >-
+    The order of entailment is the product of an algebra of all subsets with, at a root, an ultraproduct of such algebras, and at
+    a site a Boolean ultrapower of the order of the root; each of these is atomic. The propositions are four or eight in number. The proposition
+    that is true only at the present stage entails every truth. For Modal Well-Ordering choose a well-order of the root domain in the
+    extension and, in the ground, one of the domain of each site.
+- id: change-of-universe
+  fails: [necessity-of-analysis, necessity-of-second-order-analysis, non-contingency-of-ch]
+  choice: uses
+  writeup: reverse-cohen-entrances
+  text: >-
+    Sets of numbers are among the entities of type $et$, and every set of tuples is an actual extension in the universe
+    concerned. So at the root CH fails and some real is not constructible, while at the sites, whose universe is the constructible one, CH is true and every real is
+    constructible.
+- id: numbers-at-both-kinds
+  holds: [necessary-axiom-of-infinity-e]
+  fails: [necessary-potential-infinity-t, infinity-t, necessary-finite-rigidity-r]
+  choice: uses
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-27'
+  text: >-
+    These are first-order facts about the root and the sites, which pass to all later stages because these
+    are ultraproducts and Boolean ultrapowers of them. *Axiom of Infinity at $e$*: the individuals are the natural numbers, and the set of the properties
+    with a finite extension is an actual extension, being a set of the universe concerned. *At type $t$* there are never more than eight propositions, so no number
+    above eight is ever counted. *Finite Rigidity* fails at a site: let $a$ be a property of individuals at the root, and let $F$ hold, at the
+    site, of infinitely many properties that have different extensions there and all have $a$ as return coordinate,
+    with the haecceity of $a$ as the return coordinate of $F$. Every move away from the site begins with the return, after which $F$ holds of just $a$, which is what each of its
+    instances has become. So $F$ is rigid, and it is infinite.

@@ -52,16 +52,17 @@ topics/<topic>/provenance/<id>.yaml   provenance moved verbatim out of model rec
 topics/<topic>/groups/<id>.yaml       a model group: shared definition and shared arguments for models written as arguments
 topics/<topic>/conditions.yaml        conditions a model may meet, which general arguments require
 topics/<topic>/arguments/<id>.yaml    a general argument: any model record meeting its conditions gets it
+topics/<topic>/visibility.yaml       optional: which verdicts pass between a model and one it `sees`
 topics/<topic>/papers.yaml           source-paper catalogue and external links
 topics/<topic>/ratings.yaml          optional interest ratings (0–3 stars) for models and results
 topics/<topic>/sources/              documents authorised for redistribution
 schema/                               JSON schemas
-scripts/pmap.py                       validate · build · bundle · status · lynchpins · new-topic · new-principle · new-result · new-model · selftest
+scripts/pmap.py                       validate · build · bundle · data · status · lynchpins · new-topic · new-principle · new-result · new-model · selftest
 viewer/template.html                  the map; data embedded at build
 topics/<topic>/writeups/<id>.md       optional hand-written write-up (LaTeX math ok); otherwise generated from the record
 topics/<topic>/lean/                  Lean sources, copied into the build when present
 topics/<topic>/verification/          standalone replay packages (their own Lake projects and proof data); kept in the repository, left out of the site's downloads
-build/<topic>/                        index.html (viewer), conjectures-<hash>.js (the Conjectures tab's data, loaded when the tab opens; data.json has it inline), data.json, source.zip, <topic>-map.zip, writeups/<id>.{md,html}, sources/, lean/, math/, favicon.png
+build/<topic>/                        index.html (viewer), conjectures-<hash>.js (the Conjectures tab's data, loaded when the tab opens), model-details-<n>-<hash>.js (on a large map, the text of its models and groups, loaded with their pages), data.json.gz (all of the viewer's data), source.zip, <topic>-map.zip, writeups/<id>.{md,html}, sources/, lean/, math/, favicon.png
 ```
 
 ```
@@ -143,13 +144,12 @@ produces it too, and the viewer offers it as the first download. Unpack it anywh
   OPEN-QUESTIONS.md   conjectures, open pairs, unknown model verdicts, and how to record an answer
   README.md           the semantics, the record formats, and the sourcing rules
   AGENTS.md CLAUDE.md the same rules in imperative form, picked up automatically by coding agents
-  data.json           the records, with the background and extraction prose included
   topics/<topic>/     the editable YAML tree, write-ups, checks, and the source documents
   scripts/ schema/ viewer/ Makefile requirements.txt
 ```
 
-`python3 scripts/pmap.py validate`, `status` and `build` all run inside the unpacked
-bundle, so an editor can add a record and check it without the rest of this repo.
+`python3 scripts/pmap.py validate`, `status`, `build` and `data` (all the records as one
+JSON file) run inside the unpacked bundle, so an editor can add a record and check it without the rest of this repo.
 The topic folder is portable: copy `topics/<topic>/` back over this repo's copy.
 
 ## Lean
@@ -499,6 +499,13 @@ tints each principle by whether it holds in all of those models, fails in all, o
 them. Lists of witnesses gather a group's models into one entry the same way, and the
 group page dims the rows that do not fit the explorer's assumptions.
 
+**A member's own versions.** When only one member comes in a certain set of versions, its record
+declares the parameter itself, under `parameters`, written as a group's are; its `settings` give
+the version it is, its `definition` may have the parameter's slot, and `when` may name it. The
+variants are generated in the same way. A group's parameters are for ways in which several members
+differ. A shared argument that belongs to some members, and has no condition to say which, lists them
+under `members`.
+
 **The metatheory as a parameter.** A value marked `choiceless: true` reads the construction
 in ZF with a named hypothesis instead of with the axiom of choice (`metatheory` in
 `full-action-models`, whose values are `choice`, `no-countable-choice-reals`, ZF with a
@@ -556,6 +563,32 @@ model's general arguments after its group's, and lists on a group's page the gen
 arguments its models use and the conditions every member meets. A general argument, and
 a reason for meeting a condition, are where Lean references will attach: a theorem for
 the argument, a theorem that the model has the property for the reason.
+
+### Models that see others
+
+When every closed pure sentence necessary at one model is true at another, as when an arrow
+leads from the first model's actual object to the second's, verdicts pass between the two. The
+first model's record says so once:
+
+```yaml
+sees:
+- model: other-model                 # the id of a model or of one of its variants
+  text: …                            # why what is necessary here is true there
+  by: …
+  date: …
+  when: {size: two}                  # optional: only at these settings of this model
+```
+
+The topic's `visibility.yaml` says which verdicts pass. For `boxed` principles, the necessitation
+fails here when the principle fails there, and the principle holds there when its necessitation
+holds here. `persistent` principles are such that C proves they are necessary if true, so they
+pass from here to there when they hold, and from there to here when they fail; `inherited`
+principles pass the other way. `impure` principles contain constants of Σ and never pass.
+`uniform` names a principle on which, if it holds here, the two models agree about every pure
+principle. A link reaches the variants of this model that differ from it only in
+`ignored_settings`. The loader (`apply_sees`) turns each link into arguments that give only
+verdicts not already recorded or derivable, repeating until nothing is added; so do not write
+those arguments by hand, and do not record a link whose reason has not been checked.
 
 ## Viewer
 
@@ -721,12 +754,17 @@ double-click or press Enter to reset. The height is remembered. Opening or closi
 details does not cover or resize the graph. The panel lists selected principles with expandable
 definitions and individual remove buttons.
 
-The Conjectures tab shares the background controls. Its sections collapse:
+The Conjectures tab shares the background controls. Its sections collapse. In order they are
+**Conjectures**, **Core Questions**, **High-Value Questions**, **Interesting Questions** and
+**Automatically Generated Conjectures**. Equivalent premise combinations share a line, with their
+common premises stated once: A ∧ (B or C ∧ D). The ⊢ (or ⊬) in each question opens it in the
+Theory Explorer, which then assumes the background, the premises (of every equivalent combination)
+and the denial of the conclusion (of every equivalent one), and lists the models that fit.
 **High-Value Questions** ranks open questions by the harmonic mean of what the
 two answers would settle. If each answer is as likely as the map leaves room
 for it, inversely to how much it would settle, that is the number of other
 questions an answer is expected to settle, so a question that only matters if
-it comes out the implausible way sinks. **Core Questions**, below it, keeps only
+it comes out the implausible way sinks. **Core Questions**, above it, keeps only
 the implications of the form ⊢ C (no premises), A ⊢ C (one premise, C a principle or ⊥), A ∧ B ⊢ ⊥,
 or A ∧ B ⊢ C where C ⊢ A and C ⊢ B are already established (whether C is
 equivalent to A ∧ B), with no model checks; it ranks them by the geometric mean of how many core
@@ -734,6 +772,23 @@ questions each answer would settle, the question itself included, so that a
 question one of whose answers would settle much still rises; and it says how many
 of them are open, with the share to a tenth of a percent. Both descriptions use
 the full width, with their counts on a line of their own. A group of equivalent questions is core when one of its forms is.
+**Interesting Questions** goes beyond two premises: open questions with up to four whose
+principles are related, in that they tend to occur in the same results. Two principles are as
+related as the cosine similarity of their rows in the table of how many proved results mention
+each pair, and a question as its least related pair. A question about one or two principles (⊥
+aside) is always listed. One about three, four or five is listed when it is at least as related as
+the bar that 90%, 75% or 50% of the recorded results with two or more premises clear (each scored
+without itself); one with four premises only if also every question left by dropping a premise is
+refuted. The open strengthenings of a recorded result by one change
+are listed too: a premise dropped or replaced by a weaker principle, or a stronger conclusion.
+Each answer is scored by the other questions on the list it would settle, and the question by
+the arithmetic mean with "if no" weighted three to one, which favours weaker and so likelier
+implications. The rows are then chosen one at a time, a question counting half as much for each
+earlier row that would settle it, and no principle (its boxed form and other types counted with it) occurs
+more than five times in each run of thirty. A map with fewer than twenty such results, or with
+over a quarter of its questions open, has no such list. `Lynchpins.interesting` makes it.
+The line above it counts every question that qualifies, settled or open; equivalent ones, which
+share a row, count separately, as in the other two shares.
 **Automatically Generated Conjectures**
 lists the same questions by their larger side, each stated as the answer to
 expect: ⊢ when a refutation would settle more, ⊬ when a proof would, with "if

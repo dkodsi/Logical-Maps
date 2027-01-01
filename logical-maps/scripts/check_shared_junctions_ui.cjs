@@ -1,6 +1,7 @@
 // NODE_PATH=/path/to/node_modules node scripts/check_shared_junctions_ui.cjs
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const {JSDOM,VirtualConsole}=require('jsdom');
+const siteData = require('./site_data.cjs');
 const root=path.resolve(__dirname,'..'),template=fs.readFileSync(path.join(root,'viewer/template.html'),'utf8');
 const pages=[],errors=[];
 const rule=(id,premises,conclusion,status='proved',source_id='paper')=>({id,premises,conclusion,status,certificate:{source_id,lean:'none'},sources:['Fixture'],source_names:['Fixture']});
@@ -56,7 +57,7 @@ try{
  const signed=page({...fixture,results:[rule('abc',['a','b'],'c'),rule('acd',['a','c'],'d')]});
  signed.window.eval("state.negativeShown=new Set(['b','c','d']);renderAll(true)");uniqueJunctions(graph(signed));
  // Real topic across the default and named backgrounds, with conjectures enabled.
- const real=page(JSON.parse(fs.readFileSync(path.join(root,'build/unbounded-utility/data.json'),'utf8')));
+ const real=page(siteData('unbounded-utility'));
  for(const preset of [null,'du','dtu']){real.window.resetBackground();if(preset)real.window.addBackgroundPreset(preset);real.window.document.getElementById('show-conj').checked=true;real.window.eval('state.showConj=true;renderAll(true)');uniqueJunctions(graph(real));assert.ok(real.window.eval("layout.edges.every(e=>!e.geometry.d.includes('NaN'))"));}
  assert.deepEqual(errors.map(String),[]);
  console.log('PASS: shared conjunctions, background merging, separate signed inputs, source/conjecture preservation, targeted hover, and inspectable solid derived proofs.');

@@ -1,0 +1,18 @@
+id: necessary-relational-choice-movable-outputs
+requires:
+- movable-outputs-somewhere
+choice: free
+fails:
+- necessary-relational-choice-r
+by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+date: '2026-12-26'
+text: >-
+  Suppose $S$ is a functional subrelation of $U$ at the world in question. Take the $x$ that the
+  condition gives for $S$. Since $S$ is functional, it relates $x$ to exactly one $y$, and $U$
+  relates $x$ to $y$, as $S$ is a subrelation of $U$. Let $\pi$ be the permutation given for this
+  $y$. It preserves the extension of $S$ and fixes $x$, so $S$ also relates $x$ to $\pi y$, and
+  $\pi y\ne y$. So $S$ is not functional. But $U$ is serial, so Relational Choice fails at the
+  world in question for $U$. In the first usual case, $U$ is $\lambda Xy\, .\,Xy\lor\neg\exists
+  z\, .\,Xz$, a closed term, and $x$ is defined from $a$ and $b$, so both are in the domains of
+  any model; $\pi$ comes from a symmetry of the model and exchanges $a$ and $b$, and so fixes $x$.
+  So Relational Choice is not necessary at the evaluation object.

@@ -1,0 +1,36 @@
+id: mckinsey-and-pure-b-imply-no-pure-contingency
+premises:
+- mckinsey
+- pure-b-r
+conclusion: no-pure-contingency-r
+status: proved
+certificate:
+  source_id: misc
+  produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  recorded_by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  checked_by:
+  - Claude Opus 5.6 (Anthropic), prompted by Cian Dorr, 25 December 2026
+  date: '2026-12-25'
+sources:
+- GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Two sufficient conditions for Necessity of Second-Order
+  Analysis, 24 December 2026, section “Modal collapse for closed pure sentences”.
+- GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Pure recurrence and the McKinsey principle, 25 December
+  2026.
+source_names:
+- Astra via Kodsi, 24 Dec
+- Astra via Kodsi, 25 Dec
+references:
+- paper: bacon-dorr-classicism
+  role: background
+  locator: §1.3, the definition of C
+proof: >-
+  Let $P$ be a closed pure sentence and suppose $P$ and $\Diamond\neg P$. B for pure sentences at $P$ gives
+  $\Box\Diamond P$, so $\Diamond\Box P$ by McKinsey. At the closed pure sentence $\Diamond\neg P$ it gives
+  $\Box\Diamond\Diamond\neg P$, and hence $\Box\Diamond\neg P$ by 4, that is, $\neg\Diamond\Box P$: a
+  contradiction. So $P\to\Box P$. The write-up shows that the possibility of McKinsey is enough.
+notes: >-
+  Stated as a result of its own at Cian Dorr’s suggestion that the map lacked an intermediary here. It replaces
+  four results of Daniel Kodsi’s pull request #37, each of which now follows from it and results already on the
+  map: McKinsey and B for pure sentences imply the Necessity of Arithmetic and the Necessity of Second-Order
+  Analysis; □McKinsey and B for pure sentences imply Converse Witnessed Possibility; and so do Grz and B for pure
+  sentences. [[signature-b-r-and-mckinsey-imply-no-contingency-signature-r]] is the version for sentences of Σ.

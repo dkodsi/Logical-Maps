@@ -1,0 +1,46 @@
+id: irrecoverability-excludes-recurrent-splitting
+premises:
+- irrecoverability
+- self-atomicity-t
+conclusion: necessary-two-hat-implies-nd-necessity
+status: proved
+certificate:
+  source_id: misc
+  produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, for the original argument and its strengthening.
+  recorded_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  checked_by: []
+  date: '2026-12-25'
+sources:
+- GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Self-atoms, recurrence and recovery, 25 December
+  2026.
+- GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Irrecoverability and repeated failure of the two-hat comparison, 25 December 2026.
+- GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Irrecoverability and the loss of a truth, 25 December 2026.
+source_names:
+- Astra via Kodsi, 25 Dec
+- Astra via Kodsi, 25 Dec
+- Astra via Kodsi, common proof, 25 Dec
+references:
+- paper: bacon-dorr-classicism
+  role: background
+  locator: §1.3, the definition of C
+proof: >-
+  Say that $L(p)$ if $p$ is true but could not be true in the way Irrecoverability asks for. Self-Atomicity gives
+  a true strong atom, which with claim (1) of the proof of
+  [[irrecoverability-and-barcan-t-imply-necessary-irrecoverability]] implies that $\Box\neg L(p)$ for every $p$.
+  If the conclusion is false, some self-atom entails that two-hat necessities are not all ND-necessary, but claim
+  (2) there shows that it entails that they are.
+notes: >-
+  This strengthens the original conclusion, necessary Strong Actuality, by
+  [[self-atomicity-t-implies-necessary-actuality]] and
+  [[necessary-actuality-and-necessary-two-hat-implies-nd-imply-necessary-strong-actuality]]. The
+  independent mathematical review by GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, on 25
+  December 2026 covered the original conclusion only.
+changes:
+- date: '2026-12-25'
+  by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  summary: >-
+    Applied the common loss test to the stronger two-hat conclusion.
+- date: '2026-12-26'
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  summary: >-
+    Restated the proof in the object language, with no substantive change to the argument.

@@ -1,0 +1,333 @@
+id: paired-terminal
+name: Paired sites with a common endpoint
+group: paired-points-at-three-stages
+settings:
+  exit: terminal
+parameters:
+  exit:
+    text: What follows the stages, what precedes them, and the evaluation point.
+    generate: true
+    values:
+      terminal:
+        label: common sink
+        text: >-
+          There is also a [[terminals|sink]] $T$, and countably many further objects from which the only
+          arrows are the identity and one arrow to $T$. Each stage has one arrow to each of these objects
+          and one to $T$. An entity at a stage has, besides its extensions at the stages, an arbitrary
+          extension at each of these objects and at $T$. Evaluation is at stage $0$.
+      invariant-cluster:
+        label: root and final cluster
+        text: >-
+          After the stages come countably many further objects, with exactly one arrow from each of them
+          to each other and from each stage to each of them. Before the stages comes a [[roots-and-entrances|root]]
+          $R$ with one arrow to every other object and only the identity to itself. An entity at $R$ has
+          an arbitrary extension at $R$ and at each of the final objects; its extension at each stage
+          must be invariant under all the symmetries of that stage. An entity at a stage likewise has
+          arbitrary extensions at the final objects. Evaluation is at $R$.
+      invariant-terminal:
+        label: root and common sink
+        text: >-
+          After the stages comes a [[terminals|sink]] $T$, with one arrow to it from each stage. Before
+          them comes a [[roots-and-entrances|root]] $R$ with one arrow to every other object and only
+          the identity to itself. An entity at $R$ has an arbitrary extension at $R$ and at $T$; its extension
+          at each stage must be invariant under all the symmetries of that stage. An entity at a stage
+          likewise has an arbitrary extension at $T$. Evaluation is at $R$.
+certificate:
+  source_id: misc
+  produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  recorded_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  checked_by:
+    - GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
+  date: '2026-12-24'
+sources:
+  - >-
+    GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Paired sites with a common terminal or final cluster, 24 December
+    2026.
+source_names:
+  - OpenAI via Kodsi, 24 Dec
+references:
+  - paper: bacon-dorr-classicism
+    role: background
+    locator: §1.3, the definition of C
+sigma_scope: any Σ
+purpose: >-
+  Uses three stages of [[symmetric-integer-paired-stages]], with two coordinates and arrows that disturb
+  only finitely many doublets, and adds a common end. The common end gives □.2. Evaluated at the middle
+  stage the model has □Intensional Choice, □Boolean Completeness and Mathematical Possibilism, while neither
+  are 5-necessities all two-hat necessary nor two-hat necessities all ND-necessary. Evaluated at a root
+  placed before the stages it has Transversal Choice without Intensional Choice.
+definition: >-
+  There is a single individual. Individual constants denote it, and relational constants the universal
+  relation.
+
+
+  {{exit}}
+meets:
+  pin-amalgamation: >-
+    Match shared intact images before separating doublets. Only finitely many defects remain. At the root and at the
+    arrows to the final objects, pointwise unions and intersections suffice.
+  one-individual: There is a single individual at every object, by definition.
+  directed-arrows-everywhere: >-
+    Any two arrows are followed by the one arrow to the sink, or in the version with a final cluster by
+    the one arrow to a given final object.
+  dead-end-arrows-everywhere:
+    when:
+      exit:
+        - terminal
+        - invariant-terminal
+    text: The arrow to the sink $T$.
+  finitely-many-propositions-somewhere:
+    when:
+      exit:
+        - terminal
+        - invariant-terminal
+    text: The sink $T$ has two propositions.
+  boundedly-many-propositions-somewhere:
+    when:
+      exit:
+        - terminal
+        - invariant-terminal
+    text: The sink $T$ has two propositions and sees only itself.
+  fewer-propositions-after:
+    when:
+      exit:
+        - terminal
+        - invariant-terminal
+    text: >-
+      The evaluation object has more than two propositions, and the sink $T$, which sees only itself,
+      has two.
+  finite-reachable-object:
+    when:
+      exit:
+        - terminal
+        - invariant-terminal
+    text: >-
+      The sink $T$ has one individual and one arrow, so finitely many entities of every type. Evaluated
+      at stage $0$, the propositions false at the stages and at $T$ and true at an arbitrary set of the
+      countably many objects before $T$ are fixed by the symmetries, so every set of $k$-tuples of them
+      is the extension of an admitted relation, and they carry a real number structure. Evaluated at $R$,
+      every set of tuples is an extension, and there are continuum many properties of propositions, since
+      at a stage the propositions that $n$ given doublets are collapsed lie, for different $n$, in different
+      orbits under the symmetries, and any union of orbits may be the extension there; so there is a real
+      number structure of properties of propositions.
+  invariant-codomain-intensions: >-
+    An intension whose extension at an arrow depends only on the arrow's target has an empty pin, and
+    at a stage it is symmetric when its values are closed under the symmetries. At $R$ the extension at
+    a stage must be closed under them too, and the other extensions are arbitrary. Identity is literal.
+  finite-extension-properties-everywhere: >-
+    The property that holds, at every arrow, of the properties with finite extension there depends only
+    on the target of the arrow, and the symmetries preserve finiteness; so it is admitted at every object.
+    Identity is literal.
+  infinitely-many-propositions-everywhere:
+    when:
+      exit: invariant-cluster
+    text: >-
+      Propositions about which of the infinitely many final objects an arrow leads to, false at all other
+      arrows.
+  infinitely-many-propositions:
+    when:
+      exit:
+        - terminal
+        - invariant-cluster
+    text: >-
+      Propositions about which of the infinitely many objects after the stages an arrow leads to.
+  split-proposition:
+    when:
+      exit: invariant-cluster
+    text: >-
+      The proposition true at the arrows to one given final object and at no others. From every object
+      there are arrows to it and to the other final objects.
+  actual-world-isolated:
+    when:
+      exit:
+        - invariant-cluster
+        - invariant-terminal
+    text: >-
+      The proposition true at the identity of $R$ alone is admitted, and no arrow leads back to $R$.
+  pure-named-constant: >-
+    Every relational constant denotes the universal relation of its type, which is the top element.
+  real-number-structure-of-propositions-possible:
+    when:
+      exit: terminal
+    text: >-
+      At a stage a proposition may be true at any set of the countably many further objects. These propositions
+      are fixed by every symmetry, so every set of tuples of them is an actual extension.
+  crossing-persistent-propositions:
+    when:
+      exit: terminal
+    text: >-
+      For two doublets, the propositions that the one and that the other has been collapsed, both true
+      at the further objects and at $T$.
+  crossing-persistent-propositions-somewhere:
+    when:
+      exit:
+        - invariant-cluster
+        - invariant-terminal
+    text: >-
+      At a stage, for two doublets, the propositions that the one and that the other has been collapsed,
+      both true at the final objects.
+  nested-futures:
+    when:
+      exit:
+        - invariant-cluster
+        - invariant-terminal
+    text: >-
+      In the version `invariant-cluster`: From $R$ one sees $R$ itself, then the stages, which see one
+      another, then the final objects, which see one another. A proposition of $R$ has one truth value
+      at each of these objects, and they form a line of clusters. In the version `invariant-terminal`:
+      From $R$ one sees $R$ itself, then the stages, which see one another, then the sink $T$. A proposition
+      of $R$ has one truth value at each of these objects, and they form a line of clusters.
+  pure-truth-lost-for-good:
+    when:
+      exit: invariant-cluster
+    text: >-
+      That some truth is possibly impossible holds at $R$, where a proposition may be true there only.
+      At a final object there is exactly one arrow in each direction between any two worlds seen, so every
+      arrow is invertible and it is false for ever.
+arguments:
+  - id: terminal-intervals
+    when:
+      exit: terminal
+    choice: uses
+    by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+    date: '2026-12-25'
+    text: Use one immediate predecessor of T per atom of the finite algebra.
+    writeup: paired-terminal
+    holds:
+      - forcing-possibilism
+  - id: guard-loss
+    when:
+      exit: invariant-terminal
+    choice: uses
+    by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+    date: '2026-12-25'
+    text: The stage-zero truth that fails ND-necessity has an invariant spelling at R.
+    writeup: paired-terminal
+    fails:
+      - everything-entails-its-nd-necessity
+  - id: case-terminal-invariant-terminal
+    when:
+      exit:
+        - terminal
+        - invariant-terminal
+    by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+    date: '2026-12-24'
+    choice: uses
+    writeup: paired-terminal
+    holds:
+      - necessary-mckinsey
+    text: >-
+      Every object has an arrow to the sink $T$, whose only arrow is its identity. If $\Diamond p$ is
+      necessary at an object, then $p$ is possible at $T$, so $p$ is true at the arrow to $T$, and there
+      it is necessary. So $\Diamond\Box p$. This holds at every object, so McKinsey is necessary.
+  - id: shared-construction
+    by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+    date: '2026-12-24'
+    choice: uses
+    writeup: paired-terminal
+    holds:
+      - necessary-modal-dot-two
+      - necessary-inextensible-comprehension-r
+      - necessary-weakly-rigid-power-r
+    text: >-
+      Amalgamate the finite defects to obtain the rigidity tests. The common end gives directedness. The
+      proof treats the invariant entrance and the two final structures separately.
+  - id: case-terminal
+    when:
+      exit: terminal
+    by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+    date: '2026-12-24'
+    choice: uses
+    writeup: paired-terminal
+    holds:
+      - necessary-barcan-r
+      - necessary-intensional-choice-r
+    fails:
+      - five-implies-two-hat-necessity
+      - two-hat-implies-nd-necessity
+    text: >-
+      *Barcan.* Suppose a property $X$ of the present object has an instance $y$ at an arrow $f$ to a
+      stage. Some arrow $j$ agrees with $f$ on a countable set of blocks pinning $X$ and has a section
+      $s$, since all but finitely many of the blocks in that set go one-to-one onto doublets and unused
+      doublets can be sent onto the rest. Then $X$ has $y$ in its extension at $j$, and $s\cdot y$ is
+      an entity whose image under $j$ is $y$. At the sink and at the objects just before it extensions
+      are arbitrary, so every entity there is the image of one at a stage. So whatever is possibly instantiated
+      is possibly instantiated by the image of a present entity, at every object. *Intensional Choice.*
+      Let $P$ be necessarily instantiated, with a countable pin $S$, and enlarge $S$ to a countable $T$
+      by infinitely many new doublets from each part. At an arrow $f$ to a stage, $P$ has an instance
+      with countable support, and a symmetry fixing the points of $f[S]$ moves that support into the blocks
+      that meet $f[T]$; the result $y$ is fixed by every symmetry that fixes $f[T]$. Choose one such $f$
+      and $y$ in each class of arrows that agree on $T$ up to a symmetry, and let $Y$ have the corresponding
+      single instance at each arrow of the class. At the later objects choose one instance for each. Then
+      $Y$ is admitted, entails $P$, and necessarily has exactly one instance. *5-necessity without two-hat
+      necessity.* Let $P$ be true everywhere except at arrows to stage $1$, which has a one-point block
+      $\{c\}$ in part $1$. Let $Y$ hold, at an arrow to stage $1$, of the propositions with a countable
+      pin that does not contain $c$, and elsewhere of every proposition. At stage $1$ the proposition
+      that $c$ is not sent into a doublet lacks $Y$, so $P$ is true exactly where every proposition has
+      $Y$. For a proposition $z$ of stage $0$ with pin $N$ closed under partners, the proposition that
+      $N$ is mapped one-to-one is true, and wherever it is still possible $Yz$ is true, since $c$ is not
+      in the image of $N$; so $Yz$ is ND-necessary, and hence 5-necessary. As the Barcan formula holds
+      for 5-necessity, $P$ is 5-necessary. But at the arrow from stage $0$ to stage $1$ that is the inclusion,
+      $P$ is false, while each true $q$ of stage $0$ is still ND-possible: for any $r$ true there, an
+      arrow back to stage $0$ that sends $c$ into a doublet outside a pin of $r$ and fixes every other
+      point makes $q$ true again, and a later arrow that collapses this doublet makes $r$ true again.
+      So $P$ is not two-hat necessary. *Two-hat necessity without ND-necessity.* Let $D$ be true except
+      at arrows to stage $-1$, which has no one-point block. The proposition that the one-point block
+      of stage $0$ is sent to a one-point block is true, and where $D$ is false it is not ND-possible:
+      that block has gone into a doublet, that the doublet is not collapsed is true, and this cannot be
+      true again once the first proposition is. So $D$ is two-hat necessary. But for any true $q$ of stage
+      $0$, an arrow to stage $-1$ that sends the one-point block into a doublet outside a pin of $q$,
+      followed by one that collapses the doublet, makes $q$ true again after $D$ has been false; so $D$
+      is not ND-necessary.
+  - id: case-invariant-cluster
+    when:
+      exit: invariant-cluster
+    by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+    date: '2026-12-24'
+    choice: uses
+    writeup: paired-terminal
+    holds:
+      - second-order-analytic-necessitism
+    text: >-
+      An entity of relational type may have any extensions at the final objects, the same for whichever
+      object one starts from. For a set $A$ of final objects let the label of $A$, at a given relational
+      type, be the relation that is universal at the arrows to members of $A$ and empty at all other arrows.
+      Labels are fixed by all symmetries, and labels of different sets are different at every object,
+      since every object sees all the final ones. So for any relation in the metatheory between labels
+      there is an entity whose extension at every arrow consists of the images of the tuples so related,
+      and no other tuples; it is rigid. Take disjoint families of labels for the natural numbers and for
+      their sets, and the relations of this kind for the number structure and for membership. For each
+      arity the property that holds, at every arrow, of the images of exactly these relations on the labelled
+      numbers and sets is again an entity of the same kind; it is rigid, and it represents every relation
+      on the structure. So the consequent of Second-Order Analytic Necessitism holds at every relational
+      type. At type $e$ the antecedent is false, since there is a single individual at every object.
+  - id: case-invariant-cluster-invariant-terminal
+    when:
+      exit:
+        - invariant-cluster
+        - invariant-terminal
+    by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+    date: '2026-12-24'
+    choice: uses
+    writeup: paired-terminal
+    holds:
+      - transversal-choice-r
+      - vanishing-actuality
+    fails:
+      - intensional-choice-r
+      - necessary-five-implies-two-hat-necessity
+    text: >-
+      Evaluation is at $R$, from which there is one arrow to each other object and none back. *Transversal
+      Choice.* Every set of tuples is an actual extension at $R$, so a choice made in the metatheory is
+      the actual extension of an entity. *Vanishing Actuality.* The proposition true at the identity of
+      $R$ and at no other arrow is admitted; it is true and entails every truth, and it is false after
+      every arrow that leaves $R$. *Intensional Choice fails.* Let $P$ hold, at the arrow to each stage,
+      of the propositions that some symmetry of that stage moves, and at every other object of every proposition.
+      This is admitted, being unchanged by the symmetries, and it is necessarily instantiated: at a stage
+      the proposition that a given doublet is not collapsed is moved. If $Y$ entailed $P$ and necessarily
+      had exactly one instance, its instance at a stage would be fixed by the symmetries, because the
+      extension there of an entity of $R$ is; but no instance of $P$ there is fixed. *5-necessity and
+      two-hat necessity.* At stage $0$ let $P$ be true except at arrows to stage $1$. It is 5-necessary
+      and not two-hat necessary, by the argument given for the model that is evaluated at stage $0$; the
+      objects after the stages make no difference, $P$ being true there. Since stage $0$ is reachable
+      from $R$, 5-necessity does not necessarily imply two-hat necessity.

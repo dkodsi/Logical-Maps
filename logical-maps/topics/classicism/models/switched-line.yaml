@@ -1,0 +1,246 @@
+id: switched-line
+name: Switched pairs on a reverse sequence
+group: externally-supported-action-models
+settings:
+  frame:
+    text: >-
+      The worlds are $U$, then $R$, then $T_n$ for each natural number $n$, where $T_n$ sees
+      $T_m$ just in case $m\le n$. There is one arrow from each world to each world it sees. The
+      individuals at $U$ and at $R$ form a set $A$ of the size of the continuum, with a
+      designated member $a$; at $T_n$ there is also a countably infinite set $D_n$, in which two
+      members are marked. Arrows fix the members of $A$, and arrows from $T_n$ to an
+      earlier-numbered world send $D_n$ to $a$.
+  details: >-
+    A relational entity assigns an extension to each world seen. The group and the supports depend
+    on the world, and the groups fix all worlds. At $T_n$ an entity must be unchanged by the
+    permutations of $D_0,\ldots,D_n$ that fix some finite set. At $R$ it must be unchanged when
+    the marked pairs are exchanged at any set of worlds $T_n$ outside some finite set. At $U$ its
+    extension at $U$ is arbitrary, the rest must be an entity of $R$, and for some $N$ each
+    extension at a $T_n$ must have a finite support that contains no member of a marked pair in
+    $D_m$ with $m\ge N$. Individual constants of Σ denote $a$ and relational constants the top
+    elements. Evaluate at $U$.
+  end: line
+parameters:
+  end:
+    text: What the worlds $T_n$ lead to.
+    generate: true
+    values:
+      line:
+        label: line
+        text: 'The world $T_0$ is a sink: it sees only itself.'
+      cluster:
+        label: cluster
+        text: >-
+          After all the $T_n$ there is a countably infinite set of further worlds that all see one another.
+          Their individuals are those in $A$, and every assignment of extensions to them is admitted,
+          whatever is assigned to the other worlds.
+certificate:
+  source_id: misc
+  produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  recorded_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  checked_by:
+    - GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
+  date: '2026-12-24'
+sources:
+  - >-
+    GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Intensional Choice can fail further along a line, 24 December
+    2026.
+source_names:
+  - OpenAI via Kodsi, 24 Dec
+references:
+  - paper: bacon-dorr-classicism
+    role: background
+    locator: §1.3, the definition of C
+sigma_scope: any Σ
+purpose: >-
+  Shows that Intensional Choice and Transversal Choice, with .3, Strong Atomicity and Barcan at $t$ all
+  necessary, do not make Intensional Choice necessary. It fails at $R$, where no entity can select one
+  member of almost every marked pair, and it holds at $U$, since every property that is necessarily instantiated
+  there is instantiated away from almost every marked pair. The version that ends in a cluster replaces
+  Grz by Second-Order Analytic Necessitism.
+definition: >-
+  {{end}}
+meets:
+  finite-extension-properties-everywhere: >-
+    The property that holds, at every world, of the properties with finite extension there is unchanged
+    by all the permutations and exchanges, so its extensions have empty supports and it is admitted at
+    every world. Identity is literal.
+  comparable-arrows-everywhere: >-
+    There is one arrow from a world to each world it sees, and of any two worlds one sees the other.
+  actual-world-isolated: The proposition true at $U$ alone is admitted, and no other world sees $U$.
+  full-continuum-everywhere: >-
+    At every world take the members of $A$, which are continuum many individuals. All the permutations
+    and exchanges fix them, and so do the arrows, so any set of $k$-tuples of them is the extension at
+    that world of an admitted relation, one that is empty at the other worlds.
+  finitely-many-propositions-somewhere:
+    when:
+      end: line
+    text: $T_0$, which sees only itself, has two propositions.
+  boundedly-many-propositions-somewhere:
+    when:
+      end: line
+    text: $T_0$ has two propositions and sees only itself.
+  finitely-many-propositions-after-an-arrow:
+    when:
+      end: line
+    text: The arrow to $T_0$, which has two propositions.
+  real-number-structure-of-propositions-possible:
+    when:
+      end: line
+    text: >-
+      At $U$ every set of worlds seen is a proposition, so there are continuum many, and every set of
+      $k$-tuples of them is the extension at $U$ of an admitted relation.
+  dead-end-arrows-everywhere:
+    when:
+      end: line
+    text: The arrow to $T_0$, which sees only itself.
+  fewer-propositions-after:
+    when:
+      end: line
+    text: $U$ has infinitely many propositions, and $T_0$, which sees only itself, has two.
+  infinitely-many-propositions-everywhere:
+    when:
+      end: cluster
+    text: >-
+      Every set of worlds seen is a proposition, and every world sees the infinitely many worlds of the
+      cluster.
+  split-proposition:
+    when:
+      end: cluster
+    text: >-
+      The proposition true at one given world of the cluster and nowhere else. Every world sees that world
+      and the others of the cluster.
+  recurrent-proposition:
+    when:
+      end: cluster
+    text: >-
+      The proposition true at $U$ and at one given world $w$ of the cluster. From $U$ and from $w$ one
+      can go to another world of the cluster and from there to $w$.
+  isomorphism-changes-a-truth-somewhere:
+    when:
+      end: cluster
+    text: >-
+      The worlds of the final cluster all see one another, with one arrow between any two, so every arrow
+      among them is invertible, and every assignment of extensions to them is admitted.
+  pure-named-constant: Every relational constant denotes the top element of its type.
+  supported-extensions-in-agreeing-universes:
+    when:
+      end: line
+    text: >-
+      Take the universe itself at each object. At $U$ every set of tuples is an actual extension. At $R$
+      the group consists of the exchanges of marked pairs at any set of the worlds $T_n$, with the subgroups
+      leaving alone finitely many of these worlds. At $T_n$ it is that of the permutations of $D_0,\dots,D_n$,
+      with the subgroups fixing finitely many individuals. All sets of tuples with such supports are actual
+      extensions, of entities empty at the other worlds.
+  well-founded-layers:
+    when:
+      end: cluster
+    text: >-
+      Give the worlds of the final cluster rank 0, $T_n$ rank $n+1$, $R$ rank $\omega$ and $U$ rank $\omega+1$.
+      There is one arrow from each world to each world it sees, so the arrows within the cluster are invertible.
+  pure-truth-lost-for-good:
+    when:
+      end: cluster
+    text: >-
+      That some truth is possibly impossible holds at $U$, where a proposition may be true there only.
+      In the final cluster every arrow is invertible, so there it is false for ever.
+arguments:
+  - id: every-set-of-worlds-is-a-proposition
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    choice: free
+    holds:
+      - necessary-boolean-completeness-t
+    text: >-
+      At every world a proposition is a truth value for each world seen. The permutations and exchanges
+      move only individuals, so they impose no condition on propositions, and neither does the condition
+      imposed at $U$. So every set of worlds seen is a proposition, and any class of propositions has
+      its union as least upper bound and its intersection as greatest lower bound.
+  - id: worlds-of-the-cluster
+    when:
+      end: cluster
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    choice: free
+    fails:
+      - everything-entails-its-nd-necessity
+    text: >-
+      Let $p$ be the proposition of $U$ true at one world $w$ of the cluster and nowhere else. It is true
+      at $w$. But any $q$ true at $w$ is possible at every other world of the cluster, since $w$ is seen
+      from there, and $p$ is false there. So $p$ is not ND-necessary at $w$, and $p$ does not entail its
+      own ND-necessity.
+  - id: shared-construction
+    by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+    date: '2026-12-24'
+    choice: uses
+    writeup: switched-chain
+    holds:
+      - intensional-choice-r
+      - transversal-choice-r
+      - necessary-modal-dot-three
+      - necessary-strong-atomicity-r
+      - necessary-barcan-t
+      - necessary-axiom-of-infinity-e
+    fails:
+      - necessary-intensional-choice-r
+    text: >-
+      *Intensional Choice* fails at $R$. Let $P$ hold there of $a$ at $R$ and at each $T_n$ of the two
+      individuals marked there. Exchanging marked pairs does not change it. If $Y$ entailed $P$ and necessarily
+      had exactly one instance, it would hold at each $T_n$ of just one of the two, and the exchange at
+      any one world $T_n$ would change it; but it must be unchanged by the exchanges outside some finite
+      set. It holds at $U$. Let $P$ be necessarily instantiated at $U$, and let $N$ be the number that
+      the condition on entities of $U$ gives for it. Choose one instance at $U$ and one at $R$. At $T_n$
+      take any instance; its finite support may contain marked members of $D_m$ with $N\le m\le n$, but
+      some permutation of $D_m$ that fixes the support of $P$ there moves them to unmarked ones. So there
+      is an instance whose support avoids these pairs, and the property $Y$ whose only instance at each
+      $T_n$ is one so chosen satisfies the condition with the same $N$. *Transversal Choice* holds at
+      $U$, since every set of tuples is an actual extension there. *.3*: of any two worlds one sees the
+      other. *Strong Atomicity*: at every world, for any one world seen and one tuple there, the relation
+      that holds of that tuple at that world and of nothing at any other is admitted. After an arrow it
+      is again such a relation, or it is empty; so it is a strong atom, and every relation that is not
+      empty is entailed by one. *Barcan at $t$*: the conditions restrict only the tuples, so every set
+      of worlds seen is a proposition, and every proposition of a later world is the image of one of the
+      present world. *The Axiom of Infinity at $e$*: there are infinitely many individuals everywhere,
+      and the property of having a finite extension is admitted, being unchanged by all the permutations.
+  - id: case-line
+    when:
+      end: line
+    by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+    date: '2026-12-24'
+    choice: uses
+    writeup: switched-chain
+    holds:
+      - axiom-of-infinity-t
+      - necessary-grz
+    text: >-
+      Every set of worlds seen from $U$ is a proposition, so there are infinitely many, and since every
+      set of propositions is an actual extension at $U$ the Axiom of Infinity holds there at type $t$.
+      For Grz let $p$ be true at a world $w$. The worlds that $w$ sees and at which $p$ is true include
+      a last one: if some $T_m$ is among them take the least such $m$; otherwise take $R$ if $p$ is true
+      there, and $w$ itself if not. From that world $p$, once false, stays false. This holds at every
+      world, so Grz is necessary.
+  - id: case-cluster
+    when:
+      end: cluster
+    by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+    date: '2026-12-24'
+    choice: uses
+    writeup: switched-chain
+    holds:
+      - second-order-analytic-necessitism
+      - necessary-axiom-of-infinity-t
+    text: >-
+      Every world sees the infinitely many worlds of the cluster, and every set of worlds seen is a proposition.
+      So there are infinitely many propositions everywhere, and as the property of having a finite extension
+      is admitted the Axiom of Infinity at type $t$ is necessary. *Second-Order Analytic Necessitism.*
+      At type $e$ let the labels be the members of $A$, which are continuum many. At each relational type
+      let the label of a set of worlds of the cluster be the relation that is universal at those worlds
+      and empty at all others. Labels are the same at every world, different labels stay different, since
+      every world sees the whole cluster, and all the permutations and exchanges fix them. So for any
+      relation in the metatheory between labels there is an entity whose extension at every world consists
+      of exactly the tuples so related; it is rigid. Take disjoint sets of labels for the natural numbers
+      and for their sets, and relations of this kind for the number structure and for membership. The
+      property that holds, at every world, of exactly these entities of a given arity on the labelled
+      numbers and sets is again of this kind, and it represents every relation on the structure. So there
+      is, at every type, a structure that is necessarily a real number structure, with represented powers
+      of every arity.

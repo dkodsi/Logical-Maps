@@ -117,3 +117,49 @@ $\lambda\bar x\, .\,w\to X\bar x$, which is necessarily instantiated, using
 and $w:=\exists X$, $A_w$ is non-bottom, so $X=A_{\exists X}$: under Intensional Choice
 every atom is a copy of its instance proposition.
 :::
+
+## True atoms
+
+::: lemma {#true-atoms}
+title: true atoms and self-atoms
+credit: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr, 25 December 2026; collected from arguments
+  of Cian Dorr and of GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+---
+In C, for propositions:
+
+1. A true atom entails every truth. So if $a$ is a true atom, then $a\le q$ or $a\le\neg q$ according
+   as $q$ is true or false, and $a\le\Diamond q$ whenever $\Diamond q$. [[actuality|Actuality]] says
+   that there is a true atom.
+2. Each of $p\land\operatorname{Atom}(p)$ and $p\land\Box(p\to\operatorname{Atom}(p))$ is identical to
+   $p$ if it is true. If it is possible, it is a self-atom. If $p$ is a self-atom, then
+   $p=p\land\Box(p\to\operatorname{Atom}(p))$.
+3. If there is a self-atom at any relational type, then Actuality is possible. So if Actuality is
+   impossible, there are no self-atoms at any type.
+
+*Proof.* 1. An atom entails $q$ or $\neg q$, and a true proposition does not entail a false one.
+Conversely, a truth that entails every truth is an atom.
+
+2. Let $d$ be either conjunction, and suppose $d$. Then $d\le p$, $p$ is an atom and $d\ne\bot$, so
+$d=p$, and $d$ is an atom. This is a theorem, so $\Box(d\to\operatorname{Atom}(d))$. For the last
+claim, $\Box(p\to\operatorname{Atom}(p))$ gives $\Box\Box(p\to\operatorname{Atom}(p))$ by 4, so
+$p$ is necessarily equivalent to the second conjunction.
+
+3. If $X$ is a self-atom, so is the proposition $\exists X$ ([[atom-instance-proposition]]). It is possible,
+and necessarily it is an atom if true. $\square$
+:::
+
+::: lemma {#finitely-many-truths}
+title: finitely many truths have a true lower bound
+credit: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026; stated separately by
+  Claude Opus 5.6 (Anthropic), prompted by Cian Dorr, 25 December 2026
+---
+In C, if $X^{tt}$ is [[finite-relations|finite]] and holds only of truths, then some truth entails
+every instance of $X$. So if there are finitely many propositions, or only finitely many truths, then
+[[actuality|Actuality]] holds. Equivalently, if Actuality fails, so that no truth entails every truth,
+then the [[axiom-of-infinity-t|Axiom of Infinity at type $t$]] holds.
+
+*Proof.* By induction on the finite cardinality of $X$. If $X$ has no instance, take $\top$. If $Xq$
+and the truth $a$ entails every instance of $X-q$, take $a\land q$. For the second claim, a
+subproperty of a finite property is finite ([[finite-subrelations-and-minimal-instances]]), so if there
+are finitely many propositions there are finitely many truths. $\square$
+:::

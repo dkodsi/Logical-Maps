@@ -350,10 +350,12 @@ class="math inline">A^2</span>. A set or entity is supported if fixing
 finitely many pair indices pointwise suffices to preserve it.</p>
 <p>For a relational type with input tuple domains <span
 class="math inline">D^w,D^v</span>, define</p>
-<p><span class="math display">D_\tau(w)=\{(S,U): S\subseteq D^w,\
-U\subseteq D^v,\text{ and one finite pin supports both}\},
+<p><span class="math display">
+D_\tau(w)=\{(S,U): S\subseteq D^w,\ U\subseteq D^v,\text{ and one finite
+pin supports both}\},
 \qquad
-D_\tau(v)=\mathcal P(D^v)\times D_\tau(w)\times D_\tau(w).</span></p>
+D_\tau(v)=\mathcal P(D^v)\times D_\tau(w)\times D_\tau(w).
+</span></p>
 <p>The group acts on each coordinate by its action on lower types. At
 <span class="math inline">v</span> the first coordinate is an
 unrestricted subset. Application reads the first coordinate at either
@@ -478,54 +480,24 @@ announced failures of the necessary principles at <span
 class="math inline">w</span>.</p>
 <h2 id="both-powers-hold-at-the-source">Both powers hold at the
 source</h2>
-<p>Let <span class="math inline">F=(S,U)</span> be any weakly rigid
-relation at <span class="math inline">w</span>, with arbitrary input
-types. The tester with full actual extension and extension at the
-successor <span class="math inline">f[S]</span> is admitted: <span
-class="math inline">f</span> commutes with the flips and <span
-class="math inline">S</span> has finite support. Every current member of
-<span class="math inline">F</span> necessarily satisfies this tester.
-Weak inextensibility gives <span class="math inline">U\subseteq
-f[S]</span>, and persistence gives the reverse inclusion. Thus <span
-class="math inline">F</span> has exact images and is fully rigid. This
-proves Tame Rigidity at <span class="math inline">w</span>.</p>
-<p>Consider a weakly rigid <span
-class="math inline">Z=(B&#39;,y_0,y_1)\le fF</span> at <span
-class="math inline">v</span>. Every tuple in <span
-class="math inline">B&#39;</span> belongs to <span
-class="math inline">f[S]</span>. As in the single-projection test above,
-the actual extension of <span class="math inline">y_i</span> must be
-<span class="math inline">j_i[B&#39;]</span>: each tuple at <span
-class="math inline">w</span> has finite support, so deleting one tuple
-on the selected return is admitted. The extension at the successor of
-<span class="math inline">y_i</span> must likewise be <span
-class="math inline">fj_i[B&#39;]</span>. To see the reverse inclusion to
-persistence, consider any extra tuple in that extension. Since <span
-class="math inline">Z\le fF</span>, the tuple belongs to <span
-class="math inline">f[S]</span> and has finite support, even though the
-whole domain at <span class="math inline">v</span> can contain
-unsupported tuples. Use a tester full at <span
-class="math inline">v</span> and on the other return, whose selected
-<span class="math inline">w</span>-coordinate has full actual extension
-and deletes just that tuple from its extension at the successor. It
-excludes the tuple at <span class="math inline">fj_i</span> alone,
-contradicting weak inextensibility.</p>
-<p>Both <span class="math inline">j_i</span> agree on <span
-class="math inline">f[S]</span>. Hence <span
-class="math inline">j_0[B&#39;]=j_1[B&#39;]=S&#39;</span> and <span
-class="math inline">f[S&#39;]=B&#39;</span>. The set <span
-class="math inline">S&#39;</span> is the actual extension of <span
-class="math inline">y_0</span>, so it is supported. The source relation
-<span class="math inline">Y=(S&#39;,f[S&#39;])</span> is rigid, lies
-below <span class="math inline">F</span>, and satisfies <span
-class="math inline">fY=Z</span> on all three coordinates. Every eligible
-successor subrelation is therefore the image of an eligible source
-subrelation, and every eligible source subrelation is itself rigid and
-stays eligible at <span class="math inline">f</span>. Both the rigid and
-the weakly rigid power of <span class="math inline">F</span> have exact
-images on all arrows out of <span class="math inline">w</span>, so are
-rigid there. This gives the two unboxed power principles at the very
-point where both necessary versions fail.</p>
+<p>Apply the <a
+href="functional-choice-over-supported-stages.html#lifting-subrelations-by-their-current-extensions">inverse-image
+test</a>. Every current field <span class="math inline">S</span>
+admitted at <span class="math inline">w</span> has its direct-image
+profile <span class="math inline">(S,f[S])</span>, since <span
+class="math inline">f</span> commutes with flips. Now let <span
+class="math inline">Z</span> at <span class="math inline">v</span> be
+weakly rigid below the transported bound, with current extension <span
+class="math inline">B&#39;\subseteq f[S]</span>. <strong>One</strong>
+return suffices. The test used above gives <span
+class="math inline">(j_0 Z)_{1_w}=j_0[B&#39;]</span> for tuples of any
+type. Deleting a single tuple at this return is allowed because its
+finitely many source components together have finite support. Since
+<span class="math inline">j_0 f=1</span>, this extension is exactly
+<span class="math inline">S\cap f^{-1}[B&#39;]</span>. It is therefore
+supported, even if a general extension at <span
+class="math inline">v</span> has no support. The test gives both powers,
+Rigid Comprehension and Tame Rigidity.</p>
 <p>Boolean Completeness also holds at <span
 class="math inline">w</span>. For any admitted family of source
 relations, its actual extension is invariant under the flips fixing a
@@ -533,6 +505,32 @@ finite pin. Take the union of its members in each of their two
 extensions. Those same flips preserve the resulting pair, which is
 therefore a source entity. The order is inclusion in each extension,
 making this pair the least upper bound.</p>
+<h2 id="why-unrestricted-choice-at-the-root-matters">Why unrestricted
+choice at the root matters</h2>
+<p>Every actual extension at <span class="math inline">v</span> is
+available, so in ZFC we can also pick one member of each coextension
+class there. Together with the empty second coordinates at <span
+class="math inline">w</span> this gives necessary Transversal. Yet the
+equivalence of individuals in the same pair has no supported transversal
+at <span class="math inline">w</span>. The serial relation asking a
+nonempty individual property to choose one of its members, with
+arbitrary output at the empty property, has no supported selecting graph
+either. Apply it to the actual two-element pair with empty successor
+extension and flip that pair outside the graph’s pin.</p>
+<p>Even Intensional Choice fails at <span class="math inline">w</span>.
+Use the property of individual predicates that accepts everything here
+and, at <span class="math inline">f</span>, accepts exactly the
+predicates whose current extension contains exactly one member of each
+diagonal pair <span class="math inline">\{(a,a):
+a\in\{i\}\times\{0,1\}\}</span>. This specification is invariant and
+necessarily inhabited since every current extension at <span
+class="math inline">v</span> is available. Each such predicate is moved
+by the flip of <strong>every</strong> pair. No finitely supported
+singleton extension at <span class="math inline">f</span> can select
+one. This is the <a
+href="free-words-supported-pair-flips.html#intensional-choice-and-the-number-of-words">support
+obstruction for words</a> at just one arrow, where the target itself
+admits unsupported values.</p>
 <h2 id="paper-references">Paper references</h2>
 <ul>
 <li><strong>Background: Classicism.</strong> Bacon, Andrew, and Cian

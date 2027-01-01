@@ -1,9 +1,10 @@
 // Run with Node and jsdom available (e.g. NODE_PATH=/path/to/node_modules).
-// Rebuild unbounded-utility first: the final checks use its current data.json.
+// Rebuild unbounded-utility first: the final checks use its current data.json.gz.
 const fs = require('node:fs');
 const path = require('node:path');
 const assert = require('node:assert/strict');
 const {JSDOM, VirtualConsole} = require('jsdom');
+const siteData = require('./site_data.cjs');
 const root = path.resolve(__dirname, '..');
 const template = fs.readFileSync(path.join(root, 'viewer/template.html'), 'utf8');
 const pages = [], errors = [];
@@ -159,7 +160,7 @@ try {
 
   // Actual topic: Archimedean Outcomes is assumed; Simple EU is derived.
   // Both the old and new equivalent formulations can still abbreviate.
-  const data = JSON.parse(fs.readFileSync(path.join(root, 'build/unbounded-utility/data.json'), 'utf8'));
+  const data = siteData('unbounded-utility');
   const real = page(data);
   const duPreset = data.topic.background_presets.find(p => p.id === 'du');
   const dtuPreset = data.topic.background_presets.find(p => p.id === 'dtu');

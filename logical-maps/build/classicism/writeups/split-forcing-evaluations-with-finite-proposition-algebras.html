@@ -1,0 +1,598 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Contingent CH with finite proposition algebras or necessary distinctness</title><link rel="icon" type="image/png" href="../favicon.png">
+<style>/* Fixed forest palette, adapted from the supplied style example.
+   Semantic and source hues retain their meaning in both modes. */
+:root {
+  --bg: #f3f1e8;
+  --panel: #f8f7f0;
+  --panel-2: #e9ecdf;
+  --line: #d4d9c9;
+  --line-strong: #a2ae97;
+  --ink: #283c28;
+  --ink-2: #4f604b;
+  --ink-3: #5f6d58;
+  --accent: #356044;
+  --link-hover: #914b30;
+  --human: #3e7052;
+  --assisted: #746044;
+  --ai: #a35b36;
+  --derived: #7b8271;
+  --indep: #a0483a;
+  --open: #e2e5d9;
+  --open-ink: #65705f;
+  --conj: #896b27;
+  --star-new: #b07a12;
+  --star-lit: #3b67a0;
+  --node-fill: #f8f7f0;
+  --node-stroke: #98a68b;
+  --junction: #52634b;
+  --hl: #e0e7cd;
+  --focus: #914b30;
+  --badge-ink: #ffffff;
+  --warning-bg: #f4e6dc;
+  --source-forest: #3e7052;
+  --source-rust: #a25336;
+  --source-ochre: #896b27;
+  --source-slate: #4c7279;
+  --source-berry: #80556d;
+  --source-olive: #69753c;
+  --source-misc: #696d61;
+  --shadow: 0 4px 24px rgb(40 60 40 / 12%);
+  --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  --serif: var(--sans);
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --bg: #0e1912;
+  --panel: #142018;
+  --panel-2: #1d2b20;
+  --line: #304332;
+  --line-strong: #596e51;
+  --ink: #d7dfca;
+  --ink-2: #b3c1a7;
+  --ink-3: #96aa8d;
+  --accent: #a6c699;
+  --link-hover: #dfab89;
+  --human: #94bc95;
+  --assisted: #c1ad8d;
+  --ai: #dca17b;
+  --derived: #83937c;
+  --indep: #e09b86;
+  --open: #243327;
+  --open-ink: #a2b398;
+  --conj: #d0b36b;
+  --star-new: #e0b24e;
+  --star-lit: #93b6e2;
+  --node-fill: #19261c;
+  --node-stroke: #627957;
+  --junction: #b3c1a7;
+  --hl: #30422a;
+  --focus: #dfab89;
+  --badge-ink: #0e1912;
+  --warning-bg: #32251f;
+  --source-forest: #94bc95;
+  --source-rust: #dca17b;
+  --source-ochre: #d0b36b;
+  --source-slate: #95bcc1;
+  --source-berry: #c5a0b7;
+  --source-olive: #b6c383;
+  --source-misc: #a9b09c;
+  --shadow: 0 4px 24px rgb(0 0 0 / 25%);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); scrollbar-color: var(--line-strong) var(--bg); }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.6 var(--sans); }
+button, input, select { font: inherit; color: inherit; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { color: var(--link-hover); text-decoration: underline; text-underline-offset: 3px; }
+input[type="checkbox"] { accent-color: var(--accent); }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+::selection { background: var(--hl); color: var(--ink); }
+.theme-toggle { border: 0; padding: 6px 0; background: transparent; color: var(--ink-2); cursor: pointer; font: 13px var(--sans); white-space: nowrap; }
+.theme-toggle:hover { color: var(--link-hover); }
+.display-toggles { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 16px; }
+.theme-toggle[aria-pressed="true"] { color: var(--accent); }
+
+/* A prismatic name: one rainbow wheel around a point in the word, spinning;
+   --prism-x and --prism-y move that point off the middle.
+   Pure spectral stops, turned by a registered angle rather than a hue
+   filter, which would muddy them. */
+@property --prism { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+.prismatic { font-weight: 600; color: transparent; background: conic-gradient(from var(--prism) at var(--prism-x, 50%) var(--prism-y, 50%), #ff1a1a, #ff8a00, #ffd000, #22c33a, #00a8f0, #3d4bff, #b026ff, #ff1a1a); -webkit-background-clip: text; background-clip: text; animation: prism-spin 6s linear infinite; }
+/* As a link it keeps the gradient on hover, under an accent underline. */
+a.prismatic, a.prismatic:hover { color: transparent; }
+a.prismatic:hover { text-decoration-color: var(--accent); }
+@keyframes prism-spin { to { --prism: 360deg; } }
+@media (prefers-reduced-motion: reduce) { .prismatic { animation: none; } }
+
+/* Standalone write-ups use the same quiet, ruled typography as the map. */
+html:has(body.writeup-page) { background: var(--bg); }
+body.writeup-page { max-width: 82ch; margin: 3em auto; padding: 0 1.5em 3em; font: 16px/1.7 var(--sans); overflow-wrap: anywhere; }
+.writeup-nav { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 16px; border-bottom: 1px solid var(--line); padding-bottom: 12px; margin-bottom: 24px; font-size: 13px; }
+.writeup-page h1 { font-size: 1.4em; line-height: 1.4; margin: 0 0 20px; color: var(--ink); }
+.writeup-page h2 { font-size: 1.15em; line-height: 1.4; margin: 1.8em 0 .5em; padding-top: 14px; border-top: 1px solid var(--line); }
+.writeup-page h3 { font-size: 1em; }
+.writeup-page p { margin: 0 0 12px; }
+.writeup-page .cert { color: var(--ink-2); font-size: .85em; }
+.writeup-page code, .writeup-page pre { font: .85em/1.6 var(--mono); color: var(--ink); }
+.writeup-page pre { padding: 14px; background: var(--panel-2); overflow-x: auto; }
+.writeup-page blockquote { color: var(--ink-2); border-left: 2px solid var(--line-strong); margin-left: 0; padding-left: 20px; }
+.writeup-page math[display="block"] { display: block; overflow-x: auto; padding: 8px 0; }
+.writeup-page table { display: block; overflow-x: auto; border-collapse: collapse; }
+.writeup-page th, .writeup-page td { border-bottom: 1px solid var(--line); padding: 8px 12px; }
+@media (max-width: 600px) {
+  body.writeup-page { margin: 1.5em auto; padding: 0 1em 2em; }
+}
+@media print {
+  :root, :root[data-theme="dark"] { --bg: white; --ink: #283c28; --ink-2: #4f604b; --accent: #356044; --line: #d4d9c9; color-scheme: light; }
+  .writeup-nav { display: none; }
+  body.writeup-page { max-width: none; margin: 0; padding: 0; }
+}
+
+/* Teal-grey, muted rust, deep teal and warm stone. Screen-only overrides
+   preserve print styling. */
+@media screen {
+  :root {
+    --bg: #ebf1f1;
+    --panel: #e1eae9;
+    --panel-2: #d0dfde;
+    --line: #c0cecd;
+    --line-strong: #849997;
+    --ink: #303b3a;
+    --ink-2: #4a5a59;
+    --ink-3: #526160;
+    --accent: #884932;
+    --link-hover: #6f3827;
+    --derived: #6f8180;
+    --open: #d6e2e1;
+    --open-ink: #526160;
+    --node-fill: #f1f6f6;
+    --node-stroke: #7f9391;
+    --junction: #596b6a;
+    --human: #2f6b66;
+    --source-forest: #2f6b66;
+    --hl: #e6ddd0;
+    --focus: #884932;
+    --shadow: 0 4px 24px rgb(48 59 58 / 10%);
+  }
+
+  :root[data-theme="dark"] {
+    --bg: #171e1d;
+    --panel: #202a29;
+    --panel-2: #2b3736;
+    --line: #3d4b4a;
+    --line-strong: #6b817f;
+    --ink: #dbe8e7;
+    --ink-2: #b9cbca;
+    --ink-3: #a6bdbb;
+    --accent: #e2ad92;
+    --link-hover: #f0c3aa;
+    --derived: #87a09e;
+    --open: #303d3c;
+    --open-ink: #aec6c4;
+    --node-fill: #263130;
+    --node-stroke: #738d8b;
+    --junction: #b3cbc9;
+    --human: #86c0b6;
+    --source-forest: #86c0b6;
+    --hl: #463f37;
+    --focus: #e2ad92;
+    --badge-ink: #171e1a;
+    --shadow: 0 4px 24px rgb(0 0 0 / 24%);
+  }
+}
+
+/* Shared Okabe–Ito palette: https://jfly.uni-koeln.de/color/#pallet
+   Loaded after topic themes. Sky blue and orange distinguish positive and
+   negative relations; darker inks keep small labels readable in light mode.
+   Neutral surfaces are identical across maps. Print uses the shared theme. */
+@media screen {
+  :root[data-palette="colourblind"] {
+    --bg: #f4f5f6;
+    --panel: #ffffff;
+    --panel-2: #e9edf0;
+    --line: #d0d6da;
+    --line-strong: #87949d;
+    --ink: #202930;
+    --ink-2: #45535d;
+    --ink-3: #586670;
+    --accent: #0072b2;
+    --link-hover: #925f00;
+    --human: #0072b2;
+    --assisted: #80506a;
+    --ai: #a44500;
+    --derived: #687780;
+    --indep: #925f00;
+    --open: #e9edf0;
+    --open-ink: #586670;
+    --conj: #80506a;
+    --node-fill: #ffffff;
+    --node-stroke: #7a8b96;
+    --junction: #45535d;
+    --hl: #dce4ea;
+    --focus: #0072b2;
+    --badge-ink: #ffffff;
+    --warning-bg: #fff0ce;
+    --source-forest: #56b4e9;
+    --source-rust: #e69f00;
+    --source-ochre: #d55e00;
+    --source-slate: #0072b2;
+    --source-berry: #cc79a7;
+    --source-olive: #009e73;
+    --source-misc: #687780;
+    --rel-positive: #56b4e9;
+    --rel-negative: #e69f00;
+    --shadow: 0 4px 24px rgb(32 41 48 / 12%);
+  }
+  :root[data-palette="colourblind"][data-theme="dark"] {
+    --bg: #111820;
+    --panel: #18222b;
+    --panel-2: #23303b;
+    --line: #354550;
+    --line-strong: #718492;
+    --ink: #edf2f5;
+    --ink-2: #c1ced7;
+    --ink-3: #a5b5c1;
+    --accent: #56b4e9;
+    --link-hover: #e69f00;
+    --human: #56b4e9;
+    --assisted: #cc79a7;
+    --ai: #e69f00;
+    --derived: #91a1ad;
+    --indep: #e69f00;
+    --open: #23303b;
+    --open-ink: #a5b5c1;
+    --conj: #cc79a7;
+    --node-fill: #1c2933;
+    --node-stroke: #8094a3;
+    --junction: #c1ced7;
+    --hl: #354654;
+    --focus: #56b4e9;
+    --badge-ink: #111820;
+    --warning-bg: #352b18;
+    --source-misc: #91a1ad;
+    --shadow: 0 4px 24px rgb(0 0 0 / 25%);
+  }
+  /* Source swatches use the unmodified palette; outlined badges allow their
+     text to keep the normal contrast on both light and dark surfaces. */
+  :root[data-palette="colourblind"] .badge.source {
+    background: var(--panel);
+    color: var(--ink);
+    border: 1px solid var(--source-color);
+    border-left-width: 4px;
+  }
+}
+</style>
+<script>/* Apply before paint; share the preference between every map and write-up. */
+(() => {
+  const key = 'pmap-theme';
+  const paletteKey = 'pmap-palette';
+  const system = window.matchMedia?.('(prefers-color-scheme: dark)');
+  let preference;
+  let palette;
+  try { preference = localStorage.getItem(key); } catch (_) {}
+  try { palette = localStorage.getItem(paletteKey); } catch (_) {}
+  if (!['light', 'dark'].includes(preference)) preference = null;
+  if (palette !== 'colourblind') palette = 'default';
+  function apply(theme) {
+    document.documentElement.dataset.theme = theme;
+    document.querySelectorAll('[data-theme-toggle]').forEach(button => {
+      button.textContent = theme === 'dark' ? '[Light mode]' : '[Dark mode]';
+      button.setAttribute('aria-label', `Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`);
+    });
+  }
+  function applyPalette() {
+    document.documentElement.dataset.palette = palette;
+    document.querySelectorAll('[data-colourblind-toggle]').forEach(button => {
+      button.setAttribute('aria-pressed', String(palette === 'colourblind'));
+      button.textContent = `[Colourblind mode: ${palette === 'colourblind' ? 'on' : 'off'}]`;
+    });
+  }
+  const initial = () => preference || (system?.matches ? 'dark' : 'light');
+  apply(initial());
+  applyPalette();
+  document.addEventListener('DOMContentLoaded', () => {
+    apply(initial());
+    applyPalette();
+    document.querySelectorAll('[data-theme-toggle]').forEach(button => {
+      button.addEventListener('click', () => {
+        preference = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+        apply(preference);
+        try { localStorage.setItem(key, preference); } catch (_) {}
+      });
+    });
+    document.querySelectorAll('[data-colourblind-toggle]').forEach(button => {
+      button.addEventListener('click', () => {
+        palette = palette === 'colourblind' ? 'default' : 'colourblind';
+        applyPalette();
+        try { localStorage.setItem(paletteKey, palette); } catch (_) {}
+      });
+    });
+  });
+  system?.addEventListener('change', () => { if (!preference) apply(initial()); });
+  window.addEventListener('storage', event => {
+    if (event.key === key || event.key === null) {
+      preference = ['light', 'dark'].includes(event.newValue) ? event.newValue : null;
+      apply(initial());
+    }
+    if (event.key === paletteKey || event.key === null) {
+      palette = event.newValue === 'colourblind' ? 'colourblind' : 'default';
+      applyPalette();
+    }
+  });
+})();
+</script>
+<link rel="stylesheet" href="../math/katex.min.css">
+<script defer src="../math/katex.min.js"></script>
+<script defer src="../math/contrib/auto-render.min.js"></script>
+<script defer src="../math/math.js"></script></head><body class="writeup-page"><nav class="writeup-nav" aria-label="Write-up navigation"><a href="../index.html">← Back to map</a><div class="display-toggles"><button type="button" class="theme-toggle" data-theme-toggle>[Dark mode]</button><button type="button" class="theme-toggle" data-colourblind-toggle aria-label="Colourblind mode" aria-pressed="false">[Colourblind mode: off]</button></div></nav><header id="title-block-header"><h1>Contingent CH with finite proposition algebras or necessary distinctness</h1></header><p>The two constructions use the same forcing, but interpret higher
+types differently. In the first, a return map from the forcing
+evaluation retains the ground information of every relation. This
+permits finite proposition algebras without requiring the higher
+relation domains to be unchanged by forcing. In the second, identity is
+crisp throughout the Boolean-valued interpretation.</p>
+<h2 id="the-forcing-and-the-individual-domain">1. The forcing and the
+individual domain</h2>
+<p>Work in ZFC. If CH holds, take the Boolean completion <span
+class="math inline">A</span> of <span
+class="math inline">\operatorname{Add}(\omega,\omega_2)</span>.
+Otherwise take the Boolean completion of the forcing of countable
+partial functions from <span class="math inline">\omega_1</span> to the
+ground set of reals, ordered by extension.</p>
+<p>In the first case the forcing is ccc and adds at least <span
+class="math inline">\aleph_2</span> distinct reals. In the second it is
+countably closed, adds no reals, preserves <span
+class="math inline">\omega_1</span>, and the generic function maps <span
+class="math inline">\omega_1</span> onto the ground reals. Thus in
+either case <span class="math inline">A</span> forces the opposite of
+the ground verdict on CH.</p>
+<p>Both forcings are weakly homogeneous: a permutation of the coordinate
+set can move the domain of one condition off that of another. Use the
+resulting group <span class="math inline">G</span> of Boolean
+automorphisms. The only elements of <span class="math inline">A</span>
+fixed by every member of <span class="math inline">G</span> are <span
+class="math inline">0</span> and <span class="math inline">1</span>:
+otherwise conditions below an invariant element and its complement
+contradict weak homogeneity.</p>
+<p>Choose an infinite ground ordinal <span class="math inline">K</span>
+of cardinality at least <span class="math inline">|A^\omega|</span>. It
+is large enough to carry a real structure on a subset both in the ground
+universe and in the forcing interpretation. Indeed every name forced to
+be a real is represented by the sequence of Boolean values of its
+membership questions. In particular the ground enumeration of such
+sequences supplies a surjection onto the reals in the forcing
+interpretation. Use <span class="math inline">K</span> for the
+individuals throughout.</p>
+<h2 id="split-domains">2. Split domains</h2>
+<p>Write <span class="math inline">r</span> for the ground evaluation,
+and <span class="math inline">s</span> for the evaluation interpreted in
+<span class="math inline">V^A</span>. Assertions about the latter
+construction are forcing assertions of value <span
+class="math inline">1_A</span> unless otherwise specified. The following
+description by names requires no generic extension of the ambient
+universe.</p>
+<p>Construct ground sets <span class="math inline">D^r_\tau</span>,
+names for sets <span class="math inline">D^s_\tau</span>, and maps in
+the forcing interpretation</p>
+<p><span class="math display">i_\tau:\check D^r_\tau\longrightarrow
+D^s_\tau,\qquad j_\tau:D^s_\tau\longrightarrow\check D^r_\tau,\qquad
+j_\tau i_\tau=1.</span></p>
+<p>At <span class="math inline">e</span> use <span
+class="math inline">K,\check K</span> and identity maps. Write any
+relational type in flattened form <span
+class="math inline">\tau=\sigma_1\cdots\sigma_n t</span>, allowing <span
+class="math inline">n=0</span>. Put <span
+class="math inline">T_u=\prod_kD^u_{\sigma_k}</span> for <span
+class="math inline">u=r,s</span>, using the singleton empty product.</p>
+<p>Let <span class="math inline">I(T_s)</span> consist of the names for
+subsets of <span class="math inline">T_s</span> fixed by <span
+class="math inline">G</span> <strong>up to forced equality</strong>,
+modulo forced equality. This is a set: one can use the usual bounded
+collection of Boolean subset names on a fixed name for <span
+class="math inline">T_s</span>. Define</p>
+<p><span class="math display">D^r_\tau=\mathcal P(T_r)\times
+I(T_s),\qquad D^s_\tau=\check D^r_\tau\times\mathcal P(T_s).</span></p>
+<p>For <span class="math inline">d=(P,[Q])</span> set <span
+class="math inline">i_\tau(d)=(d,Q)</span> in the forcing
+interpretation, and let <span class="math inline">j_\tau</span> be first
+projection. Here and below the occurrence of a name in a forcing-side
+expression denotes its interpretation there. These definitions give
+invariant names for the domains and maps, inductively: the value
+assigned to each checked argument by <span class="math inline">i</span>
+is invariant up to forced equality. In particular, no equivariant choice
+of syntactic representatives is required.</p>
+<p>The current extension at <span class="math inline">r</span> is <span
+class="math inline">P</span>, and that at <span
+class="math inline">s</span> is the second component of the
+forcing-domain element. Both evaluations have every local subset of
+every tuple domain as an extension.</p>
+<h2 id="application-abstraction-and-logic">3. Application, abstraction
+and logic</h2>
+<p>For a ground relation <span class="math inline">(P,[Q])</span> and
+ground first argument <span class="math inline">x</span>, application
+gives</p>
+<p><span class="math display">(P_x,[Q_{i x}]),</span></p>
+<p>where subscripts denote sections. For a forcing-side relation <span
+class="math inline">(d,L)</span> and argument <span
+class="math inline">z</span>, it gives</p>
+<p><span class="math display">(d(jz),L_z).</span></p>
+<p>The ground section name is invariant. These equations give
+preservation of application by both transports, including when the
+result type is <span class="math inline">t</span>. The other composite
+transport <span class="math inline">ij</span> is idempotent; together
+with the identities, <span class="math inline">i,j,ij</span> exhaust the
+transports generated by these maps.</p>
+<p>For clarity, abstraction can be specified directly by its components.
+For a term <span class="math inline">M</span> of relational result type
+and a ground environment <span class="math inline">v</span>, the ground
+extension of <span class="math inline">\lambda x.M</span> is obtained by
+evaluating <span class="math inline">M</span> at each ground <span
+class="math inline">x</span> and taking its current extension on the
+remaining arguments. Its second component is the name obtained by the
+same local calculation at <span class="math inline">s</span> with
+environment <span class="math inline">iv</span> and arbitrary
+forcing-side <span class="math inline">x</span>. This name is invariant
+by equivariance of the interpretation and invariance of <span
+class="math inline">iv</span>.</p>
+<p>At <span class="math inline">s</span>, in environment <span
+class="math inline">w</span>, the first component of the abstraction is
+its ground interpretation in environment <span
+class="math inline">jw</span>; its second is the unrestricted local
+calculation in environment <span class="math inline">w</span>. The
+first-component instruction uses the ground interpretation function on
+the checked ground environments, so also applies to varying names for
+those environments.</p>
+<p>These simultaneous clauses are recursive on terms. They give
+transport of abstractions since <span class="math inline">ji=1</span>,
+and the section equations give beta conversion in both components. Eta
+conversion follows by reconstructing the very same sections, including
+the ground component at <span class="math inline">s</span>. Thus the
+interpretation uses literal identities, not identification of currently
+coextensive relations.</p>
+<p>Interpret the logical constants by the same extension clauses, using
+ordinary local truth tables, quantification over the entire local
+domain, and literal local equality. For example the ground quantifier
+has its ground universal extension and the invariant name for the
+forcing-side universal extension; the forcing quantifier has that ground
+quantifier as first component. This works equally for higher
+quantifiers. Interpret any additional constants by ground elements and
+their <span class="math inline">i</span>-images.</p>
+<p>Consequently the ordinary H axioms and rules are sound locally,
+including substitution for identity and the quantifier rules. For
+Logical Equivalence, an H-provable equivalence gives equal local
+extensions under every environment at both evaluations. Its abstractions
+therefore agree in both ground components and both forcing components.
+This verifies C. In particular, for a ground proposition <span
+class="math inline">p=(b,[c])</span>,</p>
+<p><span class="math display">r\models\Box
+p\quad\Longleftrightarrow\quad b=1\text{ and }c=1_A,</span></p>
+<p>since necessity is identity with top. Here <span
+class="math inline">c</span> is the Boolean value of the forcing-side
+empty-tuple membership question.</p>
+<h2 id="choice-and-the-proposition-algebras">4. Choice and the
+proposition algebras</h2>
+<p>Suppose a ground binary relation <span class="math inline">U</span>
+is currently serial, with argument type <span
+class="math inline">\sigma</span> and relational output type <span
+class="math inline">\tau</span>. Ground choice supplies a function <span
+class="math inline">f:D^r_\sigma\to D^r_\tau</span> selecting from its
+current extension. To represent this function by an operation <span
+class="math inline">X</span> of type <span
+class="math inline">\sigma\tau</span>, take as ground extension the
+family of ground extensions of <span class="math inline">f(x)</span>.
+For the forcing-side extension take the family whose section at <span
+class="math inline">i x</span> is the current forcing-side extension of
+<span class="math inline">i(f(x))</span>, and whose sections elsewhere
+are empty.</p>
+<p>This is well-defined because <span class="math inline">i</span> is
+injective. It is an invariant name because the checked function <span
+class="math inline">f</span> and all the transport data are invariant.
+The application equations now give <span
+class="math inline">Xx=f(x)</span> as ground elements, not merely
+coextensive outputs. This proves every designated Functional Choice
+instance.</p>
+<p>By homogeneity, <span class="math inline">I(T_s)</span> for the empty
+tuple consists of exactly two elements. Thus the proposition algebra at
+<span class="math inline">r</span> is <span
+class="math inline">\mathbf2^2</span>, and at <span
+class="math inline">s</span> it is <span
+class="math inline">\mathbf2^2\times\mathbf2</span>. The connectives act
+componentwise by the interpretation clauses. At each evaluation the
+order defined using identity and disjunction is precisely the product
+Boolean order. Both algebras are finite and atomic, and every subset has
+a greatest lower bound. In particular every admitted property has one,
+even at <span class="math inline">s</span>.</p>
+<p>The ground Atomicity sentence is therefore true, and both the
+Atomicity and Boolean Completeness sentences have true ground extension
+and forced-true second component. Their boxes hold at <span
+class="math inline">r</span>.</p>
+<h2 id="analysis-at-the-two-evaluations">5. Analysis at the two
+evaluations</h2>
+<p>At each evaluation all subsets of the relevant individual tuple
+domains are represented. More generally this holds for tuple domains of
+arbitrary admitted types. In the relational presentation of real
+structures and CH, subproperties, injections and bijections are tested
+by their extensions. Hence the full local ranges give ordinary full
+second-order analysis on the carriers in question. This observation does
+not require replacing intensional identity by coextension.</p>
+<p>There are real structures on subsets of <span
+class="math inline">K</span> at both evaluations. By categoricity the
+sentence asserting CH for every such structure has the ground CH verdict
+at <span class="math inline">r</span> and the opposite verdict at <span
+class="math inline">s</span>. The sentence asserting failure of CH for
+every such structure likewise has opposite verdicts. Neither proposition
+is identical to top at <span class="math inline">r</span>. This refutes
+Non-contingency of CH at <span class="math inline">e</span>.</p>
+<p>The individual domain is already infinite at <span
+class="math inline">r</span>, with full local relational extensions, so
+the stated finiteness test fails there. Reflexivity of necessity gives
+Possible Infinity.</p>
+<h3 id="arbitrary-ground-joins-and-a-change-of-analysis">Arbitrary
+ground joins and a change of analysis</h3>
+<p>At the ground point, at <strong>every</strong> relational type, the
+order is inclusion of the current extensions and forced inclusion of the
+named extensions, by the two components of disjunction. Take any ground
+family of pairs. Its join has first component the ordinary union. For
+the second use the name of the union of the chosen representatives. Each
+automorphism fixes this name up to forced equality since it fixes every
+constituent in that sense. This is independent of the choices of
+representatives and is the least upper bound by forced inclusion.
+Complementing gives meets. This proves Boolean Completeness locally,
+with no assertion about joins of new families in the extension.</p>
+<p>For the constructible setting perform the same construction inside
+<span class="math inline">L</span>, using the first forcing in Section
+1. By <a
+href="ground-with-terminal-cohen-extensions.html#analysis-and-the-return-edges">the
+constructibility test</a> the two real structures of Section 5 disagree
+on the first-order analytical sentence that every real is constructible.
+Thus Necessity of Analysis also fails at <span
+class="math inline">e</span>. The split domains, the cardinal bound on
+<span class="math inline">K</span> and the signature interpretation are
+unchanged.</p>
+<p>The additional argument is due to GPT-6.3 Astra (OpenAI) in New
+R-to-T, prompted by Daniel Kodsi, 25 December 2026.</p>
+<h2 id="the-crisp-identity-variant">6. The crisp-identity variant</h2>
+<p>For the second construction use the full Boolean-valued hierarchy of
+<strong>full-boolean-valued-atom-and-atomless</strong>, changing its
+individual domain to <span class="math inline">K</span> and using the
+algebra <span class="math inline">A</span> of Section 1. Explicitly,
+take</p>
+<p><span class="math display">B=\mathbf2\times A,\quad D_e=K,\quad
+D_t=B,\quad D_{\sigma\tau}=D_\tau^{D_\sigma}\quad(\tau\ne e).</span></p>
+<p>Use Boolean meets and joins for quantification, crisp set-theoretic
+identity, and first-coordinate designated truth. All function spaces are
+full, so abstraction and application are ordinary function abstraction
+and evaluation. The Boolean soundness argument for H and Logical
+Equivalence applies unchanged: equivalence of value top gives equality
+of values, hence equality of the abstracted functions. The designated
+projection preserves arbitrary meets and joins.</p>
+<p>Every distinctness assertion has value zero or top, and necessity
+fixes both. Thus every closed Distinctness Necessary instance and its
+box have value top. At the designated coordinate every serial relation
+has an actual set-theoretic selector of the required output type,
+represented by fullness. The infinite individual domain again gives
+Possible Infinity.</p>
+<p>Finally, at the second coordinate the functions on ground tuple
+domains supply all Boolean names for subsets of those domains: a subset
+name is represented by its membership values, with arbitrary first
+coordinates. This applies also to the graphs witnessing cardinal
+comparisons. The relational real-structure and CH tests therefore have
+their ordinary forcing interpretation, while the first coordinate gives
+the ground interpretation. The size choice for <span
+class="math inline">K</span> ensures existence on both sides. As before
+the two universal analysis sentences have opposite coordinate verdicts,
+neither has value top, and both boxes fail. This variant establishes the
+distinctness and infinity counterexample without any additional
+set-theoretic hypothesis.</p>
+<h2 id="paper-references">Paper references</h2>
+<ul>
+<li><strong>Background: Classicism.</strong> Bacon, Andrew, and Cian
+Dorr (2024). Classicism. In Peter Fritz and Nicholas K. Jones (eds),
+Higher-Order Metaphysics, Oxford University Press, pp. 109–190. The map
+was built from the draft dated 16 May 2023, 87 pages, which does not
+differ materially from the published version; all page, proposition and
+footnote locators in this map refer to that draft’s numbering. — §1.3,
+the definition of C</li>
+</ul>
+</body></html>

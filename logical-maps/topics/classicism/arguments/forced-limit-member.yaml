@@ -1,0 +1,16 @@
+id: forced-limit-member
+requires:
+- forced-limit-member
+choice: free
+fails:
+- tame-rigidity-r
+by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+date: '2026-12-26'
+text: >-
+  $F$ is weakly rigid. By (a), whatever it holds of it holds of necessarily. If $X$ necessarily
+  holds of the members of $E$, then its extension at each $j$ includes $j\cdot E$, and by (b) it
+  includes the other members of the extension of $F$ at $j$ as well; so $F$ entails $X$. But $F$
+  is not rigid. Its transport $g\cdot F$ has at the identity the extension $F$ has at $g$, and at
+  $k$ the extension $F$ has at $h$, which contains $\bar y$. The relation given by (c) necessarily
+  holds of everything $g\cdot F$ holds of, and is not entailed by $g\cdot F$, since it lacks $\bar
+  y$ at $k$. So $g\cdot F$ is not weakly inextensible, and Tame Rigidity fails.

@@ -14,11 +14,7 @@
 
 ## Proof
 
-The proof of [[vicinity-boolean-completeness-t-and-relational-choice-imply-actuality]] is a derivation in C, so C proves it under $\Box$ by necessitation, and K gives the boxed conclusion from the boxed premises.
-
-## Notes
-
-The boxed form of [[vicinity-boolean-completeness-t-and-relational-choice-imply-actuality]].
+The necessitated version of [[vicinity-boolean-completeness-t-and-relational-choice-imply-actuality]].
 
 ## Sources
 

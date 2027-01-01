@@ -10,14 +10,17 @@ certificate:
   lean: stated
 sources:
 - OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi, 27 November 2026.
+- GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Fixed individuals over transformation monoids, 24 December 2026.
 source_names:
 - Codex via Kodsi, 27 Nov
+- Astra via Kodsi, 24 Dec
 references:
 - paper: bacon-dorr-classicism
   role: background
   locator: Appendix D, intensional action models.
 group: atomic-partial-injection-and-multiset-returns
 settings:
+  case: {text: Individuals form a singleton throughout.}
   stages: transformation-monoid
   coefficients: {text: There are no partial-injection coefficients.}
   returns: one
@@ -25,18 +28,18 @@ settings:
 definition: >-
   The split construction of [[functional-choice-over-supported-stages]] with full transformation monoids as its stages.
 purpose: >-
-  Built to show Gallin Extensional Comprehension, with Functional Choice, both rigid powers, Boolean Completeness,
-  Atomicity and Mathematical Possibilism, at a point from which a self-atom that splits is accessible, so that
-  necessarily self-atoms need not be atoms or strong atoms.
+  The same scalar self-atom splits at an accessible stage for both individual domains.
+  Both give Gallin Extensional Comprehension, Functional Choice, both rigid powers,
+  Boolean Completeness and Atomicity at the root. A singleton individual domain gives
+  Mathematical Possibilism. Fixed natural numbers give necessary individual infinity.
 arguments:
 - id: split-root
-  holds: [gallin-extensional-comprehension-r, functional-choice-r, rigid-comprehension-r, tame-rigidity-r, rigid-power-r, weakly-rigid-power-r, boolean-completeness-r, atomicity-r, forcing-possibilism]
+  when: {case: own}
+  holds: [forcing-possibilism]
   choice: uses
   writeup: gallin-root-over-transformation-monoids
   text: >-
-    Pull the actual extension back along each return for its Gallin coextension.
-    Injective entrances realize selectors, and exact images of all current
-    subsets give both rigid powers. The singleton individual domain bounds
+    The singleton individual domain bounds
     the inexact ordinal benchmark by finitely many uniform tables. Distinct
     site atoms represent every finite Boolean algebra.
 - id: split-self-atom
@@ -49,3 +52,33 @@ arguments:
     instantiated transport is a single ordinary orbit with bottom return,
     but the original profile splits into two nonempty invariant pieces.
     The true site atom has this nonatomic transport and hence fails to be strong.
+
+- id: fixed-individuals
+  when: {case: naturals}
+  holds: [necessary-axiom-of-infinity-e]
+  choice: uses
+  by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  date: '2026-12-24'
+  writeup: gallin-root-over-transformation-monoids
+  text: >-
+    Every finite count of individuals is realized at every object, and all
+    current extensions are available, including the property of being one
+    of the standard numerals.
+meets:
+  actual-world-regained-at-a-loss-everywhere: >-
+    At $r$ take $a$ true at the identity alone: the actual extension is unrestricted. At an
+    entrance $h_c$ let $v$ be the proposition true at every ordinary arrow and empty in the
+    return coordinate. It is true and has the stage's symmetries, and the only later arrow at
+    which $a$ is true is the return, where $v$ has become empty. At a stage let $a$ be true at
+    the ordinary arrows that are permutations. It is equivariant, and a truth is true at all
+    permutations, by equivariance, so $a$ entails it. If $a$ is false at an arrow but true at a
+    later one, both are ordinary, the first is injective and not onto, and the arrow between
+    them is not injective. The proposition, true at the first, that is true at just the
+    permutations is then impossible at the later one. After a return $a$ is empty.
+  full-actual-extensions-everywhere: >-
+    The actual extension at the root is arbitrary. At a stage there are no pins, and distinct
+    symmetries are distinct arrows, and a symmetry after an arrow that is not a permutation is
+    again not one: given a set $E$ of tuples, take $\pi\cdot E$ at each symmetry $\pi$ and the
+    empty set elsewhere.
+  pure-named-constant: >-
+    Every relational constant denotes the top element of its type.

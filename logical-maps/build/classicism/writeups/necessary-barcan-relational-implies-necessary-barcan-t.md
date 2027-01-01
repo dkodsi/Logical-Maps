@@ -12,11 +12,7 @@
 
 ## Proof
 
-□BF (type t) is the instance of □BF (relational types) at $\sigma=t$.
-
-## Notes
-
-The boxed form of [[barcan-relational-implies-barcan-t]].
+The necessitated version of [[barcan-relational-implies-barcan-t]].
 
 ## Sources
 

@@ -28,7 +28,7 @@ purpose: >-
 group: symmetric-ideally-full
 settings:
   frame: finite-pins
-  construction: >-
+  category: >-
     A symmetric ideally-full model on two objects, $W_0$ with base $\mathbb N$ and $W_1$ with
     base $\{0\}$, the arrows being all maps between the bases; write $!$ for the arrow $W_0\to
     W_1$ and $c_n$ for the arrow $W_1\to W_0$ with value $n$. The symmetry group is
@@ -113,6 +113,11 @@ meets:
     at least two members, a map of $\mathbb N$ constant on $N$ and injective off it with other values
     there being constant on no set not included in $N$. So $E_n$ and $E_m$ are in different orbits for
     $n\ne m$.
+  moved-instances: >-
+    At an arrow $h$ to $W_0$ let $F$ hold of the propositions that $h(0)$ and $y$ have the same
+    image, for $y\ne h(0)$; at an arrow to $W_1$ let it hold of everything. Given $N$, let $h$
+    be a constant map with value $p$. Every $y\ne p$ is moved by a permutation that fixes $p$,
+    and the propositions for different $y$ differ.
 arguments:
 - id: point-cluster-mckinsey
   fails: [mckinsey]

@@ -22,6 +22,7 @@ references:
 # paired-integer-stages and integer-stages-with-new-markers; its settings were renamed to the new parameters.
 group: integer-stages
 settings:
+  point: stage-zero
   coordinates: marker-per-coordinate
   individuals: points
   arrows: injections-and-surjections
@@ -93,6 +94,17 @@ arguments:
     Closing these preimages under source symmetries fixing the pulled-back
     target pin still maps into the subrelation, by its persistence under
     target surjections. This proves the power assertion at every stage.
+- id: one-pin-for-represented-powers
+  by: OpenAI API researchers, prompted by Daniel Kodsi
+  date: '2026-12-24'
+  choice: uses
+  holds: [second-order-analytic-necessitism]
+  writeup: injective-stages-with-surjections
+  text: >-
+    At each type take continuum many labels sharing a pin and remaining distinct under all
+    transports. Use ordinary individuals at $e$ and word lengths testing infinitely repeated bits
+    at relational types. Direct images give the structure, the representatives of all its
+    finite-arity relations and the properties collecting them, with that same pin.
 # Claude Opus 5.5 (Anthropic), prompted by Cian Dorr, 12 December 2026 (agent M6), for the general
 # argument finite-rigidity-invariant-proposition-classes.
 meets:
@@ -106,3 +118,16 @@ meets:
     For each letter $a$ of the infinite alphabet, the profile true at the arrows whose word begins with $a$
     is pinned by the empty set and equivariant (the target symmetries bear the empty word); these are
     pairwise distinct, an arrow whose word is $a$ separating the one for $a$ from every other.
+  moved-instances: >-
+    Fix an auxiliary point $a$. At an arrow with auxiliary map $s$ let $F$ hold of the
+    propositions that $s(a)$ and $y$ have the same image, for auxiliary points $y\ne s(a)$.
+    Given a pinning set, let $h$ have the empty word and an auxiliary map that sends $a$ and all
+    its auxiliary points to one point $p$. The auxiliary permutations that fix $p$ move every
+    other auxiliary point, and nothing else.
+  missed-entity: >-
+    $V$ is stage 0, $W$ is stage 1 and $b$ is the marker $*_1$. Since the ordinary pools are
+    larger than any pin, $i:0\to1$ and $m:1\to0$ can be chosen, with the empty word, so that
+    $m\circ i$ agrees on the pin with a target symmetry. The first property is that of not being
+    $*_1$: a marker is the image only of the same marker, and stage 0 has none. The second is
+    that of not being the image of $*_1$, which at $m$ fails of the ordinary individual
+    $m(*_1)$. The auxiliary surjections can be taken to be identities.

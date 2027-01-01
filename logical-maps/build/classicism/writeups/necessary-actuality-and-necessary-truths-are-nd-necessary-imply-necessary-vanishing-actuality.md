@@ -13,7 +13,7 @@
 
 ## Proof
 
-The argument of [[actuality-and-truths-are-nd-necessary-imply-vanishing-actuality]] uses nothing beyond C. So for each closed instance, C proves the conditional from the premise instances to the conclusion instance. Necessitate that theorem and apply K with the boxed premise instances.
+The necessitated version of [[actuality-and-truths-are-nd-necessary-imply-vanishing-actuality]].
 
 ## Sources
 

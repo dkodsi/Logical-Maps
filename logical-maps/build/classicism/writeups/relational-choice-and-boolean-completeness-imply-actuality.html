@@ -356,12 +356,13 @@ class="math inline">\bigvee A</span> is its least upper bound at <span
 class="math inline">t</span>, which Boolean Completeness at <span
 class="math inline">t</span> provides. For a proposition <span
 class="math inline">a</span>, its haecceity is</p>
-<p><span class="math display">H_a:=\lambda z^t\, .\,z=a\qquad(\text{type
-}tt),</span></p>
+<p><span class="math display">
+H_a:=\lambda z^t\, .\,z=a\qquad(\text{type }tt),
+</span></p>
 <p>and two propositions are <em>same or disjoint</em> when</p>
-<p><span
-class="math display">\operatorname{SameOrDisjoint}(x,y)\,:=\,x=y\lor
-(x\land y)=\bot.</span></p>
+<p><span class="math display">
+\operatorname{SameOrDisjoint}(x,y)\,:=\,x=y\lor (x\land y)=\bot.
+</span></p>
 <p>A property <span class="math inline">A^{tt}</span> is <em>pairwise
 disjoint</em> when <span class="math inline">\forall a\,b\, .\,Aa\land
 Ab\to\operatorname{SameOrDisjoint}(a,b)</span>.</p>
@@ -375,8 +376,9 @@ class="math inline">p\to q</span>.</p>
 preserves joins</h2>
 <p>For <span class="math inline">X^{tt}</span> and propositions <span
 class="math inline">x,c</span>:</p>
-<p><span class="math display">X\le_{tt}\lambda z\, .\,(z=x\to
-c)\quad\text{iff}\quad Xx\le c.</span></p>
+<p><span class="math display">
+X\le_{tt}\lambda z\, .\,(z=x\to c)\quad\text{iff}\quad Xx\le c.
+</span></p>
 <p>Indeed the left side is <span class="math inline">\Box\forall z\,
 .\,Xz\to(z=x\to c)</span>, the right side is <span
 class="math inline">\Box(Xx\to c)</span>, and <span
@@ -387,8 +389,9 @@ necessitation holds.</p>
 upper bound at <span class="math inline">tt</span> of a property <span
 class="math inline">\mathcal A^{(tt)t}</span>, then for all <span
 class="math inline">x,c</span>:</p>
-<p><span class="math display">Jx\le c\quad\text{iff}\quad\forall Y\,
-.\,\mathcal AY\to Yx\le c.</span></p>
+<p><span class="math display">
+Jx\le c\quad\text{iff}\quad\forall Y\, .\,\mathcal AY\to Yx\le c.
+</span></p>
 <p>For <span class="math inline">Jx\le c</span> iff <span
 class="math inline">J\le_{tt}\lambda z\, .\,(z=x\to c)</span> iff every
 <span class="math inline">Y</span> in <span class="math inline">\mathcal
@@ -408,12 +411,14 @@ false.</p>
 true. Let <span class="math inline">J</span> be the least upper bound at
 <span class="math inline">tt</span> of the haecceities of members of
 <span class="math inline">A</span>,</p>
-<p><span class="math display">\mathcal A:=\lambda Y^{tt}\, .\,\exists
-a\, .\,Aa\land Y=H_a .</span></p>
+<p><span class="math display">
+\mathcal A:=\lambda Y^{tt}\, .\,\exists a\, .\,Aa\land Y=H_a .
+</span></p>
 <p><strong>Step 1.</strong> For all propositions <span
 class="math inline">x,y</span>:</p>
-<p><span class="math display">Jx\land
-Jy\le\operatorname{SameOrDisjoint}(x,y). \tag{1}</span></p>
+<p><span class="math display">
+Jx\land Jy\le\operatorname{SameOrDisjoint}(x,y). \tag{1}
+</span></p>
 <p>Let <span class="math inline">a,b</span> be members of <span
 class="math inline">A</span>. Then <span
 class="math inline">\operatorname{SameOrDisjoint}(a,b)</span>, and as a
@@ -421,7 +426,8 @@ disjunction of identities, this is necessary. Since <span
 class="math inline">x=a\land
 y=b\land\operatorname{SameOrDisjoint}(a,b)\to\operatorname{SameOrDisjoint}(x,y)</span>
 is a theorem of C, its necessitation gives the first line of</p>
-<p><span class="math display">\begin{aligned}
+<p><span class="math display">
+\begin{aligned}
 H_ax\land H_by&amp;\le\operatorname{SameOrDisjoint}(x,y),\\
 H_by&amp;\le
 H_ax\to\operatorname{SameOrDisjoint}(x,y)&amp;&amp;\text{for all
@@ -432,7 +438,8 @@ H_ax&amp;\le Jy\to\operatorname{SameOrDisjoint}(x,y)&amp;&amp;\text{for
 all }a\text{ in }A,\\
 Jx&amp;\le Jy\to\operatorname{SameOrDisjoint}(x,y)&amp;&amp;\text{by
 Lemma 1},
-\end{aligned}</span></p>
+\end{aligned}
+</span></p>
 <p>which is (1).</p>
 <p><strong>Step 2.</strong> For each member <span
 class="math inline">a</span> of <span class="math inline">A</span>,
@@ -442,13 +449,16 @@ class="math inline">Ja=\top</span>.</p>
 <p><strong>Step 3.</strong> Put <span class="math inline">v:=\forall p\,
 .\,Jp\to\neg p</span>. For each member <span
 class="math inline">a</span> of <span class="math inline">A</span>,</p>
-<p><span class="math display">v\le(Ja\to\neg a)=\neg
-a,\qquad\text{so}\qquad a\le\neg v .</span></p>
+<p><span class="math display">
+v\le(Ja\to\neg a)=\neg a,\qquad\text{so}\qquad a\le\neg v .
+</span></p>
 <p>Hence <span class="math inline">\bigvee A\le\neg v</span>. As <span
 class="math inline">\bigvee A</span> is true, <span
 class="math inline">v</span> is false, so there is a proposition <span
 class="math inline">q</span> with</p>
-<p><span class="math display">Jq\land q .</span></p>
+<p><span class="math display">
+Jq\land q .
+</span></p>
 <p><strong>Step 4.</strong> Let <span class="math inline">a</span> be a
 member of <span class="math inline">A</span>. Then <span
 class="math inline">q\ne a</span>, since <span
@@ -501,8 +511,10 @@ some member of <span class="math inline">X</span>, and</li>
 <li>(ii) <span class="math inline">\bigvee\Delta=j</span>.</li>
 </ul>
 <p><em>Proof.</em> Let <span class="math inline">U^{ttt}</span> be</p>
-<p><span class="math display">(Ub)x:=\bigl(b&lt;j\to Xx\land x\not\le
-b\bigr)\land\bigl(\neg\,b&lt;j\to x=\bot\bigr).</span></p>
+<p><span class="math display">
+(Ub)x:=\bigl(b&lt;j\to Xx\land x\not\le
+b\bigr)\land\bigl(\neg\,b&lt;j\to x=\bot\bigr).
+</span></p>
 <p><span class="math inline">U</span> is serial: if <span
 class="math inline">b&lt;j</span>, some member <span
 class="math inline">x</span> of <span class="math inline">X</span> has
@@ -515,8 +527,9 @@ b\,x\, .\,(Sb)x\to(Ub)x</span>; write <span
 class="math inline">s(b)</span> for the unique <span
 class="math inline">x</span> with <span
 class="math inline">(Sb)x</span>, and let</p>
-<p><span class="math display">(Gb)c:=\exists x\, .\,(Sb)x\land c=b\lor
-x,\qquad g(b):=b\lor s(b).</span></p>
+<p><span class="math display">
+(Gb)c:=\exists x\, .\,(Sb)x\land c=b\lor x,\qquad g(b):=b\lor s(b).
+</span></p>
 <p>Apply the Bourbaki–Witt lemma (Background, <em>General lemmas</em>)
 at type <span class="math inline">t</span> with the property <span
 class="math inline">I:=\lambda b\, .\,b\le j</span>, the order <span
@@ -554,14 +567,18 @@ class="math inline">M</span> with <span
 class="math inline">b&lt;j</span>, the <em>increment</em> at <span
 class="math inline">b</span> is <span class="math inline">g(b)\land\neg
 b</span>. Let</p>
-<p><span class="math display">\Delta:=\lambda d\, .\,\exists b\,
-.\,Mb\land b&lt;j\land d=g(b)\land\neg b .</span></p>
+<p><span class="math display">
+\Delta:=\lambda d\, .\,\exists b\, .\,Mb\land b&lt;j\land
+d=g(b)\land\neg b .
+</span></p>
 <p><em>Pairwise disjoint.</em> Let <span
 class="math inline">b&lt;c</span> be in <span
 class="math inline">M</span>, both below <span
 class="math inline">j</span>. Then</p>
-<p><span class="math display">(g(b)\land\neg b)\land(g(c)\land\neg c)\le
-g(b)\land\neg c\le c\land\neg c=\bot .</span></p>
+<p><span class="math display">
+(g(b)\land\neg b)\land(g(c)\land\neg c)\le g(b)\land\neg c\le c\land\neg
+c=\bot .
+</span></p>
 <p>Since <span class="math inline">M</span> is a chain, the increments
 at distinct members of <span class="math inline">M</span> are
 disjoint.</p>

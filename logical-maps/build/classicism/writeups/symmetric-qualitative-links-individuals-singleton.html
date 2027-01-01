@@ -358,6 +358,10 @@ sentence for each type <span class="math inline">\sigma</span>.</li>
 <li><strong>Truths are ND-necessary.</strong> Every truth is
 ND-necessary, that is, necessary under the distinctness-preserving
 modality.</li>
+<li><strong>Vanishing Actuality.</strong> There is an actual-world
+proposition that is, necessarily, impossible if false: a true
+proposition that entails every true proposition and that is true at
+every world from which it is possible.</li>
 <li><strong>□Axiom of Infinity (type t).</strong> Necessarily, there are
 not finitely many propositions.</li>
 <li><strong>No Pure Contingency.</strong> Each closed sentence of the
@@ -831,17 +835,18 @@ pinned down by a finite set (in a symmetric model, every symmetric one).
 Here: The domains hold every symmetric intension pinned down by a finite
 set (finite-pinning), and every entity in them is one. By Claude Fable
 5.1 (Anthropic), prompted by Zachary Goodsell, 2026-10-23.</em></p>
-<h3 id="holds-truths-are-nd-necessary.">Holds Truths are
-ND-necessary.</h3>
-<p>For a true <span class="math inline">p</span>, <span
-class="math inline">a\le p</span>, since <span
-class="math inline">a</span> entails every truth. Take <span
-class="math inline">q:=a</span> in the definition of <span
-class="math inline">\Box_{\ne}p</span>: at a world in <span
-class="math inline">a</span>, <span class="math inline">p</span> holds;
-at a world outside <span class="math inline">a</span>, <span
-class="math inline">\Diamond a</span> fails. So every truth is <span
-class="math inline">\Box_{\ne}</span>-necessary.</p>
+<h3 id="holds-truths-are-nd-necessary-vanishing-actuality.">Holds Truths
+are ND-necessary, Vanishing Actuality.</h3>
+<p>Let <span class="math inline">a</span> be the proposition of the
+condition. It is true and entails every truth. No world outside <span
+class="math inline">a</span> sees a world in <span
+class="math inline">a</span>, so <span class="math inline">\Box(\Diamond
+a\to a)</span>. That is Vanishing Actuality. If <span
+class="math inline">p</span> is true, <span class="math inline">a</span>
+entails <span class="math inline">p</span>, so <span
+class="math inline">\Box(\Diamond a\to p)</span>, and <span
+class="math inline">a</span> witnesses that <span
+class="math inline">p</span> is ND-necessary.</p>
 <p><em>General argument
 <code>arguments/nd-necessity-isolated-actual-world</code>. It requires
 that The actual-world proposition <span class="math inline">a</span> is
@@ -852,13 +857,18 @@ symmetry group, pinned down by the distinguished pair; under a
 collapsing arrow <span class="math inline">i</span>, a composite <span
 class="math inline">k\circ i</span> would have to be a permutation, and
 no composite with a map that collapses the distinguished pair is
-injective. By Claude Fable 5.1 (Anthropic), prompted by Cian Dorr,
-2026-09-23.</em></p>
+injective. By Claude Fable 5.1 (Anthropic), prompted by Cian Dorr;
+clause for Vanishing Actuality, Claude Opus 5.6 (Anthropic), prompted by
+Cian Dorr, 2026-09-23.</em></p>
 <p><em>Revised 2026-10-02 by Claude Opus 5.5 (Anthropic), at Cian Dorr’s
 direction:</em> The finite-support, symmetric and full action models’
 copies (eight records) stated once for the topic; what varied, why no
 world outside the actual world sees back into it, is each record’s
 reason for meeting actual-world-isolated.</p>
+<p><em>Revised 2026-12-26 by Claude Opus 5.6 (Anthropic), prompted by
+Cian Dorr:</em> Clause for Vanishing Actuality added, and the proof
+stated so as to give both. The Lean proof covers only the first
+clause.</p>
 <h3 id="holds-axiom-of-infinity-type-t.-1">Holds □Axiom of Infinity
 (type t).</h3>
 <p>As for individuals (necessary-axiom-of-infinity-individuals), at type

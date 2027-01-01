@@ -1,0 +1,227 @@
+id: invariant-truncation-entrance
+name: Synchronized truncations with a free entrance
+group: integer-stages
+settings:
+  coordinates:
+    text: >-
+      The points at an integer $a$ are an *anchor* and, in each coordinate $i\in\mathbb Z$, points
+      $0,1,2,\dots$ and, if $i\le a$, a further point $\infty$.
+  individuals: points
+  arrows:
+    text: >-
+      Arrows between integers fix the anchor and preserve coordinates. They are the inclusions $a\to b$ for
+      $a\le b$, and truncations: for some $n$, every ordinary point below $n$ is fixed, and in each coordinate
+      everything else goes to one chosen point, ordinary and at least $n$, or $\infty$ where present.
+  words: none
+  pins:
+    text: >-
+      Entities at the integers are the [[pinning|finitely pinned]] ones, a pin being a finite set of
+      individuals.
+  equivariance: none
+  point:
+    text: >-
+      There are two further objects, a sink $T$ and a root $R$. Each integer has one arrow to $T$, which has
+      one individual, only its identity as a loop, and the full hierarchy; the extensions of an entity of an
+      integer at the arrow to $T$ are unrestricted. The root has one individual, sent to the anchor. Its loops
+      are the words of a free monoid on a given alphabet, and for each word it has one arrow to each integer
+      and one to $T$; following these by an arrow $a\to b$ gives the arrow to $b$ with the same word. An
+      entity at $R$ has arbitrary extensions at the words, and at the arrows to the integers extensions that
+      correspond under the translation taking each object $a$ and coordinate $i$ to $a+1$ and $i+1$. Evaluate
+      at $R$.
+  sigma:
+    text: >-
+      The alphabet, and the interpretation of the constants, are as follows.
+  construction: empty
+parameters:
+  construction:
+    text: >-
+      The objects and arrows, the individuals, the admitted entities and the interpretation of Σ.
+    generate: true
+    values:
+      empty:
+        label: trivial loops
+        text: >-
+          The alphabet is empty, so the root has only its identity
+          as a loop.
+      letters:
+        label: witness letters
+        text: >-
+          The alphabet has a letter for each pure formula and matching
+          list of distinct constants of Σ for which some tuple of entities at the root is a witness. The
+          constants are [[gluing|glued]]: along that letter they take the values of a chosen witness,
+          and elsewhere relational constants have empty extensions.
+        sigma_scope: >-
+          Every set-sized signature Σ, including individual constants; all instances of the indicated
+          schemas.
+certificate:
+  source_id: misc
+  produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  recorded_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  checked_by:
+    - >-
+      GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 25 December 2026
+  date: '2026-12-25'
+sources:
+  - >-
+    GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Truncations, entrance histories and two narrower
+    modalities, 25 December 2026.
+source_names:
+  - Astra via Kodsi, 25 Dec
+references:
+  - paper: bacon-dorr-classicism
+    role: background
+    locator: §1.3, the definition of C
+sigma_scope: any Σ
+purpose: >-
+  Puts a root in front of a two-way infinite sequence of objects linked by inclusions and truncations,
+  like the integer stages of [[symmetric-integer-paired-stages]]. It is designed to combine □Truths are
+  5-necessary with the failure of □(5-necessity implies two-hat necessity), and Rigid Comprehension at
+  the root. Entities at the root may not distinguish one integer from another, so the images of any extension
+  are admitted. With no letters .3 also holds necessarily; with a letter for each witness Witnessed Possibility
+  holds.
+definition: >-
+  {{construction}}
+meets:
+  extensionally-full: >-
+    At every object every set of tuples is an actual extension. At an integer, the entity with that extension
+    at every arrow back to the same object and empty extensions elsewhere has the empty set as a pin.
+    At $R$ the conditions concern only extensions at arrows to the integers.
+  finite-extension-properties-everywhere: >-
+    By extensional fullness at every object: the property of having a finite extension there is the actual
+    extension of an entity, and the singleton of an entity is available, so identity is literal.
+  dead-end-arrow: Every object has an arrow to $T$, whose only loop is its identity.
+  dead-end-arrows-everywhere: Every object has an arrow to $T$, whose only loop is its identity.
+  finitely-many-propositions-after-an-arrow: Any arrow to $T$, which has two propositions.
+  real-number-structure-of-propositions-possible: >-
+    At an integer $a$. For each set $A$ of integers the proposition that the target of the arrow is in
+    $A$ has the empty set as a pin, and arrows lead from $a$ to every $b\ge a$; so the sets of natural
+    numbers inject into the propositions there. Every actual extension is available.
+  finitely-many-propositions-somewhere: $T$ has only its identity as a loop, so it has two propositions.
+  boundedly-many-propositions-somewhere: $T$ has two propositions and sees only itself.
+  finitely-many-individuals-somewhere: There is one individual at $R$ and one at $T$.
+  boundedly-many-individuals-somewhere: $T$ has one individual and sees only itself.
+  fewer-propositions-after: >-
+    $T$ sees only itself and has two propositions. $R$ has more: a proposition at $R$ may be true or false
+    at the identity, whatever its values elsewhere.
+  infinitely-many-propositions:
+    when:
+      construction: letters
+    text: The propositions true just at one word.
+  recurrent-proposition:
+    when:
+      construction: letters
+    text: >-
+      The arrow is a word of even length: true at the identity, false after one more letter, true after
+      another.
+  disjoint-persistent-propositions:
+    when:
+      construction: letters
+    text: >-
+      For two letters $x,y$: the propositions that the first letter traversed is $x$, and that it is $y$,
+      whatever follows, arrows to the other objects included. They are the same at all integers, as entities
+      at $R$ require.
+  crossing-persistent-propositions:
+    when:
+      construction: letters
+    text: >-
+      For two letters $x,y$: the propositions that the first letter traversed is $x$, and that it is $y$,
+      whatever follows, arrows to the other objects included. They are the same at all integers, as entities
+      at $R$ require.
+  actual-world-isolated:
+    when:
+      construction: letters
+    text: >-
+      Take the proposition at $R$ true at the empty word alone and empty at the arrows to the integers
+      and to $T$. Extensions at words are arbitrary, a nonempty word cannot be continued to the empty
+      one, and nothing leads back to $R$.
+  full-actual-extensions-everywhere: >-
+    The extensions at the words from $R$ are arbitrary; at an integer any set of tuples is the extension,
+    at every arrow to that integer, of an entity with empty pin; $T$ has the full hierarchy.
+  uniform-well-orders: >-
+    At every word one well-order of the domain at $R$; at the integer $0$ a well-order of its domain,
+    and at every other integer its translate; at $T$ any well-order. The pin at the integers is empty.
+  supported-extensions-in-agreeing-universes: >-
+    At $R$ the extensions at words are arbitrary, and at $T$ the domains are full. Entities at the integers
+    need only be finitely pinned, so one that has a given set of tuples as its extension at every arrow
+    to its own object, and is empty elsewhere, is admitted. Take the universe itself, and a trivial group,
+    at each object.
+  finite-types-somewhere: $T$ is a sink with one individual and the full hierarchy, so every type is finite
+    there.
+  finitely-many-actual-individuals: The root has one individual.
+  finitely-many-actual-propositions:
+    when:
+      construction: empty
+    text: >-
+      A proposition at $R$ is given by truth values at the identity, at the arrow to $T$ and, all alike,
+      at the arrows to the integers, so there are eight.
+  infinitely-many-individuals-somewhere: >-
+    Each integer has infinitely many individuals, and entities there need only be finitely pinned, so
+    every set of tuples is an actual extension.
+  truth-regained-after-losses:
+    when:
+      construction: letters
+    text: >-
+      Take the proposition true at the words of even length at the root and false everywhere else. One
+      more letter makes it false and makes the truth that there had been no more letters than there were
+      impossible; another makes it true again.
+arguments:
+  - id: common
+    choice: uses
+    writeup: invariant-truncation-entrance
+    text: >-
+      An image of the current extension is covariant under translation. After each move the next extension
+      is exactly the image of the preceding one, which proves rigidity. The modal separation uses the
+      same downstream sites.
+    holds:
+      - rigid-comprehension-r
+      - necessary-truth-implies-five-necessity
+    fails:
+      - necessary-five-implies-two-hat-necessity
+  - id: empty
+    when:
+      construction: empty
+    choice: uses
+    holds:
+      - necessary-modal-dot-three
+      - grz
+      - necessary-mckinsey
+    writeup: invariant-truncation-entrance
+    text: Every two downstream targets are comparable and there are no nonidentity entrance loops.
+  - id: letters
+    when:
+      construction: letters
+    choice: uses
+    holds:
+      - witnessed-possibility-r
+    writeup: invariant-truncation-entrance
+    text: Disjoint sectors allow the prescribed witnesses to be installed independently.
+  - id: infinity-at-the-integers
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    choice: free
+    holds:
+      - possible-infinity-e
+    fails:
+      - infinity-e
+    text: >-
+      There is one individual at $R$, so the instance of the Infinity schema at type $e$ asking for two
+      fails. But an integer object has infinitely many individuals, and every actual extension is available
+      there. So some property holds there of exactly the numerals $\mathbf 0_e,\operatorname{Suc}_e\mathbf
+      0_e,\ldots$; every finite cardinality is therefore a numeral, and holds only of properties with
+      finite extension, and none holds of the universal property of individuals.
+  - id: eight-propositions
+    when:
+      construction: empty
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    choice: free
+    holds:
+      - possible-infinity-t
+    fails:
+      - infinity-t
+    text: >-
+      A proposition at $R$ is given by its truth values at the identity, at the arrows to the integers,
+      where it is constant because the translation takes each integer to the next, and at the arrow to
+      $T$. So there are eight, and the Infinity schema at type $t$ fails. At an integer there are infinitely
+      many propositions, and every actual extension is available; so, as for individuals, no finite cardinality
+      there holds of the universal property of propositions.

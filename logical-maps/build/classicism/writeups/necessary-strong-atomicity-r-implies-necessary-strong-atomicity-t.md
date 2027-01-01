@@ -12,11 +12,7 @@
 
 ## Proof
 
-Instantiate the boxed type schema at $\sigma=t$.
-
-## Notes
-
-The boxed form of [[strong-atomicity-r-implies-strong-atomicity-t]].
+The necessitated version of [[strong-atomicity-r-implies-strong-atomicity-t]].
 
 ## Sources
 

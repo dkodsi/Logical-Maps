@@ -1,0 +1,191 @@
+id: pinned-return-root
+name: A split root over finitely pinned stages
+certificate:
+  source_id: misc
+  produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  recorded_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  checked_by:
+  - GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
+  date: '2026-12-24'
+sources:
+- GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Common return over two types of pinned component, 24 December
+  2026.
+source_names:
+- OpenAI via Kodsi, 24 Dec
+references:
+- paper: bacon-dorr-classicism
+  role: background
+  locator: §1.3, the definition of C
+purpose: >-
+  Adds a [[roots-and-entrances|root]] with a [[loops-and-returns|split return]] leading to two
+  kinds of [[pinning|finitely pinned]] stage. In one of them, arrows lead from a set of old
+  individuals to the same set with one new individual added; compare
+  [[symmetric-old-new-individuals]]. Evaluated at the root, where there is one individual, the
+  model has [[functional-choice-r]] with Boolean Completeness necessary, although
+  [[intensional-choice-r]] fails and [[inextensible-comprehension-r]] and
+  [[transversal-choice-r]] are not necessary. Evaluated at the stage of old individuals, it
+  refutes these last two outright, since the new individual can appear at the next stage.
+group: atomic-partial-injection-and-multiset-returns
+settings:
+  stages: old-new
+  coefficients:
+    text: No additional coefficient parameter is used.
+  returns: one
+  point:
+    text: The evaluation point is specified with the individuals.
+  case: root
+sigma_scope: any Σ
+arguments:
+- id: shared-construction
+  by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  date: '2026-12-24'
+  choice: uses
+  writeup: symmetric-pinned-retraction
+  holds:
+  - necessary-weak-rigid-comprehension-r
+  - second-order-analytic-necessitism
+  fails:
+  - necessary-atomicity-t
+  text: Use the parent projection to compare the current extension at the root and its readings inside
+    each component. The extra marker tests the difference at the second point.
+- id: case-root
+  when:
+    case:
+    - root
+  by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  date: '2026-12-24'
+  choice: uses
+  writeup: symmetric-pinned-retraction
+  holds:
+  - possible-infinity-e
+  fails:
+  - infinity-e
+  - intensional-choice-r
+  - necessary-inextensible-comprehension-r
+  - necessary-transversal-choice-r
+- id: case-old
+  when:
+    case:
+    - old
+  by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  date: '2026-12-24'
+  choice: uses
+  writeup: symmetric-pinned-retraction
+  holds:
+  - signature-b-r
+  fails:
+  - inextensible-comprehension-r
+  - transversal-choice-r
+- id: leaving-the-old-stage
+  by: "Claude Opus 5.6 (Anthropic), prompted by Cian Dorr"
+  date: '2026-12-26'
+  choice: free
+  when: {case: old}
+  holds:
+  - strong-actuality
+  fails:
+  - distinctness-necessary-r
+  - distinctness-necessary-t
+  - modal-b
+  - no-pure-contingency-r
+  text: >-
+    Write $j$ for the return from $E$ to the root. Let $p$ be the proposition at $E$ true at the
+    arrows from $E$ to itself and false at the arrows from $E$ to $O$ and at the return. It is
+    admitted, with the distinguished point $0$ as its pin, and it is true.
+
+
+    Strong Actuality. The arrows from $E$ to $E$, and those from $O$ to $E$, are injections fixing
+    $0$ whose images are among the old individuals. Any two such arrows from the same object,
+    restricted to a finite set, differ only by a permutation of $E$ fixing $0$, and those are
+    symmetries. So every proposition at $E$, being pinned and invariant under the symmetries, has
+    the same truth value at all the arrows from $E$ to $E$; and every proposition at $O$ has the
+    same truth value at all the arrows from $O$ to $E$. Now $p$ is transported by an arrow from $E$
+    to $E$ to $p$ itself, by one from $E$ to $O$ to the proposition true at just the arrows from $O$
+    to $E$, and by $j$ to the impossible proposition. In each case, and after further arrows of the
+    same kinds, it entails every proposition or its negation. So $p$ is a true strong atom.
+
+
+    B. The proposition $p$ is true at $E$, and after $j$ it is impossible. So $p$ is not necessarily
+    possible. Distinctness. For the same reason $p$ and the impossible proposition are distinct and
+    are sent by $j$ to the same proposition, so distinct propositions need not be necessarily
+    distinct; likewise $j$ sends every individual to $0$. No Pure Contingency. The pure sentence
+    $\exists x^e\exists y^e\,.\,x\ne y$ is true at $E$ and false at the root, where there is one
+    individual.
+meets:
+  directed-arrows-everywhere: >-
+    Every ordinary arrow $m$ from $b$ to $c$ satisfies $j_c\circ m=j_b$, and $j_b\circ h_b=1$, so
+    any two arrows out of an object can be followed by arrows that make them equal.
+  finite-extension-properties-everywhere: >-
+    At the root every extension is admitted. At a stage the symmetries permute each domain, so the
+    family of the properties with finite extension is invariant under them, and it is the extension
+    at every ordinary arrow of an entity that needs no more than the distinguished points as its
+    pin.
+  finitely-many-individuals-somewhere: The root, with one. Every stage returns to it.
+  infinitely-many-individuals-eventually-everywhere: >-
+    Every stage has infinitely many, and the root has arrows to the stages.
+  infinitely-many-propositions-everywhere: >-
+    A proposition at the root has an independent truth value at each of infinitely many entrances,
+    and a proposition at a stage has any proposition of the root as its return coordinate.
+  crossing-persistent-propositions-somewhere: >-
+    At a stage $S$, for different nonzero $x,y,z$: the propositions $\{f:f(x)=f(y)\}$ and
+    $\{f:f(x)=f(z)\}$, both true at the return and ever after. Two individuals sent to the same one
+    stay together, so both are persistent; and the arrows from $S$ to $U$ show that neither includes
+    the other.
+  infinitely-many-individuals:
+    when: {case: old}
+    text: There are countably many at $E$.
+  actual-world-regained-at-a-loss-everywhere: >-
+    At $r$ take $a$ true at the identity alone: the actual extension is unrestricted. At an
+    entrance $h_c$ let $v$ be the proposition true at every ordinary arrow and empty in the
+    return coordinate. It is true and has the stage's symmetries, and the only later arrow at
+    which $a$ is true is the return, where $v$ has become empty. At the stages $S$, $U$ and $E$
+    let $a$ be true at the ordinary loops, except that at $U$ only the permutations count; at
+    $O$ let it be true at the ordinary loops that fix the marker. On a finite pin each such loop
+    agrees with a symmetry (at $U$ it is one), so $a$ entails every truth; and it is itself
+    equivariant, with an empty pin or, at $O$, the marker as pin. At $S$, $U$ and $O$, once $a$
+    is false it stays false. At $E$ it is false at an ordinary arrow only when that leads to
+    $O$; there the proposition that the marker is fixed is true, and it is impossible after any
+    arrow back to $E$, since no arrow from $E$ to $O$ has the marker as a value.
+  undivided-actual-world-everywhere: >-
+    At $r$ take the proposition true at the identity alone. After an entrance it is true again
+    only at the one return, so no proposition separates the arrows at which it is. At $S$, $U$
+    and $O$ take the proposition true at the ordinary loops, only the permutations counting at
+    $U$ and only those that fix the marker at $O$: once false, it stays false, and before that
+    it is true at arrows that agree on any finite set with a symmetry, so that no proposition
+    separates them. At $E$ take the one true at the ordinary loops. After an ordinary arrow to
+    $E$ or $O$, any two ordinary arrows on to $E$ are injections fixing zero, and on any finite
+    set they differ by a symmetry of $E$; so no proposition separates them either.
+  pure-named-constant: >-
+    Every relational constant denotes the top element of its type.
+  finitely-many-actual-individuals:
+    when: {case: root}
+    text: >-
+      The root has just $0$.
+  finite-extension-properties-at-evaluation:
+    when: {case: old}
+    text: >-
+      Identity is literal at $E$, and the designated permutations preserve finiteness; the
+      entity whose extension at every arrow is the set of properties with finite actual
+      extension at its target needs no pin.
+  infinitely-many-individuals-somewhere: >-
+    The individuals at each stage are countably infinitely many. The entity whose extension at
+    every arrow is the set of properties with finite actual extension at its target is symmetric
+    and needs no pin.
+  infinitely-many-propositions-somewhere: >-
+    From $U$ one can return to the root, from which there is an entrance to each of infinitely
+    many stages; an entity at the root has an independent extension at each. At the root every
+    set of tuples is an actual extension.
+  nested-futures:
+    when: {case: old}
+    text: >-
+      A proposition of $E$ has one value at the arrows to $E$ and one at those to $O$, until
+      one returns to the root; and one can go back and forth between $E$ and $O$. After a
+      return, all worlds see one another by returning.
+  truth-regained-after-losses:
+    when: {case: old}
+    text: >-
+      Take $p$ to be true at $E$ until one returns to the root, false at the root and at $O$
+      until then, and afterwards true at each arrow to $O$ and false at the other stages. From
+      $E$ return to the root: the truth that one had not yet done so is lost for good. From
+      $O$ go to $E$: the truth that the marker had not been moved is lost for good. Either way
+      $p$ becomes true at $O$ later.

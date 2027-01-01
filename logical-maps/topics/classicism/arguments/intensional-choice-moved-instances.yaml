@@ -1,17 +1,27 @@
 id: intensional-choice-moved-instances
-requires: [symmetric-domains, moved-instances]
+requires:
+- moved-instances
 choice: free
-fails: [intensional-choice-r]
-by: Claude Opus 5.5 (Anthropic), prompted by Cian Dorr, in a trawl for cheaply settled verdicts; checked by Claude Opus 5.5 (Anthropic),
+fails:
+- intensional-choice-r
+by: Claude Opus 5.5 (Anthropic), prompted by Cian Dorr, in a trawl for cheaply settled verdicts; checked
+  by Claude Opus 5.5 (Anthropic), prompted by Cian Dorr; this formulation, Claude Opus 5.6 (Anthropic),
   prompted by Cian Dorr
 date: '2026-10-29'
 text: >-
-  At the type of the condition's $F$. Suppose $G\le F$ is necessarily uniquely instantiated. $G$ is in
-  the domain, so it is symmetric and pinned down by a finite set $N$. Let $h$ be the arrow the condition
-  gives for $N$ and $\{y\}$ the extension of $G$ at $h$; $y$ is in $F$'s extension at $h$, since $G\le
-  F$. Let $g$ be the symmetry the condition gives, fixing $h(N)$ pointwise and moving $y$. Then $g\circ
-  h$ agrees with $h$ on $N$, so by pinning $G$'s extension at $g\circ h$ is $\{y\}$, while by symmetry it
-  contains $g\cdot y$. So $g\cdot y=y$, a contradiction. $\Box$Intensional Choice fails with it, by T.
-  The condition collapse-onto-point is the case in which $h(N)$ is a single point outside $F$'s extension
-  at $h$; with invertible arrows there are no collapses, but an arrow may still carry $N$ to a position
-  where every instance of $F$ is moved by the symmetries fixing the image of $N$.
+  At the type of the condition's $F$. Suppose $G$ entails $F$ and is necessarily uniquely
+  instantiated. Let $h$ be the world that the condition gives for $G$, and let $\{y\}$ be the
+  extension of $G$ at $h$. Then $y$ is in the extension of $F$ at $h$, since $G$ entails $F$. By
+  the condition a permutation moves $y$ and preserves the extension of $G$ at $h$; so that
+  extension also contains something other than $y$, a contradiction. $F$ is necessarily
+  instantiated, so Intensional Choice fails for it. In the usual case let the set $N$ pin $G$ down
+  and take $h$ and $g$ as described there. Since $g\circ h$ agrees with $h$ on $N$, the extension
+  of $G$ at $g\circ h$ is the same as at $h$; by symmetry it is also the image of that extension
+  under $g$. So $g$ preserves the extension of $G$ at $h$. The condition collapse-onto-point
+  describes the case in which $h(N)$ is a single point outside the extension of $F$ at $h$.
+revisions:
+- date: '2026-12-26'
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  note: Stated for permutations that preserve the extension of $G$, with symmetry and pinning as the usual
+    case, so that it no longer requires symmetric-domains and covers infinite pinning sets, sinks and
+    symmetries that are not arrows.

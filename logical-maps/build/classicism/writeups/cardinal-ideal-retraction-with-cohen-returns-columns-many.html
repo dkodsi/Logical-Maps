@@ -380,6 +380,11 @@ entails every entity of the type or its negation.</li>
 <li><strong>□Strong Actuality.</strong> Necessarily, there is a true
 strong atom: a true proposition that necessarily entails every
 proposition or its negation.</li>
+<li><strong>□Actuality.</strong> Necessarily, there is a true
+proposition that entails every true proposition.</li>
+<li><strong>□Truths are two-hat necessary.</strong> Necessarily, every
+truth is two-hat necessary. In C this is the identity <span
+class="math inline">\hat{\hat\Box}=\lambda p\, .\,p</span>.</li>
 <li><strong>¬ Rigid Power.</strong> If a relation is rigid, so is the
 property of being a rigid relation that entails it.</li>
 <li><strong>¬ Weakly Rigid Power.</strong> If a relation is weakly
@@ -415,6 +420,26 @@ hypothesis, or necessarily every real number structure falsifies it:
 that every subproperty of the continuum either injects into the natural
 numbers or is in bijection with the continuum. One sentence for each
 type <span class="math inline">\sigma</span>.</li>
+<li><strong>¬ □Countable Boolean Completeness (type t).</strong>
+Necessarily, every countable property of propositions has a least upper
+bound, with countability relative to a type <span
+class="math inline">\sigma</span> as in Countable Boolean Completeness
+(type t); one instance for each <span
+class="math inline">\sigma</span>.</li>
+<li><strong>¬ Independence (signature Σ).</strong> No constant of Sigma
+is a pure operation applied to other constants: for a closed pure term A
+and distinct constants c, d_1,…,d_n with n ≥ 0, c differs from A applied
+to the d’s. With n = 0, no constant denotes a pure entity.</li>
+<li><strong>¬ Witnessed Possibility.</strong> For pure-formulas P with
+free variables among a finite tuple x, and distinct matching nonlogical
+constants c, a witness to P entails that P at those constants is
+possible.</li>
+<li><strong>¬ Separated Structure.</strong> For each typed nonlogical
+constant c and closed same-typed terms F,G not containing c, equality
+after application to c implies equality of F and G.</li>
+<li><strong>¬ Maximalism (signature Σ).</strong> The Maximalism schema
+for the fixed nonlogical signature Σ: every closed identity of its
+language not provable in C(Σ) is false.</li>
 </ul>
 <h2 id="definition">Definition</h2>
 <p>Start with the transitive collapse of a countable elementary
@@ -526,6 +551,139 @@ href="cohen-returns-and-countable-joins.html">cohen-returns-and-countable-joins<
 From the group </em>Reduced-power retractions<em>, shared argument
 <code>reduced-power-retractions#continuum-changes</code>. By OpenAI
 Codex (GPT-6.2 Astra), prompted by Daniel Kodsi, 2026-11-27.</em></p>
+<h3 id="fails-countable-boolean-completeness-type-t.">Fails □Countable
+Boolean Completeness (type t).</h3>
+<p>At the object given by the condition, Countable Boolean Completeness
+fails at type <span class="math inline">t</span>, so it is not necessary
+there or at the evaluation point. Let <span class="math inline">F</span>
+be the property whose actual extension is <span
+class="math inline">\{p_0,p_1,\dots\}</span>. The relation given with it
+maps its instances one to one into the numerals, so <span
+class="math inline">F</span> is countable. Let <span
+class="math inline">z</span> be any upper bound of <span
+class="math inline">F</span>, that is, a proposition entailed by every
+<span class="math inline">p_n</span>, and let <span
+class="math inline">r</span> be a proposition compatible with <span
+class="math inline">z</span> and incompatible with every <span
+class="math inline">p_n</span>. Then every <span
+class="math inline">p_n</span> entails <span
+class="math inline">z\wedge\neg r</span>, which is therefore an upper
+bound; and <span class="math inline">z</span> does not entail it, since
+<span class="math inline">z</span> is compatible with <span
+class="math inline">r</span>. So no upper bound is least.</p>
+<p><em>General argument
+<code>arguments/countable-family-without-join-somewhere</code>. It
+requires that At some object reachable from the evaluation point there
+are pairwise distinct propositions <span
+class="math inline">p_0,p_1,\dots</span> such that every proposition
+there entailed by all of them is compatible with some proposition <span
+class="math inline">r</span> that is incompatible with each of them.
+Some property in the domain has <span
+class="math inline">\{p_0,p_1,\dots\}</span> as its actual extension,
+and some relation in the domain has as its actual extension a pairing of
+these propositions with numerals of some type, different propositions
+being paired with different numerals. In a model that compares tables
+along a filter or trees, a reachable object is the target of some
+entrance in every set of entrances belonging to the filter. Here: Let
+<span class="math inline">a_0,a_1,\dots</span> be infinitely many
+pairwise incompatible propositions, given by a sequence in the ground,
+and let <span class="math inline">c</span> be an infinite set of
+numbers, with infinite complement, generic over the ground, so that no
+infinite ground set is included in it or in its complement. At a site,
+whose actual extensions are arbitrary sets of the forcing extension, the
+<span class="math inline">a_n</span> are taken as ground propositions,
+reached by the return and false at the site itself. The property with
+extension <span class="math inline">\{a_n:n\in c\}</span> is admitted
+there. If <span class="math inline">z</span> is entailed by all <span
+class="math inline">a_n</span> with <span class="math inline">n\in
+c</span>, the set of <span class="math inline">n</span> for which <span
+class="math inline">a_n</span> entails <span
+class="math inline">z</span> is in the ground and includes <span
+class="math inline">c</span>, so it contains some <span
+class="math inline">n\notin c</span>, and <span
+class="math inline">r</span> may be <span
+class="math inline">a_n</span>. By GPT-6.3 Astra (OpenAI), prompted by
+Daniel Kodsi; this formulation, Claude Opus 5.6 (Anthropic), prompted by
+Cian Dorr, 2026-12-26.</em></p>
+<h3
+id="fails-independence-signature-σ-witnessed-possibility-separated-structure-maximalism-signature-σ.">Fails
+Independence (signature Σ), Witnessed Possibility, Separated Structure,
+Maximalism (signature Σ).</h3>
+<p>Let <span class="math inline">c</span> be the constant, of relational
+type <span class="math inline">\tau</span>, and <span
+class="math inline">A</span> a closed pure term with <span
+class="math inline">c=A</span> true. True identities are necessary, so
+<span class="math inline">\Box(c=A)</span>. Independence (signature Σ)
+fails, since its instance with no further constants says that <span
+class="math inline">c\ne A</span>. Witnessed Possibility fails for the
+pure formula <span class="math inline">x\ne A</span>: some entity of
+type <span class="math inline">\tau</span> is distinct from <span
+class="math inline">A</span>, its complement for one, but <span
+class="math inline">c\ne A</span> is impossible. Separated Structure
+fails, since <span class="math inline">\lambda x\, .\,x</span> and <span
+class="math inline">\lambda x\, .\,A</span> agree on <span
+class="math inline">c</span> but not on the complement of <span
+class="math inline">A</span>, and neither contains <span
+class="math inline">c</span>. Distinctness Maximalism (signature Σ)
+fails, since <span class="math inline">c=A</span> is true but not
+provable in C(Σ), where <span class="math inline">c</span> may be
+interpreted by any entity of its type. Nothing is assumed about the
+arrows, or about whether the model is literally an
+<a class="xref" data-xref="action-model" href="../index.html#background/models/action-model">action
+model</a>.</p>
+<p><em>General argument <code>arguments/pure-named-constant</code>. It
+requires that Some relational constant of Σ denotes, at the evaluation
+object, the same entity as some closed pure term of its type, for
+instance the top or the bottom element. Here: Every relational constant
+denotes the top element of its type. By Claude Opus 5.6 (Anthropic),
+prompted by Cian Dorr, 2026-12-26.</em></p>
+<h3 id="holds-actuality-truths-are-two-hat-necessary.">Holds □Actuality,
+□Truths are two-hat necessary.</h3>
+<p>At any object in question, a true proposition entailing every truth
+is what Actuality asks for. Let <span class="math inline">p</span> be
+true, and let <span class="math inline">a</span> be the proposition of
+the condition; <span class="math inline">a</span> is true and entails
+<span class="math inline">p</span>. We show that <span
+class="math inline">a</span> is not ND-possible at any arrow <span
+class="math inline">h</span> at which it is false. Some proposition
+<span class="math inline">v</span> true at <span
+class="math inline">h</span> is impossible at every later arrow at which
+<span class="math inline">a</span> is true. So at <span
+class="math inline">h</span> it is necessary that if <span
+class="math inline">v</span> is possible, <span
+class="math inline">a</span> is false: <span
+class="math inline">v</span> witnesses that <span
+class="math inline">\neg a</span> is ND-necessary at <span
+class="math inline">h</span>. So necessarily, if <span
+class="math inline">a</span> is ND-possible then <span
+class="math inline">a</span>, and hence <span
+class="math inline">p</span>, is true. Thus <span
+class="math inline">a</span> is a truth whose ND-possibility
+necessitates <span class="math inline">p</span>, which is what it is for
+<span class="math inline">p</span> to be two-hat necessary. All this
+holds at the target of every arrow out of the evaluation object, so both
+principles are necessary.</p>
+<p><em>General argument
+<code>arguments/regained-at-a-loss-everywhere</code>. It requires that
+At the evaluation object, and at the target <span
+class="math inline">V</span> of every arrow out of it, some proposition
+<span class="math inline">a</span> in the domain is true and entails
+every truth there; and for every arrow <span
+class="math inline">h</span> out of <span class="math inline">V</span>
+at which <span class="math inline">a</span> is false, some true
+proposition in the domain at the target of <span
+class="math inline">h</span> is impossible at every later arrow at which
+<span class="math inline">a</span> is true again. In a model that is not
+literally an action model, “arrow” means “world seen”, and sets of
+worlds that necessity disregards are left out. Here: At a root let <span
+class="math inline">a</span> be true there and empty at every entrance.
+After an entrance let <span class="math inline">v</span> be true at the
+site and empty in the return coordinate. The return is the only way in
+which <span class="math inline">a</span> becomes true again, and there
+<span class="math inline">v</span> has become empty. At a site of either
+kind take the proposition true there and empty in the return coordinate;
+once false, it stays false. By Claude Opus 5.6 (Anthropic), prompted by
+Cian Dorr, 2026-12-26.</em></p>
 <h2 id="sources">Sources</h2>
 <ul>
 <li><strong>Codex via Kodsi</strong> — OpenAI Codex (GPT-6.2 Astra),

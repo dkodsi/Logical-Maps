@@ -1,0 +1,85 @@
+id: cantor-loops-with-a-full-terminal-action
+name: A Cantor group of loops at two objects
+group: entities-supported-by-clopen-partitions
+settings: {}
+certificate:
+  source_id: misc
+  produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  recorded_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  checked_by: []
+  date: '2026-12-25'
+sources:
+  - >-
+    GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Cantor loops with a full terminal action, 25 December 2026.
+source_names:
+  - Astra via Kodsi, 25 Dec
+references:
+  - paper: bacon-dorr-classicism
+    role: background
+    locator: §1.3, the definition of C
+purpose: >-
+  A group of loops acts at $r$ so that every loop preserves truth, and the arrows to $z$ are indexed by
+  the same group. It is designed to show that necessary Rigid Comprehension with necessary .3 does not
+  give Atomicity for propositions: images under the loops provide the rigid relations, while any set of
+  arrows to $z$ fixed by finitely many digits is divided by a further digit. Compare [[modal-b-and-necessary-rigid-comprehension-imply-atomicity]],
+  where B does suffice.
+sigma_scope: any Σ
+definition: >-
+  There are two objects $r$ and $z$. The loops at each, and also the arrows from $r$ to $z$, are the infinite
+  binary sequences; arrows are composed by adding sequences digit by digit modulo two, and nothing leads
+  back from $z$ to $r$. Thus the loops at each object form a group. There is one individual. Entities
+  at $z$ are unrestricted. An entity of relational type at $r$ must satisfy two conditions. Its extension
+  at an arrow depends only on the arrow's target and finitely many of its digits; and its extension at
+  a loop $g$ is the image of its actual extension under transport along $g$. The second condition is not
+  imposed at the arrows to $z$. Relational constants of Σ denote top, and individual constants the one
+  individual. Evaluate at $r$.
+meets:
+  one-individual: There is one individual at every object.
+  sigma-top: >-
+    Every relational constant denotes top. An individual constant, if Σ has one, can only denote the one
+    individual, so a sentence it occurs in is equivalent at every world to its universal generalization,
+    and the arguments using this condition are unaffected.
+  comparable-arrows-everywhere: Loops are invertible, and any two arrows from one object to another differ
+    by a loop.
+  recurrent-proposition: All loops, with the arrows to $z$ whose first digit is 0.
+  split-proposition: The arrows to $z$ whose first digit is 0.
+  finite-extension-properties-everywhere: >-
+    The property of having a finite extension is unchanged by all the symmetries and given by one rule
+    at every object, so it is admitted at every type.
+  infinitely-many-propositions-everywhere: >-
+    At $r$ the sets of arrows to $z$ fixed by finitely many digits; $z$ is full with infinitely many loops.
+  actual-world-isolated: Take the set of all loops.
+  isomorphism-changes-a-truth-somewhere: >-
+    At $z$, which $r$ reaches, the loops are a nontrivial group and every intension is admitted.
+  movable-outputs: >-
+    The extension of $S$ at the loop $g$ is $g$'s image of its actual extension, and if $g$ is zero on
+    the finitely many digits on which $S$ depends it is also the actual extension; so such a $g$ preserves
+    it. Let $g$ be one in a single later digit. It exchanges the propositions, false at the loops, that
+    the arrow goes to $z$ and has a one in that digit, and that it goes to $z$ and has a zero there.
+  pure-named-constant: Every relational constant denotes the top element of its type.
+  supported-extensions-in-agreeing-universes: >-
+    Take the universe itself at each object. At $z$ every set of tuples is an actual extension. At $r$
+    the loops form a group and act on the entities by transport, and application is preserved, since the
+    extension of an entity at a loop $g$ is the image under $g$ of its actual extension. The subgroups
+    consist of the loops whose first $k$ digits are zero, for each $k$; an entity whose extensions depend
+    on the first $k$ digits is fixed by the $k$th. If $E$ is fixed by the $k$th subgroup, the entity with
+    extension $gE$ at each loop $g$ and the empty one at arrows to $z$ is admitted.
+  well-founded-layers: Give $r$ rank 1 and $z$ rank 0. The loops at each form a group.
+  pure-truth-lost-for-good: >-
+    That some truth is possibly impossible holds at $r$, where a proposition may be true at every loop
+    and false at every arrow to $z$. At $z$ every arrow is invertible, so there it is false for ever.
+arguments:
+  - id: translations
+    by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+    date: '2026-12-25'
+    choice: free
+    holds:
+      - necessary-modal-dot-three
+      - necessary-rigid-comprehension-r
+    fails:
+      - atomicity-t
+    writeup: cantor-loops-with-a-full-terminal-action
+    text: >-
+      Postcomposition compares any two arrows from the same site. The exact direct images of a current
+      extension depend on the coordinates of its defining table, since loops zero on those coordinates
+      preserve the extension. A proposition supported on exits has no atom below it.

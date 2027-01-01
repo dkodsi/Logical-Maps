@@ -1,0 +1,565 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>The Frege numbers fail weak inextensibility in Fitelson’s models</title><link rel="icon" type="image/png" href="../favicon.png">
+<style>/* Fixed forest palette, adapted from the supplied style example.
+   Semantic and source hues retain their meaning in both modes. */
+:root {
+  --bg: #f3f1e8;
+  --panel: #f8f7f0;
+  --panel-2: #e9ecdf;
+  --line: #d4d9c9;
+  --line-strong: #a2ae97;
+  --ink: #283c28;
+  --ink-2: #4f604b;
+  --ink-3: #5f6d58;
+  --accent: #356044;
+  --link-hover: #914b30;
+  --human: #3e7052;
+  --assisted: #746044;
+  --ai: #a35b36;
+  --derived: #7b8271;
+  --indep: #a0483a;
+  --open: #e2e5d9;
+  --open-ink: #65705f;
+  --conj: #896b27;
+  --star-new: #b07a12;
+  --star-lit: #3b67a0;
+  --node-fill: #f8f7f0;
+  --node-stroke: #98a68b;
+  --junction: #52634b;
+  --hl: #e0e7cd;
+  --focus: #914b30;
+  --badge-ink: #ffffff;
+  --warning-bg: #f4e6dc;
+  --source-forest: #3e7052;
+  --source-rust: #a25336;
+  --source-ochre: #896b27;
+  --source-slate: #4c7279;
+  --source-berry: #80556d;
+  --source-olive: #69753c;
+  --source-misc: #696d61;
+  --shadow: 0 4px 24px rgb(40 60 40 / 12%);
+  --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  --serif: var(--sans);
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --bg: #0e1912;
+  --panel: #142018;
+  --panel-2: #1d2b20;
+  --line: #304332;
+  --line-strong: #596e51;
+  --ink: #d7dfca;
+  --ink-2: #b3c1a7;
+  --ink-3: #96aa8d;
+  --accent: #a6c699;
+  --link-hover: #dfab89;
+  --human: #94bc95;
+  --assisted: #c1ad8d;
+  --ai: #dca17b;
+  --derived: #83937c;
+  --indep: #e09b86;
+  --open: #243327;
+  --open-ink: #a2b398;
+  --conj: #d0b36b;
+  --star-new: #e0b24e;
+  --star-lit: #93b6e2;
+  --node-fill: #19261c;
+  --node-stroke: #627957;
+  --junction: #b3c1a7;
+  --hl: #30422a;
+  --focus: #dfab89;
+  --badge-ink: #0e1912;
+  --warning-bg: #32251f;
+  --source-forest: #94bc95;
+  --source-rust: #dca17b;
+  --source-ochre: #d0b36b;
+  --source-slate: #95bcc1;
+  --source-berry: #c5a0b7;
+  --source-olive: #b6c383;
+  --source-misc: #a9b09c;
+  --shadow: 0 4px 24px rgb(0 0 0 / 25%);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); scrollbar-color: var(--line-strong) var(--bg); }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.6 var(--sans); }
+button, input, select { font: inherit; color: inherit; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { color: var(--link-hover); text-decoration: underline; text-underline-offset: 3px; }
+input[type="checkbox"] { accent-color: var(--accent); }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+::selection { background: var(--hl); color: var(--ink); }
+.theme-toggle { border: 0; padding: 6px 0; background: transparent; color: var(--ink-2); cursor: pointer; font: 13px var(--sans); white-space: nowrap; }
+.theme-toggle:hover { color: var(--link-hover); }
+.display-toggles { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 16px; }
+.theme-toggle[aria-pressed="true"] { color: var(--accent); }
+
+/* A prismatic name: one rainbow wheel around a point in the word, spinning;
+   --prism-x and --prism-y move that point off the middle.
+   Pure spectral stops, turned by a registered angle rather than a hue
+   filter, which would muddy them. */
+@property --prism { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+.prismatic { font-weight: 600; color: transparent; background: conic-gradient(from var(--prism) at var(--prism-x, 50%) var(--prism-y, 50%), #ff1a1a, #ff8a00, #ffd000, #22c33a, #00a8f0, #3d4bff, #b026ff, #ff1a1a); -webkit-background-clip: text; background-clip: text; animation: prism-spin 6s linear infinite; }
+/* As a link it keeps the gradient on hover, under an accent underline. */
+a.prismatic, a.prismatic:hover { color: transparent; }
+a.prismatic:hover { text-decoration-color: var(--accent); }
+@keyframes prism-spin { to { --prism: 360deg; } }
+@media (prefers-reduced-motion: reduce) { .prismatic { animation: none; } }
+
+/* Standalone write-ups use the same quiet, ruled typography as the map. */
+html:has(body.writeup-page) { background: var(--bg); }
+body.writeup-page { max-width: 82ch; margin: 3em auto; padding: 0 1.5em 3em; font: 16px/1.7 var(--sans); overflow-wrap: anywhere; }
+.writeup-nav { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 16px; border-bottom: 1px solid var(--line); padding-bottom: 12px; margin-bottom: 24px; font-size: 13px; }
+.writeup-page h1 { font-size: 1.4em; line-height: 1.4; margin: 0 0 20px; color: var(--ink); }
+.writeup-page h2 { font-size: 1.15em; line-height: 1.4; margin: 1.8em 0 .5em; padding-top: 14px; border-top: 1px solid var(--line); }
+.writeup-page h3 { font-size: 1em; }
+.writeup-page p { margin: 0 0 12px; }
+.writeup-page .cert { color: var(--ink-2); font-size: .85em; }
+.writeup-page code, .writeup-page pre { font: .85em/1.6 var(--mono); color: var(--ink); }
+.writeup-page pre { padding: 14px; background: var(--panel-2); overflow-x: auto; }
+.writeup-page blockquote { color: var(--ink-2); border-left: 2px solid var(--line-strong); margin-left: 0; padding-left: 20px; }
+.writeup-page math[display="block"] { display: block; overflow-x: auto; padding: 8px 0; }
+.writeup-page table { display: block; overflow-x: auto; border-collapse: collapse; }
+.writeup-page th, .writeup-page td { border-bottom: 1px solid var(--line); padding: 8px 12px; }
+@media (max-width: 600px) {
+  body.writeup-page { margin: 1.5em auto; padding: 0 1em 2em; }
+}
+@media print {
+  :root, :root[data-theme="dark"] { --bg: white; --ink: #283c28; --ink-2: #4f604b; --accent: #356044; --line: #d4d9c9; color-scheme: light; }
+  .writeup-nav { display: none; }
+  body.writeup-page { max-width: none; margin: 0; padding: 0; }
+}
+
+/* Teal-grey, muted rust, deep teal and warm stone. Screen-only overrides
+   preserve print styling. */
+@media screen {
+  :root {
+    --bg: #ebf1f1;
+    --panel: #e1eae9;
+    --panel-2: #d0dfde;
+    --line: #c0cecd;
+    --line-strong: #849997;
+    --ink: #303b3a;
+    --ink-2: #4a5a59;
+    --ink-3: #526160;
+    --accent: #884932;
+    --link-hover: #6f3827;
+    --derived: #6f8180;
+    --open: #d6e2e1;
+    --open-ink: #526160;
+    --node-fill: #f1f6f6;
+    --node-stroke: #7f9391;
+    --junction: #596b6a;
+    --human: #2f6b66;
+    --source-forest: #2f6b66;
+    --hl: #e6ddd0;
+    --focus: #884932;
+    --shadow: 0 4px 24px rgb(48 59 58 / 10%);
+  }
+
+  :root[data-theme="dark"] {
+    --bg: #171e1d;
+    --panel: #202a29;
+    --panel-2: #2b3736;
+    --line: #3d4b4a;
+    --line-strong: #6b817f;
+    --ink: #dbe8e7;
+    --ink-2: #b9cbca;
+    --ink-3: #a6bdbb;
+    --accent: #e2ad92;
+    --link-hover: #f0c3aa;
+    --derived: #87a09e;
+    --open: #303d3c;
+    --open-ink: #aec6c4;
+    --node-fill: #263130;
+    --node-stroke: #738d8b;
+    --junction: #b3cbc9;
+    --human: #86c0b6;
+    --source-forest: #86c0b6;
+    --hl: #463f37;
+    --focus: #e2ad92;
+    --badge-ink: #171e1a;
+    --shadow: 0 4px 24px rgb(0 0 0 / 24%);
+  }
+}
+
+/* Shared Okabe–Ito palette: https://jfly.uni-koeln.de/color/#pallet
+   Loaded after topic themes. Sky blue and orange distinguish positive and
+   negative relations; darker inks keep small labels readable in light mode.
+   Neutral surfaces are identical across maps. Print uses the shared theme. */
+@media screen {
+  :root[data-palette="colourblind"] {
+    --bg: #f4f5f6;
+    --panel: #ffffff;
+    --panel-2: #e9edf0;
+    --line: #d0d6da;
+    --line-strong: #87949d;
+    --ink: #202930;
+    --ink-2: #45535d;
+    --ink-3: #586670;
+    --accent: #0072b2;
+    --link-hover: #925f00;
+    --human: #0072b2;
+    --assisted: #80506a;
+    --ai: #a44500;
+    --derived: #687780;
+    --indep: #925f00;
+    --open: #e9edf0;
+    --open-ink: #586670;
+    --conj: #80506a;
+    --node-fill: #ffffff;
+    --node-stroke: #7a8b96;
+    --junction: #45535d;
+    --hl: #dce4ea;
+    --focus: #0072b2;
+    --badge-ink: #ffffff;
+    --warning-bg: #fff0ce;
+    --source-forest: #56b4e9;
+    --source-rust: #e69f00;
+    --source-ochre: #d55e00;
+    --source-slate: #0072b2;
+    --source-berry: #cc79a7;
+    --source-olive: #009e73;
+    --source-misc: #687780;
+    --rel-positive: #56b4e9;
+    --rel-negative: #e69f00;
+    --shadow: 0 4px 24px rgb(32 41 48 / 12%);
+  }
+  :root[data-palette="colourblind"][data-theme="dark"] {
+    --bg: #111820;
+    --panel: #18222b;
+    --panel-2: #23303b;
+    --line: #354550;
+    --line-strong: #718492;
+    --ink: #edf2f5;
+    --ink-2: #c1ced7;
+    --ink-3: #a5b5c1;
+    --accent: #56b4e9;
+    --link-hover: #e69f00;
+    --human: #56b4e9;
+    --assisted: #cc79a7;
+    --ai: #e69f00;
+    --derived: #91a1ad;
+    --indep: #e69f00;
+    --open: #23303b;
+    --open-ink: #a5b5c1;
+    --conj: #cc79a7;
+    --node-fill: #1c2933;
+    --node-stroke: #8094a3;
+    --junction: #c1ced7;
+    --hl: #354654;
+    --focus: #56b4e9;
+    --badge-ink: #111820;
+    --warning-bg: #352b18;
+    --source-misc: #91a1ad;
+    --shadow: 0 4px 24px rgb(0 0 0 / 25%);
+  }
+  /* Source swatches use the unmodified palette; outlined badges allow their
+     text to keep the normal contrast on both light and dark surfaces. */
+  :root[data-palette="colourblind"] .badge.source {
+    background: var(--panel);
+    color: var(--ink);
+    border: 1px solid var(--source-color);
+    border-left-width: 4px;
+  }
+}
+</style>
+<script>/* Apply before paint; share the preference between every map and write-up. */
+(() => {
+  const key = 'pmap-theme';
+  const paletteKey = 'pmap-palette';
+  const system = window.matchMedia?.('(prefers-color-scheme: dark)');
+  let preference;
+  let palette;
+  try { preference = localStorage.getItem(key); } catch (_) {}
+  try { palette = localStorage.getItem(paletteKey); } catch (_) {}
+  if (!['light', 'dark'].includes(preference)) preference = null;
+  if (palette !== 'colourblind') palette = 'default';
+  function apply(theme) {
+    document.documentElement.dataset.theme = theme;
+    document.querySelectorAll('[data-theme-toggle]').forEach(button => {
+      button.textContent = theme === 'dark' ? '[Light mode]' : '[Dark mode]';
+      button.setAttribute('aria-label', `Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`);
+    });
+  }
+  function applyPalette() {
+    document.documentElement.dataset.palette = palette;
+    document.querySelectorAll('[data-colourblind-toggle]').forEach(button => {
+      button.setAttribute('aria-pressed', String(palette === 'colourblind'));
+      button.textContent = `[Colourblind mode: ${palette === 'colourblind' ? 'on' : 'off'}]`;
+    });
+  }
+  const initial = () => preference || (system?.matches ? 'dark' : 'light');
+  apply(initial());
+  applyPalette();
+  document.addEventListener('DOMContentLoaded', () => {
+    apply(initial());
+    applyPalette();
+    document.querySelectorAll('[data-theme-toggle]').forEach(button => {
+      button.addEventListener('click', () => {
+        preference = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+        apply(preference);
+        try { localStorage.setItem(key, preference); } catch (_) {}
+      });
+    });
+    document.querySelectorAll('[data-colourblind-toggle]').forEach(button => {
+      button.addEventListener('click', () => {
+        palette = palette === 'colourblind' ? 'default' : 'colourblind';
+        applyPalette();
+        try { localStorage.setItem(paletteKey, palette); } catch (_) {}
+      });
+    });
+  });
+  system?.addEventListener('change', () => { if (!preference) apply(initial()); });
+  window.addEventListener('storage', event => {
+    if (event.key === key || event.key === null) {
+      preference = ['light', 'dark'].includes(event.newValue) ? event.newValue : null;
+      apply(initial());
+    }
+    if (event.key === paletteKey || event.key === null) {
+      palette = event.newValue === 'colourblind' ? 'colourblind' : 'default';
+      applyPalette();
+    }
+  });
+})();
+</script>
+<link rel="stylesheet" href="../math/katex.min.css">
+<script defer src="../math/katex.min.js"></script>
+<script defer src="../math/contrib/auto-render.min.js"></script>
+<script defer src="../math/math.js"></script></head><body class="writeup-page"><nav class="writeup-nav" aria-label="Write-up navigation"><a href="../index.html">← Back to map</a><div class="display-toggles"><button type="button" class="theme-toggle" data-theme-toggle>[Dark mode]</button><button type="button" class="theme-toggle" data-colourblind-toggle aria-label="Colourblind mode" aria-pressed="false">[Colourblind mode: off]</button></div></nav><header id="title-block-header"><h1>The Frege numbers fail weak inextensibility in Fitelson’s models</h1></header><p>GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December
+2026.</p>
+<p>Section numbers without “of this note” refer to <a
+href="realizability-two-stack-bottoms.html">Realizability with two stack
+bottoms</a>, by Branden Fitelson with Claude Opus 5.6 (Anthropic) and
+GPT-6.3 Astra (OpenAI). The argument uses the necessary infinity result
+in section 12 there.</p>
+<p><strong>Claim.</strong> For every type <span
+class="math inline">\sigma</span>, every auxiliary model <span
+class="math inline">M</span> in §2 yields a model of C satisfying <span
+class="math display">
+\Box I^*_\sigma\quad\land\quad
+\exists X^{\nu t}
+\left[
+\big(\forall m^\nu\,(\mathbb N_\sigma m\to\Box Xm)\big)
+\land\neg\Box\forall m^\nu\,(\mathbb N_\sigma m\to Xm)
+\right],
+\qquad \nu=(\sigma t)t .
+</span> The whole display holds necessarily, instance by instance. This
+refutes
+<a class="xref" data-xref="arithmetic-necessitism" data-default="1" href="../index.html#principle/arithmetic-necessitism">Arithmetic
+Necessitism</a>. The same model satisfies
+<a class="xref" data-xref="necessity-of-arithmetic" data-default="1" href="../index.html#principle/necessity-of-arithmetic">Necessity
+of Arithmetic</a>, which concerns the truth values of sentences.</p>
+<h2 id="an-auxiliary-copy-of-arithmetic">1. An auxiliary copy of
+arithmetic</h2>
+<p>Use the §2 abbreviations <span class="math inline">x=y:=\neg(x\ne
+y)</span>, and <span
+class="math inline">V(u)=\{[u]\pi:\pi\in\Pi\}</span> from §4. Let <span
+class="math display">
+\chi_0=\lambda s\,z.z,\qquad S=\lambda n\,s\,z.s(n\,s\,z),
+\qquad \chi_{n+1}=S\,\chi_n.
+</span> The last clause is syntactic application, without reduction.
+Each <span class="math inline">\chi_n</span> is standard. In the
+auxiliary language put <span class="math inline">J(n)=\neg\mathbf
+T(V(\chi_n))</span> on <span class="math inline">D(\omega)</span>, using
+the indicated ground function into <span class="math inline">\mathcal
+P(\Pi)</span>.</p>
+<ul>
+<li><span class="math inline">J(0)</span> is valid via <span
+class="math inline">\lambda k.k\,\chi_0</span>. The analogous term
+realizes <span class="math inline">J(n)</span> for each fixed ground
+<span class="math inline">n</span>.</li>
+<li><span class="math inline">J(n)\to J(n+1)</span> is valid via <span
+class="math inline">\lambda v\,w.v(\lambda x.w(S\,x))</span>. The
+argument supplied to <span class="math inline">v</span> on a stack <span
+class="math inline">[\chi_n]\pi</span> runs <span
+class="math inline">w</span> on <span
+class="math inline">[\chi_{n+1}]\pi</span>.</li>
+<li>For any auxiliary formula <span class="math inline">B</span>,
+induction <span class="math display">
+B(0)\to \big(\forall n(B(n)\to B(n+1))\to
+        \forall n(J(n)\to B(n))\big)
+</span> is valid via <span class="math inline">\lambda
+z\,s\,v.\mathsf{cc}(\lambda k.v(\lambda x.k(x\,s\,z)))</span>. Given the
+first two realizers, <span class="math inline">\chi_n\,s\,z</span>
+realizes <span class="math inline">B(n)</span> by ordinary ground
+induction. At any test <span class="math inline">\pi</span> of <span
+class="math inline">B(n)</span>, the argument supplied to <span
+class="math inline">v</span> on each stack <span
+class="math inline">[\chi_n]\rho</span> therefore succeeds by restoring
+<span class="math inline">\pi</span>.</li>
+</ul>
+<p>All of this holds with parameters. Thus <span
+class="math inline">J</span> is the least definable inductive domain in
+<span class="math inline">M</span>, with successor the ground successor,
+injective and missing zero by §3. In particular this conclusion covers
+induction with a step restricted to <span class="math inline">J</span>,
+by intersecting the proposed inductive field with <span
+class="math inline">J</span>.</p>
+<h2 id="a-bit-test-for-which-there-is-no-standard-uniform-proof">2. A
+bit test for which there is no standard uniform proof</h2>
+<p>For a ground function <span class="math inline">f:\omega\to 2</span>
+let <span class="math display">
+B_j(n)=(f(n)=j),\quad
+D_f(n)=\neg B_0(n)\to(\neg B_1(n)\to\bot),\quad
+A_f=\forall n\,(J(n)\to D_f(n)).
+</span> Here <span class="math inline">A_f</span> is a closed auxiliary
+sentence using the ground function symbol for <span
+class="math inline">f</span>. The displayed encoding of disjunction
+fixes the exact tests.</p>
+<p><strong>Each standard program realizes <span
+class="math inline">A_f</span> for at most one <span
+class="math inline">f</span>.</strong> For <span
+class="math inline">l,j\in\{0,1\}</span> let <span
+class="math inline">b_l</span> be the bare stack bottom and let <span
+class="math display">
+U_j^l=\lambda x.k_{b_l}\big(x(k_{b_l}h_j)\big).
+</span> If <span class="math inline">f(n)=l</span> in the ground, then
+<span class="math inline">U_j^l\Vdash\neg B_j(n)</span> for both <span
+class="math inline">j</span>. Given <span class="math inline">x\Vdash
+B_j(n)</span>, the program runs <span class="math inline">x</span> on
+<span class="math inline">[k_{b_l}h_j]b_l</span>, independently of the
+original test tail. When <span class="math inline">j=l</span>, <span
+class="math inline">k_{b_l}h_j</span> realizes bottom since it always
+restores <span class="math inline">h_j</span> on <span
+class="math inline">b_l</span>, as required for the false disequality.
+When <span class="math inline">j\ne l</span>, the disequality has no
+tests. Both ways the supplied argument realizes <span
+class="math inline">f(n)\ne j</span>, as required for <span
+class="math inline">x</span>.</p>
+<p>If the same standard <span class="math inline">t</span> realized
+<span class="math inline">A_f</span> and <span
+class="math inline">A_{f&#39;}</span> with <span
+class="math inline">f(n)=0</span> and <span
+class="math inline">f&#39;(n)=1</span>, both processes <span
+class="math display">
+t\star[\lambda k.k\,\chi_n,\ U_0^l,\ U_1^l]\,b_l
+\quad(l=0,1)
+</span> would succeed. They differ exactly by replacing each <span
+class="math inline">b_0</span> with <span
+class="math inline">b_1</span>, including in saved stacks. Neither uses
+any tokens or testers. This contradicts §1.</p>
+<p>Choose a ground <span class="math inline">f</span> missed by all
+countably many standard programs. In the ground <span
+class="math inline">[\theta_n\Vdash A_f]=0</span> identically. This
+equation holds for <strong>all</strong> <span class="math inline">n\in
+D(\omega)</span> in every <span class="math inline">M</span> by §2, so
+(1) of §6 gives <span class="math inline">\neg\Box A_f</span> in every
+<span class="math inline">M</span>. By completeness for validity and
+necessitation, <span class="math inline">\Box\neg\Box A_f</span> also
+holds in every <span class="math inline">M</span>. This step uses a
+fixed ground <span class="math inline">f</span> and does not require a
+standard enumeration of <span class="math inline">M</span>’s
+numbers.</p>
+<h2 id="a-condition-holding-necessarily-at-every-present-index">3. A
+condition holding necessarily at every present index</h2>
+<p>Take an atom <span class="math inline">i\in D(2)</span> as a
+parameter. For a variable <span class="math inline">a\in D(2)</span>
+write <span class="math display">
+C(a,n)=(f(n)=0\lor f(n)=1\lor f(n)=a\lor f(n)=\bar a),
+\qquad B(a)=\forall n\,(J(n)\to C(a,n)).
+</span> Every <span class="math inline">n\in D(\omega)</span> satisfies
+<span class="math inline">\Box C(i,n)</span> in <span
+class="math inline">M</span>, because <span
+class="math inline">D(2)=\{0,1,i,\bar i\}</span> and each particular
+true identity is necessary by substitution in the valid <span
+class="math inline">\Box(x=x)</span>. The parameter <span
+class="math inline">i</span> stays free in these modal tests. It is
+never replaced inside a box by a definition selecting an atom anew.</p>
+<p>But <span class="math inline">\neg\Box B(i)</span>. To see this,
+<span class="math inline">\Diamond(i=0)</span> holds by §6. In the
+ground <span class="math display">
+[\theta_n\Vdash\neg(x=0)]\le [x\ne 0]
+</span> since no standard program realizes the negation of the valid
+ground equality <span class="math inline">0=0</span>. Transfer to <span
+class="math inline">x=i</span>, where the right side is <span
+class="math inline">i&lt;1</span>. Counting excludes <span
+class="math inline">\Box\neg(i=0)</span>. Now <span
+class="math inline">a=0</span> implies <span
+class="math inline">\Box(a=0)</span>, and <span
+class="math inline">(a=0)\land B(a)\to A_f</span> is valid by Boolean
+complementation and classical logic. So <span class="math inline">\Box
+B(i)</span> would imply <span class="math inline">\Diamond\Box
+A_f</span>, contradicting §2 of this note.</p>
+<h2 id="a-correspondence-that-survives-the-box">4. A correspondence that
+survives the box</h2>
+<p>Fix <span class="math inline">\sigma</span>. Use the map’s <a
+href="../index.html#background/arithmetic">Frege definitions</a>. Write
+<span class="math inline">z,s</span> for the §7 ground interpretations
+of the zero and successor terms at <span class="math inline">\nu=(\sigma
+t)t</span>. Let <span class="math inline">N(m)</span> be the auxiliary
+truth clause for <span class="math inline">\mathbb N_\sigma m</span> on
+admissible representatives. Section 12 gives necessary Axiom of Infinity
+at <span class="math inline">\sigma</span>, hence <span
+class="math inline">\Box I^*_\sigma</span> by the <a
+href="../index.html#background/arithmetic">injective successor
+lemma</a>. In particular, at every <span class="math inline">M</span>
+the current quotient numbers are a Peano system.</p>
+<p>In the auxiliary language let <span class="math inline">F(m,n)</span>
+be the least relation on admissible representatives at <span
+class="math inline">\nu</span> and <span
+class="math inline">D(\omega)</span> that contains <span
+class="math inline">(z,0)</span>, is closed under <span
+class="math inline">m\approx m&#39;</span> on the first argument, and is
+closed under <span class="math inline">(m,n)\mapsto(s(m),n+1)</span>.
+Use §2 quantification over all definable relations. Thus the formula
+defining <span class="math inline">F</span> is the same for every <span
+class="math inline">M</span>. Section 7 Lemma 3 gives admissibility and
+congruence for <span class="math inline">z,s</span>.</p>
+<p>In every <span class="math inline">M</span> this pairs exactly the
+Frege numbers modulo <span class="math inline">\approx</span> with <span
+class="math inline">J</span>, bijectively. Indeed both projections lie
+in the indicated number fields by minimality. The projections exhaust
+them by induction, using §7 naming for invariant definable predicates on
+the Frege side and §1 of this note on the <span
+class="math inline">J</span> side. The relation equals the saturated
+zero pair together with the saturated paired successors of its own
+members, since that union is a closed relation in the definition.
+Induction gives uniqueness on both sides by injectivity and zero
+separation. For example a second partner of a successor must arise from
+a partner of its predecessor by this decomposition. All these claims
+concern definable formulas, hence are valid by §2.</p>
+<p><strong>Persistence.</strong> <span class="math inline">F(m,n)\to\Box
+F(m,n)</span>. In each <span class="math inline">M</span> the definable
+relation <span class="math display">
+(m\approx m)\land\Box F(m,n)
+</span> contains the zero pair by necessitation of the valid base
+clause. It is closed under paired successor by necessitation of the
+valid step clause and K. It is saturated by necessitating the valid
+saturation law and using <span class="math inline">m\approx
+m&#39;\to\Box(m\approx m&#39;)</span> from §7. Hence it contains <span
+class="math inline">F</span>. The defining clauses of this particular
+correspondence allow the inference.</p>
+<h2 id="failure-at-the-exact-type">5. Failure at the exact type</h2>
+<p>Apply §7 naming to the invariant property <span class="math display">
+G(a,m)=\forall n\,(F(m,n)\to C(a,n)).
+</span> Write <span class="math inline">X_a^{\nu t}</span> for its name.
+Its raw representative is a ground function of <span
+class="math inline">a</span>, and the truth clause on admissible <span
+class="math inline">m</span> is validly equivalent to <span
+class="math inline">G(a,m)</span>.</p>
+<p>For each current Frege number <span class="math inline">m</span> take
+its partner <span class="math inline">n</span>. We have <span
+class="math inline">\Box F(m,n)</span> by persistence and <span
+class="math inline">\Box C(i,n)</span> by §3 of this note. By
+necessitating the valid functionality law, these imply <span
+class="math inline">\Box G(i,m)</span>. Admissibility of <span
+class="math inline">m</span> is necessary, so the naming law and §7
+yield <span class="math inline">\Box X_i m</span>.</p>
+<p>Conversely the auxiliary translation of <span
+class="math inline">\forall m\,(\mathbb N_\sigma m\to X_a m)</span>
+implies <span class="math inline">B(a)</span> validly, since every <span
+class="math inline">J</span>-index has a Frege partner. Its necessity at
+<span class="math inline">a=i</span> would imply <span
+class="math inline">\Box B(i)</span>, impossible. This is precisely the
+failure of weak inextensibility, one test <span
+class="math inline">X_i</span> on the actual Frege numbers, regardless
+of the presentation of their elements.</p>
+<p>By <a href="../index.html#background/rigidity">the rigidity
+definitions</a>, rigidity entails current weak inextensibility. The
+antecedent <span class="math inline">\Box I^*_\sigma</span> holds, and
+the consequent of Arithmetic Necessitism fails. This works for every
+auxiliary <span class="math inline">M</span>, so the closed failure at
+each fixed <span class="math inline">\sigma</span> holds necessarily by
+§7.</p>
+</body></html>

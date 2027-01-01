@@ -13,13 +13,7 @@
 
 ## Proof
 
-The proof of [[atomicity-t-and-bf-t-imply-strong-atomicity-t]] uses its premises only at finitely many closed instances and nothing beyond C. So for each closed instance of the conclusion, C proves the conditional from the corresponding premise instances to it. Necessitate that theorem and apply K with the boxed premise instances. Generalization over the admitted types is metalinguistic; no type quantifier is placed inside the box.
-
-## Notes
-
-Boxed counterpart of [[atomicity-t-and-bf-t-imply-strong-atomicity-t]].
-
-Now derived through the boxed bridge results [[necessary-barcan-t-implies-necessary-atoms-are-strong-atoms-t]] and [[necessary-atomicity-t-and-necessary-atoms-are-strong-atoms-t-imply-necessary-strong-atomicity-t]].
+The necessitated version of [[atomicity-t-and-bf-t-imply-strong-atomicity-t]].
 
 ## Revisions
 

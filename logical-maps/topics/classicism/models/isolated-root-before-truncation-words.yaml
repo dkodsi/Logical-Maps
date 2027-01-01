@@ -38,7 +38,23 @@ meets:
   operator-name-or-recorded-cell:
     when: {component: truncation-words}
     text: This is the component at which the model is recorded.
+  full-actual-extensions: >-
+    The actual extension of an entity at the root is an arbitrary set of tuples, whatever its
+    transport along the entrance.
+  isolated-free-root: >-
+    No arrow leads back to the root, whose only loop is its identity. The actual extension of an
+    entity at the root is an arbitrary function of the arguments, and its transport along the
+    entrance may be the bottom element.
+  nonidentity-arrow: >-
+    The entrance is such an arrow.
 # Joined the group isolated-entrances-to-existing-components on 1 December 2026 (Claude Opus 5.5,
 # prompted by Cian Dorr). Its definition is the group's at these settings; its arguments are the
 # group's shared arguments truncation-words-*, with their texts unchanged.
 arguments: []
+sees:
+- model: truncation-words
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  text: >-
+    The single entrance leads to the designated point of the component, which is
+    [[truncation-words]].

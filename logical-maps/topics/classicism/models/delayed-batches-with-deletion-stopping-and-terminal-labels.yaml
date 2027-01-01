@@ -1,0 +1,162 @@
+id: delayed-batches-with-deletion-stopping-and-terminal-labels
+name: Delayed batches with deletion and stopping
+group: finite-support-one-object
+settings:
+  frame:
+    text: >-
+      There are infinitely many objects. The points at each object are its individuals, and the pinning sets
+      are the finite ones.
+  category:
+    text: >-
+      There is a [[roots-and-entrances|root]] $O$, an object for each nonempty finite alphabet, and further
+      objects $D_0,D_1,\dots$. An arrow between alphabets $B\to C$ assigns to each letter of $B$ a letter of
+      $C$ or one of two symbols, *delete* and *stop*. An arrow from $O$ to $B$ is an infinite sequence of
+      finite ordered *batches* of letters of $B$, some possibly empty, with no letter occurring twice. An
+      arrow $B\to C$ acts on such a sequence as follows. At the first batch containing a letter sent to
+      *stop*, it discards that batch and all later ones. In the rest it replaces letters by their images,
+      removes deleted letters, and keeps only the first occurrence of each letter. There is exactly one arrow
+      from every object to each $D_n$, so the $D_n$ see one another, and none from a $D_n$ to $O$ or to an
+      alphabet.
+  individuals:
+    text: >-
+      The individuals at $O$ are the natural numbers and an extra one, $*$. Those at $B$ are the letters of
+      $B$, the two symbols, and the *histories*, the finite sequences of nonempty batches. An arrow from $O$
+      sends $n$ to the history of its batches up to the $n$th (empty ones omitted), and $*$ to the empty
+      history. Each $D_n$ has one individual.
+  sigma:
+    text: >-
+      Relational constants denote bottom, and individual constants denote $*$.
+certificate:
+  source_id: misc
+  produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  recorded_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  checked_by:
+    - >-
+      GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 25 December 2026
+  date: '2026-12-25'
+sources:
+  - >-
+    GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Delayed batches and weakly rigid power, 25 December
+    2026.
+source_names:
+  - Astra via Kodsi, 25 Dec
+references:
+  - paper: bacon-dorr-classicism
+    role: background
+    locator: §1.3, the definition of C
+purpose: >-
+  A new root construction, designed to have [[self-atomicity-r]], [[weakly-rigid-power-r]], [[necessary-modal-dot-two]]
+  and [[second-order-analytic-necessitism]] while [[necessary-strong-actuality]] and [[necessary-atoms-are-self-atoms-r]]
+  fail. A stopping operation makes every weakly rigid relation at the root the exact image of its actual
+  extension, and disjoint alphabets let two arrows be combined into one, which gives [[weakly-rigid-power-r]].
+  At a target, an arrow with two left inverses refutes [[necessary-strong-actuality]].
+sigma_scope: any Σ
+definition: >-
+  Evaluate at $O$.
+meets:
+  codomain-intensions: >-
+    An assignment of extensions that depends only on the target of the arrow has the empty pin.
+  extensionally-full: >-
+    Any set of tuples at an object is the actual extension of the entity that has it at every arrow back
+    to that object and is empty at arrows to other objects; the empty set pins it.
+  finite-extension-properties-everywhere: >-
+    Identity is literal. The property of properties that holds, at each arrow, of exactly the ones with
+    finite extension at the target depends only on the target, so it is admitted.
+  infinitely-many-propositions: For each $n$, the proposition that the arrow goes to $D_n$.
+  infinitely-many-propositions-everywhere: >-
+    For each $n$, the proposition that the arrow goes to $D_n$; every object has an arrow to every $D_n$.
+  infinitely-many-individuals: The individuals at $O$ are the natural numbers and one more.
+  finitely-many-individuals-somewhere: Each $D_n$ has one individual.
+  boundedly-many-individuals-somewhere: From $D_0$ only the $D_n$ can be reached, and each has one individual.
+  directed-arrows-everywhere: >-
+    Any two arrows out of an object are followed by the arrows to $D_0$, and the two composites are equal,
+    since there is only one arrow from each object to $D_0$.
+  split-proposition: 'That the target is $D_0$: every arrow is followed by one to $D_0$ and by one to
+    $D_1$.'
+  recurrent-arrow-colouring: >-
+    Colour the arrow to $D_n$ by $n$ and all other arrows $0$. Every arrow is followed by an arrow to
+    each $D_n$. The colour depends only on the target, so the transport of $d_A$ along an arrow does too,
+    and all the entities required have the empty pin.
+  individuals-settled-for-analysis: >-
+    Case (a): the individuals at every object are countable, and every set of tuples is an actual extension.
+  actual-world-isolated: >-
+    Take the proposition at $O$ true at the identity alone. The identity is the only arrow to $O$, so
+    this has an empty pin, and nothing leads back to $O$.
+  full-actual-extensions: The identity is the only arrow into $O$, so the actual extension there is arbitrary.
+  pure-named-constant: >-
+    Every relational constant denotes the bottom element of its type, true of nothing at any world.
+  isolated-free-root: >-
+    No arrow leads back to $O$, whose only loop is its identity. As the identity is the only arrow into
+    $O$, the actual extension is arbitrary, and it may be combined with empty extensions elsewhere, which
+    need no pin.
+  nonidentity-arrow: There is an arrow to another object.
+arguments:
+  - id: construction
+    choice: uses
+    holds:
+      - self-atomicity-r
+      - weakly-rigid-power-r
+      - necessary-modal-dot-two
+      - second-order-analytic-necessitism
+    fails:
+      - necessary-strong-actuality
+      - necessary-atoms-are-self-atoms-r
+    writeup: delayed-batches-with-deletion-stopping-and-terminal-labels
+    text: >-
+      Isolated full displays give self-atoms, stopping sections force exact images of weakly rigid relations,
+      and disjoint-alphabet pairing lifts arbitrary subimages; terminal labels supply both necessary .2
+      and the represented real structures, while distinct retractions defeat necessary strong actuality.
+  - id: atoms-and-present-extensions
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    choice: free
+    holds:
+      - necessary-atomicity-r
+      - necessary-inextensible-comprehension-r
+    text: >-
+      *□Atomicity.* At $O$ the write-up puts below every $X\ne\bot$ an entity with a single tuple at a
+      single arrow, which is an atom. At every other object all assignments of extensions are admitted:
+      at an alphabet the letters, which are finitely many, distinguish the arrows with a given alphabet
+      as target, and there is one arrow to each $D_n$. So there too every entity other than $\bot$ has
+      below it one with a single tuple at a single arrow. *□Inextensible Comprehension.* At $O$, an entity
+      with a given actual extension and the empty extension at every other arrow is admitted. Every other
+      arrow sends it to $\bot$, since none returns to $O$, and a property that necessarily holds of its
+      instances includes it; so it is inextensible. At any other object, let the extension at each arrow
+      $h$ be the image under $h$ of the given one. This is admitted, and whatever necessarily holds of
+      its instances holds of their images; the same is true after any arrow.
+  - id: no-join-of-displays
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    choice: free
+    fails:
+      - countable-boolean-completeness-t
+    text: >-
+      Let $p_n$ be the proposition at $O$ that the arrow goes to a given alphabet with one letter and
+      has that letter in the $n$th batch. It is pinned by the individual $n$ and, if $n>0$, $n-1$. Actual
+      extensions are arbitrary at $O$, so there is a property whose instances are the $p_n$ with $n$ even,
+      and it is countable. Let $u$ be an upper bound, pinned by finitely many individuals. For all $n$
+      larger than these, the arrows in $p_n$ send the pin to the same histories, all empty, so $u$ contains
+      $p_n$ for all large $n$, being true at some of these arrows. Remove $p_n$ from $u$ for one large
+      odd $n$. The result is admitted, is still an upper bound, and is strictly below $u$.
+  - id: several-ways-to-a-display
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    choice: free
+    fails:
+      - self-atoms-are-atoms-t
+      - necessary-truth-implies-five-necessity
+    text: >-
+      *An atom that is not a strong atom.* Let $a$ be the arrow from $O$ to the alphabet $\{x\}$ with
+      $x$ in its first batch, and let $h$ be the arrow to $\{y,z\}$ with $y$ in its first batch and $z$
+      in its second. The proposition true at $a$ alone is an atom. The arrows $k$ with $k\circ h=a$ include
+      the one that sends $y$ to $x$ and deletes $z$, and the one that sends $y$ to $x$ and stops at $z$.
+      So $h$ sends the atom to a proposition true at both of these, and at $\{y,z\}$ everything is admitted;
+      so that is neither $\bot$ nor an atom. *A self-atom that is not an atom.* Let $a^{\prime}$ have
+      $x$ in its second batch and none in its first. No arrow takes $a$ to $a^{\prime}$ or $a^{\prime}$
+      to $a$: a letter that survives stays in its batch. The proposition true at exactly $a$ and $a^{\prime}$
+      is sent by either of them to the proposition true at the identity alone, which is an atom. So it
+      is an atom wherever it is true, but it is not an atom. *Truths that are not 5-necessary.* At an
+      alphabet with two letters let $Xp$ say that $p$ is true after every permutation of the letters of
+      the target. This depends only on the target, so $X$ is admitted. The permutations form a group,
+      so $X$ is an S5 operator, and this holds at every arrow. The proposition true at the identity alone
+      is true, but not after the exchange of the two letters, so it does not have $X$, and is not 5-necessary.

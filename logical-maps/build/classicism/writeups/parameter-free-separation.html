@@ -335,12 +335,13 @@ class="math inline">A</span> and <span class="math inline">B</span> are
 closed sentences such that <span
 class="math inline">\vdash\Box(A\to\exists pq.\,C(p,q))</span> and <span
 class="math inline">B</span> is consistent, the conjunction of <span
-class="math display">\exists q\,.\,C(A,q)\land\Diamond(q\land B)
-\tag{$\Phi$}</span> and <span class="math display">\forall
-pq.\,C(p,q)\to\Box(q\to p=A) \tag{$\Psi$}</span> is consistent. Read
-<span class="math inline">C(p,q)</span> as “<span
-class="math inline">p</span> is a <em>code</em> under the <em>flag</em>
-<span class="math inline">q</span>”. <span
+class="math display">
+\exists q\,.\,C(A,q)\land\Diamond(q\land B) \tag{$\Phi$}
+</span> and <span class="math display">
+\forall pq.\,C(p,q)\to\Box(q\to p=A) \tag{$\Psi$}
+</span> is consistent. Read <span class="math inline">C(p,q)</span> as
+“<span class="math inline">p</span> is a <em>code</em> under the
+<em>flag</em> <span class="math inline">q</span>”. <span
 class="math inline">(\Phi)</span> says that <span
 class="math inline">A</span> itself is a code, under a flag compatible
 with <span class="math inline">B</span>. <span
@@ -523,13 +524,14 @@ worlds is a proposition at <span class="math inline">\widehat w</span>:
 its old part is <span class="math inline">\top</span>.</li>
 </ul>
 <h3 id="no-return-worlds">No-return worlds</h3>
-<p>Write <span class="math display">\operatorname{AW}n\coloneqq
-n\land\forall r\,.\,r\to\Box(n\to r)</span> for “<span
-class="math inline">n</span> is an <em>actual-world proposition</em>”:
-<span class="math inline">n</span> is true, and it entails every truth.
-Then <span class="math display">\mathrm{NoReturn}\coloneqq\exists
-n\,.\,\operatorname{AW}n\land\Box(\Diamond n\to n).</span> The second
-conjunct says that a world from which an <span
+<p>Write <span class="math display">
+\operatorname{AW}n\coloneqq n\land\forall r\,.\,r\to\Box(n\to r)
+</span> for “<span class="math inline">n</span> is an <em>actual-world
+proposition</em>”: <span class="math inline">n</span> is true, and it
+entails every truth. Then <span class="math display">
+\mathrm{NoReturn}\coloneqq\exists
+n\,.\,\operatorname{AW}n\land\Box(\Diamond n\to n).
+</span> The second conjunct says that a world from which an <span
 class="math inline">n</span>-world is possible is already an <span
 class="math inline">n</span>-world: once one has left the actual world,
 there is no way back to it. A world where <span
@@ -637,22 +639,24 @@ w</span>. It also gives <span class="math inline">(\Phi)</span> there,
 as long as <span class="math inline">B</span> holds at some old
 world.</p>
 <p><span class="math inline">C</span> is the conjunction of three parts:
-<span class="math display">C\coloneqq\lambda
-p\,q\,.\,\mathrm{NoReturn}\land\operatorname{Old}(q)\land\operatorname{Fits}(p,q).</span>
-<span class="math inline">\mathrm{NoReturn}</span> is there for the sake
-of the hypothesis <span class="math inline">\vdash\Box(A\to\exists
-pq.\,C(p,q))</span>. Given this conjunct, the hypothesis implies that
-<span class="math inline">A</span> is true only at no-return worlds,
-which is where recorders can read their sources. In the formulas below,
-<span class="math inline">q</span> is a parameter, intuitively to be
-read as “an old world is actualized”.</p>
-<p><strong>The anchors.</strong> <span
-class="math display">\operatorname{Anchor}(q)\coloneqq\neg
+<span class="math display">
+C\coloneqq\lambda
+p\,q\,.\,\mathrm{NoReturn}\land\operatorname{Old}(q)\land\operatorname{Fits}(p,q).
+</span> <span class="math inline">\mathrm{NoReturn}</span> is there for
+the sake of the hypothesis <span
+class="math inline">\vdash\Box(A\to\exists pq.\,C(p,q))</span>. Given
+this conjunct, the hypothesis implies that <span
+class="math inline">A</span> is true only at no-return worlds, which is
+where recorders can read their sources. In the formulas below, <span
+class="math inline">q</span> is a parameter, intuitively to be read as
+“an old world is actualized”.</p>
+<p><strong>The anchors.</strong> <span class="math display">
+\operatorname{Anchor}(q)\coloneqq\neg
 q\;\land\;\neg\operatorname{AW}(\neg q)\;\land\;\forall
-r\,.\,r\to\Box(\neg q\to\Diamond r).</span> <span
-class="math inline">\operatorname{Anchor}(q)</span> is true at a world
-<span class="math inline">x</span> under three conditions: <span
-class="math inline">x</span> is not a <span
+r\,.\,r\to\Box(\neg q\to\Diamond r).
+</span> <span class="math inline">\operatorname{Anchor}(q)</span> is
+true at a world <span class="math inline">x</span> under three
+conditions: <span class="math inline">x</span> is not a <span
 class="math inline">q</span>-world; it sees some other non-<span
 class="math inline">q</span>-world, at which some proposition true at
 <span class="math inline">x</span> is false; and every non-<span
@@ -662,18 +666,19 @@ class="math inline">x</span> back. In <span
 class="math inline">\mathfrak O\langle A\rangle</span>, <span
 class="math inline">\operatorname{Anchor}(\mathbf o)</span> is true
 exactly at the two anchors (Kinds Lemma).</p>
-<p><strong>The old worlds.</strong> <span
-class="math display">\operatorname{Seen}(q)\coloneqq\forall
+<p><strong>The old worlds.</strong> <span class="math display">
+\operatorname{Seen}(q)\coloneqq\forall
 y\,.\,\Box\bigl(\operatorname{Anchor}(q)\to\Box(q\to
-y)\bigr)\to\Box(q\to y),</span> <span
-class="math display">\operatorname{Old}(q)\coloneqq\operatorname{Seen}(q)\land\forall
-q&#39;\,.\,\operatorname{Seen}(q&#39;)\to\Box(q&#39;\to q).</span> <span
-class="math inline">\operatorname{Seen}(q)</span> says that every
-visible <span class="math inline">q</span>-world lies above some visible
-world that is an anchor relative to <span class="math inline">q</span>.
-(Literally: a proposition that holds at every <span
-class="math inline">q</span>-world seen by some visible <span
-class="math inline">q</span>-anchor holds at every visible <span
+y)\bigr)\to\Box(q\to y),
+</span> <span class="math display">
+\operatorname{Old}(q)\coloneqq\operatorname{Seen}(q)\land\forall
+q&#39;\,.\,\operatorname{Seen}(q&#39;)\to\Box(q&#39;\to q).
+</span> <span class="math inline">\operatorname{Seen}(q)</span> says
+that every visible <span class="math inline">q</span>-world lies above
+some visible world that is an anchor relative to <span
+class="math inline">q</span>. (Literally: a proposition that holds at
+every <span class="math inline">q</span>-world seen by some visible
+<span class="math inline">q</span>-anchor holds at every visible <span
 class="math inline">q</span>-world.) <span
 class="math inline">\operatorname{Old}(q)</span> says that <span
 class="math inline">q</span> is the weakest such proposition. At <span
@@ -686,15 +691,16 @@ proposition true at it. So <span class="math inline">\mathbf o</span> is
 the only proposition satisfying <span
 class="math inline">\operatorname{Old}</span> at <span
 class="math inline">\widehat w</span> (Old Worlds Lemma).</p>
-<p><strong>Reading a source.</strong> <span
-class="math display">\operatorname{WhenNext}(q,p)\coloneqq\forall
-y\,.\,\Diamond(q\land y)\to\Diamond(q\land p\land\Diamond y).</span>
-<span class="math inline">\operatorname{WhenNext}(q,p)</span> says that
-every <span class="math inline">q</span>-possibility can be reached from
-a visible <span class="math inline">q\land p</span>-world. (The label is
-suggested by tense logic. Read <span class="math inline">\Diamond</span>
-as “at some later time”, and take time to be discrete and linear. Then
-it says that the next <span class="math inline">q</span>-time is a <span
+<p><strong>Reading a source.</strong> <span class="math display">
+\operatorname{WhenNext}(q,p)\coloneqq\forall y\,.\,\Diamond(q\land
+y)\to\Diamond(q\land p\land\Diamond y).
+</span> <span class="math inline">\operatorname{WhenNext}(q,p)</span>
+says that every <span class="math inline">q</span>-possibility can be
+reached from a visible <span class="math inline">q\land p</span>-world.
+(The label is suggested by tense logic. Read <span
+class="math inline">\Diamond</span> as “at some later time”, and take
+time to be discrete and linear. Then it says that the next <span
+class="math inline">q</span>-time is a <span
 class="math inline">p</span>-time.) At a recorder, the visible old
 worlds are its source <span class="math inline">z</span> and the worlds
 above it. If <span class="math inline">p</span> is true at <span
@@ -707,17 +713,18 @@ holds at a recorder iff <span class="math inline">\mathbf p</span> is
 true at its source (WhenNext Lemma). This is why records are kept only
 at no-return worlds: elsewhere, a recorder would have no way to tell its
 source from the other worlds its source sees.</p>
-<p><strong>The code.</strong> <span
-class="math display">\operatorname{Recorder}(q)\coloneqq\operatorname{AW}(\neg
-q),</span> <span class="math display">\operatorname{Fits}(p,q)\coloneqq
+<p><strong>The code.</strong> <span class="math display">
+\operatorname{Recorder}(q)\coloneqq\operatorname{AW}(\neg q),
+</span> <span class="math display">
+\operatorname{Fits}(p,q)\coloneqq
 \Box\bigl(\operatorname{Recorder}(q)\to\operatorname{WhenNext}(q,p)\bigr)\;\land\;
 \forall
 p&#39;\,.\,\Box\bigl(\operatorname{Recorder}(q)\to\operatorname{WhenNext}(q,p&#39;)\bigr)\to\Box(q\land
-p\to p&#39;).</span> <span
-class="math inline">\operatorname{Recorder}(q)</span> is true at a
-non-<span class="math inline">q</span>-world that sees no other
-non-<span class="math inline">q</span>-world, except worlds that no
-proposition there tells apart from it. When <span
+p\to p&#39;).
+</span> <span class="math inline">\operatorname{Recorder}(q)</span> is
+true at a non-<span class="math inline">q</span>-world that sees no
+other non-<span class="math inline">q</span>-world, except worlds that
+no proposition there tells apart from it. When <span
 class="math inline">q</span> is <span class="math inline">\mathbf
 o</span>, that is true exactly at the recorders (Kinds Lemma). <span
 class="math inline">\operatorname{Fits}(p,q)</span> says that <span

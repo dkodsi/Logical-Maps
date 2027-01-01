@@ -1,0 +1,534 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Adding signature witnesses to class-reflecting surjections</title><link rel="icon" type="image/png" href="../favicon.png">
+<style>/* Fixed forest palette, adapted from the supplied style example.
+   Semantic and source hues retain their meaning in both modes. */
+:root {
+  --bg: #f3f1e8;
+  --panel: #f8f7f0;
+  --panel-2: #e9ecdf;
+  --line: #d4d9c9;
+  --line-strong: #a2ae97;
+  --ink: #283c28;
+  --ink-2: #4f604b;
+  --ink-3: #5f6d58;
+  --accent: #356044;
+  --link-hover: #914b30;
+  --human: #3e7052;
+  --assisted: #746044;
+  --ai: #a35b36;
+  --derived: #7b8271;
+  --indep: #a0483a;
+  --open: #e2e5d9;
+  --open-ink: #65705f;
+  --conj: #896b27;
+  --star-new: #b07a12;
+  --star-lit: #3b67a0;
+  --node-fill: #f8f7f0;
+  --node-stroke: #98a68b;
+  --junction: #52634b;
+  --hl: #e0e7cd;
+  --focus: #914b30;
+  --badge-ink: #ffffff;
+  --warning-bg: #f4e6dc;
+  --source-forest: #3e7052;
+  --source-rust: #a25336;
+  --source-ochre: #896b27;
+  --source-slate: #4c7279;
+  --source-berry: #80556d;
+  --source-olive: #69753c;
+  --source-misc: #696d61;
+  --shadow: 0 4px 24px rgb(40 60 40 / 12%);
+  --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  --serif: var(--sans);
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --bg: #0e1912;
+  --panel: #142018;
+  --panel-2: #1d2b20;
+  --line: #304332;
+  --line-strong: #596e51;
+  --ink: #d7dfca;
+  --ink-2: #b3c1a7;
+  --ink-3: #96aa8d;
+  --accent: #a6c699;
+  --link-hover: #dfab89;
+  --human: #94bc95;
+  --assisted: #c1ad8d;
+  --ai: #dca17b;
+  --derived: #83937c;
+  --indep: #e09b86;
+  --open: #243327;
+  --open-ink: #a2b398;
+  --conj: #d0b36b;
+  --star-new: #e0b24e;
+  --star-lit: #93b6e2;
+  --node-fill: #19261c;
+  --node-stroke: #627957;
+  --junction: #b3c1a7;
+  --hl: #30422a;
+  --focus: #dfab89;
+  --badge-ink: #0e1912;
+  --warning-bg: #32251f;
+  --source-forest: #94bc95;
+  --source-rust: #dca17b;
+  --source-ochre: #d0b36b;
+  --source-slate: #95bcc1;
+  --source-berry: #c5a0b7;
+  --source-olive: #b6c383;
+  --source-misc: #a9b09c;
+  --shadow: 0 4px 24px rgb(0 0 0 / 25%);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); scrollbar-color: var(--line-strong) var(--bg); }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.6 var(--sans); }
+button, input, select { font: inherit; color: inherit; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { color: var(--link-hover); text-decoration: underline; text-underline-offset: 3px; }
+input[type="checkbox"] { accent-color: var(--accent); }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+::selection { background: var(--hl); color: var(--ink); }
+.theme-toggle { border: 0; padding: 6px 0; background: transparent; color: var(--ink-2); cursor: pointer; font: 13px var(--sans); white-space: nowrap; }
+.theme-toggle:hover { color: var(--link-hover); }
+.display-toggles { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 16px; }
+.theme-toggle[aria-pressed="true"] { color: var(--accent); }
+
+/* A prismatic name: one rainbow wheel around a point in the word, spinning;
+   --prism-x and --prism-y move that point off the middle.
+   Pure spectral stops, turned by a registered angle rather than a hue
+   filter, which would muddy them. */
+@property --prism { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+.prismatic { font-weight: 600; color: transparent; background: conic-gradient(from var(--prism) at var(--prism-x, 50%) var(--prism-y, 50%), #ff1a1a, #ff8a00, #ffd000, #22c33a, #00a8f0, #3d4bff, #b026ff, #ff1a1a); -webkit-background-clip: text; background-clip: text; animation: prism-spin 6s linear infinite; }
+/* As a link it keeps the gradient on hover, under an accent underline. */
+a.prismatic, a.prismatic:hover { color: transparent; }
+a.prismatic:hover { text-decoration-color: var(--accent); }
+@keyframes prism-spin { to { --prism: 360deg; } }
+@media (prefers-reduced-motion: reduce) { .prismatic { animation: none; } }
+
+/* Standalone write-ups use the same quiet, ruled typography as the map. */
+html:has(body.writeup-page) { background: var(--bg); }
+body.writeup-page { max-width: 82ch; margin: 3em auto; padding: 0 1.5em 3em; font: 16px/1.7 var(--sans); overflow-wrap: anywhere; }
+.writeup-nav { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 16px; border-bottom: 1px solid var(--line); padding-bottom: 12px; margin-bottom: 24px; font-size: 13px; }
+.writeup-page h1 { font-size: 1.4em; line-height: 1.4; margin: 0 0 20px; color: var(--ink); }
+.writeup-page h2 { font-size: 1.15em; line-height: 1.4; margin: 1.8em 0 .5em; padding-top: 14px; border-top: 1px solid var(--line); }
+.writeup-page h3 { font-size: 1em; }
+.writeup-page p { margin: 0 0 12px; }
+.writeup-page .cert { color: var(--ink-2); font-size: .85em; }
+.writeup-page code, .writeup-page pre { font: .85em/1.6 var(--mono); color: var(--ink); }
+.writeup-page pre { padding: 14px; background: var(--panel-2); overflow-x: auto; }
+.writeup-page blockquote { color: var(--ink-2); border-left: 2px solid var(--line-strong); margin-left: 0; padding-left: 20px; }
+.writeup-page math[display="block"] { display: block; overflow-x: auto; padding: 8px 0; }
+.writeup-page table { display: block; overflow-x: auto; border-collapse: collapse; }
+.writeup-page th, .writeup-page td { border-bottom: 1px solid var(--line); padding: 8px 12px; }
+@media (max-width: 600px) {
+  body.writeup-page { margin: 1.5em auto; padding: 0 1em 2em; }
+}
+@media print {
+  :root, :root[data-theme="dark"] { --bg: white; --ink: #283c28; --ink-2: #4f604b; --accent: #356044; --line: #d4d9c9; color-scheme: light; }
+  .writeup-nav { display: none; }
+  body.writeup-page { max-width: none; margin: 0; padding: 0; }
+}
+
+/* Teal-grey, muted rust, deep teal and warm stone. Screen-only overrides
+   preserve print styling. */
+@media screen {
+  :root {
+    --bg: #ebf1f1;
+    --panel: #e1eae9;
+    --panel-2: #d0dfde;
+    --line: #c0cecd;
+    --line-strong: #849997;
+    --ink: #303b3a;
+    --ink-2: #4a5a59;
+    --ink-3: #526160;
+    --accent: #884932;
+    --link-hover: #6f3827;
+    --derived: #6f8180;
+    --open: #d6e2e1;
+    --open-ink: #526160;
+    --node-fill: #f1f6f6;
+    --node-stroke: #7f9391;
+    --junction: #596b6a;
+    --human: #2f6b66;
+    --source-forest: #2f6b66;
+    --hl: #e6ddd0;
+    --focus: #884932;
+    --shadow: 0 4px 24px rgb(48 59 58 / 10%);
+  }
+
+  :root[data-theme="dark"] {
+    --bg: #171e1d;
+    --panel: #202a29;
+    --panel-2: #2b3736;
+    --line: #3d4b4a;
+    --line-strong: #6b817f;
+    --ink: #dbe8e7;
+    --ink-2: #b9cbca;
+    --ink-3: #a6bdbb;
+    --accent: #e2ad92;
+    --link-hover: #f0c3aa;
+    --derived: #87a09e;
+    --open: #303d3c;
+    --open-ink: #aec6c4;
+    --node-fill: #263130;
+    --node-stroke: #738d8b;
+    --junction: #b3cbc9;
+    --human: #86c0b6;
+    --source-forest: #86c0b6;
+    --hl: #463f37;
+    --focus: #e2ad92;
+    --badge-ink: #171e1a;
+    --shadow: 0 4px 24px rgb(0 0 0 / 24%);
+  }
+}
+
+/* Shared Okabe–Ito palette: https://jfly.uni-koeln.de/color/#pallet
+   Loaded after topic themes. Sky blue and orange distinguish positive and
+   negative relations; darker inks keep small labels readable in light mode.
+   Neutral surfaces are identical across maps. Print uses the shared theme. */
+@media screen {
+  :root[data-palette="colourblind"] {
+    --bg: #f4f5f6;
+    --panel: #ffffff;
+    --panel-2: #e9edf0;
+    --line: #d0d6da;
+    --line-strong: #87949d;
+    --ink: #202930;
+    --ink-2: #45535d;
+    --ink-3: #586670;
+    --accent: #0072b2;
+    --link-hover: #925f00;
+    --human: #0072b2;
+    --assisted: #80506a;
+    --ai: #a44500;
+    --derived: #687780;
+    --indep: #925f00;
+    --open: #e9edf0;
+    --open-ink: #586670;
+    --conj: #80506a;
+    --node-fill: #ffffff;
+    --node-stroke: #7a8b96;
+    --junction: #45535d;
+    --hl: #dce4ea;
+    --focus: #0072b2;
+    --badge-ink: #ffffff;
+    --warning-bg: #fff0ce;
+    --source-forest: #56b4e9;
+    --source-rust: #e69f00;
+    --source-ochre: #d55e00;
+    --source-slate: #0072b2;
+    --source-berry: #cc79a7;
+    --source-olive: #009e73;
+    --source-misc: #687780;
+    --rel-positive: #56b4e9;
+    --rel-negative: #e69f00;
+    --shadow: 0 4px 24px rgb(32 41 48 / 12%);
+  }
+  :root[data-palette="colourblind"][data-theme="dark"] {
+    --bg: #111820;
+    --panel: #18222b;
+    --panel-2: #23303b;
+    --line: #354550;
+    --line-strong: #718492;
+    --ink: #edf2f5;
+    --ink-2: #c1ced7;
+    --ink-3: #a5b5c1;
+    --accent: #56b4e9;
+    --link-hover: #e69f00;
+    --human: #56b4e9;
+    --assisted: #cc79a7;
+    --ai: #e69f00;
+    --derived: #91a1ad;
+    --indep: #e69f00;
+    --open: #23303b;
+    --open-ink: #a5b5c1;
+    --conj: #cc79a7;
+    --node-fill: #1c2933;
+    --node-stroke: #8094a3;
+    --junction: #c1ced7;
+    --hl: #354654;
+    --focus: #56b4e9;
+    --badge-ink: #111820;
+    --warning-bg: #352b18;
+    --source-misc: #91a1ad;
+    --shadow: 0 4px 24px rgb(0 0 0 / 25%);
+  }
+  /* Source swatches use the unmodified palette; outlined badges allow their
+     text to keep the normal contrast on both light and dark surfaces. */
+  :root[data-palette="colourblind"] .badge.source {
+    background: var(--panel);
+    color: var(--ink);
+    border: 1px solid var(--source-color);
+    border-left-width: 4px;
+  }
+}
+</style>
+<script>/* Apply before paint; share the preference between every map and write-up. */
+(() => {
+  const key = 'pmap-theme';
+  const paletteKey = 'pmap-palette';
+  const system = window.matchMedia?.('(prefers-color-scheme: dark)');
+  let preference;
+  let palette;
+  try { preference = localStorage.getItem(key); } catch (_) {}
+  try { palette = localStorage.getItem(paletteKey); } catch (_) {}
+  if (!['light', 'dark'].includes(preference)) preference = null;
+  if (palette !== 'colourblind') palette = 'default';
+  function apply(theme) {
+    document.documentElement.dataset.theme = theme;
+    document.querySelectorAll('[data-theme-toggle]').forEach(button => {
+      button.textContent = theme === 'dark' ? '[Light mode]' : '[Dark mode]';
+      button.setAttribute('aria-label', `Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`);
+    });
+  }
+  function applyPalette() {
+    document.documentElement.dataset.palette = palette;
+    document.querySelectorAll('[data-colourblind-toggle]').forEach(button => {
+      button.setAttribute('aria-pressed', String(palette === 'colourblind'));
+      button.textContent = `[Colourblind mode: ${palette === 'colourblind' ? 'on' : 'off'}]`;
+    });
+  }
+  const initial = () => preference || (system?.matches ? 'dark' : 'light');
+  apply(initial());
+  applyPalette();
+  document.addEventListener('DOMContentLoaded', () => {
+    apply(initial());
+    applyPalette();
+    document.querySelectorAll('[data-theme-toggle]').forEach(button => {
+      button.addEventListener('click', () => {
+        preference = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+        apply(preference);
+        try { localStorage.setItem(key, preference); } catch (_) {}
+      });
+    });
+    document.querySelectorAll('[data-colourblind-toggle]').forEach(button => {
+      button.addEventListener('click', () => {
+        palette = palette === 'colourblind' ? 'default' : 'colourblind';
+        applyPalette();
+        try { localStorage.setItem(paletteKey, palette); } catch (_) {}
+      });
+    });
+  });
+  system?.addEventListener('change', () => { if (!preference) apply(initial()); });
+  window.addEventListener('storage', event => {
+    if (event.key === key || event.key === null) {
+      preference = ['light', 'dark'].includes(event.newValue) ? event.newValue : null;
+      apply(initial());
+    }
+    if (event.key === paletteKey || event.key === null) {
+      palette = event.newValue === 'colourblind' ? 'colourblind' : 'default';
+      applyPalette();
+    }
+  });
+})();
+</script>
+<link rel="stylesheet" href="../math/katex.min.css">
+<script defer src="../math/katex.min.js"></script>
+<script defer src="../math/contrib/auto-render.min.js"></script>
+<script defer src="../math/math.js"></script></head><body class="writeup-page"><nav class="writeup-nav" aria-label="Write-up navigation"><a href="../index.html">← Back to map</a><div class="display-toggles"><button type="button" class="theme-toggle" data-theme-toggle>[Dark mode]</button><button type="button" class="theme-toggle" data-colourblind-toggle aria-label="Colourblind mode" aria-pressed="false">[Colourblind mode: off]</button></div></nav><header id="title-block-header"><h1>Adding signature witnesses to class-reflecting surjections</h1></header><p>GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 26 December
+2026.</p>
+<p>At K, Logical Necessity and necessary Boolean Completeness at <span
+class="math inline">t</span> coexist with failure of Weakly Inextensible
+Comprehension at <span class="math inline">et</span>. The preceding root
+has Rigid Comprehension and the same necessary scalar completeness.</p>
+<p>Use
+<a class="xref" data-xref="symmetric-class-reflecting-surjections" href="symmetric-class-reflecting-surjections.html">Dorr’s
+class-reflecting surjections and scalar meet argument</a>. The change is
+to allow independent prescriptions on finitely many disjoint word
+cylinders, including for individual names.</p>
+<h2 id="the-target-k">The target K</h2>
+<p>Let A be countable with infinitely many infinite equivalence classes
+for E, all classes infinite. Use the monoid M of surjections h on A such
+that E(hx,hy) implies E(x,y), and the group G of automorphisms of E.
+Take the product with the free words on a,b. Following (u,h) by (w,k)
+gives (uw,kh).</p>
+<p>Individuals are finite-range functions x from words to A. Their
+transport along (u,h) has value h(x(uw)) at w. A relation F has at each
+(w,k) a set of argument tuples, with current application at the empty
+word and identity. Require * F(w,gk) = g[F(w,k)] for every g in G,
+acting by transport along (empty,g). * A single finite N in A suffices
+for all words. At fixed w, the row depends on k only through its
+restriction to N.</p>
+<p>Transport replaces F(w,k) by F(uw,kh). Postcomposition preserves the
+first clause and h[N] is a pin. These rules apply also at t, with one
+empty tuple.</p>
+<p>For C, if two maps agree on the pin of an entity, at each fixed word
+they transport it to the same <strong>whole entity</strong>. For
+individuals use their finite ranges. For relations the agreement
+persists under arbitrary postcomposition. For an abstract evaluate the
+body on the transported assignment and all local argument tuples. The
+parameter pins suffice by whole agreement. Evaluation commutes with G
+since invertible arrows biject the domains and reindex the outgoing
+arrows bijectively. This gives the first clause, including for modal
+matrices. Sections use the same calculation after adjoining the supplied
+arguments to the parameters. Composition gives substitution and
+conversion. Distinct relation tables differ at some observation and
+tuple. Singletons are admitted by the rows testing equality with the
+transported entity. Hence whole equality has the required extensional
+separation and Logical Equivalence holds.</p>
+<h2 id="scalar-meets">Scalar meets</h2>
+<p>Let S be the current members of a property of propositions with pin
+N. Its pointwise stabilizer preserves S. Write I for the intersection of
+the truth sets of its members on words and maps. Put (w,h) in P just
+when (w,k) belongs to I for all k agreeing with h on N. This scalar is
+admitted, since left multiplication by a symmetry bijects the agreement
+classes and preserves I.</p>
+<p>To see that any scalar lower bound q is contained in P, take (w,h) in
+q, a k agreeing there on N, and r in S. Use finite pins L,T of q,r
+containing N. Take a symmetry g fixing N and moving T outside L except
+for N. Take a symmetry b fixing k[N] and moving each class of k[T]
+missing k[N] clear of h[L]. Prescribe v=h on L and vg=bk on T. The
+prescriptions agree on the overlap. For reflection across the two parts,
+if h(l) and bk(t) are classmates, this class contains some k(n)=h(n)
+with n in N. Thus l and gt both belong to the class of n. Extend to a
+reflecting surjection by allocating each mentioned target class to its
+forced source class and distributing the unused classes so every source
+class has a target. Each source class can cover its assigned union
+extending the finite prescription.</p>
+<p>Now (w,v) belongs to q, and g acting on r gives another member of S.
+Hence (w,vg) belongs to r. Pinning gives (w,bk) in r and symmetry gives
+(w,k) in r. This proves the meet claim and hence necessary scalar
+completeness in this one-object model.</p>
+<h2 id="failure-at-the-individual-type">Failure at the individual
+type</h2>
+<p>Fix n in A. The current field X consists of x whose empty-word value
+is outside the class of n. Use the row testing that value against the
+class of h(n) at (empty,h), and full rows on all nonempty words. This is
+admitted. Suppose Y has current field X and is weakly inextensible.
+Enlarge its pin N to include n.</p>
+<p>For each classmate m of n use the same test with both h(n) and h(m)
+excluded by class, again full at every nonempty word. Every current
+X-member necessarily passes by reflection. Thus Y lies below each such
+tester. Choose a fresh class D missing N and a classmate m of n outside
+N. A reflecting surjection k fixing N can send m into D by assigning D
+and the class of n to the latter source class and keeping the other
+pinned classes fixed. At (empty,k), Y still has extension X. The
+constant function with any value in D belongs to X but fails the m test
+there. This is impossible.</p>
+<h2 id="logical-necessity">Logical Necessity</h2>
+<p>Pure existential truth is the same at every visit. For finitely many
+witness requests choose tuples of current witnesses and separate the
+requests by prefix-free words, for instance baⁱb. For a named individual
+paste the required function on each of its cylinders, stripping the
+prefix, and use a fixed value elsewhere. The range is finite. For a
+relational constant paste its requested tables there and use empty rows
+elsewhere. The finite union of pins suffices, and equivariance is
+unchanged. Transport along the chosen word with identity map therefore
+supplies the exact tuple. This proves the witness direction, applying it
+also to negated matrices. Universal truth implies necessary truth at the
+constants by the single pure interpretation. Compactness in the action
+presentation gives all instances for any fixed signature, with the pure
+signs retained.</p>
+<h2 id="a-common-pin">A common pin</h2>
+<p>Fix a nonempty finite <span class="math inline">F\subset A</span>. An
+object is pinned by <span class="math inline">F</span> if, at a fixed
+word, maps agreeing on <span class="math inline">F</span> transport it
+to the same whole object. For individuals it suffices that all values
+belong to <span class="math inline">F</span>. For a relation it suffices
+that each row, at a given word, depend on the map only through its
+restriction to <span class="math inline">F</span>. This gives agreement
+of the transported objects by postcomposition with every further
+arrow.</p>
+<h2 id="the-entrance">The entrance</h2>
+<p>Put a new root <span class="math inline">r</span> before <span
+class="math inline">K</span>, with only the identity at <span
+class="math inline">r</span> and one entrance <span
+class="math inline">j</span> followed by all arrows of <span
+class="math inline">K</span>. Keep all domains and arrows at <span
+class="math inline">K</span> unchanged. Write <span
+class="math inline">P_\tau</span> for the objects at <span
+class="math inline">K</span> of type <span
+class="math inline">\tau</span> pinned by <span
+class="math inline">F</span>. Use <span class="math inline">P_e</span>
+as the root individuals, projected by inclusion. At every relation type
+<span class="math inline">\tau</span> with product <span
+class="math inline">D</span> of root argument domains, take <span
+class="math display">
+\mathcal P(D)\times P_\tau.
+</span> Read the first coordinate here and send the second to <span
+class="math inline">K</span> by <span class="math inline">j</span>. For
+propositions <span class="math inline">D</span> contains just the empty
+tuple. The further transports are those at <span
+class="math inline">K</span>.</p>
+<p>Apply the <a
+href="indistinguishable-pairs-at-an-exit.html#restricting-a-projection">projection
+lemma</a> with just the tests for <span class="math inline">F</span>.
+Agreement on <span class="math inline">F</span> is equality of whole
+transports, so the lemma applies even with fresh arguments at <span
+class="math inline">K</span>.</p>
+<h2 id="why-every-root-extension-has-a-rigid-spelling">Why every root
+extension has a rigid spelling</h2>
+<p>For any set <span class="math inline">D_0</span> of root tuples let
+its spelling have current extension <span class="math inline">D_0</span>
+and at every arrow <span class="math inline">h</span> of <span
+class="math inline">K</span> the row <span class="math display">
+h[j[D_0]].
+</span> All tuples entering from the root share the same pin <span
+class="math inline">F</span>, whatever the size of <span
+class="math inline">D_0</span>. Thus each such row depends only on the
+word and the restriction of the map to <span
+class="math inline">F</span>. Postcomposing by <span
+class="math inline">g\in G</span> translates this row by <span
+class="math inline">g</span>, as required. The full table is an allowed
+second coordinate. At every later step its extension is exactly the
+direct image of the preceding one. This gives persistence. At any point
+a tester necessarily accepting each current member accepts every member
+at every continuation since each is an image of one such member. This
+gives inextensibility, including for the empty tuple. All root types
+have Rigid Comprehension.</p>
+<h2 id="completeness-and-the-failure-after-entry">Completeness and the
+failure after entry</h2>
+<p>The scalar order at the root is the product of a bit and the <span
+class="math inline">K</span> scalars pinned by <span
+class="math inline">F</span>. The latter admit arbitrary pointwise meets
+since the same pin and the symmetry law hold for each table. With just
+one label in <span class="math inline">F</span> and no words the second
+factor is a single bit by transitivity of <span
+class="math inline">G</span>. At <span class="math inline">K</span> the
+meet on the family’s pin proved above gives scalar completeness for all
+admitted families. This proves necessary scalar completeness. The
+failure at K exhibited by the test with a fresh class above therefore
+refutes necessary Weakly Inextensible Comprehension at the root, and
+hence also necessary Rigid Comprehension.</p>
+<h2 id="using-both-points-with-one-signature">Using both points with one
+signature</h2>
+<p>For any finite collection of Logical Necessity instances at <span
+class="math inline">K</span>, first use the disjoint cylinders of the
+word construction to assign their constants. Take <span
+class="math inline">F</span> large enough to pin all these finitely many
+values, including every value of the finitely many individual functions.
+They can all be the projections of root constants. The preceding
+arguments work for every such <span class="math inline">F</span>.
+Compactness in the action presentation with the two points named gives
+all signature instances at <span class="math inline">K</span> at once,
+while retaining the pure statements at both points. No assertion that
+Logical Necessity holds at the root is needed.</p>
+<p>The root also has actual Relational Choice and Transversal Choice by
+full current extensions. Both fail at <span
+class="math inline">K</span>. For the former ask at each individual for
+an individual with different but equivalent initial value. At a constant
+input in a fresh class, a transposition in that class fixing the input
+and a proposed graph’s finite pin moves the chosen output. For the
+latter partition by equivalence of initial values. A transposition in a
+fresh class moves its chosen member within that class while preserving a
+proposed transversal. Both requests are admitted by using their
+invariant current extensions as constant rows.</p>
+<h2 id="paper-references">Paper references</h2>
+<ul>
+<li><strong>Background: Classicism.</strong> Bacon, Andrew, and Cian
+Dorr (2024). Classicism. In Peter Fritz and Nicholas K. Jones (eds),
+Higher-Order Metaphysics, Oxford University Press, pp. 109–190. The map
+was built from the draft dated 16 May 2023, 87 pages, which does not
+differ materially from the published version; all page, proposition and
+footnote locators in this map refer to that draft’s numbering. — §1.3,
+the definition of C</li>
+<li><strong>Background: Boolean Completeness does not imply Rigid
+Comprehension.</strong> Dorr, Cian. Boolean Completeness does not imply
+Rigid Comprehension. Unpublished draft in progress, 30 July 2026, 27
+pages. All page, proposition and lemma locators for this source refer to
+that draft. Parts of the draft were drafted with AI assistance; its
+mathematical claims are attributed to the author. — §3, Definitions
+15–18 and Proposition 20</li>
+</ul>
+</body></html>

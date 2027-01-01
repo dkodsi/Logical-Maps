@@ -23,27 +23,23 @@ purpose: >-
   two group components that disagree about arithmetic: Second-Order Analytic Necessitism holds with
   necessary Barcan and necessary Infinity at type $t$, while Necessity of Arithmetic fails.
 group: generic-labelled-classes
-settings: {entrances: two-arithmetics, individuals: singleton, sigma: top}
+settings: {source: permutations, entrances: two-arithmetics, individuals: singleton, sigma: top}
 definition: >-
   The source of [[symmetric-cohen-classes-with-new-numbers]], with entrances into two arithmetic
   components in place of its ultrapower; the same two components are entered in
   [[coalesced-analytic-agreement-disagreeing-arithmetic]].
 arguments:
 - id: generic-current-analysis
-  holds: [second-order-analytic-necessitism, necessary-axiom-of-infinity-t, necessary-barcan-r]
-  fails: [necessity-of-arithmetic, arithmetic-necessitism, infinity-e]
+  holds: [necessary-axiom-of-infinity-t, necessary-barcan-r]
+  fails: [arithmetic-necessitism, infinity-e]
   choice: uses
   writeup: analysis-with-disagreeing-arithmetic
   text: >-
-    Every proposed real structure at the source has one finite pin for all
-    its numbers and real codes. Their membership traces belong to the
-    restricted generic extension, which omits the Cohen real of a fresh
-    class despite the admitted property for its trace. Neither old cone has
-    any possible real structure. Their arithmetics disagree on Con(T_ar)
-    and one has a nonstandard number missed by a tester necessarily covering
-    all source numbers. Every exit projects onto the entire old domain and
-    all other arrows are bijective. All three points have quantified
-    infinity at propositional type.
+    Both old components and the source have quantified Infinity at propositional type.
+    Every entrance projects onto the entire old domain, and loops are bijections.
+    A tester can accept every source number and every number in the standard component
+    while rejecting a chosen nonstandard number in the other component. It necessarily
+    accepts each source number since these are all standard. Individuals are singletons.
 - id: generic-classmate-choice
   fails: [relational-choice-r, necessary-relational-choice-r, modalized-relational-choice-r]
   by: OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi
@@ -52,3 +48,28 @@ arguments:
   writeup: analysis-with-disagreeing-arithmetic
   text: >-
     At the generic source and at its first old component, the serial relation assigns to each class-bit scalar the other labels in its generic class. A putative selector with finite support has its output exchanged with a fresh classmate by a permutation fixing the input, support and generic. The old coordinates are fixed by these permutations.
+meets:
+  moved-instances: >-
+    Let $p_a$ be the proposition whose Boolean value at the source is that the first bit of the
+    class of $a$ is one, and let $F$ hold of $p_a$ with that same value, and at every entrance
+    of everything. Let a finite set $K$ of labels support $G$, and let $h$ be a finite
+    permutation that carries $K$ into classes whose first bit is zero in the generic partition.
+    If $F$ holds of $p_a$ at $h$, then $a$ is in another class. Exchanging $a$ with a further
+    member $a'$ of its class outside $h(K)$ fixes the generic filter and $h(K)$, so it preserves
+    the extension of $G$ at $h$; and it sends $p_a$ to $p_{a'}$, a different proposition.
+  pure-named-constant: >-
+    Every relational constant denotes the top element of its type.
+  countable-family-without-join: >-
+    The propositions of the component with nonstandard arithmetic are infinite and countable in
+    number. Take infinitely many pairwise incompatible ones, and let $a_0,a_1,\dots$ be the
+    propositions of the evaluation object that have these as their components there and are
+    false elsewhere. There are only countably many propositions at the component with
+    nonstandard arithmetic, so some infinite set $E$ of numbers is, for no proposition $z$ of
+    the evaluation object, the set of all $n$ for which $a_n$ entails $z$. Let the $p$'s be the
+    $a_n$ with $n\in E$. If they all entail $z$, then some $a_n$ with $n\notin E$ entails $z$
+    too, and $r$ may be that $a_n$. The enumeration and $E$ are taken in the ground model, which
+    contains the component, an enumeration of it, and the tables of the evaluation object, and
+    the loops and symmetries of the evaluation object do not change components at the component
+    with nonstandard arithmetic, so they leave any set of the $a_n$ as it is; so the property
+    and the pairing with numerals are admitted. (The property is given by the Boolean value of
+    "$x$ is one of the $a_n$ with $n\in E$", which respects identity.)

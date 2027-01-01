@@ -1,0 +1,19 @@
+id: two-hat-nd-noninvertible-retraction-somewhere
+requires:
+- identity-singletons
+- noninvertible-retracted-arrow-somewhere
+choice: free
+fails:
+- necessary-two-hat-implies-nd-necessity
+by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+date: '2026-12-26'
+text: >-
+  Let $V$ be the object of the condition, and let $h$ from $V$ to $U$ have a retraction $j$ but no
+  inverse. The propositions $w:=\{1_V\}$ and $v:=\{1_U\}$ are in the domains. Let $p$ be the
+  proposition that $w$ is ND-possible; it is true, since $w$ is true. It is two-hat necessary,
+  with $w$ as witness, by definition. It is false at $h$: $v$ is true there, and if at a later
+  arrow $k\circ h$ the proposition $w$ were true and $v$ possible, $k$ would have $h$ as a right
+  inverse and some $l$ as a left inverse, so $h$ would be invertible; so at $h$, $v$ witnesses
+  that $\neg w$ is ND-necessary. But every proposition true at $1_V$ is possible at $h$, because
+  $j\circ h=1_V$. So no truth witnesses that $p$ is ND-necessary. So at $V$ something is two-hat
+  necessary and not ND-necessary.

@@ -1,0 +1,75 @@
+id: infinite-individuals-in-the-full-boolean-valued-hierarchy
+name: Reversing the Continuum Hypothesis at the type of individuals
+certificate:
+  source_id: misc
+  produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  recorded_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  checked_by:
+  - GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 25 December 2026
+  date: '2026-12-25'
+sources:
+- GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Contingent CH with finite proposition algebras or
+  necessary distinctness, 25 December 2026.
+source_names:
+- Astra via Kodsi, 25 Dec
+references:
+- paper: bacon-dorr-classicism
+  role: background
+  locator: §1.3, the definition of C
+meets:
+  new-in-zfc: Only this member uses an individual domain large enough for all sequences in $A^\omega$.
+  pure-named-constant: >-
+    Every relational constant denotes the top element of its type.
+purpose: >-
+  Enlarges the domain of individuals in [[boolean-valued-collapse-without-new-reals]] until the
+  individuals can carry a real-number structure both actually and in the forcing extension. The
+  forcing reverses the Continuum Hypothesis, so [[non-contingency-of-ch]] fails already for
+  structures on individuals, although [[functional-choice-r]] and [[barcan-r]] hold and
+  distinctness is necessary at every type.
+group: full-boolean-valued
+settings:
+  evaluation: atom
+  algebra: reverse-with-bare-collapse
+  individuals: real-names
+  signature: mixed
+sigma_scope: any Σ
+arguments:
+- id: construction
+  choice: uses
+  holds:
+  - possible-infinity-e
+  writeup: split-forcing-evaluations-with-finite-proposition-algebras
+  text: >-
+    The group's necessary Axiom of Infinity at $e$ applies since $K$ is infinite.
+    In particular the axiom is possible by reflexivity. The size bound on $K$
+    makes the CH argument apply at this same type in both forcing cases.
+- id: new-reals-depend-on-the-universe
+  by: "Claude Opus 5.6 (Anthropic), prompted by Cian Dorr"
+  date: '2026-12-26'
+  choice: uses
+  when: {universe: zfc}
+  can_hold:
+  - analytic-necessitism
+  - necessity-of-analysis
+  - necessary-countable-boolean-completeness-r
+  can_fail:
+  - analytic-necessitism
+  - necessity-of-analysis
+  - necessary-countable-boolean-completeness-t
+  text: >-
+    The record is built in an arbitrary model $V$ of ZFC, and the algebra is chosen by cases on CH
+    in $V$. Suppose first that CH fails in $V$. Then the forcing is countably closed, and so adds no
+    countable sequence of ground elements and no reals. So a real number structure whose numbers and
+    reals are labelled by fixed entities, with relations that have only the values $\top$ and
+    $\bot$, is rigid and is necessarily a real number structure. There are enough entities for this
+    at type $e$, where the domain $K$ has at least continuum many members, and at every relational
+    type, as in [[boolean-valued-collapse-without-new-reals]]. This gives Analytic Necessitism, and
+    with it Necessity of Analysis. Necessary Countable Boolean Completeness holds by the group's
+    argument necessary-countable-boolean-completeness-no-new-sequences, which uses only that the
+    forcing adds no countable sequences. Now suppose that CH holds in $V$. Then the forcing adds
+    $\aleph_2$ Cohen reals, and the group's arguments new-real-and-rigidity and
+    necessary-countable-boolean-completeness-t-new-real, which use only that a real is added, refute
+    Analytic Necessitism and necessary Countable Boolean Completeness at type $t$. If moreover
+    $V=L$, the sentence that every real is constructible is true at the atom and false throughout
+    $A$, so Necessity of Analysis fails, by the group's argument
+    necessity-of-analysis-constructible.

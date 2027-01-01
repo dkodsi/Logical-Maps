@@ -345,50 +345,56 @@ composites with every old arrow out of <span
 class="math inline">w</span>. More generally one may take finitely many
 independent old entrances with compatible interpretations of the
 individual names.</p>
-<p>Fix a strong limit cardinal <span class="math inline">\mu</span>
-larger than the cardinal bound on the ordinal codes calculated below.
-Take a set of representatives of all nontrivial complete Boolean
-algebras of size <span class="math inline">&lt;\mu</span>, their Boolean
-product <span class="math inline">L</span>, and its Stone space <span
-class="math inline">X</span>. For each ultrafilter <span
-class="math inline">x\in X</span> add an entrance to an extensionalist
-sink whose Henkin model is the functionally full one over one
-individual. It has the same finite discrete domain <span
-class="math inline">F_\tau</span> at every fixed type <span
-class="math inline">\tau</span> as every other such sink. The external
-components have no arrows back to the root. The root initially has only
-its identity loop.</p>
-<p>At a root relational type <span
-class="math inline">\tau=\sigma_1\cdots\sigma_n t</span>, choose
+<h2 id="adding-independent-stone-sinks">Adding independent Stone
+sinks</h2>
+<p>The same construction applies to the <a
+href="pair-switching-fan.html">pair-switching fan</a> and the <a
+href="fans-with-limit-observations.html">fan with a prescribed
+limit</a>. The root has only its identity loop. No old exit returns to
+the root or leads to a new sink. At each relational type <span
+class="math inline">\tau</span>, let <span
+class="math inline">D_\tau^{\mathrm{old}}</span> be the fixed set of
+allowed records of all old exit values. Here it is <span
+class="math inline">D_\tau(w)</span>, or the product for several old
+entrances. In a fan the values can be correlated. The records must
+include top and bottom and be closed under sections and term evaluation
+on transported parameters, including abstraction on all target
+tuples.</p>
+<p>Choose a strong limit <span class="math inline">\mu</span> as in the
+ordinal estimate below. Form the Boolean product <span
+class="math inline">L</span> of representatives of all nontrivial
+complete Boolean algebras of size <span
+class="math inline">&lt;\mu</span>. At each point of its Stone space
+<span class="math inline">X</span> put a copy of the same full classical
+one-world hierarchy <span class="math inline">F</span>, with the same
+individual map from <span class="math inline">I</span>. Here <span
+class="math inline">F</span> has one individual. Give every <span
+class="math inline">F_\tau</span> the discrete topology.</p>
+<p>Recursing on argument types, at a root relational type <span
+class="math inline">\tau=\sigma_1\cdots\sigma_n t</span> choose
 independently</p>
 <ol type="1">
-<li>any current subset of the product of the root argument domains,</li>
-<li>any whole entity of <span class="math inline">D_\tau(w)</span> as
-the old value, and</li>
-<li>any locally constant function <span class="math inline">X\to
-F_\tau</span> as the family of sink values.</li>
+<li>any current subset of the product of the enlarged root argument
+domains,</li>
+<li>one record in <span
+class="math inline">D_\tau^{\mathrm{old}}</span>, and</li>
+<li>a locally constant section <span class="math inline">X\to
+F_\tau</span>.</li>
 </ol>
-<p>For a second old component use a second independent coordinate. These
-definitions recurse on the argument types. The prescribed value at each
-entrance gives all extensions at its composites by old transport. Root
-individuals go to the sole sink individual. Give each relational
-signature constant its old value, an arbitrary actual extension and a
-homogeneous sink interpretation. The signatures at the old entrances
-must agree with this assignment.</p>
-<p>These domains are closed under terms with parameters. At an old
-entrance the term is evaluated on the transported assignment in the old
-model. At a sink the resulting whole denotation is a function of the
-finite tuple of parameter values in the same fixed finite structure.
-Their tuple map is locally constant. The calculation includes
-abstraction and quantification over the target domains, including
-arguments outside the image of an entrance. Every resulting actual
-extension is admitted. Thus the ordinary action-model soundness theorem
-applies with the original theoremhood clause for Logical Equivalence.
-All old possibilities remain accessible by composition, proving the
-Maximalism transfer. For Possibility+ the entrance into the
-signature-definable point preserves the eligible individual tuple and
-its inequalities with named individuals, so its old prescribed witness
-still works.</p>
+<p>The old values determine the rows on their composites by transport.
+Give each relational name its prescribed old record, an arbitrary actual
+extension and a constant sink section. At a sink any term depends only
+on the values of its finitely many parameters and names in the fixed
+structure <span class="math inline">F</span>. These are locally constant
+together, so even the whole extension of an abstract on arbitrary local
+arguments is locally constant. The old record is admissible by
+hypothesis and every actual extension is available. Thus the ordinary
+action-model soundness theorem applies with the original theoremhood
+clause for Logical Equivalence.</p>
+<p>In the Maximalist example every old possibility remains accessible by
+composition. For Possibility+ the entrance into the signature-definable
+point preserves the eligible individual tuple and its inequalities with
+named individuals, so its old prescribed witness still works.</p>
 <h2 id="bounding-the-inexact-ordinals">Bounding the inexact
 ordinals</h2>
 <p>Let <span class="math inline">\rho=(e\to e\to t)\to(e\to t)\to
@@ -418,8 +424,8 @@ class="math inline">S\subseteq F_\rho</span> collect the common sink
 values of its current members. Define a tester with current and old
 extensions everywhere top and sink predicate constantly <span
 class="math inline">S</span>. Every current member of <span
-class="math inline">Y</span> satisfies this tester necessarily.
-Inextensibility therefore forces every sink <span
+class="math inline">Y</span> satisfies this tester necessarily. Weak
+inextensibility therefore forces every sink <span
 class="math inline">Y</span>-member into <span
 class="math inline">S</span>, even members with no known root preimage.
 Conversely persistence puts each value in <span
@@ -433,15 +439,13 @@ constant value. Thus the limit lies in <span
 class="math inline">Z</span>. Instantiating the ordinal definition with
 this test gives <span class="math inline">H\subseteq Z</span>.</p>
 <p>There are at most <span class="math inline">B=2^{|\mathcal
-P(I^2)\times\mathcal P(I)|}</span> extension-invariant actual
-extensions, one whole old coordinate from <span
-class="math inline">D_\rho(w)</span>, and one value in the finite <span
-class="math inline">F_\rho</span>. This bounds the number of whole root
-ordinal entities independently of <span class="math inline">X</span>.
-The old coordinates for several components contribute their finite
-product. Choose <span class="math inline">\mu</span> greater than this
-bound and than <span class="math inline">\aleph_0</span> by taking a
-supremum of a strictly increasing sequence of beth iterates.</p>
+P(I^2)\times\mathcal P(I)|}</span> such current extensions. Hence <span
+class="math display">
+|H|\le B\,|D_\rho^{\mathrm{old}}|\,|F_\rho|.
+</span> All three factors are fixed before choosing <span
+class="math inline">X</span>. Take <span class="math inline">\mu</span>
+above this bound and <span class="math inline">\aleph_0</span> by taking
+a supremum of strictly increasing beth iterates.</p>
 <h2 id="smallness-and-representing-algebras">Smallness and representing
 algebras</h2>
 <p>If a current carrier has size at least <span
@@ -462,17 +466,15 @@ CBA in the root satisfies the ordinary complete Boolean algebra laws for
 all its subsets. <a
 href="https://github.com/zwlgzwlg/Logical-Maps/blob/4bb9287187ed7cb09567eb3a6302cb896c986ec4/logical-maps/topics/classicism/principles/forcing-possibilism.yaml">Revised
 definition</a></p>
-<p>The root proposition algebra is <span class="math inline">2\times
-D_t(w)\times\operatorname{Clop}(X)</span> with componentwise entailment,
-since the box checks the root, all old composites and every sink. Stone
-representation identifies the clopen order with <span
-class="math inline">L</span>. In the product, the element supported at
-the unit of one algebra factor has precisely that algebra as its
-principal lower interval. Use root and old coordinates bottom to retain
-that interval in the root algebra. The trivial algebra is the interval
-below bottom. In each case the mixed graph of the order isomorphism is
-an admitted current relation. This gives the required interval for every
-revised-small CBA in one model.</p>
+<p>The box tests the current bit, all old observations and every sink.
+In the single-entrance example the proposition algebra is <span
+class="math inline">2\times D_t(w)\times\operatorname{Clop}(X)</span>.
+In general, setting the current bit and old record to bottom leaves the
+entire clopen interval. Stone representation identifies it with <span
+class="math inline">L</span>. The unit of each factor, zero elsewhere,
+has that algebra as its principal lower interval. The trivial algebra
+uses bottom. Current fullness admits each mixed graph of an order
+isomorphism, giving revised Mathematical Possibilism.</p>
 <p>Lean proves the joint verdict for a concrete identity-loop catalogue.
 For each countable signature whose constants have closed types,
 <code>maximalist_mathematical_possibilism</code> constructs one model

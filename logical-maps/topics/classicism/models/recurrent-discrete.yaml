@@ -1,0 +1,197 @@
+id: recurrent-discrete
+name: Recurrent arithmetic with shifting arrays
+group: recurrent-worlds-with-changing-arithmetic
+settings:
+  construction: discrete
+parameters:
+  construction:
+    text: What a relation is at each kind of world, and the arrows between worlds of the same kind.
+    generate: true
+    values:
+      advancing:
+        label: advancing arrays
+        text: >-
+          A positive relation is an array indexed by the natural numbers of $A$, each entry an arbitrary
+          extension with a code for the extension at the negative world. The loops shift the array to
+          the left, so entries passed over are lost. The arrow to the negative world reads the initial
+          entry, and the return part is the image of the array shifted by one. A negative relation has
+          just one extension.
+      discrete:
+        label: unrestricted integer arrays
+        text: >-
+          A positive relation is an array indexed by the integers of $A$. Each entry is an arbitrary extension
+          together with a code for the extension at the negative world. The integers act by translation,
+          and the entry at $0$ is the actual one. The arrow to the negative world reads the entry at $0$,
+          and the return part is the image of the whole array. A negative relation has just one extension,
+          and the identity is the only loop there.
+      periodic:
+        label: periodic integer arrays
+        text: >-
+          As for unrestricted integer arrays, except that each positive array must have a period, a positive
+          natural number of $A$. A negative relation likewise has a periodic array of extensions indexed
+          by the integers of $B$, on which translations act, with a single return part common to all its
+          entries.
+      real:
+        label: real translations at the negative point
+        text: >-
+          A positive relation is an unrestricted integer array, as in the first construction. A negative
+          relation has a table of extensions indexed by the reals of $B$, regarded as sets of natural
+          numbers. The reals act on such tables by symmetric difference, and all entries share one return
+          part.
+certificate:
+  source_id: misc
+  produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  recorded_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  checked_by:
+    - GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
+  date: '2026-12-24'
+sources:
+  - >-
+    GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Recurrent arithmetic with invertible translations, 24 December
+    2026.
+  - >-
+    GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Recurrent arithmetic with array shifts, 24 December 2026.
+source_names:
+  - OpenAI via Kodsi, 24 Dec
+  - OpenAI via Kodsi, 24 Dec
+references:
+  - paper: bacon-dorr-classicism
+    role: background
+    locator: §1.3, the definition of C
+purpose: >-
+  Based on [[recurrent-worlds-with-disagreeing-arithmetic]], with an array of extensions in place of the
+  single extension of each positive relation, so that a positive world also has loops of its own. Arithmetic
+  and CH still vary between worlds that see each other. The four versions separate properties of the true
+  atom and of choice: advancing arrays make the true atom strong; invertible translations bring back what
+  was left; periodic arrays leave no atoms; and translations by reals at the negative world let Intensional
+  Choice hold without being necessary.
+sigma_scope: any Σ
+definition: >-
+  $B$ is chosen to disagree with $A$ about the Continuum Hypothesis too. The model is evaluated at a
+  positive world.
+
+
+  {{construction}}
+meets:
+  mixed-return: >-
+    Use the opposite-CH fold and the two sets of parameters of the array construction. Constant rows respect
+    every shift and period condition. Arbitrary current extensions lift by constant arrays.
+  undivided-actual-world-everywhere:
+    when:
+      construction:
+        - discrete
+        - real
+    text: >-
+      At a positive world let $a$ be the array whose entry at $0$ is true, with empty extension at the
+      negative world, and whose other entries are empty. The integers act by translation, so after an
+      integer $n$, and after any excursions to the negative world, which return the image of the whole
+      array, $a$ is true again only at the translation by $-n$, and every proposition has one truth value
+      there. At a negative world take the proposition true there, at the entry in question when there
+      is a table, with empty return part; after the loops, which are invertible, it is true only at the
+      inverse loop, and after a return never.
+  isomorphism-changes-a-truth:
+    when:
+      construction: discrete
+    text: >-
+      The integers act invertibly on arrays by translation. The proposition whose entry at $0$ is true
+      and whose other entries are false is false after a translation. The operator at a positive world
+      is the constant array whose entries hold of the propositions with every entry true; at the negative
+      worlds let it hold of the true propositions there, which every entity can do uniformly, and its
+      return part is its own image.
+  pure-named-constant: >-
+    Every relational constant denotes the universal relation of its type, which is the top element.
+  nested-futures-everywhere:
+    when:
+      construction: real
+    text: >-
+      From a positive world every world seen can return, and all see one another. From a negative one,
+      those reached without going through a positive world see one another and everything else, and the
+      others see one another. In each of these clusters whatever is necessary at one world is necessary
+      at all.
+arguments:
+  - id: advancing
+    when:
+      construction: advancing
+    choice: uses
+    holds:
+      - necessary-strong-atomicity-r
+      - necessary-vanishing-actuality
+      - boolean-completeness-t
+    writeup: array-shift
+    text: >-
+      Every shift preserves a single occupied row or deletes it. A jump places that row in the negative
+      reading or its tail, never both. Current singletons vanish on departure and the scalar order at
+      positive is an internal powerset.
+  - id: local-choices
+    when:
+      construction:
+        - discrete
+        - advancing
+        - periodic
+    choice: uses
+    holds:
+      - necessary-axiom-of-infinity-t
+      - necessary-modal-dot-three
+      - necessary-intensional-choice-r
+    fails:
+      - necessary-relational-choice-r
+    writeup: array-shift
+    text: >-
+      At negative a singleton current choice or one per position of a period combines with a choice in
+      the positive tail. A selector for all extensions of negative reals to return reals would instead
+      code each negative real by a finite determining block. At positive compare events in order of the
+      shifts, or translate back to the starting position. The scalar indicators at successive indices
+      or periods distinguish the numbers.
+  - id: invertible
+    when:
+      construction:
+        - discrete
+        - periodic
+        - real
+    choice: uses
+    writeup: recurrent-translations
+    text: >-
+      An infinite weakly rigid extension sends an injective list into a single forecast. The mixed test
+      finds an index outside the original list of numbers. A tester omits that tuple without omitting
+      any original image. The inverse shifts and elementary return give 5.
+    holds:
+      - finite-weak-rigidity-r
+      - modal-five
+  - id: inverse-translation
+    when:
+      construction:
+        - discrete
+        - real
+    choice: uses
+    holds:
+      - gallin-extensional-comprehension-r
+    writeup: recurrent-translations
+    text: >-
+      Undo each integer translation on the argument of the chosen extension. Read its elementary image
+      on negative arguments via their tails, which stay fixed under negative shifts.
+  - id: discrete
+    when:
+      construction: discrete
+    choice: uses
+    holds:
+      - necessary-atomicity-r
+    writeup: recurrent-translations
+    text: A single occupied entry with one quotient tuple isolates an atom.
+  - id: periodic
+    when:
+      construction: periodic
+    choice: uses
+    holds:
+      - necessary-atomlessness
+    writeup: recurrent-translations
+    text: Double a period and retain each of the two copies separately.
+  - id: real
+    when:
+      construction: real
+    choice: uses
+    fails:
+      - necessary-intensional-choice-r
+    writeup: recurrent-translations
+    text: >-
+      One future table for the negative translations by symmetric difference would have to give singleton
+      choices on a whole real-indexed family of requests.

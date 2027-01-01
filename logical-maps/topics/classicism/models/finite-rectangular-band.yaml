@@ -1,0 +1,165 @@
+id: finite-rectangular-band
+name: 'Full action model: a rectangular band'
+group: full-action-models
+settings:
+  construction: >-
+    An object $X$ has, besides its identity, four arrows to itself, the pairs $(m,n)$ with
+    $m,n\in\{0,1\}$, composed by $(m,n)\circ(m',n')=(m,n')$; so each is idempotent. Whether there
+    is another object is said below.
+  individuals: singleton
+  sigma:
+    text: >-
+      Every relational constant denotes the top element of its type, and every individual
+      constant the one individual.
+    sigma_scope: any Σ
+  entrance: band
+parameters:
+  entrance:
+    text: Whether there is a further object below the band, at which to evaluate.
+    generate: true
+    values:
+      band:
+        label: band alone
+        text: >-
+          $X$ is the only object, and evaluation is at $1_X$.
+        meets:
+          one-object-action-model: By construction.
+          nonidentity-arrow: Any of the four pairs.
+          unretracted-arrow: 'Any of the four pairs: what follows it is always a pair.'
+          fixed-arrow: 'Any pair $x$: $x\circ x=x$.'
+          nonepic-arrow: 'Any pair $x$: $x\circ x=1_X\circ x$, and $x\ne1_X$.'
+          comparable-free-arrows: >-
+            $1_X$ is the only arrow fixed by nothing but the identity, since $x\circ x=x$ for each pair
+            $x$.
+          comparable-free-arrows-everywhere: >-
+            $1_X$ is the only arrow fixed by nothing but the identity, since $x\circ x=x$ for each pair
+            $x$; and there is only one object.
+          uniquely-factored-free-arrows: >-
+            $1_X$ is the only arrow fixed by nothing but the identity, and it is a composite only of itself
+            with itself.
+          uniquely-factored-free-arrows-everywhere: >-
+            $1_X$ is the only arrow fixed by nothing but the identity, and it is a composite only of itself
+            with itself; and there is only one object.
+          undirected-arrows: '$(0,0)$ and $(0,1)$: the arrows that follow a pair have the same second
+            coordinate as it.'
+          undirected-arrows-somewhere: >-
+            At $X$, $(0,0)$ and $(0,1)$: the arrows that follow a pair have the same second coordinate
+            as it.
+          incomparable-arrows: '$(0,0)$ and $(0,1)$: the arrows that follow a pair have the same second
+            coordinate as it.'
+          incomparable-arrows-somewhere: >-
+            At $X$, $(0,0)$ and $(0,1)$: the arrows that follow a pair have the same second coordinate
+            as it.
+          recurrent-proposition: >-
+            True at $1_X$ and at the pairs with first coordinate $0$: after any of these a pair with first
+            coordinate $1$ leads out of it, and then one with first coordinate $0$ leads back.
+          split-proposition: >-
+            True at the pairs with first coordinate $0$: after any arrow there come pairs with either
+            first coordinate.
+          split-proposition-somewhere: >-
+            At $X$, true at the pairs with first coordinate $0$: after any arrow there come pairs with
+            either first coordinate.
+      root:
+        label: with an object below
+        text: >-
+          There is one other object $R$, with one arrow $f:R\to X$; $(m,n)\circ f=f$ for all
+          $m,n$, and there is no arrow from $X$ to $R$. Evaluation is at $1_R$.
+        meets:
+          nonidentity-arrow: $f$.
+          unretracted-arrow: '$f$: no arrow leads back to $R$.'
+          fixed-arrow: '$f$: $(m,n)\circ f=f$.'
+          nonepic-arrow: '$f$: $(m,n)\circ f=1_X\circ f$.'
+          dead-end-arrow: '$f$: every arrow out of $X$, followed after $f$, gives $f$.'
+          comparable-arrows: The only arrows out of $R$ are $1_R$ and $f$.
+          comparable-free-arrows: The only arrows out of $R$ are $1_R$ and $f$.
+          comparable-free-arrows-everywhere: At each object the identity is the only arrow fixed by nothing
+            but an identity.
+          uniquely-factored-free-arrows: >-
+            $1_R$ is the only arrow out of $R$ fixed by nothing but an identity, and it is a composite
+            only of itself with itself.
+          uniquely-factored-free-arrows-everywhere: >-
+            At each object the identity is the only arrow fixed by nothing but an identity, and it is
+            a composite only of itself with itself.
+          directed-arrows: The arrow $f$ follows both of the arrows out of $R$.
+          maximal-partial-order: The only arrows out of $R$ are $1_R$ and, after it, $f$.
+          undirected-arrows-somewhere: >-
+            At $X$, $(0,0)$ and $(0,1)$: the arrows that follow a pair have the same second coordinate
+            as it.
+          incomparable-arrows-somewhere: >-
+            At $X$, $(0,0)$ and $(0,1)$: the arrows that follow a pair have the same second coordinate
+            as it.
+          split-proposition-somewhere: >-
+            At $X$, true at the pairs with first coordinate $0$: after any arrow there come pairs with
+            either first coordinate.
+certificate:
+  source_id: misc
+  produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  recorded_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  checked_by:
+    - GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
+  date: '2026-12-24'
+sources:
+  - >-
+    GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Finite retractions, a rectangular band, and an unbounded family,
+    24 December 2026.
+  - >-
+    GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Variants of finite action models, 24 December 2026.
+source_names:
+  - OpenAI via Kodsi, 24 Dec
+  - OpenAI via Kodsi, 24 Dec
+references:
+  - paper: bacon-dorr-classicism
+    role: background
+    locator: §1.3, the definition of C
+purpose: >-
+  A finite one-object relative of [[full-idempotent-monoid]], with four idempotent arrows in place of
+  one. Finitude and Everything Entails Its ND-Necessity hold, while .2 and McKinsey fail. In the variant
+  with an object added below, Finitude and Grz hold at that object while □Irrecoverability fails.
+definition: '{{entrance}}'
+meets:
+  pure-named-constant: >-
+    Every relational constant denotes the universal relation of its type, which is the top element.
+  finitely-many-arrows-everywhere: There are at most seven arrows in all.
+  finitely-many-propositions: >-
+    There are at most seven arrows in all, and a proposition at an object is a set of arrows out of it.
+  finitely-many-propositions-everywhere: >-
+    There are at most seven arrows in all, and a proposition at an object is a set of arrows out of it.
+  boundedly-many-propositions: >-
+    There are at most seven arrows in all, and a proposition at an object is a set of arrows out of it.
+  trivial-isomorphisms-everywhere: No composite containing a pair, or the arrow from the object below,
+    is an identity.
+  retracted-arrows-invertible-everywhere: >-
+    No composite containing a pair, or the arrow from the object below, is an identity, so only identities
+    have left inverses.
+  unique-retractions-everywhere: Only the identities have left inverses, and only themselves.
+arguments:
+  - id: band
+    when:
+      entrance: band
+    choice: uses
+    holds:
+      - finitude-r
+      - no-contingency-signature-r
+      - everything-entails-its-nd-necessity
+      - necessary-self-atoms-are-strong-atoms-r
+    fails:
+      - modal-dot-two
+      - mckinsey
+    writeup: finite-actions-with-retractions
+    text: >-
+      Compute transport by precomposition on the finite category. Singleton rows test the atom conditions,
+      while factorization of arrows determines the modal laws.
+  - id: root
+    when:
+      entrance: root
+    choice: uses
+    holds:
+      - finitude-r
+      - grz
+    fails:
+      - necessary-irrecoverability
+    writeup: folded-finite-actions
+    text: >-
+      Every proposition at R observes only the root and the single entrance, so Grz holds there. At the
+      band object a local proposition can be lost and regained after each of its occurrences while a fresh
+      identity singleton becomes impossible. This refutes necessary Irrecoverability.

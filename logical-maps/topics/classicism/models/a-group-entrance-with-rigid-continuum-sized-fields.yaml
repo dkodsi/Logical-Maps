@@ -1,0 +1,115 @@
+id: a-group-entrance-with-rigid-continuum-sized-fields
+name: An entrance to the integers with a new individual
+group: full-action-models
+settings:
+  construction: >-
+    There are two objects, $r$ and $s$. The arrows from $s$ to itself are the integers, composed
+    by addition. The arrows from $r$ to $s$ are $h_i$ for each integer $i$, with $m\circ
+    h_i=h_{m+i}$. The only arrow from $r$ to itself is the identity, and nothing leads from $s$
+    back to $r$. So once $r$ has been left, every later position can be reached from every other.
+    The evaluation point is the identity arrow of $r$.
+  individuals:
+    text: >-
+      There is one individual at $r$ and there are two at $s$. Every $h_i$ sends the individual
+      at $r$ to the same one of these, and the integers fix both.
+  sigma:
+    text: >-
+      Every relational constant of Σ denotes the top element of its type, and every individual
+      constant denotes the individual at $r$.
+    sigma_scope: any Σ
+certificate:
+  source_id: misc
+  produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  recorded_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  checked_by:
+    - >-
+      GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 25 December 2026
+  date: '2026-12-25'
+sources:
+  - >-
+    GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Witnesses, recurrence and Boolean intervals in C,
+    25 December 2026.
+source_names:
+  - Astra via Kodsi, 25 Dec
+references:
+  - paper: bacon-dorr-classicism
+    role: background
+    locator: §1.3, the definition of C
+purpose: >-
+  A [[full-action-models|full action model]] with an entrance to a group, whose target has more individuals
+  than its source. The integers supply continuum many propositions that no move identifies, which gives
+  Second-Order Analytic Necessitism, and Mathematical Possibilism holds too. B for pure sentences fails,
+  since only the root has exactly one individual.
+meets:
+  infinitely-many-propositions: >-
+    At both objects the propositions are all sets of arrows out, and these arrows are infinitely many.
+  infinitely-many-propositions-everywhere: >-
+    At both objects the propositions are all sets of arrows out, and these arrows are infinitely many.
+  boundedly-many-individuals: There is one individual at $r$ and there are two at $s$.
+  finitely-many-individuals-everywhere: There is one individual at $r$ and there are two at $s$.
+  actual-world-isolated: >-
+    The proposition true only at the identity arrow of $r$ is in the domain, the model being full, and
+    no arrow leads from $s$ back to $r$.
+  actuality-contingent: The proposition true only at the identity arrow of $r$ is taken by $h_0$ to $\bot$.
+  irreversible-arrow: The proposition true only at the identity arrow of $r$ is taken by $h_0$ to $\bot$.
+  unique-retractions-everywhere: >-
+    Nothing returns to $r$, so out of $r$ only the identity has a retraction, itself. The arrows of $s$
+    to itself form a group.
+  retracted-arrows-invertible-everywhere: >-
+    Nothing returns to $r$, so out of $r$ only the identity has a retraction, itself. The arrows of $s$
+    to itself form a group.
+  nonidentity-arrow: The arrow $h_0$, from which nothing returns.
+  unretracted-arrow: The arrow $h_0$, from which nothing returns.
+  relationally-epic-arrows: >-
+    $m\circ h_i=h_{m+i}$, so different $m$ give different composites; the same holds in the integers,
+    and for identities. (The $h_i$ are not onto on the individuals.)
+  trivial-left-stabilisers-everywhere: $m\circ h_i=h_{m+i}$ is $h_i$ only if $m=0$, and the same holds
+    in the integers.
+  comparable-arrows: >-
+    The identity of $r$ comes before every $h_i$, and $h_j=(j-i)\circ h_i$. The arrows of $s$ to itself
+    form a group.
+  comparable-arrows-everywhere: >-
+    The identity of $r$ comes before every $h_i$, and $h_j=(j-i)\circ h_i$. The arrows of $s$ to itself
+    form a group.
+  comparable-free-arrows: >-
+    The identity of $r$ comes before every $h_i$, and $h_j=(j-i)\circ h_i$. The arrows of $s$ to itself
+    form a group.
+  comparable-free-arrows-everywhere: >-
+    The identity of $r$ comes before every $h_i$, and $h_j=(j-i)\circ h_i$. The arrows of $s$ to itself
+    form a group.
+  uniquely-factored-free-arrows: Every arrow is an epimorphism, since $m\circ h_i=h_{m+i}$ determines
+    $m$.
+  uniquely-factored-free-arrows-everywhere: Every arrow is an epimorphism, since $m\circ h_i=h_{m+i}$
+    determines $m$.
+  recurrent-arrow-colouring: >-
+    Colour $h_i$ by $\sigma(i)$, for some map $\sigma$ from the integers onto $\mathbb N$, and the identity
+    of $r$ by $0$. Every integer can be reached from any arrow, and the model is full.
+  individuals-settled-for-analysis: 'Clause (a): there are at most two individuals at each object.'
+  split-proposition: The proposition true at the identity of $r$ and at $h_i$ for even $i$.
+  recurrent-proposition: The proposition true at the identity of $r$ and at $h_i$ for even $i$.
+  isomorphism-changes-a-truth-somewhere: At $s$ the loops are the integers under addition and every intension
+    is admitted.
+  full-actual-extensions: >-
+    Every intension is admitted, so the extension at the identity of the root may be any set of tuples.
+  pure-named-constant: Every relational constant denotes the top element of its type.
+  isolated-free-root: >-
+    There are no arrows back to the root, whose only loop is its identity. Every intension is admitted.
+  haecceity-disjunctions-here: Every intension is admitted.
+  union-closed-domains-here: Every intension is admitted.
+  well-founded-layers: Give $r$ rank 1 and $s$ rank 0. The loops at each form a group.
+  untransported-individual: >-
+    The property that holds of the one individual at $r$, and at every arrow to $s$ of its image only.
+    The model is full, and $s$ has a second individual.
+arguments:
+  - id: construction
+    choice: uses
+    holds:
+      - second-order-analytic-necessitism
+      - forcing-possibilism
+    fails:
+      - pure-b-r
+    writeup: a-group-entrance-with-rigid-continuum-sized-fields
+    text: >-
+      Invertible target shifts preserve a continuum of distinct codes. Direct images of the entire family
+      of relations on these codes give the represented powers. Enlarging the individual domain from one
+      to two refutes a pure B instance.

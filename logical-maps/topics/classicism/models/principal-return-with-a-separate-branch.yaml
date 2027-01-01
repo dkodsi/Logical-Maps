@@ -1,0 +1,245 @@
+id: principal-return-with-a-separate-branch
+name: Principal return with a separate branch
+group: principal-entrances
+settings:
+  construction: signature
+  stages:
+    text: >-
+      There are a [[roots-and-entrances|root]] $R$, an *ordinary site* $S$, the target of one principal
+      [[roots-and-entrances|entrance]] from the root, and an old model on a separate branch, whose domain
+      at type $\tau$ is $K_\tau$. At a relational type, an entity of the root is a triple $(P,Q,a)$: any
+      extension $P$ at $R$, any extension $Q$ at $S$, and any $a$ in $K_\tau$. The branch sends $(P,Q,a)$
+      to $a$.
+  return:
+    text: >-
+      An entity of $S$ is a pair $(Q,[x])$: an extension at $S$, and as its bottom return coordinate a
+      class in the [[reduced-returns|ultrapower]] of the root's domain by a free ultrafilter on the
+      natural numbers. The return from $S$ reads the second place, and so leads into the ultrapower of the
+      whole construction, from which the same steps can be repeated.
+  setting:
+    text: >-
+      Thus the entrance sends $(P,Q,a)$ to $(Q,[(P,Q,a)])$, with a constant sequence in the second place.
+  ground:
+    text: >-
+      Work in the universe of sets, iterate along finite histories, and evaluate at the initial root $R$.
+
+parameters:
+  construction:
+    text: The particular action and its interpretation.
+    generate: true
+    values:
+      signature:
+        label: signature exit
+        text: >-
+          The separate branch leads to the evaluation point of [[coalesced-definable-root-signature]].
+          The individuals at $R$ are those of that point, and constants have an arbitrary extension at
+          $R$ and the values they have there on the branch.
+      limit:
+        label: limit exit
+        text: >-
+          There is one individual. The separate branch leads to the first object of the version of the
+          [[fans-with-a-limit-arrow|fans with a limiting observation]] having one individual
+          and one free ultrafilter. In that model the value of an entity at a last exit is fixed as the
+          ultrafilter limit of its values at the numbered exits.
+certificate:
+  source_id: misc
+  produced_by: GPT-6.3 Astra (OpenAI) in New R-to-T, prompted by Daniel Kodsi
+  recorded_by: GPT-6.3 Astra (OpenAI) in New R-to-T, prompted by Daniel Kodsi
+  checked_by: []
+  date: '2026-12-26'
+sources:
+  - >-
+    GPT-6.3 Astra (OpenAI) in New R-to-T, prompted by Daniel Kodsi, Finite entrances and returns, Possibility+ with
+    restricted rigidity and comprehension, and Rigidity under returns, 26 December 2026.
+source_names:
+  - New R-to-T via Kodsi, 26 Dec
+references:
+  - paper: bacon-dorr-classicism
+    role: background
+    locator: §1.3, the definition of C
+sigma_scope: any Σ
+purpose: >-
+  Based on [[principal-entrances-with-an-ultrafilter-return]]: a root with one entrance to a site, which
+  returns to an ultrapower of the root. That return makes every inextensible relation at the root finite.
+  An extra branch, on which nothing at the site depends, is then added to the root. Leading to the old
+  model [[coalesced-definable-root-signature]], it supplies the possibilities needed for Possibility+
+  for $\Sigma$; leading to a fan with a limit, it refutes Rigid Power.
+definition: >-
+  {{construction}}
+meets:
+  one-individual:
+    when:
+      construction: limit
+    text: There is one individual at every stage.
+  dead-end-arrows-everywhere:
+    when:
+      construction: limit
+    text: >-
+      The object $T$ at the end of the fan sees only itself. It can be reached from $R$ along the separate
+      branch, and from $S$ by returning first. After a return the same holds in the ultrapower, in which
+      $T$ is unchanged, its domains being finite.
+  fewer-propositions-after:
+    when:
+      construction: limit
+    text: >-
+      The object $T$ at the end of the fan sees only itself and has two propositions. At $R$ there are
+      infinitely many, since the values at the numbered exits of the fan are independent.
+  boundedly-many-propositions-somewhere:
+    when:
+      construction: limit
+    text: >-
+      The object $T$ at the end of the fan sees only itself and has two propositions. Take $n=2$.
+  disjoint-persistent-propositions:
+    when:
+      construction: limit
+    text: >-
+      Take the proposition true only after the first numbered exit of the fan, and the one true only after
+      the second. The value at the limit is false in both cases. Each of these exits leads to an object
+      that sees only itself.
+  actual-world-regained-at-a-loss:
+    when:
+      construction: signature
+    text: >-
+      At $R$ let $a$ be the triple with $P$ true, $Q$ false and the entity of the old model empty. After
+      the entrance to $S$ let $v$ be true at $S$ with the class of the empty root entity; the return makes
+      it empty, and that is the only way in which $a$ becomes true again. After the branch $a$ is false
+      for good.
+  full-actual-extensions: In the triple $(P,Q,a)$ the extension $P$ at the root is any set of tuples.
+  entrance-to-possibility-plus:
+    when:
+      construction: signature
+    text: >-
+      The branch leads to the evaluation point of [[coalesced-definable-root-signature]], where Possibility+
+      (signature Σ) holds; the individuals at $R$ are those of that point, and the constants are carried
+      to what they denote there.
+  supported-extensions-in-agreeing-universes:
+    when:
+      construction: limit
+    text: >-
+      At $R$ and $S$ the actual extension of an entity may be any set of tuples, and so it may at the
+      objects $W$, $V$ and $T$ of the fan to which the separate branch leads. The group is trivial. Take
+      the universe itself, or its ultrapowers at the ultrapowers of the construction that returns lead
+      to; these have the same analytical truths.
+  finite-types-somewhere:
+    when:
+      construction: limit
+    text: >-
+      The separate branch leads to a fan whose object $T$ has only its identity and the full hierarchy
+      over one individual.
+  real-number-structure-with-finite-rigidity:
+    when:
+      construction: limit
+    text: >-
+      The separate branch leads to a fan. Its object $V$ has infinitely many arrows out and every profile
+      admitted, so the sets of natural numbers inject into its propositions and every set of tuples is
+      an actual extension there: there is a real number structure at type $t$. Finite Rigidity follows
+      from [[finite-inextensibility-r]], which is proved separately for this model.
+  propositions-settle-everywhere:
+    when:
+      construction: limit
+    text: >-
+      From everywhere outside the branch one can return to the root and enter the branch, and every world
+      of the branch sees the sink $T$.
+  recoverable-or-settled:
+    when:
+      construction: limit
+    text: >-
+      From $S$ the return leads to the image of the original entity. The other worlds seen are on the
+      branch, whose three objects form a finite chain with only identities as loops.
+arguments:
+  - id: signature
+    when:
+      construction: signature
+    by: GPT-6.3 Astra (OpenAI) in New R-to-T, prompted by Daniel Kodsi
+    date: '2026-12-26'
+    choice: uses
+    holds:
+      - possibility-plus-signature-r
+      - strong-actuality
+    fails:
+      - inextensible-comprehension-r
+    writeup: maximalist-entrances-and-returns
+    text: >-
+      The root atom decides each return by the ultrafilter. A moving omission on the return rules out
+      inextensible copies of the infinite scalar field.
+  - id: limit
+    when:
+      construction: limit
+    by: GPT-6.3 Astra (OpenAI) in New R-to-T, prompted by Daniel Kodsi
+    date: '2026-12-26'
+    choice: uses
+    holds:
+      - boolean-completeness-r
+      - weak-rigid-comprehension-r
+      - finite-inextensibility-r
+    fails:
+      - necessary-rigid-power-r
+    writeup: rigidity-under-returns
+    text: >-
+      The extensions at $R$ and $S$ and the value on the branch are independent. On the branch one can
+      take unions, or sets of images, at all the independent places and then the limits these determine.
+      So there are all joins and weakly rigid copies at the root. Moving omissions exclude infinite inextensible
+      extensions. The independent branch witnesses failure of Rigid Power.
+  - id: omission-at-the-return
+    when:
+      construction: signature
+    by: GPT-6.3 Astra (OpenAI) in New R-to-T, prompted by Daniel Kodsi
+    date: '2026-12-26'
+    choice: uses
+    holds:
+      - finite-inextensibility-r
+    writeup: maximalist-entrances-and-returns
+    text: >-
+      Let $F$ be inextensible at $R$, with extension $E$. The extension of $F$ at $S$ is included in the
+      image of $E$ under the entrance, since the relation with that image as its extension at $S$, and
+      full otherwise, necessarily holds of each member of $E$. Suppose $E$ is infinite, and let $x_1,x_2,\dots$
+      be different members. At $S$ take the relation that has every tuple in its extension and whose return
+      is given at index $i$ by the relation of $R$ that leaves out just $x_i$ from its actual extension.
+      Every member of $F$ at $S$ is the image of a fixed member of $E$, which is left out at one index
+      at most, so it necessarily has this relation. But after the return $F$ holds of the class of the
+      sequence $x_1,x_2,\dots$, and this relation does not. So $F$ is not weakly inextensible at $S$,
+      against the assumption. Nothing here depends on the separate branch.
+  - id: present-truth-at-the-root
+    when:
+      construction: limit
+    by: GPT-6.3 Astra (OpenAI) in New R-to-T, prompted by Daniel Kodsi
+    date: '2026-12-26'
+    choice: free
+    holds:
+      - strong-actuality
+    writeup: maximalist-entrances-and-returns
+    text: >-
+      Let $w$ be the proposition true at $R$ now, and with nothing in its other two components. It is
+      true, and it entails every proposition true at $R$. At $S$ its image is false now and returns, at
+      every index, to $w$ itself. Of any sequence of propositions of $R$, almost all are true now or almost
+      all are false now, so the image of $w$ entails every proposition of $S$ or its negation. On the
+      separate branch the image of $w$ is bottom. After a return the same situation recurs in the ultrapower.
+      So $w$ is a strong atom.
+  - id: infinitely-many-exits-of-the-fan
+    when:
+      construction: limit
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    choice: free
+    holds:
+      - axiom-of-infinity-t
+    text: >-
+      The values at the numbered exits of the fan are independent, so there are infinitely many propositions
+      at $R$. Every set of tuples is the actual extension of some entity of $R$, in particular the set
+      of the properties of propositions with finite extension. So no finite property has every proposition
+      as an instance.
+  - id: orders-on-the-two-parts
+    when:
+      construction: limit
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    choice: uses
+    holds:
+      - modal-well-ordering-r
+    text: >-
+      At each type choose a well-order of the domain at $R$, one of the domain at $S$, and a relation
+      of the first object of the fan that is necessarily a well-order there; [[limit-fan]] has one, by
+      its recorded argument for Modal Well-Ordering. The three parts of an entity of $R$ are independent,
+      so together these give an entity. It is a well-order at $R$, at $S$ and along the separate branch.
+      After a return one has the corresponding entity of the ultrapower, so the same holds there and later,
+      by the theorem of Łoś.

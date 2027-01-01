@@ -331,6 +331,45 @@ strongly atomic. At each point every atom of every relational type is
 strong. Nevertheless a specific property of individuals at the root has
 no self-atom below it. The difference is visible in the action of the
 integers on the sink individuals.</p>
+<h2 id="periodic-coordinates">Periodic coordinates</h2>
+<p>For any integer action on <span class="math inline">X</span>, allow
+all <span class="math inline">U\subseteq X</span> fixed by some <span
+class="math inline">d&gt;0</span>. These form a Boolean algebra by
+common multiples. <strong>Its atoms are exactly singletons of points
+with finite orbit.</strong> Indeed, for <span class="math inline">x\in
+U</span> take the orbit under <span class="math inline">d\mathbb
+Z</span>. If it is infinite, the orbit under <span
+class="math inline">2d\mathbb Z</span> splits it. If finite, a multiple
+of <span class="math inline">d</span> fixes <span
+class="math inline">x</span>, so its singleton is allowed.</p>
+<p>There are two useful choices of <span class="math inline">X</span>
+for a tuple domain <span class="math inline">D</span>.</p>
+<ul>
+<li>Take <span class="math inline">X=D</span> under the action on
+tuples. A periodic extension can then isolate a tuple with finite orbit
+but cannot isolate one with infinite orbit.</li>
+<li>Take <span class="math inline">X=\mathbb Z\times D</span> with
+translation on the index alone. This gives the <a
+href="witness-tree-with-collapsed-periodic-leaves.html">periodic
+tables</a>. The period must work for all arguments at once. No orbit is
+finite, even for propositions, and any nonempty table splits by doubling
+its period.</li>
+</ul>
+<p>Here is the common check for abstraction. Write <span
+class="math inline">E_n</span> for the body extension on all local
+tuples at the <span class="math inline">n</span>th translate of an
+observation. Suppose the free parameters transported there repeat as
+<strong>whole objects</strong> with period <span
+class="math inline">d</span>. Then <span
+class="math inline">E_{n+d}=E_n</span> by evaluating with the very same
+local arguments. This includes quantification over fresh objects. For
+periodic tables this is exactly the restriction on the new coordinate.
+For periodic extensions the translation is a symmetry, hence also <span
+class="math inline">E_n=n[E_0]</span> by equivariance. So <span
+class="math inline">d</span> fixes <span class="math inline">E_0</span>
+as required. In either case take a common multiple for the finitely many
+parameters. We check whole-object repetition below and in the table
+construction.</p>
 <h2 id="periodic-extensions">Periodic extensions</h2>
 <p>There are two objects <span class="math inline">r,s</span>, with an
 entrance <span class="math inline">h:r\to s</span>, no returns, and an
@@ -347,53 +386,38 @@ parameters.</p>
 <p>At <span class="math inline">r</span> there is one individual, sent
 to <span class="math inline">*</span>. A relation of type <span
 class="math inline">\tau=\bar\sigma t</span> is a pair <span
-class="math display">(R,Y),\qquad R\subseteq D_{\bar\sigma}(r),\quad
-Y\subseteq D_{\bar\sigma}(s).</span> Each coordinate is fixed by all
-multiples of some positive integer. Finite intersections of such
-subgroups again have finite index, so one period works for both.
-Integers translate both extensions and <span
-class="math inline">h</span> projects to <span
+class="math display">
+(R,Y),\qquad R\subseteq D_{\bar\sigma}(r),\quad Y\subseteq
+D_{\bar\sigma}(s).
+</span> Each coordinate is fixed by all multiples of some positive
+integer. Finite intersections of such subgroups again have finite index,
+so one period works for both. Integers translate both extensions and
+<span class="math inline">h</span> projects to <span
 class="math inline">Y</span>. These definitions use only the already
 constructed actions on the lower argument types. Every source entity and
 tuple has finite orbit. A scalar is a pair of bits. Use the fixed
 individual and top relations to interpret names.</p>
-<p>For a lambda abstract at <span class="math inline">r</span>, evaluate
-its body on all current tuples for its first coordinate; for the second
-evaluate its abstraction in the hierarchy at <span
-class="math inline">s</span> on the transported parameters. Every common
-period of the parameters preserves both resulting sets. Indeed
-translating by an integer preserves application and bijects each domain
-and the arrows with a given endpoint, so by induction it preserves
-satisfaction on transported assignments. Term evaluation therefore
-commutes with all the arrows. Any difference between two relations is
-detected at an actual tuple or a sink tuple. These give the action-model
-clauses, with entailment exactly inclusion in both coordinates. At <span
+<p>For an abstract use its current extension and its extension at <span
+class="math inline">h</span>. Each free parameter repeats at the root
+loops by finite orbit, hence also at translated entrances by <span
+class="math inline">hn=nh</span>. The preceding check applies since
+translation preserves application and bijects the domains and the
+outgoing arrows at each endpoint. Thus evaluation commutes with all
+arrows. Any difference between two relations is detected at an actual
+tuple or a sink tuple. These give the action-model clauses, with
+entailment exactly inclusion in both coordinates. At <span
 class="math inline">s</span> entailment is ordinary inclusion.</p>
 <h2 id="why-the-atoms-stay-strong">Why the atoms stay strong</h2>
-<p>A nonzero root atom is confined to one coordinate. Every current
-tuple has finite orbit, so its singleton with empty extension at the
-sink is admitted. Thus a purely current atom consists of one tuple.
-Suppose a purely sink atom has nonempty extension <span
-class="math inline">Y</span> fixed by <span class="math inline">n\mathbb
-Z</span>. For <span class="math inline">y\in Y</span>, its orbit under
-<span class="math inline">n\mathbb Z</span> is an admitted subrow. A
-nonsingleton orbit itself has an admitted proper nonempty subrow. Indeed
-the stabilizer of <span class="math inline">y</span> in the infinite
-cyclic group <span class="math inline">n\mathbb Z</span> is either zero
-or <span class="math inline">dn\mathbb Z</span> for an integer <span
-class="math inline">d\ge1</span>. In the first case use the orbit under
-<span class="math inline">2n\mathbb Z</span>, and in the case <span
-class="math inline">d&gt;1</span> use the singleton orbit under <span
-class="math inline">dn\mathbb Z</span>. The case <span
-class="math inline">d=1</span> was already a singleton. Hence every sink
-atom is one finite-orbit tuple in that coordinate. After every arrow
-each of the two kinds of atom is still a singleton in one coordinate or
-has become bottom. The sink hierarchy is full, so singletons are atoms
-there too. This proves necessary Atoms are strong atoms at every type.
-At <span class="math inline">t</span> both root bits are atoms in a
-four-element algebra, and <span class="math inline">s</span> has two
-propositions. This gives necessary Strong Atomicity at <span
-class="math inline">t</span>.</p>
+<p>The two coordinates are independent. By the periodic coordinate lemma
+an atom has just one nonempty coordinate, a singleton of a finite-orbit
+tuple. This allows all current tuples and just the finite-orbit sink
+tuples. After every arrow each of the two kinds of atom is still a
+singleton in one coordinate or has become bottom. The sink hierarchy is
+full, so singletons are atoms there too. This proves necessary Atoms are
+strong atoms at every type. At <span class="math inline">t</span> both
+root bits are atoms in a four-element algebra, and <span
+class="math inline">s</span> has two propositions. This gives necessary
+Strong Atomicity at <span class="math inline">t</span>.</p>
 <p>Take the property <span class="math inline">(\varnothing,\mathbb
 Z)</span> of individuals. A nonzero admitted property below it has
 extension at the sink a nonempty periodic subset of <span

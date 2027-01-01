@@ -1,0 +1,17 @@
+id: regained-truth-necessary-irrecoverability
+requires:
+- truth-regained-after-losses-somewhere
+choice: free
+fails:
+- necessary-irrecoverability
+by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+date: '2026-12-26'
+text: >-
+  Irrecoverability says that if $p$ is true, then it is possible that $p$ is true and that every
+  truth $q$ is such that, necessarily, if $p$ has become false then necessarily, if $p$ is true
+  again, $q$ is still possible. Let $w$ be the identity of the object in question, or any world
+  seen from there at which $p$ is true, and let $v$ be as in the condition, and $q$ the
+  proposition true at $w$ and impossible at $v$. From $v$ one sees a world at which $p$ is false,
+  and from this a world at which $p$ is true. At the latter $q$ is not possible, since it is
+  impossible at $v$. So at $w$ the truth $q$ is a counterexample to the generalization. As $w$ was
+  any such world, Irrecoverability fails for $p$ at that object, and so is not necessary.

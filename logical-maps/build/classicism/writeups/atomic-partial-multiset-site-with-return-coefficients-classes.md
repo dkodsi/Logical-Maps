@@ -11,6 +11,7 @@
 - **□Self-atoms are strong atoms.** Necessarily, at each relational type, every self-atom is a strong atom: it necessarily entails every entity of the type or its negation.
 - **□Truths are two-hat necessary.** Necessarily, every truth is two-hat necessary. In C this is the identity $\hat{\hat\Box}=\lambda p\, .\,p$.
 - **Truths are ND-necessary.** Every truth is ND-necessary, that is, necessary under the distinctness-preserving modality.
+- **□.2.** Necessarily, whatever is possibly necessary is necessarily possible.
 - **¬ □Boolean Completeness (type t).** Necessarily, every property of propositions has a greatest lower bound.
 - **¬ □Countable Boolean Completeness.** Necessarily, every countable property of entities of a relational type has a least upper bound in that type, with countability relative to a type $\sigma$ as in Countable Boolean Completeness; one instance for each $\sigma$.
 - **¬ Actuality.** There is a true proposition that entails every true proposition.
@@ -22,10 +23,14 @@
 - **¬ Countable Boolean Completeness (type t).** Every countable property of propositions has a least upper bound, where a property is countable relative to a type $\sigma$ when it injects into the finite cardinalities of properties of type $\sigma$; one instance for each $\sigma$.
 - **¬ Boolean Completeness (type t).** Every property of propositions has a greatest lower bound.
 - **¬ Mathematical Possibilism.** At each admitted carrier type, every complete Boolean algebra whose carrier contains no power-closed subcollection strictly larger than the inexact ordinal benchmark over individuals is relationally order-isomorphic to the propositions entailing some proposition.
+- **¬ Independence (signature Σ).** No constant of Sigma is a pure operation applied to other constants: for a closed pure term A and distinct constants c, d_1,…,d_n with n ≥ 0, c differs from A applied to the d’s. With n = 0, no constant denotes a pure entity.
+- **¬ Witnessed Possibility.** For pure-formulas P with free variables among a finite tuple x, and distinct matching nonlogical constants c, a witness to P entails that P at those constants is possible.
+- **¬ Separated Structure.** For each typed nonlogical constant c and closed same-typed terms F,G not containing c, equality after application to c implies equality of F and G.
+- **¬ Maximalism (signature Σ).** The Maximalism schema for the fixed nonlogical signature Σ: every closed identity of its language not provable in C(Σ) is false.
 
 ## Definition
 
-A [[roots-and-entrances|root]] $r$ has an [[roots-and-entrances|entrance]] $h_b$ to each [[core-and-stages|stage]] $b$ and a [[loops-and-returns|split return]] $j_b$ from it, with $j_bh_b=1_r$. Every ordinary arrow $m$ from $b$ to $c$ satisfies $mh_b=h_c$ and $j_cm=j_b$; the resets $h_cj_b$ are distinct from the ordinary arrows, and a path through $r$ reduces to the unique such arrow with its endpoints. The individual sort is a singleton at every object. There are countably many stages. Their ordinary arrows combine [[words-and-coefficients|coefficients]]: rank-tagged partial injections on an auxiliary countable set of index points divided into infinitely many infinite classes, finite multisets on the first uncountable ordinal, and words; compose the partial maps, take the minimum tag, add the multisets and concatenate the words. Use finite pins and finite tag cutoffs for the partial injections, countable pins for the multisets, and left equivariance under class automorphisms, which are the designated symmetries. The single propositional name denotes top. On its domain require the partial injection to preserve and reflect membership in the same equivalence class. Every stage has exactly one return. At each relational type a root relation has an unrestricted [[tagged-tuples|actual extension]] and an independent extension at each stage, invariant under the stage's designated symmetries. A stage relation has an ordinary profile, as described for the stages, and one independent [[roots-and-entrances|whole]] root entity for each of the stage's returns. Ordinary arrows shift the profile and preserve the return coordinates, the returns are their projections, and the entrance sends a root entity to the profile whose extension at each ordinary arrow ending at a stage $c$ is the entity's extension at $c$, with that entity at each return. Evaluate at the first stage.
+A [[roots-and-entrances|root]] $r$ has an [[roots-and-entrances|entrance]] $h_b$ to each [[core-and-stages|stage]] $b$ and a [[loops-and-returns|split return]] $j_b$ from it, with $j_bh_b=1_r$. Every ordinary arrow $m$ from $b$ to $c$ satisfies $mh_b=h_c$. Ordinary transport preserves the return coordinates. With one return this says $j_cm=j_b$. A path passing through $r$ reduces to an entrance, a return, an identity at the root or a reset $h_cj_b$, keeping track of which return was taken. There are countably many stages. Their ordinary arrows combine [[words-and-coefficients|coefficients]]: rank-tagged partial injections on an auxiliary countable set of index points divided into infinitely many infinite classes, finite multisets on the first uncountable ordinal, and words; compose the partial maps, take the minimum tag, add the multisets and concatenate the words. Use finite pins and finite tag cutoffs for the partial injections, countable pins for the multisets, and left equivariance under class automorphisms, which are the designated symmetries. The single propositional name denotes top. On its domain require the partial injection to preserve and reflect membership in the same equivalence class. Every stage has exactly one return. Individuals form a singleton throughout. At each relational type a root relation has an unrestricted [[tagged-tuples|actual extension]] and an independent extension at each stage, invariant under the stage's designated symmetries. A stage relation has an ordinary profile, as described for the stages, and one independent [[roots-and-entrances|whole]] root entity for each of the stage's returns. Ordinary arrows shift the profile and preserve the return coordinates, the returns are their projections, and the entrance sends a root entity to the profile whose extension at each ordinary arrow ending at a stage $c$ is the entity's extension at $c$, with that entity at each return. Evaluate at the first stage.
 
 *A member of the group Split-return roots over stages, which supplies this definition with the record's settings, and the arguments marked as shared.*
 
@@ -47,13 +52,13 @@ A finite partial injection saturating its tag isolates the orbit of a chosen occ
 
 Continuum many relational labels remain distinct across the entire category by their root coordinates on the countably many sites. Relations on the labels and the power families have exact-image profiles. The standard Frege numeral cut is invariant at every point.
 
-*Write-up: [atomic-partial-injection-and-multiset-returns](atomic-partial-injection-and-multiset-returns.html). From the group *Split-return roots over stages*, shared argument `atomic-partial-injection-and-multiset-returns#arithmetic-and-analysis`. By OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi, 2026-11-27.*
+*Write-up: [functional-choice-over-supported-stages](functional-choice-over-supported-stages.html). From the group *Split-return roots over stages*, shared argument `atomic-partial-injection-and-multiset-returns#arithmetic-and-analysis`. By OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi, 2026-11-27.*
 
 ### Holds □Self-atoms are strong atoms.
 
-Any ordinary instantiation at a site splits on two finite tags. A self-atom can therefore live only on a unique root tuple or on its single return copy. All transports of either are atoms or bottom.
+An occupied return is a single copy of a root-only atom. An occupied identity at a partial-injection site splits on two finite tags, and an occupied pinned exit splits on two unrestricted addresses. Invertible loops preserve the remaining ordinary atoms.
 
-*Write-up: [atomic-partial-injection-and-multiset-returns](atomic-partial-injection-and-multiset-returns.html). From the group *Split-return roots over stages*, shared argument `atomic-partial-injection-and-multiset-returns#unique-returns`. By OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi, 2026-11-27.*
+*Write-up: [self-atoms-at-split-return-stages](self-atoms-at-split-return-stages.html). From the group *Split-return roots over stages*, shared argument `atomic-partial-injection-and-multiset-returns#unique-returns`. By OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi, 2026-11-27.*
 
 ### Fails Actuality, Transversal, Transversal Choice, Relational Choice, Weakly Rigid Power, Rigid Power, Countable Boolean Completeness (type t), Boolean Completeness (type t).
 
@@ -78,6 +83,18 @@ At a site use a guard requiring the empty word, zero multiset, adequate rank tag
 The live-pin guard has bottom at every return. Any ordinary arrow that can reach it already agrees on the designated pin with a class automorphism, which preserves the given actual truth.
 
 *Write-up: [class-embeddings-and-two-hat-necessity-at-return-sites](class-embeddings-and-two-hat-necessity-at-return-sites.html). From the group *Split-return roots over stages*, shared argument `atomic-partial-injection-and-multiset-returns#site-guards-constrain-the-pin`. By OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi, 2026-11-27.*
+
+### Holds □.2.
+
+The argument directed-dot-two at the identity of every reachable object gives .2 there, so .2 is necessary.
+
+*General argument `arguments/directed-necessary-dot-two`. It requires that At every object reachable from the evaluation point, any two arrows $h,h^{\prime}$ out of it have a common later world, $m\circ h=m^{\prime}\circ h^{\prime}$ for some arrows $m,m^{\prime}$. Here: Every ordinary arrow $m$ from $b$ to $c$ satisfies $j_cm=j_b$, and $j_bh_b=1_r$, so any two arrows out of an object can be followed by arrows that make them equal. By Claude Opus 5.5 (Anthropic), prompted by Cian Dorr, 2026-12-09.*
+
+### Fails Independence (signature Σ), Witnessed Possibility, Separated Structure, Maximalism (signature Σ).
+
+Let $c$ be the constant, of relational type $\tau$, and $A$ a closed pure term with $c=A$ true. True identities are necessary, so $\Box(c=A)$. Independence (signature Σ) fails, since its instance with no further constants says that $c\ne A$. Witnessed Possibility fails for the pure formula $x\ne A$: some entity of type $\tau$ is distinct from $A$, its complement for one, but $c\ne A$ is impossible. Separated Structure fails, since $\lambda x\, .\,x$ and $\lambda x\, .\,A$ agree on $c$ but not on the complement of $A$, and neither contains $c$. Distinctness Maximalism (signature Σ) fails, since $c=A$ is true but not provable in C(Σ), where $c$ may be interpreted by any entity of its type. Nothing is assumed about the arrows, or about whether the model is literally an [[action-model|action model]].
+
+*General argument `arguments/pure-named-constant`. It requires that Some relational constant of Σ denotes, at the evaluation object, the same entity as some closed pure term of its type, for instance the top or the bottom element. Here: The constant of Σ denotes the top element of its type. By Claude Opus 5.6 (Anthropic), prompted by Cian Dorr, 2026-12-26.*
 
 
 ## Sources

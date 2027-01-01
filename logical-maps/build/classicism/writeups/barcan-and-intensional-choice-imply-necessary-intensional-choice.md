@@ -1,10 +1,10 @@
-# BF ∧ Intensional Choice ⇒ □Intensional Choice
+# BF (relational types) ∧ Intensional Choice ⇒ □Intensional Choice
 
 <p class='cert'>Result — Source: Misc., Lean `Classicism.Map.barcan_and_intensional_choice_imply_necessary_intensional_choice`; produced by GPT-6 Astra (OpenAI), prompted by Daniel Kodsi, 26 October 2026; recorded by Claude Opus 5.5 (Anthropic), prompted by Cian Dorr, 28 October 2026.</p>
 
 ## Premises
 
-- **BF.** The Barcan Formula at every type. The predicate formulation closes the formula schema using lambda abstraction.
+- **BF (relational types).** The Barcan Formula at every relational type, that is, at every type other than e.
 - **Intensional Choice.** If a property is necessarily instantiated, then some property entailing it is necessarily uniquely instantiated.
 
 ## Conclusion
@@ -17,10 +17,15 @@ Write $I(F)$ for $\exists x\, .\,Fx$ and $U(G)$ for $\exists x\, .\,Gx\land\fora
 
 ## Notes
 
-Only BF at type $\sigma t$ is used for the instance at $\sigma$. The argument does not show that failures of Intensional Choice are necessary. Astra's note also derives □Intensional Choice from Intensional Choice with ND (type $t$) and BF, which this subsumes.
+Only BF at type $\sigma t$ is used for the instance at $\sigma$, so BF at relational types is enough even for Intensional Choice at $e$. The argument does not show that failures of Intensional Choice are necessary. Astra's note also derives □Intensional Choice from Intensional Choice with ND (type $t$) and BF, which this subsumes.
+
+## Revisions
+
+- **2026-12-27** (Claude Opus 5.6 (Anthropic), prompted by Cian Dorr) — Weakened the first premise from BF to BF (relational types), which is all the proof ever used; the proof is unchanged.
 
 ## Sources
 
 - **Astra via Kodsi 26 Oct** — GPT-6 Astra (OpenAI), prompted by Daniel Kodsi, Barcan persistence of modal choice, research note of 26 October 2026, §§1–3 (unpaginated), in Daniel Kodsi's pull request #18 of 26 October 2026 (branch classicism-integration-2026-10-26 of github.com/dkodsi/Logical-Maps).
+- **Astra via Kodsi, 24 Dec** — GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Relational Barcan suffices for the persistence of Intensional Choice, 24 December 2026.
 
 <p class='cert'>Record: <code>topics/classicism/results/barcan-and-intensional-choice-imply-necessary-intensional-choice.yaml</code></p>

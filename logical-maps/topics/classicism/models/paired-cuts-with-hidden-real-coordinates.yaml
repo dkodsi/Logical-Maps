@@ -1,0 +1,193 @@
+id: paired-cuts-with-hidden-real-coordinates
+name: Paired cuts with hidden real coordinates
+group: cuts-with-a-fresh-point
+settings:
+  points: pairs
+  exit: clopens
+parameters:
+  exit:
+    text: Where the arrows out of $W$ and $V$ to other models lead.
+    generate: true
+    values:
+      clopens:
+        label: exits indexed by Cantor space
+        text: >-
+          Every entity at $W$ and at $V$ also has an *exit part*. This is a function that assigns to each
+          point of Cantor space a pair of an entity of a model $K$ and an entity of $F$, the full one-world
+          model with one individual; it must be constant on each of finitely many clopen sets that make up the
+          space. So for each point of Cantor space there are arrows from $W$ and from $V$ into $K$ and into
+          $F$, and none back. $K$ is a countable model of C with one individual, given by the completeness
+          theorem: in it □Finite Weak Inextensibility holds, no real number structure is possible, and some
+          arithmetical sentence true at $W$ is false.
+      line:
+        label: exit to a line
+        text: >-
+          One arrow leads from $W$ and one from $V$ to a third object $T$, whose loops
+          are plain and tagged cuts without any index points, under the same rule. No arrow leads back from
+          $T$. At the arrows into $T$ the extensions must be invariant under permutations of $A$ too, and at $T$ they
+          are constant from some index on.
+certificate:
+  source_id: misc
+  produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  recorded_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  checked_by:
+    - >-
+      GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review of the version with an
+      exit to a line, 25 December 2026
+    - >-
+      GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical check of the paired terminal
+      settings, including support, the finite and arithmetic tests and the two-hat calculation, 26 December 2026
+  date: '2026-12-25'
+sources:
+  - >-
+    GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Paired cuts with hidden real coordinates, 25 December
+    2026.
+  - >-
+    GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Two hats and finite inextensibility, 25 December 2026.
+  - >-
+    GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Hidden real coordinates and combined terminal settings,
+    26 December 2026.
+source_names:
+  - Astra via Kodsi, 25 Dec
+  - Astra via Kodsi, 25 Dec
+  - Astra via Kodsi, 26 Dec
+references:
+  - paper: bacon-dorr-classicism
+    role: background
+    locator: §1.3, the definition of C
+purpose: >-
+  A version of [[tagged-prefix-cuts]] in which extensions take values in a complete Boolean algebra. It
+  keeps the failure of [[five-implies-two-hat-necessity]] and adds [[second-order-analytic-necessitism]]
+  and [[mckinsey]]. Symmetry in the Boolean algebra leaves no structure of real numbers at any object, so
+  [[second-order-analytic-necessitism]] holds vacuously, and the one-way exits give [[mckinsey]]. In the main version
+  one kind of exit leads to a finite model and another to a model with a different arithmetic, so that [[arithmetic-necessitism]] holds vacuously while
+  [[necessity-of-arithmetic]] fails, and propositions are atomless though not necessarily so.
+sigma_scope: any Σ
+definition: >-
+  The pairs are indexed by the countable ordinals, and $V$ has one extra point $*$. A cut at $i$ fixes
+  the pairs below $i$ and sends every other point to a single point at or above $i$, or to $*$. As in
+  [[tagged-prefix-cuts]], each cut occurs in a plain copy and in copies tagged by natural numbers. A
+  composite has the lesser index, plain counting as less than tagged at the same index, and the first
+  tag met at that index.
+
+
+  There is one individual at each object. This is a [[large-set-model|large-set model]], not literally an [[action-model|action model]]. An entity assigns
+  to each arrow an extension with values in a complete Boolean algebra $B$, and entities are
+  identified when they agree at every plain arrow and, at each index, at almost all tags in the sense
+  of a fixed free ultrafilter. A sentence with Boolean value one or zero has the corresponding
+  verdict, and passing to an ordinary two-valued model preserves these verdicts.
+
+
+  $B$ is the forcing algebra adding a map $\pi$ from a set $A$ of labels to a set $J$, and a Cohen
+  real $c_j$ for each $j\in J$, with $A$ and $J$ of size $\aleph_1$. An entity must be invariant under
+  all permutations of $J$, and have a countable [[external-support|support]] in $A$. So the bits of
+  $c_{\pi(i)}$ are available Boolean values, but which $j$ is $\pi(i)$ is not. At arrows into $W$ and
+  $V$ its extensions must also have a finite [[pinning|pin]] and ignore cuts beyond some countable
+  bound. {{exit}} Relational constants denote top. Evaluate at $W$.
+meets:
+  one-individual: There is one individual at each object, and identity is literal, with values zero and
+    one.
+  pure-named-constant: Every relational constant denotes the top element of its type.
+  pins-recovered-at-w: >-
+    As in [[tagged-prefix-cuts]]: pins are finite and bounds countable, there is a plain cut at every countable ordinal, and nothing leads back from the exits. Truth values in $B$ make no difference: the
+    propositions $u_z$ have value zero or one at each arrow, and a proposition with a value other than zero is possible with value one.
+arguments:
+  - id: no-real-structures
+    when:
+      exit: clopens
+    choice: uses
+    by: GPT-6.3 Astra (OpenAI) in separate sessions, prompted by Daniel Kodsi
+    date: '2026-12-26'
+    holds:
+      - second-order-analytic-necessitism
+    writeup: hidden-real-coordinates
+    text: >-
+      Suppose there is a real number structure at $W$ or $V$. Swapping labels that $\pi$ sends to the same places does not
+      affect its numbers and reals, so they all have the support of the structure. But a label outside that support gives a set
+      of numbers that no entity with that support can represent. There are none in $K$ or $F$ either.
+  - id: paired-cuts
+    when:
+      exit: clopens
+    choice: uses
+    by: GPT-6.3 Astra (OpenAI) in separate sessions, prompted by Daniel Kodsi
+    date: '2026-12-26'
+    holds:
+      - mckinsey
+      - necessary-finite-weak-inextensibility-r
+    fails:
+      - five-implies-two-hat-necessity
+    writeup: paired-cuts-with-hidden-real-coordinates
+    text: >-
+      Two successive cuts can restore whatever a finite pin records without going through the extra point at $V$, and this gives
+      a proposition that is 5-necessary but not two-hat necessary. If a relation has infinitely many instances, a property can fail
+      of a different one of them after each tagged copy of a cut; each instance has it after almost all copies, since a lower
+      plain cut would bring the copies together. Each proposition is settled on going to $F$.
+  - id: two-exits
+    when:
+      exit: clopens
+    choice: uses
+    by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+    date: '2026-12-26'
+    holds:
+      - arithmetic-necessitism
+    fails:
+      - necessity-of-arithmetic
+      - necessary-potential-infinity-t
+    writeup: paired-cuts-with-hidden-real-coordinates
+    text: >-
+      In $F$ every type is finite, so at no type is it necessary that the numbers do not run out. In $K$ the numbers of type $t$ do not run
+      out, and an arithmetical sentence is false that is true at $W$.
+  - id: splits
+    when:
+      exit: clopens
+    choice: uses
+    by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+    date: '2026-12-26'
+    holds:
+      - atomlessness
+    writeup: paired-cuts-with-hidden-real-coordinates
+    text: >-
+      If a proposition is true at some exit, divide the clopen set where it has that value into two. Otherwise
+      take a label outside its support, and conjoin it with the proposition that the first bit of the real for that label is 1.
+  - id: construction
+    when:
+      exit: line
+    choice: uses
+    holds:
+      - second-order-analytic-necessitism
+      - mckinsey
+    fails:
+      - five-implies-two-hat-necessity
+    writeup: paired-cuts-with-an-exit-to-a-line
+    text: >-
+      Symmetry prevents real structures at every site, while tagged cuts exclude infinite weakly inextensible
+      relations and the compulsory exit gives McKinsey without eliminating the two-hat obstruction.
+  - id: omissions-at-every-site
+    when:
+      exit: line
+    by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+    date: '2026-12-25'
+    choice: uses
+    holds:
+      - necessary-finite-weak-inextensibility-r
+    writeup: paired-cuts-with-an-exit-to-a-line
+    text: >-
+      The two cuts above all the tuple bounds give the stronger finiteness test on the full local domains
+      at W, V and the exit. At V both cuts must send the tail to the singleton to preserve a pin containing
+      it.
+  - id: undecided-value-at-the-exit
+    when:
+      exit: line
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    choice: free
+    fails:
+      - necessary-mckinsey
+    text: >-
+      At $T$, fix a label $i\in A$ and let $p$ be the proposition whose extension at every arrow is the
+      Boolean value that the first bit of $c_{\pi(i)}$ is $1$. It is supported by $i$ and invariant under
+      the permutations of $J$, so it is admitted, and its value is neither zero nor one. A proposition
+      is necessary with value one if it is $\top$, and with value zero otherwise. Every arrow out of $T$
+      sends $p$ to itself, so $\Box p$ and $\Box\neg p$ have value zero at every arrow; hence $\Box\Diamond
+      p$ has value one and $\Diamond\Box p$ value zero, and McKinsey fails at $T$. So □McKinsey fails
+      at $W$.

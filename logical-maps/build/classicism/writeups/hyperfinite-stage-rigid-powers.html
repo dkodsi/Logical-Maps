@@ -328,7 +328,16 @@ body.writeup-page { max-width: 82ch; margin: 3em auto; padding: 0 1.5em 3em; fon
 <script defer src="../math/contrib/auto-render.min.js"></script>
 <script defer src="../math/math.js"></script></head><body class="writeup-page"><nav class="writeup-nav" aria-label="Write-up navigation"><a href="../index.html">← Back to map</a><div class="display-toggles"><button type="button" class="theme-toggle" data-theme-toggle>[Dark mode]</button><button type="button" class="theme-toggle" data-colourblind-toggle aria-label="Colourblind mode" aria-pressed="false">[Colourblind mode: off]</button></div></nav><header id="title-block-header"><h1>Rigid powers on the increasing hyperfinite stages</h1></header><p>Use the stage and germ notation of the <a
 href="increasing-hyperfinite-stages.html">increasing hyperfinite
-stages</a>. For the first two arguments start in <span
+stages</a>. The proofs through Modal Well-Ordering also apply to <a
+href="growing-ordered-stages.html">ordered loops</a>, with either all
+internal natural numbers or the <a
+href="growth-with-cyclic-and-priority-returns.html">growing segments</a>
+for individuals. What matters is that there is a single departure germ
+and that strict transport forgets the entire loop table. The loops act
+trivially on individuals. Strict moves carry individuals by elementary
+inclusion, using zero as a fallback only at variable sizes too small to
+contain a given individual.</p>
+<p>For the rigidity arguments start in <span
 class="math inline">(H_\kappa,\in,U)</span> for <span
 class="math inline">\kappa=(\beth_\omega)^+</span>. This structure has
 Collection and Choice, by regularity of <span
@@ -402,38 +411,44 @@ z(y)</span> holds on a large set. Consequently the tester accepts the
 transport of <span class="math inline">e</span> at every later fresh
 stage and every loop. This contradicts weak inextensibility. Weak
 persistence again gives the lower bound.</p>
-<p>The tuple of germs of a strict transport <span
-class="math inline">T(e)</span> is the elementary image of the tuple of
-germs of <span class="math inline">e</span>. Ignore individual
-coordinates, which are singletons. The projection of <span
-class="math inline">f(k_{i+1})</span> onto its tuple of germs is
-therefore an internal subset of <span
+<p>Associate to <span class="math inline">e</span> the tuple <span
+class="math inline">d(e)</span> of its individual coordinates and the
+germs of its relational coordinates. The same projection of <span
+class="math inline">T(e)</span> equals <span
+class="math inline">j(d(e))</span>. For a growing individual segment,
+the target also contains numbers outside the image of the old segment,
+but none occurs in this projection of <span
+class="math inline">f(k_{i+1})</span>, by exactness. Thus the projected
+extension is internal and contained in <span
 class="math inline">j&#39;&#39;A</span> for the source product <span
-class="math inline">A</span> of germ sorts. By the preceding observation
-it equals <span class="math inline">j(S)</span> for an internally finite
-source set <span class="math inline">S</span>. Choose <span
-class="math inline">e_s\in E</span> of germ tuple <span
-class="math inline">s</span> for every <span class="math inline">s\in
-S</span>. There is only one strict transport for each such germ tuple,
-since strict transport discards every local loop table. Hence the
-original tail extension <span class="math inline">f(y)</span> agrees on
-a large set with the extension <span class="math inline">\{e_s[y]:s\in
-S\}</span>, using fixed representatives for all selected germs.
-Representatives for this internal finite family can be chosen
-internally.</p>
-<p>It follows that every strict target extension is the image of the
-same family of representatives. This also follows at later stages
-because the inclusions are bijective on the elements of the internally
-finite indexing set <span class="math inline">S</span>. Thus <span
-class="math inline">F</span> has exact image extensions along all
-arrows. Exactness is preserved by composition and gives weak rigidity at
-every target. We have proved necessary Tame Rigidity.</p>
+class="math inline">A</span> of individual and germ sorts. By the
+preceding observation it equals <span class="math inline">j(S)</span>
+for an internally finite <span class="math inline">S</span>, necessarily
+<span class="math inline">d[E]</span>.</p>
+<p>For any internal <span class="math inline">E&#39;\subseteq E</span>,
+choose one representative <span class="math inline">e_s\in E&#39;</span>
+for each <span class="math inline">s\in d[E&#39;]</span>. This is an
+internally finite family, for which one can also choose representatives
+of the germs internally. Give a relation the extensions <span
+class="math inline">g[E&#39;]</span> on the loops and use as its tail
+<span class="math display">y\longmapsto \{e_s[y]:s\in
+d[E&#39;]\}.</span> Every strict target sees exactly the transports of
+this family, since the inclusions are bijective on the elements of its
+internally finite index set. All elements of <span
+class="math inline">E&#39;</span> with the same data have the same
+strict transport, so these are exact images of <span
+class="math inline">E&#39;</span>. Exact images persist by composition
+and imply weak rigidity at every target. For <span
+class="math inline">E&#39;=E</span> the constructed tail agrees with
+<span class="math inline">f</span> at the first strict target, hence on
+a large set by Łoś. The loop tables already agree. This proves necessary
+Tame Rigidity.</p>
 <h2 id="lifting-subrelations">Lifting subrelations</h2>
 <p>Let <span class="math inline">F</span> be rigid and fix a strict
 target <span class="math inline">j&gt;i</span>. Its actual members there
 are the transported <span class="math inline">e_s</span> indexed by the
 internally finite set <span class="math inline">S</span> just
-constructed. They are distinct since their tuples of germs are distinct.
+constructed. They are distinct since their projected data are distinct.
 A rigid subrelation <span class="math inline">G</span> of the
 transported <span class="math inline">F</span> therefore has an actual
 extension indexed by a subset of the image of <span
@@ -441,15 +456,18 @@ class="math inline">S</span>. This subset comes from a stage-<span
 class="math inline">i</span> subset <span
 class="math inline">S&#39;</span> of <span class="math inline">S</span>,
 by the internally finite powerset observation.</p>
-<p>There is an admitted root relation with exact image extensions of
-<span class="math inline">\{e_s:s\in S&#39;\}</span>. Use these images
-on the loops and the germ of the extension function <span
-class="math inline">y\mapsto\{e_s[y]:s\in S&#39;\}</span>. The finite
-indexing set guarantees exactness at every strict stage. This relation
-is rigid, entails <span class="math inline">F</span>, and its transport
-has the same actual extension as <span class="math inline">G</span>.
-Coextensive rigid relations are identical. At loops every subrelation
-lifts by the inverse loop. Consequently the rigid power of <span
+<p>For this strict target put <span class="math inline">E&#39;=\{e\in
+E:d(e)\in S&#39;\}</span>. At a loop <span class="math inline">g</span>
+instead take <span class="math inline">E&#39;=\{e\in E:g(e)\text{
+belongs to the current extension of }G\}</span>. In both cases <span
+class="math inline">E&#39;</span> is internal and maps onto the given
+subextension. The preceding construction gives a rigid subrelation of
+<span class="math inline">F</span> with this extension <span
+class="math inline">E&#39;</span> at the source. Its image is
+coextensive with <span class="math inline">G</span>, hence identical to
+<span class="math inline">G</span> by rigidity. This inverse-image
+argument replaces use of an inverse loop and includes noninvertible
+maximum shifts. Consequently the rigid power of <span
 class="math inline">F</span> has exact image extensions along every
 arrow, so it too is rigid. Necessary Tame Rigidity also gives the weakly
 rigid version. Both conclusions hold at every stage.</p>
@@ -491,11 +509,11 @@ admitted nonempty property has an internal actual extension and hence a
 least element in it. This witnesses Modal Well-Ordering at every
 sort.</p>
 <h2 id="the-three-modal-operators">The three modal operators</h2>
-<p>At each stage a proposition <span class="math inline">p</span> is
-ND-necessary precisely when all its loop values are true. For every true
-guard <span class="math inline">q</span> and loop <span
-class="math inline">g</span>, the inverse loop makes <span
-class="math inline">q</span> possible at <span
+<p>Return here to the cyclic setting. At each stage a proposition <span
+class="math inline">p</span> is ND-necessary precisely when all its loop
+values are true. For every true guard <span class="math inline">q</span>
+and loop <span class="math inline">g</span>, the inverse loop makes
+<span class="math inline">q</span> possible at <span
 class="math inline">g</span>. Thus <span
 class="math inline">\Box(\Diamond q\to p)</span> requires <span
 class="math inline">p</span> at every loop. Conversely the guard that is
@@ -512,4 +530,6 @@ proves that all three coincide necessarily. In the original
 generic-start model the identity-only proposition is true and fails the
 loop test, since the first cyclic group already has more than one
 member. Thus there is a truth that fails 5-necessity.</p>
+<p>The extension to ordered loops and varying individual domains is by
+GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 25 December 2026.</p>
 </body></html>

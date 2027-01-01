@@ -11,7 +11,7 @@ the conjecture resolutions (their supporting results compared as sets, a changed
 reported), classes, every pair's status and proof, unknowns, every derived
 failure's explanation in every model, problems and settled shares, and the lynchpin rows
 (central questions, automatic and recorded conjectures) under every background preset, as
-`build` stores them in data.json.
+`build` stores them in data.json.gz.
 
 Any difference is a bug in the migration, not a correction to the map.
 

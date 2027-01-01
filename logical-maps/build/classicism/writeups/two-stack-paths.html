@@ -1,0 +1,821 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Two stack bottoms with word parameters: conditional instructions</title><link rel="icon" type="image/png" href="../favicon.png">
+<style>/* Fixed forest palette, adapted from the supplied style example.
+   Semantic and source hues retain their meaning in both modes. */
+:root {
+  --bg: #f3f1e8;
+  --panel: #f8f7f0;
+  --panel-2: #e9ecdf;
+  --line: #d4d9c9;
+  --line-strong: #a2ae97;
+  --ink: #283c28;
+  --ink-2: #4f604b;
+  --ink-3: #5f6d58;
+  --accent: #356044;
+  --link-hover: #914b30;
+  --human: #3e7052;
+  --assisted: #746044;
+  --ai: #a35b36;
+  --derived: #7b8271;
+  --indep: #a0483a;
+  --open: #e2e5d9;
+  --open-ink: #65705f;
+  --conj: #896b27;
+  --star-new: #b07a12;
+  --star-lit: #3b67a0;
+  --node-fill: #f8f7f0;
+  --node-stroke: #98a68b;
+  --junction: #52634b;
+  --hl: #e0e7cd;
+  --focus: #914b30;
+  --badge-ink: #ffffff;
+  --warning-bg: #f4e6dc;
+  --source-forest: #3e7052;
+  --source-rust: #a25336;
+  --source-ochre: #896b27;
+  --source-slate: #4c7279;
+  --source-berry: #80556d;
+  --source-olive: #69753c;
+  --source-misc: #696d61;
+  --shadow: 0 4px 24px rgb(40 60 40 / 12%);
+  --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  --serif: var(--sans);
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --bg: #0e1912;
+  --panel: #142018;
+  --panel-2: #1d2b20;
+  --line: #304332;
+  --line-strong: #596e51;
+  --ink: #d7dfca;
+  --ink-2: #b3c1a7;
+  --ink-3: #96aa8d;
+  --accent: #a6c699;
+  --link-hover: #dfab89;
+  --human: #94bc95;
+  --assisted: #c1ad8d;
+  --ai: #dca17b;
+  --derived: #83937c;
+  --indep: #e09b86;
+  --open: #243327;
+  --open-ink: #a2b398;
+  --conj: #d0b36b;
+  --star-new: #e0b24e;
+  --star-lit: #93b6e2;
+  --node-fill: #19261c;
+  --node-stroke: #627957;
+  --junction: #b3c1a7;
+  --hl: #30422a;
+  --focus: #dfab89;
+  --badge-ink: #0e1912;
+  --warning-bg: #32251f;
+  --source-forest: #94bc95;
+  --source-rust: #dca17b;
+  --source-ochre: #d0b36b;
+  --source-slate: #95bcc1;
+  --source-berry: #c5a0b7;
+  --source-olive: #b6c383;
+  --source-misc: #a9b09c;
+  --shadow: 0 4px 24px rgb(0 0 0 / 25%);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); scrollbar-color: var(--line-strong) var(--bg); }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.6 var(--sans); }
+button, input, select { font: inherit; color: inherit; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { color: var(--link-hover); text-decoration: underline; text-underline-offset: 3px; }
+input[type="checkbox"] { accent-color: var(--accent); }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+::selection { background: var(--hl); color: var(--ink); }
+.theme-toggle { border: 0; padding: 6px 0; background: transparent; color: var(--ink-2); cursor: pointer; font: 13px var(--sans); white-space: nowrap; }
+.theme-toggle:hover { color: var(--link-hover); }
+.display-toggles { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 16px; }
+.theme-toggle[aria-pressed="true"] { color: var(--accent); }
+
+/* A prismatic name: one rainbow wheel around a point in the word, spinning;
+   --prism-x and --prism-y move that point off the middle.
+   Pure spectral stops, turned by a registered angle rather than a hue
+   filter, which would muddy them. */
+@property --prism { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+.prismatic { font-weight: 600; color: transparent; background: conic-gradient(from var(--prism) at var(--prism-x, 50%) var(--prism-y, 50%), #ff1a1a, #ff8a00, #ffd000, #22c33a, #00a8f0, #3d4bff, #b026ff, #ff1a1a); -webkit-background-clip: text; background-clip: text; animation: prism-spin 6s linear infinite; }
+/* As a link it keeps the gradient on hover, under an accent underline. */
+a.prismatic, a.prismatic:hover { color: transparent; }
+a.prismatic:hover { text-decoration-color: var(--accent); }
+@keyframes prism-spin { to { --prism: 360deg; } }
+@media (prefers-reduced-motion: reduce) { .prismatic { animation: none; } }
+
+/* Standalone write-ups use the same quiet, ruled typography as the map. */
+html:has(body.writeup-page) { background: var(--bg); }
+body.writeup-page { max-width: 82ch; margin: 3em auto; padding: 0 1.5em 3em; font: 16px/1.7 var(--sans); overflow-wrap: anywhere; }
+.writeup-nav { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 16px; border-bottom: 1px solid var(--line); padding-bottom: 12px; margin-bottom: 24px; font-size: 13px; }
+.writeup-page h1 { font-size: 1.4em; line-height: 1.4; margin: 0 0 20px; color: var(--ink); }
+.writeup-page h2 { font-size: 1.15em; line-height: 1.4; margin: 1.8em 0 .5em; padding-top: 14px; border-top: 1px solid var(--line); }
+.writeup-page h3 { font-size: 1em; }
+.writeup-page p { margin: 0 0 12px; }
+.writeup-page .cert { color: var(--ink-2); font-size: .85em; }
+.writeup-page code, .writeup-page pre { font: .85em/1.6 var(--mono); color: var(--ink); }
+.writeup-page pre { padding: 14px; background: var(--panel-2); overflow-x: auto; }
+.writeup-page blockquote { color: var(--ink-2); border-left: 2px solid var(--line-strong); margin-left: 0; padding-left: 20px; }
+.writeup-page math[display="block"] { display: block; overflow-x: auto; padding: 8px 0; }
+.writeup-page table { display: block; overflow-x: auto; border-collapse: collapse; }
+.writeup-page th, .writeup-page td { border-bottom: 1px solid var(--line); padding: 8px 12px; }
+@media (max-width: 600px) {
+  body.writeup-page { margin: 1.5em auto; padding: 0 1em 2em; }
+}
+@media print {
+  :root, :root[data-theme="dark"] { --bg: white; --ink: #283c28; --ink-2: #4f604b; --accent: #356044; --line: #d4d9c9; color-scheme: light; }
+  .writeup-nav { display: none; }
+  body.writeup-page { max-width: none; margin: 0; padding: 0; }
+}
+
+/* Teal-grey, muted rust, deep teal and warm stone. Screen-only overrides
+   preserve print styling. */
+@media screen {
+  :root {
+    --bg: #ebf1f1;
+    --panel: #e1eae9;
+    --panel-2: #d0dfde;
+    --line: #c0cecd;
+    --line-strong: #849997;
+    --ink: #303b3a;
+    --ink-2: #4a5a59;
+    --ink-3: #526160;
+    --accent: #884932;
+    --link-hover: #6f3827;
+    --derived: #6f8180;
+    --open: #d6e2e1;
+    --open-ink: #526160;
+    --node-fill: #f1f6f6;
+    --node-stroke: #7f9391;
+    --junction: #596b6a;
+    --human: #2f6b66;
+    --source-forest: #2f6b66;
+    --hl: #e6ddd0;
+    --focus: #884932;
+    --shadow: 0 4px 24px rgb(48 59 58 / 10%);
+  }
+
+  :root[data-theme="dark"] {
+    --bg: #171e1d;
+    --panel: #202a29;
+    --panel-2: #2b3736;
+    --line: #3d4b4a;
+    --line-strong: #6b817f;
+    --ink: #dbe8e7;
+    --ink-2: #b9cbca;
+    --ink-3: #a6bdbb;
+    --accent: #e2ad92;
+    --link-hover: #f0c3aa;
+    --derived: #87a09e;
+    --open: #303d3c;
+    --open-ink: #aec6c4;
+    --node-fill: #263130;
+    --node-stroke: #738d8b;
+    --junction: #b3cbc9;
+    --human: #86c0b6;
+    --source-forest: #86c0b6;
+    --hl: #463f37;
+    --focus: #e2ad92;
+    --badge-ink: #171e1a;
+    --shadow: 0 4px 24px rgb(0 0 0 / 24%);
+  }
+}
+
+/* Shared Okabe–Ito palette: https://jfly.uni-koeln.de/color/#pallet
+   Loaded after topic themes. Sky blue and orange distinguish positive and
+   negative relations; darker inks keep small labels readable in light mode.
+   Neutral surfaces are identical across maps. Print uses the shared theme. */
+@media screen {
+  :root[data-palette="colourblind"] {
+    --bg: #f4f5f6;
+    --panel: #ffffff;
+    --panel-2: #e9edf0;
+    --line: #d0d6da;
+    --line-strong: #87949d;
+    --ink: #202930;
+    --ink-2: #45535d;
+    --ink-3: #586670;
+    --accent: #0072b2;
+    --link-hover: #925f00;
+    --human: #0072b2;
+    --assisted: #80506a;
+    --ai: #a44500;
+    --derived: #687780;
+    --indep: #925f00;
+    --open: #e9edf0;
+    --open-ink: #586670;
+    --conj: #80506a;
+    --node-fill: #ffffff;
+    --node-stroke: #7a8b96;
+    --junction: #45535d;
+    --hl: #dce4ea;
+    --focus: #0072b2;
+    --badge-ink: #ffffff;
+    --warning-bg: #fff0ce;
+    --source-forest: #56b4e9;
+    --source-rust: #e69f00;
+    --source-ochre: #d55e00;
+    --source-slate: #0072b2;
+    --source-berry: #cc79a7;
+    --source-olive: #009e73;
+    --source-misc: #687780;
+    --rel-positive: #56b4e9;
+    --rel-negative: #e69f00;
+    --shadow: 0 4px 24px rgb(32 41 48 / 12%);
+  }
+  :root[data-palette="colourblind"][data-theme="dark"] {
+    --bg: #111820;
+    --panel: #18222b;
+    --panel-2: #23303b;
+    --line: #354550;
+    --line-strong: #718492;
+    --ink: #edf2f5;
+    --ink-2: #c1ced7;
+    --ink-3: #a5b5c1;
+    --accent: #56b4e9;
+    --link-hover: #e69f00;
+    --human: #56b4e9;
+    --assisted: #cc79a7;
+    --ai: #e69f00;
+    --derived: #91a1ad;
+    --indep: #e69f00;
+    --open: #23303b;
+    --open-ink: #a5b5c1;
+    --conj: #cc79a7;
+    --node-fill: #1c2933;
+    --node-stroke: #8094a3;
+    --junction: #c1ced7;
+    --hl: #354654;
+    --focus: #56b4e9;
+    --badge-ink: #111820;
+    --warning-bg: #352b18;
+    --source-misc: #91a1ad;
+    --shadow: 0 4px 24px rgb(0 0 0 / 25%);
+  }
+  /* Source swatches use the unmodified palette; outlined badges allow their
+     text to keep the normal contrast on both light and dark surfaces. */
+  :root[data-palette="colourblind"] .badge.source {
+    background: var(--panel);
+    color: var(--ink);
+    border: 1px solid var(--source-color);
+    border-left-width: 4px;
+  }
+}
+</style>
+<script>/* Apply before paint; share the preference between every map and write-up. */
+(() => {
+  const key = 'pmap-theme';
+  const paletteKey = 'pmap-palette';
+  const system = window.matchMedia?.('(prefers-color-scheme: dark)');
+  let preference;
+  let palette;
+  try { preference = localStorage.getItem(key); } catch (_) {}
+  try { palette = localStorage.getItem(paletteKey); } catch (_) {}
+  if (!['light', 'dark'].includes(preference)) preference = null;
+  if (palette !== 'colourblind') palette = 'default';
+  function apply(theme) {
+    document.documentElement.dataset.theme = theme;
+    document.querySelectorAll('[data-theme-toggle]').forEach(button => {
+      button.textContent = theme === 'dark' ? '[Light mode]' : '[Dark mode]';
+      button.setAttribute('aria-label', `Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`);
+    });
+  }
+  function applyPalette() {
+    document.documentElement.dataset.palette = palette;
+    document.querySelectorAll('[data-colourblind-toggle]').forEach(button => {
+      button.setAttribute('aria-pressed', String(palette === 'colourblind'));
+      button.textContent = `[Colourblind mode: ${palette === 'colourblind' ? 'on' : 'off'}]`;
+    });
+  }
+  const initial = () => preference || (system?.matches ? 'dark' : 'light');
+  apply(initial());
+  applyPalette();
+  document.addEventListener('DOMContentLoaded', () => {
+    apply(initial());
+    applyPalette();
+    document.querySelectorAll('[data-theme-toggle]').forEach(button => {
+      button.addEventListener('click', () => {
+        preference = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+        apply(preference);
+        try { localStorage.setItem(key, preference); } catch (_) {}
+      });
+    });
+    document.querySelectorAll('[data-colourblind-toggle]').forEach(button => {
+      button.addEventListener('click', () => {
+        palette = palette === 'colourblind' ? 'default' : 'colourblind';
+        applyPalette();
+        try { localStorage.setItem(paletteKey, palette); } catch (_) {}
+      });
+    });
+  });
+  system?.addEventListener('change', () => { if (!preference) apply(initial()); });
+  window.addEventListener('storage', event => {
+    if (event.key === key || event.key === null) {
+      preference = ['light', 'dark'].includes(event.newValue) ? event.newValue : null;
+      apply(initial());
+    }
+    if (event.key === paletteKey || event.key === null) {
+      palette = event.newValue === 'colourblind' ? 'colourblind' : 'default';
+      applyPalette();
+    }
+  });
+})();
+</script>
+<link rel="stylesheet" href="../math/katex.min.css">
+<script defer src="../math/katex.min.js"></script>
+<script defer src="../math/contrib/auto-render.min.js"></script>
+<script defer src="../math/math.js"></script></head><body class="writeup-page"><nav class="writeup-nav" aria-label="Write-up navigation"><a href="../index.html">← Back to map</a><div class="display-toggles"><button type="button" class="theme-toggle" data-theme-toggle>[Dark mode]</button><button type="button" class="theme-toggle" data-colourblind-toggle aria-label="Colourblind mode" aria-pressed="false">[Colourblind mode: off]</button></div></nav><header id="title-block-header"><h1>Two stack bottoms with word parameters: conditional instructions</h1></header><p>GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 26 December
+2026.</p>
+<p>In the <a href="two-stack-words.html">word construction</a>, let an
+instruction test its enabling condition at the instant it is used. This
+gives
+<a class="xref" data-xref="necessary-weakly-rigid-weak-rigidity-r" data-default="1" href="../index.html#principle/necessary-weakly-rigid-weak-rigidity-r">□Weakly
+Rigid Weak Rigidity</a> together with all the conclusions there,
+including necessary Modalized Relational Choice and necessary failure of
+both transversal principles at each type. The two interpretations of the
+signature remain alternatives.</p>
+<p>The point of testing a condition just once is that a new tuple may
+appear afterwards. A relation that necessarily accepts each present
+member of another relation might cease to do so. The instruction lets us
+use this premise on a tuple <strong>at activation</strong>, then
+remember the necessary conclusion about that tuple alone.</p>
+<h2 id="auxiliary-facts">Auxiliary facts</h2>
+<p>Use the machine, decoder and fixed orientation of the <a
+href="two-stack-words.html">word proof</a> through <em>Testing a
+universal formula</em>. We work in ZFC. Section numbers refer to
+Fitelson’s <a href="realizability-two-stack-bottoms.html">underlying
+construction</a>. Write <span class="math inline">B=[G]</span> for the
+guarded auxiliary box and <span class="math inline">\Box</span> for the
+box interpreted below. All assertions are uniform over guarded auxiliary
+assignments. <span class="math inline">B</span> is S4. Implications
+valid on such assignments can be put under <span
+class="math inline">B</span>, retaining hypotheses implying their own
+<span class="math inline">B</span>-necessity. Raw equality and
+disequality both persist. The ground equations transfer at both Boolean
+coordinates.</p>
+<p>Recall the test for a universal formula. For any auxiliary matrix
+<span class="math inline">L(u,v)</span>, including <span
+class="math inline">o</span> among the parameters <span
+class="math inline">u</span>, choose in the ground one potential
+counterexample <span class="math inline">v_m=f(u,m)</span> per standard
+program. Then <span class="math display">
+B\forall m\,L(u,v_m)\ \longrightarrow\ B\forall v\,L(u,v). \tag{1}
+</span> The index sort here is the full <span
+class="math inline">D(\omega)</span>. For each ground assignment the
+list is countable. A ground function of the parameters can therefore
+give an ordinal below <span class="math inline">\omega_1</span> strictly
+above all listed bounds and all levels in the finitely many words at
+each entry. The resulting inequalities transfer at both coordinates for
+every internal index. Below, strict increase of levels always means
+strict increase at both.</p>
+<h2 id="paths-and-the-box">Paths and the box</h2>
+<p>Use the ground sort of finite words with letters <span
+class="math inline">e=(\alpha,m,z,p)\in\omega_1\times\omega\times\mathcal
+C\times\mathcal P(\Pi)</span>. A letter is enabled when <span
+class="math inline">\mathbf T(p)</span>, written <span
+class="math inline">\operatorname{En}(e)</span>. Take <span
+class="math inline">p=\varnothing</span> for a freely enabled letter. A
+legal step <span class="math inline">k</span> is literally the empty
+word <span class="math inline">\epsilon</span> or the one-letter word of
+an enabled letter. Write <span class="math inline">we</span> for
+appending one letter and <span class="math inline">wv</span> for
+concatenation. For an auxiliary formula <span
+class="math inline">P(w)</span> put <span class="math display">
+\mathcal B_w P(w)=\exists Q\,\bigl(
+BQ(\epsilon)\land B\forall w\,
+(Q(w)\to(P(w)\land BQ(w)\land
+     \forall e\,(\operatorname{En}(e)\to Q(we))))\bigr).
+</span> Here <span class="math inline">Q</span> ranges over the
+auxiliary interpretation of the ground functions from words to test
+sets. In formula position <span class="math inline">Q(w)</span> means
+the truth of that value. Any formula with parameters supplies such a
+table by §2.</p>
+<p>This operator is reflexive, preserves conjunction by intersecting
+witnesses and respects valid implication. It implies its own <span
+class="math inline">B</span>-necessity since the same witness works by
+4. At any word satisfying the invariant <span
+class="math inline">Q</span> under its boxed rule, <span
+class="math inline">v\mapsto Q(wv)</span> witnesses <span
+class="math inline">\mathcal B_vP(wv)</span>. The start follows by <span
+class="math inline">BQ(w)</span> and the rule by substitution. This
+proves transitivity and permits one enabled step with the entire
+continuation. For parameters <span class="math inline">u</span> acted on
+by shifts <span class="math inline">T_k</span>, suppose uniformly that
+<span class="math display">
+H(u)\ \longrightarrow\
+B\forall k\,(\operatorname{Legal}(k)\to H(T_ku)). \tag{2}
+</span> Then <span class="math inline">H(u)</span> gives <span
+class="math inline">\mathcal B_w H(T_wu)</span> by taking <span
+class="math inline">H(T_wu)</span> itself as invariant. The empty step
+gives persistence under <span class="math inline">B</span>. This rule
+works also with specified parameters held fixed or with the allowed
+letters restricted by a specified test.</p>
+<p>For parsing use <span class="math inline">J</span> from the <a
+href="two-stack-frege-numbers.html">inductive numbers calculation</a>,
+§1. Induction works with arbitrary auxiliary parameters. Induction on
+<span class="math inline">BJ(n)</span> gives <span
+class="math inline">J(n)\to BJ(n)</span> from the boxed base and step.
+Having length in <span class="math inline">J</span> is thus a path
+invariant. At lengths in <span class="math inline">J</span> use
+positions in <span class="math inline">J</span> and the usual ground
+functions for entries, prefixes and suffixes. Their equations and
+induction give the ordinary concatenation laws there. If the two signs
+of an entry test persist under <span class="math inline">B</span>, so do
+a first match and absence of a match. Induct on length for absence,
+splitting a successor segment into the preceding segment and its last
+position. Apply this to the strict prefix of a first match. This handles
+a second match too by taking the suffix. It does not require all future
+numbers to be present now.</p>
+<h2 id="domains-and-c">Domains and C</h2>
+<p>Use raw profiles <span class="math inline">F</span> as in the word
+construction. At a relational type take all ground tables on words and
+tuples of lower raw arguments with values in test sets, interpreted in
+the auxiliary model. This includes zero arguments at <span
+class="math inline">t</span>. At <span class="math inline">e</span> use
+one auxiliary argument <span class="math inline">z\in D(\mathcal
+C)</span> compared by equality. Write <span
+class="math inline">F[w;u]</span> for the truth of the entry and put
+<span class="math inline">(T_wF)(v,u)=F(wv,u)</span>. Thus <span
+class="math inline">T_vT_w=T_{wv}</span>. Inductively put <span
+class="math display">
+\begin{aligned}
+C_0(F,H)&amp;=\forall u,v\,(u\sim v\to
+          (F[\epsilon;u]\leftrightarrow H[\epsilon;v])),\\
+E(F,H)&amp;=\mathcal B_w C_0(T_wF,T_wH),\\
+V_a(F)&amp;=\mathcal B_w\big(C_0(T_wF,T_wF)\land
+    \forall e\,(\operatorname{En}(e)\land\alpha_e&gt;a
+             \to E(T_wF,T_{we}F))\big).
+\end{aligned}
+</span> Take profiles having some bound <span class="math inline">a\in
+D(\omega_1)</span>, modulo <span class="math inline">E</span>. The
+comparison <span class="math inline">\sim</span> on arguments includes
+validity at the lower types. Thus a bound tests <strong>one</strong>
+high letter at each stage but compares the <strong>whole</strong>
+continuations.</p>
+<p>Both <span class="math inline">E</span> and <span
+class="math inline">V_a</span> persist under <span
+class="math inline">B</span> and pass to shifts by enabled letters.
+Symmetry and transitivity follow by local comparison and intersection of
+invariants. From <span class="math inline">E(F,H)</span> and <span
+class="math inline">V_a(F)</span> obtain <span
+class="math inline">V_a(H)</span> by comparing before and after each
+enabled high letter, using transitivity. Bounds can be enlarged by
+ground maximum. Constant profiles supply valid defaults.</p>
+<p>Read truth at <span class="math inline">\epsilon</span>. Application
+is <span class="math inline">(Fx)(w,u)=F(w,T_wx,u)</span>. An
+abstraction at <span class="math inline">(w,x,u)</span> reads its body
+at <span class="math inline">\epsilon</span> on the parameters shifted
+by <span class="math inline">w</span>, argument <span
+class="math inline">x</span> and remaining entries <span
+class="math inline">u</span>. Use the ground tests of these formulas.
+Logical constants at each word test their usual local clauses, with
+<span class="math inline">\sim</span> for identity and all self-related
+arguments for quantification. First take fixed word-independent
+signature constants.</p>
+<p>For application, related arguments stay related throughout the paths.
+At a high step both function and argument agree with their own shifts,
+so a common bound works. For abstraction use induction on the body at
+shifted parameters and fresh related arguments. At a high step parameter
+comparison gives the bound by the same congruence. These implications
+hold throughout by (2) on related bounded parameters. Concatenation
+makes interpretation commute with shifts, also for abstraction.
+Substitution and <span class="math inline">\beta</span> follow since the
+argument and all parameters shift together. For <span
+class="math inline">\eta</span> use <span
+class="math inline">(T_wF)(\epsilon,x,u)=F(w,x,u)</span>. This gives the
+BBK interpretation. For an H-equivalence apply agreement at every
+guarded assignment to shifted parameters and related tuples. Their
+relatedness is invariant, so the two abstracts are <span
+class="math inline">E</span>-related, giving Logical Equivalence and C.
+Comparison with top gives, for the empty-word reading <span
+class="math inline">A^*</span>, <span class="math display">
+(\Box A)^*(u)=\mathcal B_w A^*(T_wu).
+</span> For word-independent formulas the path box agrees with <span
+class="math inline">B</span>, by the start of the invariant in one
+direction and taking the <span class="math inline">B</span>-necessity as
+invariant in the other. Thus closed instances established uniformly hold
+necessarily.</p>
+<h2 id="choice-and-transversals">Choice and transversals</h2>
+<p>Since <span class="math inline">E\leftrightarrow BE</span>, the
+comparison itself has the boxed form needed by §8, even with the
+existential quantifier in <span class="math inline">\mathcal B</span>.
+The entire class of a valid predicate inherits its bound. Use its least
+raw representative <span class="math inline">c</span> and apply §§4–5 to
+<span class="math inline">y\sim y\land c[\epsilon;y]</span>, defaulting
+on empty rows. Saturate the selected output under comparison. As in §7
+every invariant definable extension <span
+class="math inline">L(u)</span> has a name, by using the tests of <span
+class="math inline">\exists v\,(u\sim v\land L(v))</span> independently
+of the word. In particular the resulting membership selector <span
+class="math inline">K</span> has a word-independent name with
+necessarily correct membership law. At each serial <span
+class="math inline">R</span> use <span
+class="math inline">S(x,y)=K(Rx,y)\land R(x,y)</span>. It is included
+necessarily, and seriality gives functionality uniformly at every shift.
+This gives Relational Choice and Modalized Relational Choice, both
+necessarily.</p>
+<p>Embed <span class="math inline">D(\mathcal C)</span> at <span
+class="math inline">e</span> by constant singleton profiles. At a
+relational type ignore the arguments and test equality with the third
+entry of the first level-zero letter, with a fixed default when absent.
+A higher letter cannot change the parse on any continuation, so the
+bound is zero. A freely enabled level-zero letter with the given code
+proves injectivity. As in the word proof, naming equality of the coded
+bounded sets on the image and using singleton classes elsewhere refutes
+Transversal Choice by §10. Transversal fails by
+<a class="xref" data-xref="transversal-and-relational-choice-imply-transversal-choice" data-default="1" href="../index.html#result/transversal-and-relational-choice-imply-transversal-choice">Transversal
+∧ Relational Choice ⇒ Transversal Choice</a>. Both failures hold
+necessarily at each type. Transporting a nonsurjective injection of the
+codes to their image and fixing the complement gives necessary Infinity
+by §12.</p>
+<h2 id="carrying-weak-inextensibility-through-one-step">Carrying weak
+inextensibility through one step</h2>
+<p>Say that <span class="math inline">D</span> <strong>covers</strong>
+<span class="math inline">F</span> when it necessarily accepts each
+current tuple of <span class="math inline">F</span> separately. Put
+<span class="math display">
+A(F,D)=\forall x\,(Fx\to\Box Dx),\qquad
+W(F)=\forall D\,(A(F,D)\to F\le D),
+</span> where <span class="math inline">\le</span> is necessary
+inclusion and <span class="math inline">W</span> is weak
+inextensibility. If <span class="math inline">F</span> is weakly rigid,
+applying <span class="math inline">W(F)</span> to <span
+class="math inline">\lambda x.\Box Fx</span> gives full persistence by
+weak persistence and 4.</p>
+<p>Suppose <span class="math inline">V_a(F)</span>, persistence and
+<span class="math inline">W(F)</span>. We will prove <span
+class="math display">
+B\forall k,D,b\,\big(
+\operatorname{Legal}(k)\land V_b(D)\land A(T_kF,D)
+\to T_kF\le D\big). \tag{3}
+</span> Take the list <span class="math inline">k_m,D_m,b_m</span> from
+(1) for this matrix. Choose <span class="math inline">j</span> strictly
+above <span class="math inline">a</span>, all listed bounds and all
+listed step levels. Prescribe a letter <span
+class="math inline">e_m</span> at level <span
+class="math inline">j</span> with index <span
+class="math inline">m</span>, default code and condition given by the
+tests of <span class="math display">
+V_{b_m}(D_m)\land A(T_{k_m}F,D_m). \tag{4}
+</span> It tests current coverage. It need not test that <span
+class="math inline">k_m</span> is still legal.</p>
+<p>Construct one relation <span class="math inline">Y</span>. While
+waiting, skip letters above <span class="math inline">j</span>.
+Initially remember <span class="math inline">k=\epsilon</span>. At the
+next unskipped letter switch if it is <span
+class="math inline">e_m</span> with <span
+class="math inline">k=k_m</span>, using its own index. If no switch
+occurs, remember this single letter as <span
+class="math inline">k</span> if it was the first unskipped one, and
+otherwise stop permanently. The waiting and stopped outputs are top. On
+switching read <span class="math inline">D_m</span> on the whole
+remaining suffix without skips.</p>
+<p>Use the tests of these formulas with arbitrary defaults outside
+inductive lengths. Parsing compares raw letters, including the condition
+as a raw entry. It never decides (4) retrospectively. The first two
+unskipped letters and the resulting states persist by the parsing
+argument above. For validity use the following invariant on words <span
+class="math inline">w</span> of inductive length.</p>
+<ul>
+<li>While waiting, <span class="math inline">T_wF</span> is persistent
+with bound <span class="math inline">a</span> and related to <span
+class="math inline">T_kF</span>.</li>
+<li>After switching, with suffix <span class="math inline">v</span>,
+<span class="math inline">T_vD_m</span> has bound <span
+class="math inline">b_m</span>.</li>
+<li>After stopping there is no further requirement.</li>
+</ul>
+<p>Skips preserve the first comparison by the bound, and recording a
+letter preserves it by shifting the comparison with <span
+class="math inline">F</span>. At the switch (4) gives validity.
+Thereafter only validity of the shifted input is needed. In each state
+the current row respects comparison. In the waiting and stopped states a
+high letter leaves the same state and the same computation on every
+suffix. To see whole comparison use equal states with the displayed
+conditions on suffixes as invariant. In the reading state use the bound
+of <span class="math inline">T_vD_m</span>. Thus <span
+class="math inline">V_j(Y)</span>.</p>
+<p>For a current member <span class="math inline">x</span> of <span
+class="math inline">F</span>, while waiting retain <span
+class="math inline">\Box(T_wF)(T_wx)</span> by persistence. At an
+enabled switch, <span class="math inline">T_{we_m}F</span> is related to
+<span class="math inline">T_{k_m}F</span> since <span
+class="math inline">j&gt;a</span>. Thus <span
+class="math inline">T_{we_m}x</span> belongs to <span
+class="math inline">T_{k_m}F</span> <strong>in the assignment in which
+(4) holds</strong>. Condition (4) gives <span class="math inline">\Box
+D_m(T_{we_m}x)</span>. Retain this boxed membership on the subsequent
+shifts. These states prove <span class="math inline">\Box Yx</span>.</p>
+<p>Now <span class="math inline">W(F)</span> gives <span
+class="math inline">F\le Y</span>. This inclusion persists under <span
+class="math inline">B</span>. Whenever a listed antecedent holds, take
+<span class="math inline">k_m</span> and immediately <span
+class="math inline">e_m</span> in the same assignment. The first step,
+if nonempty, was below <span class="math inline">j</span>. The second
+switches <span class="math inline">Y</span> to <span
+class="math inline">D_m</span> and leaves the shifted <span
+class="math inline">F</span> unchanged up to comparison. Thus <span
+class="math inline">T_{k_m}F\le D_m</span>. From the persistent
+hypotheses and the <strong>one</strong> inclusion we obtain the entire
+list of implications under <strong>one</strong> <span
+class="math inline">B</span>. Formula (1) gives (3). We have not assumed
+persistence of <span class="math inline">W(F)</span>. Now (2) on
+validity, persistence and <span class="math inline">W</span> gives
+<a class="xref" data-xref="tame-rigidity-r" data-default="1" href="../index.html#principle/tame-rigidity-r">Tame
+Rigidity</a> in every guarded assignment.</p>
+<h2 id="a-rigid-relation-waiting-for-a-trigger">A rigid relation waiting
+for a trigger</h2>
+<p>Fix a list of relations <span class="math inline">X_m</span> and
+tuples <span class="math inline">t_m</span> with proposed bounds below
+<span class="math inline">j</span>. At level <span
+class="math inline">j</span> prescribe a trigger <span
+class="math inline">e_m</span> for each <span
+class="math inline">m</span> testing validity within those bounds,
+rigidity of <span class="math inline">X_m</span> and membership <span
+class="math inline">X_m(t_m)</span>. These facts persist under <span
+class="math inline">B</span> once true, the last by rigidity. Classify
+letters by raw comparison with the prescribed trigger at their own
+index. All other letters are ordinary.</p>
+<p>Let <span class="math inline">L(a)</span> say that throughout the
+paths using only ordinary letters, every enabled trigger <span
+class="math inline">e_m</span> has <span
+class="math inline">X_m(T_{e_m}a)</span>. Use the restricted path box
+shifting <span class="math inline">a</span> alone, with the trigger
+table fixed. Define a relation <span class="math inline">Z</span>
+reading <span class="math inline">L</span> until the first trigger and
+<span class="math inline">X_m</span> on the suffix after it. On an
+ordinary letter <span class="math inline">Z</span> returns to itself. On
+an enabled trigger it switches to <span class="math inline">X_m</span>.
+These are comparisons of whole profiles, by the same waiting and reading
+invariants used for <span class="math inline">Y</span>. In particular
+<span class="math inline">L</span> respects relatedness by the invariant
+for its tuple. The waiting state ignores letters above <span
+class="math inline">j</span> and the reading state has the bound
+supplied at activation. Thus <span class="math inline">V_j(Z)</span>.
+Membership persists while waiting by <span class="math inline">L</span>,
+at a trigger by its defining test in <span class="math inline">L</span>,
+and subsequently by rigidity of the active input.</p>
+<p>Suppose <span class="math inline">Y</span> covers <span
+class="math inline">Z</span>. We need two statements under <span
+class="math inline">B</span> on all the indicated arguments.</p>
+<ol type="1">
+<li>At each ordinary legal step <span class="math inline">k</span>,
+including <span class="math inline">\epsilon</span>, <span
+class="math inline">T_kY</span> covers <span
+class="math inline">Z</span>.</li>
+<li>At each enabled trigger <span class="math inline">e_m</span>, <span
+class="math inline">T_{e_m}Y</span> covers <span
+class="math inline">X_m</span>.</li>
+</ol>
+<p>For the first, use (1) on <span class="math display">
+k\text{ ordinary legal},\quad V_b(a),\quad L(a)
+\quad\Longrightarrow\quad\Box(T_kY)(a).
+</span> Write the list <span class="math inline">k_n,a_n,b_n</span>.
+Choose <span class="math inline">l&gt;j</span> above the bound of <span
+class="math inline">Y</span>, the listed step levels and tuple bounds.
+Prescribe at <span class="math inline">l</span> an extra letter for each
+<span class="math inline">n</span> testing <span
+class="math inline">V_{b_n}(a_n)\land L(a_n)</span>. A single tuple
+<span class="math inline">y</span> waits until the first trigger or
+extra letter. On a trigger it switches to <span
+class="math inline">t_m</span>, on an extra letter to <span
+class="math inline">a_n</span>, in each case reading the chosen tuple on
+the remaining suffix. Use fixed valid defaults before switching. The
+waiting state ignores higher letters and a switch supplies validity of
+the chosen tuple. This proves validity just as for <span
+class="math inline">Z</span>.</p>
+<p>The tuple passes <span class="math inline">L</span>. Until a trigger
+it is still waiting or has switched to a shifted tuple satisfying <span
+class="math inline">L</span>. At a trigger the waiting tuple supplies
+<span class="math inline">t_m</span>, and the switched tuple works by
+<span class="math inline">L</span>. Hence <span class="math inline">\Box
+Y(y)</span>. On a listed antecedent take <span
+class="math inline">k_n</span> then extra letter <span
+class="math inline">n</span> immediately. This is the first extra
+letter. The tester ignores it even after <span
+class="math inline">k_n</span>, and the tuple becomes <span
+class="math inline">a_n</span>. Transitivity gives the
+<strong>boxed</strong> consequent. Since <span class="math inline">\Box
+Y(y)</span> persists under <span class="math inline">B</span>, the list
+holds under one <span class="math inline">B</span>, so (1) gives
+statement 1.</p>
+<p>For the second use (1) on <span class="math display">
+e_m\text{ enabled},\quad V_b(a),\quad X_m(a)
+\quad\Longrightarrow\quad\Box(T_{e_m}Y)(a).
+</span> Choose a fresh higher level for this list. Extra letter <span
+class="math inline">n</span> now tests the antecedent for <span
+class="math inline">m_n,a_n,b_n</span>. The tuple remembers the first
+extra letter but waits until the first trigger before switching. Use
+<span class="math inline">a_n</span> if that trigger is <span
+class="math inline">e_{m_n}</span> and <span
+class="math inline">t_m</span> otherwise. In the additional waiting
+state the certified validity and membership persist under <span
+class="math inline">B</span>. The reserved tuple is held unshifted until
+the trigger. Thus this tuple too passes <span
+class="math inline">L</span>. On a listed antecedent take the extra
+letter immediately <strong>before</strong> the requested trigger. Both
+can be taken in one assignment. The tester ignores the first, and this
+comparison survives the second. After the second the tuple is <span
+class="math inline">a_n</span>. This gives statement 2 by the same
+argument.</p>
+<p>In case 2 weak inextensibility of <span
+class="math inline">X_m</span> gives necessary inclusion. In case 1 the
+argument applies again to the shifted tester. Formally use coverage in
+the waiting state and necessary inclusion in the activated state as
+invariant. This gives <span class="math inline">Z\le Y</span>. Thus
+<span class="math inline">Z</span> is weakly inextensible at every
+waiting state, and at every activated state by rigidity of the active
+input. Together with persistence this proves rigidity of <span
+class="math inline">Z</span>.</p>
+<h2 id="testing-rigidity-itself">Testing rigidity itself</h2>
+<p>Suppose <span class="math inline">D</span> covers the property of
+being rigid. Apply (1) to <span class="math display">
+k\text{ legal},\quad V_b(X),\quad V_c(t),\quad
+\operatorname{Rigid}(X),\quad X(t)
+\quad\Longrightarrow\quad\Box(T_kD)(X).
+</span> Use the resulting list in the construction of <span
+class="math inline">Z</span>, taking <span class="math inline">j</span>
+above the bound of <span class="math inline">D</span>, all step levels
+and all listed bounds. We have <span class="math inline">\Box
+D(Z)</span>. On any listed antecedent take the step followed by its
+trigger in the same assignment. This is the first trigger and the
+shifted tester ignores it. The boxed consequent follows. Thus (1) gives
+the result under <span class="math inline">B</span> for all legal steps
+and all nonempty rigid relations. Empty rigid relations are bottom by
+weak inextensibility, so are covered as well. Now (2) propagates
+coverage throughout, proving weak inextensibility of rigidity. Its
+persistence follows from 4. This works uniformly, including the empty
+tuple, so we have necessary Rigid Rigidity and hence
+<a class="xref" data-xref="rigid-rigidity-implies-necessary-barcan" href="../index.html#result/rigid-rigidity-implies-necessary-barcan">necessary
+Barcan</a>. By necessary Tame Rigidity the two predicates of rigidity
+and weak rigidity are identical. Thus we have necessary Weakly Rigid
+Weak Rigidity too.</p>
+<h2 id="modal-tests-and-the-signature">Modal tests and the
+signature</h2>
+<p>The following adaptations of the <a href="two-stack-words.html">word
+proof</a> work in the same interpretation.</p>
+<ul>
+<li><strong>ND-necessity.</strong> For <span
+class="math inline">p</span> true with bound <span
+class="math inline">d</span>, use the decoder there to obtain <span
+class="math inline">q</span> with <span class="math inline">\mathbf
+T(q)</span> and <span class="math inline">B(\neg B\neg\mathbf T(q)\to
+p[\epsilon])</span>. Let <span class="math inline">Q</span> read <span
+class="math inline">\mathbf T(q)</span> until a letter fails to exceed
+<span class="math inline">d</span> at both coordinates, and false
+forever afterwards. This has bound <span class="math inline">d</span>.
+The failure flag persists by raw comparison. While clear, the shifted
+<span class="math inline">p</span> agrees with the original by its
+bound. Possibility of <span class="math inline">Q</span> implies that
+the flag is clear and <span class="math inline">\neg B\neg\mathbf
+T(q)</span>, since the contrary box would survive every step. Hence
+<span class="math inline">\Box(\Diamond Q\to p)</span>.</li>
+<li><strong>Atomlessness.</strong> Choose a freely enabled letter at a
+level above the bound of a nonzero proposition. Take the ground parity
+of its occurrences and read it at one fixed atom. Higher letters
+preserve parity on every suffix and appending the chosen letter flips
+it, by ground equations. If either part were zero, the two evaluations
+now and one step later would force the original proposition false
+throughout. Split any nonzero relation by applying this to its
+existential closure.</li>
+<li><strong>First and last bits.</strong> Use two different freely
+enabled letters of level zero. Read their first and last occurrences,
+defaulting to false. These states persist under <span
+class="math inline">B</span> by the parsing argument. Either first bit
+can be settled permanently. Either last bit can be set after every word.
+They refute .2 and McKinsey, respectively.</li>
+</ul>
+<p>These conclusions hold uniformly and hence necessarily. For the fixed
+interpretation use the finite maximization and compactness argument of
+the word proof for Signature B. It uses only S4 and necessitation of
+uniform closed validities.</p>
+<p>For the other interpretation retain pure B. For a countable list of
+requests <span class="math inline">P_r</span> with tuples of distinct
+matching constants, take (1) on <span class="math inline">\bigwedge_i
+V_{b_i}(x_i)\to\neg P_r^*(\bar x)</span>. Give each symbol its own level
+above all candidate bounds for every request and both ground values of
+<span class="math inline">o</span>. Use a ground table per symbol
+indexed by request and program index, with a valid default when absent.
+Its profile waits for the first own instruction with that pair of
+indices and condition testing validity of the designated candidate
+within its bound. On activation read that candidate on the suffix. This
+has the symbol’s level as bound by the waiting and reading argument. The
+table and condition use a single fixed type for each symbol, including
+at internal indices.</p>
+<p>For a fixed request and any listed tuple passing the validity tests,
+take the finitely many corresponding letters immediately at the same
+assignment. Previously switched candidates ignore each subsequent letter
+by their bounds. Thus a boxed denial at the constants gives denial at
+that tuple. The boxed denial persists, so the entire list holds under
+one <span class="math inline">B</span>. By (1) we get unrestricted
+denial under <span class="math inline">B</span>, hence under the path
+box since the universal assertion is pure and closed. This proves
+<a class="xref" data-xref="possibly-witnessed-possibility-r" data-default="1" href="../index.html#principle/possibly-witnessed-possibility-r">Possibly
+Witnessed Possibility</a>. For arbitrary signatures apply first-order
+compactness to the chosen auxiliary theory with <span
+class="math inline">o</span> named, adding raw parameters, validity and
+the requested instances. Each finite part has just been realized. The
+pure conclusions are unchanged.</p>
+</body></html>

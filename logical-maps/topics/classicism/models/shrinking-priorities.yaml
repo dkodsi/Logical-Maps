@@ -1,0 +1,144 @@
+id: shrinking-priorities
+name: Shrinking domains with priority rows
+group: priority-models-with-an-exit
+settings: {}
+certificate:
+  source_id: misc
+  produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  recorded_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  checked_by:
+    - GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
+  date: '2026-12-24'
+sources:
+  - >-
+    GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Finite bounds by compactness and a shrink after infinity,
+    24 December 2026.
+source_names:
+  - OpenAI via Kodsi, 24 Dec
+references:
+  - paper: bacon-dorr-classicism
+    role: background
+    locator: §1.3, the definition of C
+purpose: >-
+  Adds to [[ordinal-priority-cofinite-full]] an exit to a copy of itself with only one individual. □Atomlessness
+  survives, since nonbottom relations can be split on both sides, while the Axiom of Infinity (type e)
+  holds without □Potential Infinity (type e).
+sigma_scope: any Σ
+definition: >-
+  The priorities are the countable ordinals. Every arrow from the main object to itself is the identity
+  or a move, so a word of moves reduces to its first move of least priority. The individuals are countably
+  infinite in number and fixed by the moves. Any set of tuples may occur in a table. "Almost all" columns
+  are all but finitely many. There is one exit, to the same construction on a single individual, and an
+  entity may have any entity there as its component. Evaluation is at the identity.
+meets:
+  no-atoms-anywhere: >-
+    A proposition at the source that is not bottom is true, at some priority, at infinitely many columns,
+    or has a value at the exit that is not bottom. In the first case dividing those columns into two infinite
+    sets divides it into two propositions that are not bottom. The same is true at the exit, whose model
+    is of the same kind, and so of a proposition with a value there that is not bottom.
+  truths-with-lasting-guards-everywhere: >-
+    Let $p$ be true. Above some priority $\beta$ its extensions are its actual one. Let $q$ be true at
+    the identity and at the moves of priority above $\beta$, and false at those of priority up to $\beta$,
+    and empty at the exit. It entails $p$. A composite has the least priority met, so once $q$ is false
+    no move makes it true again. The exit leads to the same construction, where the same proposition serves,
+    and every object reached is one of the two.
+  some-truth-lost-within-every-truth: >-
+    Let $p$ be true and equal to its actual extension at every priority above $\beta$. Let $q$ be true
+    at the identity and at the moves of priority above $\beta+1$, and false otherwise. At a move of priority
+    $\beta+1$, $p$ is true; and $q$ is impossible, because a composite has the least priority met.
+  full-actual-extensions-everywhere: >-
+    The first component of an entity is a table of arbitrary extensions, so any set of tuples is an extension
+    at the source, and after a move; at the exit the extensions are again arbitrary, that model being
+    the same construction on one individual.
+  uniform-well-orders: >-
+    For each type, the constant table: at every arrow, one fixed well-order of the domain at the arrow's
+    target. It is equal to its actual extension at every priority, and its value at the exit has the well-order
+    there at every arrow.
+  omission-after-fresh-moves: >-
+    Lower priority, with $X$ omitting $b_n$ after the $n$th move of a single priority above all the bounds
+    involved; $X$ is top at the exit. The exit leads to the same construction with one individual, where
+    the same argument applies.
+  countable-family-without-join: >-
+    Divide the numbers $n$ of the moves of priority $0$ into infinitely many infinite sets $D_0,D_1,\dots$,
+    and let $p_k$ be true immediately after those numbered by members of $D_k$ and false elsewhere. A
+    proposition $z$ entailed by every $p_k$ is true after all but finitely many of those in each $D_k$;
+    choose the least such $d_k$ in each $D_k$ and let $r$ be true immediately after those numbered $d_0,d_1,\dots$.
+    Then $r$ is compatible with $z$, and is incompatible with $p_k$, since they overlap at one number
+    only and tables that agree at all but finitely many numbers are identified. All these propositions
+    are false at the exit. Any set of tuples may be the actual extension of an admitted entity here, so
+    the property and the pairing with numerals are in the domain.
+  supported-extensions-in-agreeing-universes: >-
+    At the source and at the exit a table with the same arbitrary extension everywhere is admitted, so
+    every set of tuples is an actual extension. Take the universe itself, and a trivial group, at each
+    object.
+  disjoint-persistent-propositions: >-
+    The propositions $\Box p$ and $\Box\neg p$, for the following proposition $p$. The proposition true
+    when the exit has been taken and the first letter of priority 0 after it had an even column, and otherwise
+    false: once such a letter has been used nothing changes, and the column may be even or odd.
+  truth-settles-on-paths-everywhere: >-
+    At either object what is true after a word depends only on its first letter of least priority. Along
+    a sequence of words each continuing the one before, the least priority falls only finitely often,
+    and the exit is taken at most once.
+arguments:
+  - id: construction
+    choice: uses
+    holds:
+      - necessary-atomlessness
+      - axiom-of-infinity-e
+    fails:
+      - necessary-potential-infinity-e
+    writeup: finite-and-shrinking-limits
+    text: >-
+      Calculate counts by deleting one current tuple at a time. In the limits impose every standard finite
+      lower bound along with the finite-factor laws. In the shrinking versions use the independent exit
+      to test persistence of the counts.
+  - id: least-priority
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    choice: free
+    holds:
+      - necessary-grz
+    text: >-
+      Let $p$ be true at a world, and suppose first that its value at the exit, if the world is at the
+      source, is bottom. $p$ is true at all sufficiently high priorities, so there is a least priority
+      $i$ at which it is true at infinitely many columns. Consider one of the infinitely many moves $(i,n)$
+      after which $p$ is true. After it $p$ is true at every priority from $i$ on, and at each lower priority
+      it is still false at all but finitely many columns, and it is impossible at the exit. So after a
+      further move of lower priority that makes $p$ false, $p$ is false at all but finitely many columns
+      of every priority, and is impossible. Hence after $(i,n)$ it is true that $p$ is necessarily impossible
+      if false. As there are infinitely many such $n$, this is possible at the world we began from.
+
+
+      If the value of $p$ at the exit is not bottom, then $p$ can be true at a world at the exit, and
+      the first case applies there.
+  - id: omission
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    choice: uses
+    holds:
+      - necessary-finite-weak-inextensibility-r
+    fails:
+      - analytic-necessitism
+      - arithmetic-necessitism
+    text: >-
+      This is the argument of [[ordinal-priority-cofinite-full]]. Let $F$ have infinitely many instances
+      at the source, and choose distinct instances $b_n$, for $n\in\mathbb N$. There are countable priorities
+      $k<j$ above which neither $F$ nor any $b_n$ is changed by any move. Let $X$ hold of everything,
+      at the exit too, except that at $(j,n)$ it does not hold of $b_n$. Any given tuple $a$ becomes $b_n$
+      after the move $(j,n)$ for at most one $n$. For suppose it does so for $n$ and for $n'$. The move
+      $(k,m)$ after $(j,n)$, or after $(j,n')$, has the same effect as $(k,m)$ alone, and for almost all
+      $m$ it takes $a$ to $b_n$, and to $b_{n'}$, as it leaves these unchanged. So $b_n=b_{n'}$. Hence
+      each tuple necessarily has $X$. But after every move $(j,n)$ the relation $F$, being unchanged,
+      holds of $b_n$, and $X$ does not; so $F$ does not entail $X$. Thus $F$ is not weakly inextensible.
+      Every set of tuples is an actual extension, so a relation with finitely many instances is finite
+      in the sense of the model. So Finite Weak Inextensibility holds at the source, and at the exit for
+      the same reason, and therefore necessarily.
+
+
+      There is a real number structure of propositions at the source: as numbers take the propositions
+      true at one finite priority only, and as reals, for each set $A$ of natural numbers, the proposition
+      true just at the priorities $\omega+i$ with $i\in A$. No infinite property is rigid, so there is
+      no rigid real number structure, and Analytic Necessitism fails at type $t$. Arithmetic Necessitism
+      fails there too: there are infinitely many propositions at both objects, so the numbers counted
+      at type $t$ are necessarily distinct and satisfy the Peano axioms necessarily, but they are infinitely
+      many and so do not form a rigid property.
