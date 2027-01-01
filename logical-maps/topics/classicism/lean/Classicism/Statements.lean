@@ -52699,7 +52699,7 @@ def alternating_constructible_cardinals : Prop :=
 
 /-- `alternating-double-branches`
 
-Alternating double branches: a witness satisfying 3 principles
+Two choices at each branch: a witness satisfying 3 principles
 and violating 2. -/
 def alternating_double_branches : Prop :=
   ∃ (Sig : Classicism.Meta.Signature) (_ : Sig.Admitted) (Ax : Classicism.Meta.AxiomSet Sig), Classicism.Meta.AxiomSet.Consistent Ax ∧ Classicism.Meta.AxiomSet.Complete Ax ∧
@@ -53199,7 +53199,7 @@ def branch_ultrafilters : Prop :=
 
 /-- `cantor-cancellations-hidden-returns`
 
-Cantor cancellations hidden returns: a witness satisfying 7 principles
+Cantor cancellations with hidden returns: a witness satisfying 7 principles
 and violating 1. -/
 def cantor_cancellations_hidden_returns : Prop :=
   ∃ (Sig : Classicism.Meta.Signature) (_ : Sig.Admitted) (Ax : Classicism.Meta.AxiomSet Sig), Classicism.Meta.AxiomSet.Consistent Ax ∧ Classicism.Meta.AxiomSet.Complete Ax ∧
@@ -53602,7 +53602,7 @@ def cohen_forest_static : Prop :=
 
 /-- `cohen-forest-witness`
 
-Cohen forest witness: a witness satisfying 12 principles
+Witness assignments on a Cohen forest: a witness satisfying 12 principles
 and violating 7. -/
 def cohen_forest_witness : Prop :=
   ∃ (Sig : Classicism.Meta.Signature) (_ : Sig.Admitted) (Ax : Classicism.Meta.AxiomSet Sig), Classicism.Meta.AxiomSet.Consistent Ax ∧ Classicism.Meta.AxiomSet.Complete Ax ∧
@@ -53628,7 +53628,7 @@ def cohen_forest_witness : Prop :=
 
 /-- `cohen-forest-witness-finite`
 
-Cohen forest witness finite: a witness satisfying 13 principles
+Witness assignments on a finite Cohen forest: a witness satisfying 13 principles
 and violating 10. -/
 def cohen_forest_witness_finite : Prop :=
   ∃ (Sig : Classicism.Meta.Signature) (_ : Sig.Admitted) (Ax : Classicism.Meta.AxiomSet Sig), Classicism.Meta.AxiomSet.Consistent Ax ∧ Classicism.Meta.AxiomSet.Complete Ax ∧
@@ -54233,7 +54233,7 @@ def finite_blue_markers : Prop :=
 
 /-- `finite-defect-repeated-row`
 
-Finite defect repeated row: a witness satisfying 13 principles
+Repeated rows with finitely many exceptions: a witness satisfying 13 principles
 and violating 2. -/
 def finite_defect_repeated_row : Prop :=
   ∃ (Sig : Classicism.Meta.Signature) (_ : Sig.Admitted) (Ax : Classicism.Meta.AxiomSet Sig), Classicism.Meta.AxiomSet.Consistent Ax ∧ Classicism.Meta.AxiomSet.Complete Ax ∧
@@ -54289,7 +54289,7 @@ def finite_depth_reset_witness : Prop :=
 
 /-- `finite-entrances-ordered-labels`
 
-Finite entrances ordered labels: a witness satisfying 9 principles
+Finite entrances with ordered labels: a witness satisfying 9 principles
 and violating 1. -/
 def finite_entrances_ordered_labels : Prop :=
   ∃ (Sig : Classicism.Meta.Signature) (_ : Sig.Admitted) (Ax : Classicism.Meta.AxiomSet Sig), Classicism.Meta.AxiomSet.Consistent Ax ∧ Classicism.Meta.AxiomSet.Complete Ax ∧
@@ -54581,7 +54581,7 @@ def finite_projection_cohen : Prop :=
 
 /-- `finite-return-with-forgetting`
 
-Finite return with forgetting: a witness satisfying 3 principles
+Forgetting a symmetry after a finite return: a witness satisfying 3 principles
 and violating 2. -/
 def finite_return_with_forgetting : Prop :=
   ∃ (Sig : Classicism.Meta.Signature) (_ : Sig.Admitted) (Ax : Classicism.Meta.AxiomSet Sig), Classicism.Meta.AxiomSet.Consistent Ax ∧ Classicism.Meta.AxiomSet.Complete Ax ∧
@@ -55132,7 +55132,7 @@ def hidden_binary_periods : Prop :=
 
 /-- `hidden-doublet-branch`
 
-Hidden doublet branch: a witness satisfying 3 principles
+Branching with a hidden pair: a witness satisfying 3 principles
 and violating 1. -/
 def hidden_doublet_branch : Prop :=
   ∃ (Sig : Classicism.Meta.Signature) (_ : Sig.Admitted) (Ax : Classicism.Meta.AxiomSet Sig), Classicism.Meta.AxiomSet.Consistent Ax ∧ Classicism.Meta.AxiomSet.Complete Ax ∧
@@ -55143,7 +55143,7 @@ def hidden_doublet_branch : Prop :=
 
 /-- `hidden-doublet-limit`
 
-Hidden doublet limit: a witness satisfying 3 principles
+A hidden pair at the limit: a witness satisfying 3 principles
 and violating 1. -/
 def hidden_doublet_limit : Prop :=
   ∃ (Sig : Classicism.Meta.Signature) (_ : Sig.Admitted) (Ax : Classicism.Meta.AxiomSet Sig), Classicism.Meta.AxiomSet.Consistent Ax ∧ Classicism.Meta.AxiomSet.Complete Ax ∧
@@ -55322,7 +55322,7 @@ def homogeneous_growing_chain : Prop :=
 
 /-- `homogeneous-line-loops`
 
-Homogeneous line loops: a witness satisfying 8 principles
+Loops on the homogeneous line: a witness satisfying 8 principles
 and violating 4. -/
 def homogeneous_line_loops : Prop :=
   ∃ (Sig : Classicism.Meta.Signature) (_ : Sig.Admitted) (Ax : Classicism.Meta.AxiomSet Sig), Classicism.Meta.AxiomSet.Consistent Ax ∧ Classicism.Meta.AxiomSet.Complete Ax ∧
@@ -55649,7 +55649,7 @@ def level_group : Prop :=
 
 /-- `line-with-uncountable-final-block`
 
-Line with uncountable final block: a witness satisfying 4 principles
+An uncountable final block on the line: a witness satisfying 4 principles
 and violating 1. -/
 def line_with_uncountable_final_block : Prop :=
   ∃ (Sig : Classicism.Meta.Signature) (_ : Sig.Admitted) (Ax : Classicism.Meta.AxiomSet Sig), Classicism.Meta.AxiomSet.Consistent Ax ∧ Classicism.Meta.AxiomSet.Complete Ax ∧
@@ -55764,7 +55764,7 @@ def lottery_closed : Prop :=
 
 /-- `lottery-finite-orders`
 
-Lottery finite orders: a witness satisfying 9 principles
+A lottery with only finite well-orders at the terminal: a witness satisfying 9 principles
 and violating 12. -/
 def lottery_finite_orders : Prop :=
   ∃ (Sig : Classicism.Meta.Signature) (_ : Sig.Admitted) (Ax : Classicism.Meta.AxiomSet Sig), Classicism.Meta.AxiomSet.Consistent Ax ∧ Classicism.Meta.AxiomSet.Complete Ax ∧
@@ -56020,7 +56020,7 @@ def marked_coloured_deletions : Prop :=
 
 /-- `marked-graph-with-returns`
 
-Marked graph with returns: a witness satisfying 3 principles
+A marked graph with returns: a witness satisfying 3 principles
 and violating 1. -/
 def marked_graph_with_returns : Prop :=
   ∃ (Sig : Classicism.Meta.Signature) (_ : Sig.Admitted) (Ax : Classicism.Meta.AxiomSet Sig), Classicism.Meta.AxiomSet.Consistent Ax ∧ Classicism.Meta.AxiomSet.Complete Ax ∧
@@ -56170,7 +56170,7 @@ def old_successor_after_cohen_singleton : Prop :=
 
 /-- `old-successor-through-clubs`
 
-Old successor through clubs: a witness satisfying 13 principles
+Retaining a successor by closed unbounded sets: a witness satisfying 13 principles
 and violating 1. -/
 def old_successor_through_clubs : Prop :=
   ∃ (Sig : Classicism.Meta.Signature) (_ : Sig.Admitted) (Ax : Classicism.Meta.AxiomSet Sig), Classicism.Meta.AxiomSet.Consistent Ax ∧ Classicism.Meta.AxiomSet.Complete Ax ∧
@@ -56519,7 +56519,7 @@ def positive_rational_delays_case_positive_rational_delays_pinned : Prop :=
 
 /-- `priority-anomaly-e`
 
-Priority anomaly e: a witness satisfying 14 principles
+Priority words with infinitely many individuals: a witness satisfying 14 principles
 and violating 1. -/
 def priority_anomaly_e : Prop :=
   ∃ (Sig : Classicism.Meta.Signature) (_ : Sig.Admitted) (Ax : Classicism.Meta.AxiomSet Sig), Classicism.Meta.AxiomSet.Consistent Ax ∧ Classicism.Meta.AxiomSet.Complete Ax ∧
@@ -56581,7 +56581,7 @@ def priority_cohen : Prop :=
 
 /-- `priority-finite-hand-off-return`
 
-Priority finite hand off return: a witness satisfying 4 principles
+A finite destination with a return: a witness satisfying 4 principles
 and violating 1. -/
 def priority_finite_hand_off_return : Prop :=
   ∃ (Sig : Classicism.Meta.Signature) (_ : Sig.Admitted) (Ax : Classicism.Meta.AxiomSet Sig), Classicism.Meta.AxiomSet.Consistent Ax ∧ Classicism.Meta.AxiomSet.Complete Ax ∧
@@ -56643,7 +56643,7 @@ def priority_loops_exit : Prop :=
 
 /-- `priority-merged-returns`
 
-Priority merged returns: a witness satisfying 9 principles
+Identifying two priority returns: a witness satisfying 9 principles
 and violating 5. -/
 def priority_merged_returns : Prop :=
   ∃ (Sig : Classicism.Meta.Signature) (_ : Sig.Admitted) (Ax : Classicism.Meta.AxiomSet Sig), Classicism.Meta.AxiomSet.Consistent Ax ∧ Classicism.Meta.AxiomSet.Complete Ax ∧
@@ -57083,7 +57083,7 @@ def repeated_forgotten_labels : Prop :=
 
 /-- `repeated-lottery`
 
-Repeated lottery: a witness satisfying 13 principles
+A lottery repeated along a chain: a witness satisfying 13 principles
 and violating 9. -/
 def repeated_lottery : Prop :=
   ∃ (Sig : Classicism.Meta.Signature) (_ : Sig.Admitted) (Ax : Classicism.Meta.AxiomSet Sig), Classicism.Meta.AxiomSet.Consistent Ax ∧ Classicism.Meta.AxiomSet.Complete Ax ∧
@@ -57636,7 +57636,7 @@ def shared_comparison_towers : Prop :=
 
 /-- `shared-two`
 
-Shared two: a witness satisfying 4 principles
+A common two-element group at the leaves: a witness satisfying 4 principles
 and violating 1. -/
 def shared_two : Prop :=
   ∃ (Sig : Classicism.Meta.Signature) (_ : Sig.Admitted) (Ax : Classicism.Meta.AxiomSet Sig), Classicism.Meta.AxiomSet.Consistent Ax ∧ Classicism.Meta.AxiomSet.Complete Ax ∧
@@ -57648,7 +57648,7 @@ def shared_two : Prop :=
 
 /-- `shared-two-split`
 
-Shared two split: a witness satisfying 4 principles
+Two copies of the group at the leaves: a witness satisfying 4 principles
 and violating 2. -/
 def shared_two_split : Prop :=
   ∃ (Sig : Classicism.Meta.Signature) (_ : Sig.Admitted) (Ax : Classicism.Meta.AxiomSet Sig), Classicism.Meta.AxiomSet.Consistent Ax ∧ Classicism.Meta.AxiomSet.Complete Ax ∧
@@ -57661,7 +57661,7 @@ def shared_two_split : Prop :=
 
 /-- `shared-two-split-discrete`
 
-Shared two split discrete: a witness satisfying 4 principles
+Two discrete copies of the group at the leaves: a witness satisfying 4 principles
 and violating 2. -/
 def shared_two_split_discrete : Prop :=
   ∃ (Sig : Classicism.Meta.Signature) (_ : Sig.Admitted) (Ax : Classicism.Meta.AxiomSet Sig), Classicism.Meta.AxiomSet.Consistent Ax ∧ Classicism.Meta.AxiomSet.Complete Ax ∧
@@ -58404,7 +58404,7 @@ def unified_limits_merge : Prop :=
 
 /-- `uniform-retraction-finite-exit`
 
-Uniform retraction finite exit: a witness satisfying 6 principles
+A uniform retraction with a finite exit: a witness satisfying 6 principles
 and violating 6. -/
 def uniform_retraction_finite_exit : Prop :=
   ∃ (Sig : Classicism.Meta.Signature) (_ : Sig.Admitted) (Ax : Classicism.Meta.AxiomSet Sig), Classicism.Meta.AxiomSet.Consistent Ax ∧ Classicism.Meta.AxiomSet.Complete Ax ∧
@@ -58423,7 +58423,7 @@ def uniform_retraction_finite_exit : Prop :=
 
 /-- `uniform-stack`
 
-Uniform stack: a witness satisfying 6 principles
+A stack with a uniform entrance: a witness satisfying 6 principles
 and violating 1. -/
 def uniform_stack : Prop :=
   ∃ (Sig : Classicism.Meta.Signature) (_ : Sig.Admitted) (Ax : Classicism.Meta.AxiomSet Sig), Classicism.Meta.AxiomSet.Consistent Ax ∧ Classicism.Meta.AxiomSet.Complete Ax ∧
@@ -58437,7 +58437,7 @@ def uniform_stack : Prop :=
 
 /-- `uniform-stack-finite-exit`
 
-Uniform stack finite exit: a witness satisfying 7 principles
+A uniform stack with a finite exit: a witness satisfying 7 principles
 and violating 1. -/
 def uniform_stack_finite_exit : Prop :=
   ∃ (Sig : Classicism.Meta.Signature) (_ : Sig.Admitted) (Ax : Classicism.Meta.AxiomSet Sig), Classicism.Meta.AxiomSet.Consistent Ax ∧ Classicism.Meta.AxiomSet.Complete Ax ∧
